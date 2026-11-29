@@ -86,7 +86,7 @@ The counts come from a scan of the string literals on `origin/main` at `bcc64bd`
 | Watch app | `iosApp/watchApp/*.swift` | 15 | 37 | 40 mm screen; short text is necessary |
 | Complications and control | `iosApp/watchComplications/Complications.swift` | 13 | 38 | "LOG" in the circular style is the tightest text |
 | App Intents and App Shortcuts | `iosApp/iosApp/LogMigraineIntent.swift`, `iosApp/watchApp/OpenLoggerIntent.swift` | 8 | 37 | Two Siri phrases, title, description, dialogs |
-| Info.plist | `iosApp/iosApp/Info.plist` | 1 | 20 | `NSHealthShareUsageDescription`. `CFBundleDisplayName` stays "MigraTrack". |
+| Info.plist | `iosApp/iosApp/Info.plist` | 2 | 34 | `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription`. `CFBundleDisplayName` stays "MigraTrack". |
 | **App total** | | **≈ 560** | **≈ 1,540** | About 450 keys after the fragments join into full sentences and plurals |
 | Legal texts | `docs/legal/files/*.md` | 2 files | 483 | Translated in the app only |
 | Website | `docs/index.md`, `docs/support.md` | 2 files | 263 | Not translated (decision of October 17, 2026) |
@@ -178,7 +178,7 @@ The view models build strings now (for example `SettingsViewModel`, `EpisodeForm
 | File | Contents |
 |---|---|
 | `Localizable.xcstrings` in each target | SwiftUI text, accessibility labels, complication and control names, intent title, description and dialogs |
-| `InfoPlist.xcstrings` (iPhone) | `NSHealthShareUsageDescription`. It also creates the `.lproj` folders that iOS needs (section 4.9). |
+| `InfoPlist.xcstrings` (iPhone) | `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription`. It also creates the `.lproj` folders that iOS needs (section 4.9). |
 | `AppShortcuts.xcstrings` (iPhone) | The Siri phrases. Each phrase must keep `${applicationName}`. |
 
 | For | Against |
