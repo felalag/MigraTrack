@@ -154,7 +154,7 @@ Each finding has an ID, the evidence, and a recommendation. The groups are:
 | Tests | `./gradlew check`: 164 test runs on the JVM and the iOS and watchOS simulators, 0 failures. SQLDelight checks the migrations 1 → 2 → 3. |
 | Privacy manifests | Three manifests in the archive. `NSPrivacyTracking` false, no collected data types. Required-reason APIs agree with `nm` (see section 1). |
 | App icons | 1024 × 1024, no alpha channel, for iPhone and watch. (The design is a problem, see R1.) |
-| HealthKit | Read-only access to sleep analysis. `NSHealthShareUsageDescription` is present. No `NSHealthUpdateUsageDescription` is necessary. The app works without Health access. (The text is a problem, see R2.) |
+| HealthKit | Read-only access to sleep analysis. `NSHealthShareUsageDescription` is present. `NSHealthUpdateUsageDescription` is also necessary: App Store Connect rejects an upload with HealthKit without it, also when the app only reads. The app works without Health access. (The text is a problem, see R2.) |
 | Guideline 5.1.3(ii) | The app stores no health data in iCloud. iCloud device backups can include the database, and the Privacy Policy says so. Note: a later iCloud or CloudKit sync of episodes would break 5.1.3(ii). |
 | Legal pages | Privacy, Terms, and Support load from GitHub Pages and from Settings. The welcome screen links Terms and Privacy. |
 | Debug features | Release has no Developer section ([release-settings.jpg](review-readiness/release-settings.jpg)). Guideline 2.3.1 is met. |

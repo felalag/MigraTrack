@@ -312,6 +312,318 @@
           }
         }
       }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "The app never writes to Apple Health, so iOS never shows this. App Store Connect still requires it from an app with HealthKit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يحفظ MigraTrack أي شيء في تطبيق «صحتي». هو يقرأ نوم الليلة الماضية فقط."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack нічога не захоўвае ў Apple Health. Ён толькі счытвае сон мінулай ночы."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack не записва нищо в „Здраве“. Приложението само чете съня от изминалата нощ."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health-এ কিছুই সংরক্ষণ করে না। এটি শুধু গত রাতের ঘুম পড়ে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack no desa res a l’app Salut. Només llegeix la son d’aquesta nit."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack do aplikace Zdraví nic neukládá. Pouze čte spánek z minulé noci."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack gemmer intet i appen Sundhed. Appen læser kun nattens søvn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack speichert nichts in Apple Health. Die App liest nur den Schlaf der letzten Nacht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το MigraTrack δεν αποθηκεύει τίποτα στην εφαρμογή «Υγεία». Διαβάζει μόνο τον χθεσινό ύπνο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack does not save anything to Apple Health. It only reads last night's sleep."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack no guarda nada en la app Salud. Solo lee el sueño de anoche."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack no guarda nada en la app Salud. Solo lee el sueño de anoche."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack ei tallenna mitään Terveys-appiin. Se lukee vain viime yön unen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack n’enregistre rien dans l’app Santé. L’app lit seulement le sommeil de la nuit dernière."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack n’enregistre rien dans l’app Santé. L’app lit seulement le sommeil de la nuit dernière."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Healthમાં કંઈ પણ સાચવતું નથી. તે ફક્ત ગઈ રાતની ઊંઘ વાંચે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack לא שומר דבר ביישום ״בריאות״. הוא רק קורא את השינה של הלילה האחרון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health में कुछ भी सेव नहीं करता। यह केवल पिछली रात की नींद पढ़ता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack ne sprema ništa u aplikaciju Zdravlje. Samo čita san prošle noći."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A MigraTrack semmit sem ment az Egészség appba. Csak a tegnap éjjeli alvást olvassa be."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack tidak menyimpan apa pun ke app Kesehatan. App ini hanya membaca tidur semalam."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack non salva nulla nell’app Salute. Legge solo il sonno di stanotte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrackはヘルスケアにデータを書き込みません。昨夜の睡眠を読み取るだけです。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack «Денсаулық» қолданбасына ештеңе сақтамайды. Ол тек кешегі түнгі ұйқыны оқиды."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Healthಗೆ ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ. ಇದು ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು ಮಾತ್ರ ಓದುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack은 건강 앱에 아무것도 저장하지 않습니다. 어젯밤 수면만 읽습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack nieko neįrašo į programą „Sveikata“. Ji tik nuskaito praėjusios nakties miegą."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health-ൽ ഒന്നും സേവ് ചെയ്യുന്നില്ല. ഇത് ഇന്നലെ രാത്രിയിലെ ഉറക്കം മാത്രം വായിക്കുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health मध्ये काहीही सेव्ह करत नाही. ते फक्त काल रात्रीची झोप वाचते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack tidak menyimpan apa-apa ke dalam app Kesihatan. App ini hanya membaca tidur malam tadi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack lagrer ingenting i Helse-appen. Appen leser bare nattens søvn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack bewaart niets in de Gezondheid-app. De app leest alleen de slaap van vannacht."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Healthରେ କିଛି ସେଭ୍ କରେ ନାହିଁ। ଏହା କେବଳ ଗତ ରାତିର ନିଦ ପଢ଼େ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health ਵਿੱਚ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਕਰਦਾ। ਇਹ ਸਿਰਫ਼ ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ ਪੜ੍ਹਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack nic nie zapisuje w aplikacji Zdrowie. Odczytuje tylko sen z ostatniej nocy."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MigraTrack não salva nada no app Saúde. Ele só lê o sono da última noite."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MigraTrack não guarda nada na app Saúde. Apenas lê o sono da última noite."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack nu salvează nimic în aplicația Sănătate. Citește doar somnul de azi-noapte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack ничего не сохраняет в приложение «Здоровье». Оно только считывает сон прошлой ночи."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack do aplikácie Zdravie nič neukladá. Iba číta spánok z minulej noci."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack v aplikacijo Zdravje ne shrani ničesar. Samo prebere sinočnji spanec."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack sparar ingenting i appen Hälsa. Appen läser bara nattens sömn."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Health-இல் எதையும் சேமிக்காது. இது நேற்றிரவு உறக்கத்தை மட்டுமே படிக்கிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack Apple Healthలో దేనినీ సేవ్ చేయదు. ఇది నిన్న రాత్రి నిద్రను మాత్రమే చదువుతుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack ไม่บันทึกข้อมูลใดๆ ลงในแอปสุขภาพ แอปจะอ่านเฉพาะข้อมูลการนอนเมื่อคืนเท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack, Sağlık uygulamasına hiçbir şey kaydetmez. Yalnızca dün geceki uykunuzu okur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack нічого не зберігає в програмі «Здоровʼя». Вона лише зчитує сон минулої ночі."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack، Apple Health میں کچھ بھی محفوظ نہیں کرتا۔ یہ صرف پچھلی رات کی نیند پڑھتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack không lưu gì vào ứng dụng Sức khỏe. Ứng dụng chỉ đọc giấc ngủ đêm qua."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack 不会向“健康”写入任何数据，只会读取昨晚的睡眠。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MigraTrack 不會向「健康」寫入任何資料，只會讀取昨晚的睡眠。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

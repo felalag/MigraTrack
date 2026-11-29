@@ -72,7 +72,16 @@ val verifyTranslationsSelfTest = tasks.register<l10n.VerifyTranslationsSelfTest>
     result = layout.buildDirectory.file("reports/verifyTranslationsSelfTest.txt")
 }
 
-tasks.named("check") { dependsOn(verifyTranslations, verifyTranslationsSelfTest) }
+val verifyPurposeStrings = tasks.register<l10n.VerifyPurposeStrings>("verifyPurposeStrings") {
+    description = "Checks that Info.plist has the purpose strings that the App Store upload asks for, each with its translations."
+    group = "verification"
+    infoPlist = rootProject.layout.projectDirectory.file("iosApp/iosApp/Info.plist")
+    entitlements = rootProject.layout.projectDirectory.file("iosApp/iosApp/iosApp.entitlements")
+    infoPlistCatalog = rootProject.layout.projectDirectory.file("iosApp/iosApp/InfoPlist.xcstrings")
+    report = layout.buildDirectory.file("reports/verifyPurposeStrings.txt")
+}
+
+tasks.named("check") { dependsOn(verifyTranslations, verifyTranslationsSelfTest, verifyPurposeStrings) }
 
 // Pseudo-locales for the layout checks of docs/LOCALIZATION_PLAN.md, section 5.1. Compose then reads a copy of the
 // resources with the pseudo-locale folders; a resource key in two source sets would give two accessors.
