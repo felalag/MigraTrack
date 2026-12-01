@@ -145,8 +145,7 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
             Spacer(Modifier.height(MtSpacing.md))
             DayStrip(snapshot.days.map { it.toStripDay() })
             Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                MtText(Dates.monthDay(snapshot.days.first().date), MtTheme.type.subhead, color = MtColors.TextSecondary)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 MtText(stringResource(Res.string.common_today), MtTheme.type.subhead, color = MtColors.TextSecondary)
             }
             Spacer(Modifier.height(MtSpacing.sm))
