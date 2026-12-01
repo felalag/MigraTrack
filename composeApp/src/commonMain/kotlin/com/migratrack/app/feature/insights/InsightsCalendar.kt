@@ -26,6 +26,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,6 +55,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -130,6 +133,9 @@ fun CalendarCard(
     val previousMonth = stringResource(Res.string.calendar_previous_month)
     val nextMonth = stringResource(Res.string.calendar_next_month)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val shown by rememberUpdatedState(calendar.month)
+    val nextAllowed by rememberUpdatedState(canShowNextMonth)
+    val showMonth by rememberUpdatedState(onShowMonth)
     Card(bordered = true, contentPadding = PaddingValues(MtSpacing.md)) {
         Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.md)) {
             CalendarHeader(calendar, onPickMonth)
@@ -141,7 +147,9 @@ fun CalendarCard(
                             if (canShowNextMonth) add(CustomAccessibilityAction(nextMonth) { onShowMonth(calendar.month.plusMonth()); true })
                         }
                     }
-                    .pointerInput(calendar.month, canShowNextMonth, rtl) {
+                    // Keyed on the direction only: a key that changes restarts the detector, and a month that loads
+                    // during the next swipe would then leave that swipe to the tab pager.
+                    .pointerInput(rtl) {
                         // Travel toward the reading start shows the next month: to the left in English, to the right in Arabic.
                         var travel = 0f
                         detectHorizontalDragGestures(
@@ -149,8 +157,8 @@ fun CalendarCard(
                             onDragEnd = {
                                 val threshold = 48.dp.toPx()
                                 when {
-                                    travel < -threshold && canShowNextMonth -> onShowMonth(calendar.month.plusMonth())
-                                    travel > threshold -> onShowMonth(calendar.month.minusMonth())
+                                    travel < -threshold && nextAllowed -> showMonth(shown.plusMonth())
+                                    travel > threshold -> showMonth(shown.minusMonth())
                                 }
                             },
                         ) { change, amount ->
@@ -228,6 +236,8 @@ private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
                         month,
                         title,
                         maxLines = 1,
+                        // With an ellipsis, Compose on iOS reports no overflow, and the auto size then keeps the largest font.
+                        overflow = TextOverflow.Clip,
                         autoSize = TextAutoSize.StepBased(minFontSize = MinTitleSize, maxFontSize = title.fontSize),
                         modifier = Modifier.weight(1f, fill = false),
                     )
