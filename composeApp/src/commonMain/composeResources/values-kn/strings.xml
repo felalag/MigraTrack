@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ಟ್ರಿಗರ್‌ಗಳಿಗೆ ಮುಂದುವರಿಯಿರಿ</string>
     <string name="onboarding_continue_to_medications">ಔಷಧಗಳಿಗೆ ಮುಂದುವರಿಯಿರಿ</string>
     <string name="onboarding_finish_setup">ಸೆಟಪ್ ಮುಗಿಸಿ</string>
-    <string name="onboarding_back_to_diagnoses">ರೋಗನಿರ್ಣಯಕ್ಕೆ ಹಿಂದೆ</string>
-    <string name="onboarding_back_to_triggers">ಟ್ರಿಗರ್‌ಗಳಿಗೆ ಹಿಂದೆ</string>
     <string name="onboarding_save_changes">ಬದಲಾವಣೆ ಸೇವ್ ಮಾಡಿ</string>
     <string name="onboarding_step">ಹಂತ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">ರೋಗನಿರ್ಣಯ ಮತ್ತು ಇತಿಹಾಸ</string>

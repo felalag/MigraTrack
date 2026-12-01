@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ट्रिगरकडे पुढे जा</string>
     <string name="onboarding_continue_to_medications">औषधांकडे पुढे जा</string>
     <string name="onboarding_finish_setup">सेटअप पूर्ण करा</string>
-    <string name="onboarding_back_to_diagnoses">निदानाकडे परत</string>
-    <string name="onboarding_back_to_triggers">ट्रिगरकडे परत</string>
     <string name="onboarding_save_changes">बदल जतन करा</string>
     <string name="onboarding_step">पायरी %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">निदान आणि इतिहास</string>

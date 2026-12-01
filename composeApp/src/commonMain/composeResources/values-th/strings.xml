@@ -251,8 +251,6 @@
     <string name="onboarding_continue_to_triggers">ไปที่สิ่ง&#8288;กระตุ้น</string>
     <string name="onboarding_continue_to_medications">ไปที่ยา</string>
     <string name="onboarding_finish_setup">ตั้งค่าให้เสร็จ</string>
-    <string name="onboarding_back_to_diagnoses">กลับไปที่การวินิจฉัย</string>
-    <string name="onboarding_back_to_triggers">กลับไปที่สิ่ง&#8288;กระตุ้น</string>
     <string name="onboarding_save_changes">บันทึกการเปลี่ยนแปลง</string>
     <string name="onboarding_step">ขั้นตอน %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">การวินิจฉัยและประวัติ</string>

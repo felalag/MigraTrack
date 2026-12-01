@@ -284,8 +284,6 @@
     <string name="onboarding_continue_to_triggers">Continuar para gatilhos</string>
     <string name="onboarding_continue_to_medications">Continuar para medicamentos</string>
     <string name="onboarding_finish_setup">Concluir configuração</string>
-    <string name="onboarding_back_to_diagnoses">Voltar para diagnósticos</string>
-    <string name="onboarding_back_to_triggers">Voltar para gatilhos</string>
     <string name="onboarding_save_changes">Salvar alterações</string>
     <string name="onboarding_step">Passo %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnósticos e histórico</string>

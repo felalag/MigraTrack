@@ -267,8 +267,6 @@
     <string name="onboarding_continue_to_triggers">محرکات کی طرف بڑھیں</string>
     <string name="onboarding_continue_to_medications">دواؤں کی طرف بڑھیں</string>
     <string name="onboarding_finish_setup">سیٹ اپ مکمل کریں</string>
-    <string name="onboarding_back_to_diagnoses">تشخیصات پر واپس</string>
-    <string name="onboarding_back_to_triggers">محرکات پر واپس</string>
     <string name="onboarding_save_changes">تبدیلیاں محفوظ کریں</string>
     <string name="onboarding_step">مرحلہ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">تشخیصات اور ہسٹری</string>

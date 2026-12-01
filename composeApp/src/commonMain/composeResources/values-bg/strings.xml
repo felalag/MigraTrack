@@ -265,8 +265,6 @@
     <string name="onboarding_continue_to_triggers">Напред: тригери</string>
     <string name="onboarding_continue_to_medications">Напред: лекарства</string>
     <string name="onboarding_finish_setup">Завърши настройката</string>
-    <string name="onboarding_back_to_diagnoses">Назад към диагнозите</string>
-    <string name="onboarding_back_to_triggers">Назад към тригерите</string>
     <string name="onboarding_save_changes">Запази промените</string>
     <string name="onboarding_step">Стъпка %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Диагнози и анамнеза</string>

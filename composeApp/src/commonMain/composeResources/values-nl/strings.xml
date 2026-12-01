@@ -266,8 +266,6 @@
     <string name="onboarding_continue_to_triggers">Verder naar triggers</string>
     <string name="onboarding_continue_to_medications">Verder naar medicatie</string>
     <string name="onboarding_finish_setup">Instellen voltooien</string>
-    <string name="onboarding_back_to_diagnoses">Terug naar diagnoses</string>
-    <string name="onboarding_back_to_triggers">Terug naar triggers</string>
     <string name="onboarding_save_changes">Wijzigingen opslaan</string>
     <string name="onboarding_step">Stap %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoses en voorgeschiedenis</string>

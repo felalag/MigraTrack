@@ -284,8 +284,6 @@
     <string name="onboarding_continue_to_triggers">Passer aux déclencheurs</string>
     <string name="onboarding_continue_to_medications">Passer aux médicaments</string>
     <string name="onboarding_finish_setup">Terminer la configuration</string>
-    <string name="onboarding_back_to_diagnoses">Revenir aux diagnostics</string>
-    <string name="onboarding_back_to_triggers">Revenir aux déclencheurs</string>
     <string name="onboarding_save_changes">Enregistrer</string>
     <string name="onboarding_step">Étape %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnostics et antécédents</string>

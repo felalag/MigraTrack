@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ଟ୍ରିଗରକୁ ଆଗକୁ ଯାଆନ୍ତୁ</string>
     <string name="onboarding_continue_to_medications">ଔଷଧକୁ ଆଗକୁ ଯାଆନ୍ତୁ</string>
     <string name="onboarding_finish_setup">ସେଟଅପ୍ ଶେଷ କରନ୍ତୁ</string>
-    <string name="onboarding_back_to_diagnoses">ରୋଗ ନିର୍ଣ୍ଣୟକୁ ଫେରନ୍ତୁ</string>
-    <string name="onboarding_back_to_triggers">ଟ୍ରିଗରକୁ ଫେରନ୍ତୁ</string>
     <string name="onboarding_save_changes">ପରିବର୍ତ୍ତନ ସେଭ୍ କରନ୍ତୁ</string>
     <string name="onboarding_step">ପର୍ଯ୍ୟାୟ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">ରୋଗ ନିର୍ଣ୍ଣୟ ଓ ଇତିହାସ</string>

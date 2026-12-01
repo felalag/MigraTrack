@@ -93,7 +93,6 @@
     <!-- Onboarding -->
 
     <string name="onboarding_continue_to_triggers">Avançar para desencadeantes</string>
-    <string name="onboarding_back_to_triggers">Voltar aos desencadeantes</string>
     <string name="onboarding_save_changes">Guardar alterações</string>
     <string name="onboarding_diagnoses_subtitle">Configure o seu perfil inicial. As suas crises e relatórios partem dele.</string>
     <string name="onboarding_update_later">Pode alterar o seu perfil inicial a qualquer momento nas Definições.</string>

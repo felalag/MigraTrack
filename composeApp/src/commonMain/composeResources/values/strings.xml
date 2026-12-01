@@ -446,10 +446,6 @@
     <string name="onboarding_continue_to_medications">Continue to Medications</string>
     <!-- Main button of onboarding step 3. Max 28 characters. -->
     <string name="onboarding_finish_setup">Finish Setup</string>
-    <!-- Second button of onboarding step 2. Max 28 characters. -->
-    <string name="onboarding_back_to_diagnoses">Back to Diagnoses</string>
-    <!-- Second button of onboarding step 3. Max 28 characters. -->
-    <string name="onboarding_back_to_triggers">Back to Triggers</string>
     <!-- Main button of a step opened from Settings. Max 28 characters. -->
     <string name="onboarding_save_changes">Save Changes</string>
     <!-- Progress caption, shown in upper case at the right of the top bar. %1$s = this step, %2$s = all steps. Max 16 characters. -->

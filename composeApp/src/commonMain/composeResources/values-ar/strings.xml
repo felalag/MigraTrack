@@ -336,8 +336,6 @@
     <string name="onboarding_continue_to_triggers">المتابعة إلى المحفزات</string>
     <string name="onboarding_continue_to_medications">المتابعة إلى الأدوية</string>
     <string name="onboarding_finish_setup">إنهاء الإعداد</string>
-    <string name="onboarding_back_to_diagnoses">الرجوع إلى التشخيصات</string>
-    <string name="onboarding_back_to_triggers">الرجوع إلى المحفزات</string>
     <string name="onboarding_save_changes">حفظ التغييرات</string>
     <string name="onboarding_step">الخطوة %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">التشخيصات والتاريخ المرضي</string>

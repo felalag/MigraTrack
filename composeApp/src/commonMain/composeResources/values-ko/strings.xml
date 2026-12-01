@@ -251,8 +251,6 @@
     <string name="onboarding_continue_to_triggers">다음: 유발 요인</string>
     <string name="onboarding_continue_to_medications">다음: 약</string>
     <string name="onboarding_finish_setup">설정 완료</string>
-    <string name="onboarding_back_to_diagnoses">진단으로 돌아가기</string>
-    <string name="onboarding_back_to_triggers">유발 요인으로 돌아가기</string>
     <string name="onboarding_save_changes">변경 사항 저장</string>
     <string name="onboarding_step">단계 %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">진단 및 병력</string>

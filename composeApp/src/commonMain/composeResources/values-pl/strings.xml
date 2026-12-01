@@ -303,8 +303,6 @@
     <string name="onboarding_continue_to_triggers">Dalej: czynniki wyzwalające</string>
     <string name="onboarding_continue_to_medications">Dalej: leki</string>
     <string name="onboarding_finish_setup">Zakończ konfigurację</string>
-    <string name="onboarding_back_to_diagnoses">Wróć do rozpoznań</string>
-    <string name="onboarding_back_to_triggers">Wróć do czynników</string>
     <string name="onboarding_save_changes">Zapisz zmiany</string>
     <string name="onboarding_step">Krok %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Rozpoznania i wywiad</string>

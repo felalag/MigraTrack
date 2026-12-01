@@ -266,8 +266,6 @@
     <string name="onboarding_continue_to_triggers">Συνέχεια: παράγοντες</string>
     <string name="onboarding_continue_to_medications">Συνέχεια: φάρμακα</string>
     <string name="onboarding_finish_setup">Ολοκλήρωση ρύθμισης</string>
-    <string name="onboarding_back_to_diagnoses">Πίσω στις διαγνώσεις</string>
-    <string name="onboarding_back_to_triggers">Πίσω στους παράγοντες</string>
     <string name="onboarding_save_changes">Αποθήκευση αλλαγών</string>
     <string name="onboarding_step">Βήμα %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Διαγνώσεις και ιστορικό</string>

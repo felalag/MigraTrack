@@ -283,8 +283,6 @@
     <string name="onboarding_continue_to_triggers">Vai ai fattori scatenanti</string>
     <string name="onboarding_continue_to_medications">Vai ai farmaci</string>
     <string name="onboarding_finish_setup">Completa la configurazione</string>
-    <string name="onboarding_back_to_diagnoses">Torna alle diagnosi</string>
-    <string name="onboarding_back_to_triggers">Torna ai fattori scatenanti</string>
     <string name="onboarding_save_changes">Salva le modifiche</string>
     <string name="onboarding_step">Passo %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnosi e anamnesi</string>

@@ -300,8 +300,6 @@
     <string name="onboarding_continue_to_triggers">Далее: триггеры</string>
     <string name="onboarding_continue_to_medications">Далее: лекарства</string>
     <string name="onboarding_finish_setup">Завершить настройку</string>
-    <string name="onboarding_back_to_diagnoses">Назад к диагнозам</string>
-    <string name="onboarding_back_to_triggers">Назад к триггерам</string>
     <string name="onboarding_save_changes">Сохранить изменения</string>
     <string name="onboarding_step">Шаг %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Диагнозы и анамнез</string>

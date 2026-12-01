@@ -284,8 +284,6 @@
     <string name="onboarding_continue_to_triggers">Continuar a desencadenantes</string>
     <string name="onboarding_continue_to_medications">Continuar a medicamentos</string>
     <string name="onboarding_finish_setup">Terminar configuración</string>
-    <string name="onboarding_back_to_diagnoses">Volver a diagnósticos</string>
-    <string name="onboarding_back_to_triggers">Volver a desencadenantes</string>
     <string name="onboarding_save_changes">Guardar cambios</string>
     <string name="onboarding_step">Paso %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnósticos y antecedentes</string>

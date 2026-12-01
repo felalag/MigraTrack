@@ -251,8 +251,6 @@
     <string name="onboarding_continue_to_triggers">继续：诱因</string>
     <string name="onboarding_continue_to_medications">继续：药物</string>
     <string name="onboarding_finish_setup">完成设置</string>
-    <string name="onboarding_back_to_diagnoses">返回诊断</string>
-    <string name="onboarding_back_to_triggers">返回诱因</string>
     <string name="onboarding_save_changes">保存更改</string>
     <string name="onboarding_step">第 %1$s/%2$s 步</string>
     <string name="onboarding_diagnoses_title">诊断和病史</string>

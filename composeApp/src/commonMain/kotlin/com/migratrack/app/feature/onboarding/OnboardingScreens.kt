@@ -45,8 +45,6 @@ import com.migratrack.app.generated.resources.common_medical_disclaimer
 import com.migratrack.app.generated.resources.common_treatment_blueprint
 import com.migratrack.app.generated.resources.onboarding_add_custom_medication
 import com.migratrack.app.generated.resources.onboarding_add_custom_trigger
-import com.migratrack.app.generated.resources.onboarding_back_to_diagnoses
-import com.migratrack.app.generated.resources.onboarding_back_to_triggers
 import com.migratrack.app.generated.resources.onboarding_continue_to_medications
 import com.migratrack.app.generated.resources.onboarding_continue_to_triggers
 import com.migratrack.app.generated.resources.onboarding_diagnoses_subtitle
@@ -134,7 +132,6 @@ fun OnboardingFlow(session: Int) {
                 step = 2,
                 onBack = { navController.popFrom(entry) },
                 primaryLabel = stringResource(Res.string.onboarding_continue_to_medications),
-                backLabel = stringResource(Res.string.onboarding_back_to_diagnoses),
             ) { navController.navigateFrom(entry, TreatmentStep) }
         }
         composable<TreatmentStep> { entry ->
@@ -143,7 +140,6 @@ fun OnboardingFlow(session: Int) {
                 step = 3,
                 onBack = { navController.popFrom(entry) },
                 primaryLabel = stringResource(Res.string.onboarding_finish_setup),
-                backLabel = stringResource(Res.string.onboarding_back_to_triggers),
             ) { viewModel.finishOnboarding() }
         }
     }
@@ -158,8 +154,8 @@ fun BaselineEditor(step: Int, onClose: () -> Unit) {
     val saveLabel = stringResource(Res.string.onboarding_save_changes)
     when (step) {
         1 -> DiagnosesStepScreen(viewModel, step = null, onBack = onClose, primaryLabel = saveLabel, onPrimary = save)
-        2 -> TriggersStepScreen(viewModel, step = null, onBack = onClose, primaryLabel = saveLabel, backLabel = null, onPrimary = save)
-        else -> TreatmentStepScreen(viewModel, step = null, onBack = onClose, primaryLabel = saveLabel, backLabel = null, onPrimary = save)
+        2 -> TriggersStepScreen(viewModel, step = null, onBack = onClose, primaryLabel = saveLabel, onPrimary = save)
+        else -> TreatmentStepScreen(viewModel, step = null, onBack = onClose, primaryLabel = saveLabel, onPrimary = save)
     }
 }
 
@@ -221,7 +217,6 @@ private fun TriggersStepScreen(
     step: Int?,
     onBack: () -> Unit,
     primaryLabel: String,
-    backLabel: String?,
     onPrimary: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -246,7 +241,7 @@ private fun TriggersStepScreen(
             }
         }
         AddRow(stringResource(Res.string.onboarding_add_custom_trigger), accent = TriggerCategory.Custom.accent, onClick = viewModel::addCustomTrigger)
-        StepActions(primaryLabel, primaryEnabled = !state.saving, onPrimary = onPrimary, backLabel = backLabel, onBack = onBack)
+        StepActions(primaryLabel, primaryEnabled = !state.saving, onPrimary = onPrimary)
     }
 }
 
@@ -256,7 +251,6 @@ private fun TreatmentStepScreen(
     step: Int?,
     onBack: () -> Unit,
     primaryLabel: String,
-    backLabel: String?,
     onPrimary: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -286,8 +280,6 @@ private fun TreatmentStepScreen(
             primaryEnabled = !state.saving,
             onPrimary = onPrimary,
             footnote = if (step != null) stringResource(Res.string.common_medical_disclaimer) else null,
-            backLabel = backLabel,
-            onBack = onBack,
         )
     }
 }
@@ -378,8 +370,6 @@ private fun StepActions(
     onPrimary: () -> Unit,
     footnote: String? = null,
     forwardArrow: Boolean = false,
-    backLabel: String? = null,
-    onBack: (() -> Unit)? = null,
 ) {
     Column(
         Modifier.fillMaxWidth().padding(top = MtSpacing.sm),
@@ -389,15 +379,6 @@ private fun StepActions(
         PrimaryButton(primaryLabel, onClick = onPrimary, enabled = primaryEnabled, trailingIcon = Symbols.ArrowForward.takeIf { forwardArrow })
         if (footnote != null) {
             MtText(footnote, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, textAlign = TextAlign.Center)
-        }
-        if (backLabel != null && onBack != null) {
-            Row(
-                Modifier.height(MtSpacing.minTouch).pressable(onClick = onBack).padding(horizontal = MtSpacing.md),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Symbols.ChevronLeft, tint = MtColors.TextSecondary, size = 18.dp)
-                MtText(backLabel, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.TextSecondary)
-            }
         }
     }
 }

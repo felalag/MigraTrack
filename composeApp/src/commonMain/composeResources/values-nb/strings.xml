@@ -267,8 +267,6 @@
     <string name="onboarding_continue_to_triggers">Fortsett til utløsere</string>
     <string name="onboarding_continue_to_medications">Fortsett til legemidler</string>
     <string name="onboarding_finish_setup">Fullfør oppsettet</string>
-    <string name="onboarding_back_to_diagnoses">Tilbake til diagnoser</string>
-    <string name="onboarding_back_to_triggers">Tilbake til utløsere</string>
     <string name="onboarding_save_changes">Lagre endringer</string>
     <string name="onboarding_step">Trinn %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoser og sykehistorie</string>

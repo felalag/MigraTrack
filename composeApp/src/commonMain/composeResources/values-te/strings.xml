@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ట్రిగ్గర్‌లకు కొనసాగండి</string>
     <string name="onboarding_continue_to_medications">మందులకు కొనసాగండి</string>
     <string name="onboarding_finish_setup">సెటప్ పూర్తి చేయండి</string>
-    <string name="onboarding_back_to_diagnoses">రోగ నిర్ధారణకు వెనుకకు</string>
-    <string name="onboarding_back_to_triggers">ట్రిగ్గర్‌లకు వెనుకకు</string>
     <string name="onboarding_save_changes">మార్పులను సేవ్ చేయండి</string>
     <string name="onboarding_step">దశ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">రోగ నిర్ధారణ, చరిత్ర</string>

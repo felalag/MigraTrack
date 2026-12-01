@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ട്രിഗറുകളിലേക്ക് തുടരൂ</string>
     <string name="onboarding_continue_to_medications">മരുന്നുകളിലേക്ക് തുടരൂ</string>
     <string name="onboarding_finish_setup">സജ്ജീകരണം പൂർത്തിയാക്കൂ</string>
-    <string name="onboarding_back_to_diagnoses">രോഗനിർണയത്തിലേക്ക്</string>
-    <string name="onboarding_back_to_triggers">ട്രിഗറുകളിലേക്ക് മടങ്ങൂ</string>
     <string name="onboarding_save_changes">മാറ്റങ്ങൾ സേവ് ചെയ്യൂ</string>
     <string name="onboarding_step">ഘട്ടം %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">രോഗനിർണയവും ചരിത്രവും</string>

@@ -267,8 +267,6 @@
     <string name="onboarding_continue_to_triggers">Келесі: триггерлер</string>
     <string name="onboarding_continue_to_medications">Келесі: дәрілер</string>
     <string name="onboarding_finish_setup">Баптауды аяқтау</string>
-    <string name="onboarding_back_to_diagnoses">Диагноздарға оралу</string>
-    <string name="onboarding_back_to_triggers">Триггерлерге оралу</string>
     <string name="onboarding_save_changes">Өзгерістерді сақтау</string>
     <string name="onboarding_step">Қадам %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Диагноздар және анамнез</string>

@@ -250,8 +250,6 @@
     <string name="onboarding_continue_to_triggers">Tiếp: yếu tố kích thích</string>
     <string name="onboarding_continue_to_medications">Tiếp: thuốc</string>
     <string name="onboarding_finish_setup">Hoàn tất thiết lập</string>
-    <string name="onboarding_back_to_diagnoses">Quay lại chẩn đoán</string>
-    <string name="onboarding_back_to_triggers">Quay lại yếu tố</string>
     <string name="onboarding_save_changes">Lưu thay đổi</string>
     <string name="onboarding_step">Bước %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Chẩn đoán và tiền sử</string>

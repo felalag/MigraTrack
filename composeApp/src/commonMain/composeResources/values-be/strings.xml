@@ -302,8 +302,6 @@
     <string name="onboarding_continue_to_triggers">Далей: трыгеры</string>
     <string name="onboarding_continue_to_medications">Далей: лякарствы</string>
     <string name="onboarding_finish_setup">Завяршыць наладжванне</string>
-    <string name="onboarding_back_to_diagnoses">Назад да дыягназаў</string>
-    <string name="onboarding_back_to_triggers">Назад да трыгераў</string>
     <string name="onboarding_save_changes">Захаваць змены</string>
     <string name="onboarding_step">Крок %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Дыягназы і анамнез</string>
