@@ -3,8 +3,10 @@ package com.migratrack.app.feature.export
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -173,23 +175,24 @@ fun ExportScreen(onOpenSettings: () -> Unit) {
         val current = state ?: return@Page
         Panes(
             start = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
-                    StatTile(Modifier.weight(1f)) {
+                StatTileRow(
+                    onChooseRange = viewModel::chooseRange,
+                    episodes = {
                         Row(verticalAlignment = Alignment.Bottom) {
                             MtText(Numbers.integer(current.episodeCount), MtTheme.type.largeTitle)
                             Spacer(Modifier.width(MtSpacing.xs))
                             MtText(pluralStringResource(Res.plurals.export_episodes_unit, current.episodeCount), MtTheme.type.subhead, color = MtColors.Caption, modifier = Modifier.padding(bottom = 5.dp))
                         }
                         MtText(stringResource(Res.string.export_episodes_recorded), MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary)
-                    }
-                    StatTile(Modifier.weight(1f).pressable(role = Role.Button, pressedScale = 0.97f, onClick = viewModel::chooseRange)) {
+                    },
+                    range = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             MtText(stringResource(current.preferences.range.title), MtTheme.type.headline.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f, fill = false))
                             com.migratrack.app.ui.icons.Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
                         }
                         MtText(current.dateRange, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary)
-                    }
-                }
+                    },
+                )
 
                 GroupedSection(stringResource(Res.string.export_include), background = MtColors.CardRaised) {
                     val preferences = current.preferences
@@ -262,9 +265,18 @@ fun ExportScreen(onOpenSettings: () -> Unit) {
 }
 
 @Composable
+internal fun StatTileRow(onChooseRange: () -> Unit, episodes: @Composable () -> Unit, range: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
+        StatTile(Modifier.weight(1f).semantics(mergeDescendants = true) {}, episodes)
+        StatTile(Modifier.weight(1f).pressable(role = Role.Button, pressedScale = 0.97f, onClick = onChooseRange), range)
+    }
+}
+
+@Composable
 private fun StatTile(modifier: Modifier, content: @Composable () -> Unit) {
     Column(
         modifier
+            .fillMaxHeight()
             .heightIn(min = 96.dp)
             .clip(RoundedCornerShape(MtRadius.lg))
             .background(MtColors.CardRaised)
