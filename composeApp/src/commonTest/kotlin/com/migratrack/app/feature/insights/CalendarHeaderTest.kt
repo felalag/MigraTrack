@@ -7,7 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
@@ -26,7 +31,29 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class CalendarHeaderTest {
     @Test
-    fun theMonthFitsTheOuterDisplayOfIPhoneDuo() = runComposeUiTest {
+    fun theCountStaysOnTheLineOfTheMonth() = runComposeUiTest {
+        showNovember(fontScale = 1f)
+
+        onNodeWithText("3 Migraine Days", useUnmergedTree = true).assertExists()
+        assertOneLine()
+    }
+
+    @Test
+    fun theMonthAndTheCountFitOneLineOnTheOuterDisplayOfIPhoneDuo() = runComposeUiTest {
+        // The cut showed at the largest text scale that the theme allows.
+        showNovember(fontScale = 1.35f)
+
+        val node = onNodeWithText("November 2026", useUnmergedTree = true).fetchSemanticsNode()
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        val layout = layouts.single()
+        // Compose on iOS does not report the ellipsis, so the test compares the width the text needs with the width it got.
+        val needed = layout.multiParagraph.intrinsics.maxIntrinsicWidth
+        assertTrue(needed <= layout.size.width + 1, "The month title needs $needed px and got ${layout.size.width} px")
+        assertOneLine()
+    }
+
+    private fun ComposeUiTest.showNovember(fontScale: Float) {
         val empty = CalendarBuilder.month(
             episodes = emptyList(),
             month = YearMonth(2026, Month.NOVEMBER),
@@ -39,8 +66,7 @@ class CalendarHeaderTest {
         val calendar = empty.copy(days = empty.days.map { if (it.inMonth && it.date.day in attacks) it.copy(attacks = 1) else it })
 
         setContent {
-            // The cut showed at the largest text scale that the theme allows.
-            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.35f)) {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
                 MigraTrackTheme {
                     // On the outer display the content column is 382 pt and the screen margins are 20 pt.
                     Box(Modifier.requiredWidth(342.dp)) {
@@ -61,13 +87,11 @@ class CalendarHeaderTest {
                 }
             }
         }
+    }
 
-        val node = onNodeWithText("November 2026", useUnmergedTree = true).fetchSemanticsNode()
-        val layouts = mutableListOf<TextLayoutResult>()
-        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
-        val layout = layouts.single()
-        // Compose on iOS does not report the ellipsis, so the test compares the width the text needs with the width it got.
-        val needed = layout.multiParagraph.intrinsics.maxIntrinsicWidth
-        assertTrue(needed <= layout.size.width + 1, "The month title needs $needed px and got ${layout.size.width} px")
+    private fun ComposeUiTest.assertOneLine() {
+        val month = onNodeWithText("November 2026", useUnmergedTree = true).getBoundsInRoot()
+        val count = onAllNodes(hasContentDescription("3 Migraine Days") or hasText("3 Migraine Days"), useUnmergedTree = true).onFirst().getBoundsInRoot()
+        assertTrue(count.top < month.bottom, "The count is under the month: count top ${count.top}, month bottom ${month.bottom}")
     }
 }

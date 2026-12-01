@@ -12,9 +12,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,19 +38,24 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.calendar_choose_month_a11y
 import com.migratrack.app.generated.resources.calendar_day_a11y
@@ -185,48 +190,74 @@ fun CalendarCard(
     }
 }
 
-/** The count moves under the month when both do not fit on one line, as on the outer display of iPhone Duo. */
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * The count stays at the top right, and a long month shrinks to [MinTitleSize].
+ * Where both still do not fit, as on the outer display of iPhone Duo at the largest text, the count shows only the number.
+ */
 @Composable
 private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
-    val description = stringResource(Res.string.calendar_choose_month_a11y, Dates.monthYear(calendar.month))
+    val month = Dates.monthYear(calendar.month)
+    val count = pluralStringResource(Res.plurals.calendar_migraine_days, calendar.attackDays, Numbers.integer(calendar.attackDays))
+    val description = stringResource(Res.string.calendar_choose_month_a11y, month)
+    val title = MtTheme.type.title2.copy(fontWeight = FontWeight.Bold)
+    val pillText = MtTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = MtTheme.type.subhead.letterSpacing)
+    val measurer = rememberTextMeasurer()
     Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.xs)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(MtSpacing.sm),
-            verticalArrangement = Arrangement.spacedBy(MtSpacing.xs),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val fixed = with(LocalDensity.current) { (MonthIcons + MtSpacing.sm + PillChrome).roundToPx() }
+            val compact = measurer.measure(month, title.copy(fontSize = MinTitleSize), maxLines = 1).size.width +
+                measurer.measure(count, pillText, maxLines = 1).size.width + fixed > constraints.maxWidth
             Row(
-                Modifier
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = description
-                        role = Role.Button
-                    }
-                    .pressable(pressedScale = 0.97f, onClick = onPickMonth),
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Symbols.CalendarMonth, tint = MtColors.PinkSoft, size = 20.dp)
-                Spacer(Modifier.width(MtSpacing.sm))
-                MtText(
-                    Dates.monthYear(calendar.month),
-                    MtTheme.type.title2.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                    modifier = Modifier.weight(1f, fill = false),
+                Row(
+                    Modifier
+                        .weight(1f, fill = false)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = description
+                            role = Role.Button
+                        }
+                        .pressable(pressedScale = 0.97f, onClick = onPickMonth),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Symbols.CalendarMonth, tint = MtColors.PinkSoft, size = 20.dp)
+                    Spacer(Modifier.width(MtSpacing.sm))
+                    MtText(
+                        month,
+                        title,
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = MinTitleSize, maxFontSize = title.fontSize),
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
+                }
+                AttackDaysPill(
+                    text = if (compact) Numbers.integer(calendar.attackDays) else count,
+                    description = count,
+                    style = pillText,
+                    modifier = Modifier.padding(start = MtSpacing.sm),
                 )
-                Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
             }
-            Spacer(Modifier.weight(1f))
-            AttackDaysPill(calendar.attackDays)
         }
         Box(Modifier.fillMaxWidth().height(0.5.dp).background(Color.White.copy(alpha = 0.05f)))
     }
 }
 
+private val MinTitleSize = 15.sp
+
+/** The calendar icon, its gap and the chevron around the month. */
+private val MonthIcons = 20.dp + MtSpacing.sm + 18.dp
+
+/** The padding, the dot and its gap around the text of the count. */
+private val PillChrome = 10.dp * 2 + 8.dp + 6.dp
+
 @Composable
-private fun AttackDaysPill(count: Int) {
+private fun AttackDaysPill(text: String, description: String, style: TextStyle, modifier: Modifier) {
     Row(
-        Modifier
+        modifier
+            .clearAndSetSemantics { contentDescription = description }
             .clip(CircleShape)
             .background(MtColors.CardRaised)
             .border(1.dp, Color.White.copy(alpha = 0.05f), CircleShape)
@@ -235,12 +266,7 @@ private fun AttackDaysPill(count: Int) {
     ) {
         Dot(MtColors.Pink, size = 8.dp)
         Spacer(Modifier.width(6.dp))
-        MtText(
-            pluralStringResource(Res.plurals.calendar_migraine_days, count, Numbers.integer(count)),
-            MtTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = MtTheme.type.subhead.letterSpacing),
-            color = MtColors.TextPrimary,
-            maxLines = 1,
-        )
+        MtText(text, style, color = MtColors.TextPrimary, maxLines = 1)
     }
 }
 
