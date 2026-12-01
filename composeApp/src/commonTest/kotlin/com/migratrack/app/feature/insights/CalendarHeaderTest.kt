@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.migratrack.app.ui.theme.MigraTrackTheme
 import com.migratrack.domain.analytics.CalendarBuilder
@@ -43,20 +44,34 @@ class CalendarHeaderTest {
         // The cut showed at the largest text scale that the theme allows.
         showNovember(fontScale = 1.35f)
 
-        val node = onNodeWithText("November 2026", useUnmergedTree = true).fetchSemanticsNode()
+        assertTitleFits("November 2026")
+        assertOneLine()
+    }
+
+    @Test
+    fun aLongMonthShrinksInsteadOfACut() = runComposeUiTest {
+        // The content column of iPhone 18 Pro, at the default text size.
+        showMonth(Month.SEPTEMBER, fontScale = 1f, width = 362.dp)
+
+        assertTitleFits("September 2026")
+    }
+
+    private fun ComposeUiTest.assertTitleFits(title: String) {
+        val node = onNodeWithText(title, useUnmergedTree = true).fetchSemanticsNode()
         val layouts = mutableListOf<TextLayoutResult>()
         node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
         val layout = layouts.single()
         // Compose on iOS does not report the ellipsis, so the test compares the width the text needs with the width it got.
         val needed = layout.multiParagraph.intrinsics.maxIntrinsicWidth
         assertTrue(needed <= layout.size.width + 1, "The month title needs $needed px and got ${layout.size.width} px")
-        assertOneLine()
     }
 
-    private fun ComposeUiTest.showNovember(fontScale: Float) {
+    private fun ComposeUiTest.showNovember(fontScale: Float) = showMonth(Month.NOVEMBER, fontScale, width = 342.dp)
+
+    private fun ComposeUiTest.showMonth(month: Month, fontScale: Float, width: Dp) {
         val empty = CalendarBuilder.month(
             episodes = emptyList(),
-            month = YearMonth(2026, Month.NOVEMBER),
+            month = YearMonth(2026, month),
             today = LocalDate(2026, 11, 14),
             timeZone = TimeZone.UTC,
             trackedSince = LocalDate(2026, 1, 1),
@@ -68,8 +83,8 @@ class CalendarHeaderTest {
         setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
                 MigraTrackTheme {
-                    // On the outer display the content column is 382 pt and the screen margins are 20 pt.
-                    Box(Modifier.requiredWidth(342.dp)) {
+                    // On the outer display of iPhone Duo the content column is 382 pt and the screen margins are 20 pt.
+                    Box(Modifier.requiredWidth(width)) {
                         CalendarCard(
                             calendar = calendar,
                             selected = null,
