@@ -18,15 +18,18 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -124,7 +127,8 @@ fun MainScaffold() {
         NavHost(navController, startDestination = MainRoute) {
             composable<MainRoute> { backStackEntry ->
                 TabContent(
-                    tab = selectedTab,
+                    selected = selectedTab,
+                    onSelect = { selectedTab = it },
                     openSettings = { navController.navigateFrom(backStackEntry, SettingsRoute) },
                     openLog = { selectedTab = Tab.Log },
                     openEpisode = { route -> navController.navigateFrom(backStackEntry, route) },
@@ -221,18 +225,35 @@ internal fun TabFrame(
     }
 }
 
-/** Keeps each tab's scroll position while another tab is shown. */
+/**
+ * The tab screens side by side, so a horizontal swipe moves to the next tab.
+ * A tap on the bar jumps straight to its tab, without the tabs between.
+ */
+@Composable
+internal fun TabPager(selected: Tab, onSelect: (Tab) -> Unit, page: @Composable (Tab) -> Unit) {
+    val pagerState = rememberPagerState(initialPage = selected.ordinal) { Tab.entries.size }
+    val currentOnSelect by rememberUpdatedState(onSelect)
+    LaunchedEffect(selected) {
+        if (pagerState.settledPage != selected.ordinal) pagerState.scrollToPage(selected.ordinal)
+    }
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }.collect { currentOnSelect(Tab.entries[it]) }
+    }
+    // The pager keeps the saved state of each page by its key, so a tab keeps its scroll position.
+    HorizontalPager(pagerState, Modifier.fillMaxSize(), key = { Tab.entries[it].name }) { index -> page(Tab.entries[index]) }
+}
+
 @Composable
 private fun TabContent(
-    tab: Tab,
+    selected: Tab,
+    onSelect: (Tab) -> Unit,
     openSettings: () -> Unit,
     openLog: () -> Unit,
     openEpisode: (EpisodeRoute) -> Unit,
     onEpisodeSaved: () -> Unit,
 ) {
-    val stateHolder = rememberSaveableStateHolder()
     val editEpisode = { id: EpisodeId -> openEpisode(EpisodeRoute(episodeId = id.value)) }
-    stateHolder.SaveableStateProvider(tab.name) {
+    TabPager(selected, onSelect) { tab ->
         when (tab) {
             Tab.Summary -> SummaryScreen(onOpenSettings = openSettings, onLogEpisode = openLog, onEditEpisode = editEpisode)
             Tab.Log -> LogEpisodeScreen(onOpenSettings = openSettings, onSaved = onEpisodeSaved)
