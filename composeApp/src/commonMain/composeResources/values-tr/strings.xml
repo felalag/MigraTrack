@@ -269,8 +269,6 @@
     <string name="onboarding_continue_to_triggers">Tetikleyicilere geç</string>
     <string name="onboarding_continue_to_medications">İlaçlara geç</string>
     <string name="onboarding_finish_setup">Kurulumu tamamla</string>
-    <string name="onboarding_back_to_diagnoses">Tanılara dön</string>
-    <string name="onboarding_back_to_triggers">Tetikleyicilere dön</string>
     <string name="onboarding_save_changes">Değişiklikleri kaydet</string>
     <string name="onboarding_step">Adım %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Tanılar ve öykü</string>

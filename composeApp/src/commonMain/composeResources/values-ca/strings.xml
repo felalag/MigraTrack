@@ -284,8 +284,6 @@
     <string name="onboarding_continue_to_triggers">Ves als desencadenants</string>
     <string name="onboarding_continue_to_medications">Ves als medicaments</string>
     <string name="onboarding_finish_setup">Acaba la configuració</string>
-    <string name="onboarding_back_to_diagnoses">Torna als diagnòstics</string>
-    <string name="onboarding_back_to_triggers">Torna als desencadenants</string>
     <string name="onboarding_save_changes">Desa els canvis</string>
     <string name="onboarding_step">Pas %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnòstics i antecedents</string>

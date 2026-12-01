@@ -284,8 +284,6 @@
     <string name="onboarding_continue_to_triggers">המשך לגורמים מעוררים</string>
     <string name="onboarding_continue_to_medications">המשך לתרופות</string>
     <string name="onboarding_finish_setup">סיום ההגדרה</string>
-    <string name="onboarding_back_to_diagnoses">חזרה לאבחנות</string>
-    <string name="onboarding_back_to_triggers">חזרה לגורמים מעוררים</string>
     <string name="onboarding_save_changes">שמירת השינויים</string>
     <string name="onboarding_step">שלב %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">אבחנות והיסטוריה</string>

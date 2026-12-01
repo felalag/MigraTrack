@@ -250,8 +250,6 @@
     <string name="onboarding_continue_to_triggers">Lanjut ke pencetus</string>
     <string name="onboarding_continue_to_medications">Lanjut ke obat</string>
     <string name="onboarding_finish_setup">Selesaikan pengaturan</string>
-    <string name="onboarding_back_to_diagnoses">Kembali ke diagnosis</string>
-    <string name="onboarding_back_to_triggers">Kembali ke pencetus</string>
     <string name="onboarding_save_changes">Simpan perubahan</string>
     <string name="onboarding_step">Langkah %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnosis dan riwayat</string>

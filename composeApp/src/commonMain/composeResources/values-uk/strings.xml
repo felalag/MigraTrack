@@ -299,8 +299,6 @@
     <string name="onboarding_continue_to_triggers">Далі: тригери</string>
     <string name="onboarding_continue_to_medications">Далі: ліки</string>
     <string name="onboarding_finish_setup">Завершити налаштування</string>
-    <string name="onboarding_back_to_diagnoses">Назад до діагнозів</string>
-    <string name="onboarding_back_to_triggers">Назад до тригерів</string>
     <string name="onboarding_save_changes">Зберегти зміни</string>
     <string name="onboarding_step">Крок %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Діагнози й анамнез</string>

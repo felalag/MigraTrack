@@ -306,8 +306,6 @@
     <string name="onboarding_continue_to_triggers">Naprej na sprožilce</string>
     <string name="onboarding_continue_to_medications">Naprej na zdravila</string>
     <string name="onboarding_finish_setup">Dokončaj nastavitev</string>
-    <string name="onboarding_back_to_diagnoses">Nazaj na diagnoze</string>
-    <string name="onboarding_back_to_triggers">Nazaj na sprožilce</string>
     <string name="onboarding_save_changes">Shrani spremembe</string>
     <string name="onboarding_step">Korak %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoze in anamneza</string>

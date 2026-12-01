@@ -286,8 +286,6 @@
     <string name="onboarding_continue_to_triggers">Nastavi na okidače</string>
     <string name="onboarding_continue_to_medications">Nastavi na lijekove</string>
     <string name="onboarding_finish_setup">Završi postavljanje</string>
-    <string name="onboarding_back_to_diagnoses">Natrag na dijagnoze</string>
-    <string name="onboarding_back_to_triggers">Natrag na okidače</string>
     <string name="onboarding_save_changes">Spremi promjene</string>
     <string name="onboarding_step">Korak %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Dijagnoze i anamneza</string>

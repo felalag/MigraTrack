@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">ট্রিগারে এগিয়ে যান</string>
     <string name="onboarding_continue_to_medications">ওষুধে এগিয়ে যান</string>
     <string name="onboarding_finish_setup">সেটআপ শেষ করুন</string>
-    <string name="onboarding_back_to_diagnoses">রোগনির্ণয়ে ফিরে যান</string>
-    <string name="onboarding_back_to_triggers">ট্রিগারে ফিরে যান</string>
     <string name="onboarding_save_changes">পরিবর্তন সেভ করুন</string>
     <string name="onboarding_step">ধাপ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">রোগনির্ণয় ও ইতিহাস</string>

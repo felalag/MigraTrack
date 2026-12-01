@@ -304,8 +304,6 @@
     <string name="onboarding_continue_to_triggers">Pokračovať na spúšťače</string>
     <string name="onboarding_continue_to_medications">Pokračovať na lieky</string>
     <string name="onboarding_finish_setup">Dokončiť nastavenie</string>
-    <string name="onboarding_back_to_diagnoses">Späť na diagnózy</string>
-    <string name="onboarding_back_to_triggers">Späť na spúšťače</string>
     <string name="onboarding_save_changes">Uložiť zmeny</string>
     <string name="onboarding_step">Krok %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnózy a anamnéza</string>

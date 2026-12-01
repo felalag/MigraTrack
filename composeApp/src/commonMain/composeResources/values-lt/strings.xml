@@ -305,8 +305,6 @@
     <string name="onboarding_continue_to_triggers">Toliau: veiksniai</string>
     <string name="onboarding_continue_to_medications">Toliau: vaistai</string>
     <string name="onboarding_finish_setup">Baigti sąranką</string>
-    <string name="onboarding_back_to_diagnoses">Atgal į diagnozes</string>
-    <string name="onboarding_back_to_triggers">Atgal į veiksnius</string>
     <string name="onboarding_save_changes">Išsaugoti pakeitimus</string>
     <string name="onboarding_step">%1$s/%2$s žingsnis</string>
     <string name="onboarding_diagnoses_title">Diagnozės ir anamnezė</string>

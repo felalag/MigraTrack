@@ -267,8 +267,6 @@
     <string name="onboarding_continue_to_triggers">Fortsæt til udløsere</string>
     <string name="onboarding_continue_to_medications">Fortsæt til medicin</string>
     <string name="onboarding_finish_setup">Afslut opsætning</string>
-    <string name="onboarding_back_to_diagnoses">Tilbage til diagnoser</string>
-    <string name="onboarding_back_to_triggers">Tilbage til udløsere</string>
     <string name="onboarding_save_changes">Gem ændringer</string>
     <string name="onboarding_step">Trin %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoser og sygehistorie</string>

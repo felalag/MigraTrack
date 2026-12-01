@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">Fortsätt till triggrar</string>
     <string name="onboarding_continue_to_medications">Fortsätt till läkemedel</string>
     <string name="onboarding_finish_setup">Slutför konfigurationen</string>
-    <string name="onboarding_back_to_diagnoses">Tillbaka till diagnoser</string>
-    <string name="onboarding_back_to_triggers">Tillbaka till triggrar</string>
     <string name="onboarding_save_changes">Spara ändringar</string>
     <string name="onboarding_step">Steg %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoser och sjukhistoria</string>

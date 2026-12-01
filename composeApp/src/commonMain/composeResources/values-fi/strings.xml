@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">Jatka laukaisijoihin</string>
     <string name="onboarding_continue_to_medications">Jatka lääkkeisiin</string>
     <string name="onboarding_finish_setup">Viimeistele käyttöönotto</string>
-    <string name="onboarding_back_to_diagnoses">Takaisin diagnooseihin</string>
-    <string name="onboarding_back_to_triggers">Takaisin laukaisijoihin</string>
     <string name="onboarding_save_changes">Tallenna muutokset</string>
     <string name="onboarding_step">Vaihe %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnoosit ja tausta</string>

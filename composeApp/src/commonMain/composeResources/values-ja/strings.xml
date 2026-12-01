@@ -251,8 +251,6 @@
     <string name="onboarding_continue_to_triggers">次へ：誘因</string>
     <string name="onboarding_continue_to_medications">次へ：薬</string>
     <string name="onboarding_finish_setup">設定を完了</string>
-    <string name="onboarding_back_to_diagnoses">診断に戻る</string>
-    <string name="onboarding_back_to_triggers">誘因に戻る</string>
     <string name="onboarding_save_changes">変更を保存</string>
     <string name="onboarding_step">ステップ %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">診断と病歴</string>

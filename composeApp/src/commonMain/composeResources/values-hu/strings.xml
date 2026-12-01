@@ -269,8 +269,6 @@
     <string name="onboarding_continue_to_triggers">Tovább a kiváltó tényezőkhöz</string>
     <string name="onboarding_continue_to_medications">Tovább a gyógyszerekhez</string>
     <string name="onboarding_finish_setup">Beállítás befejezése</string>
-    <string name="onboarding_back_to_diagnoses">Vissza a diagnózisokhoz</string>
-    <string name="onboarding_back_to_triggers">Vissza a kiváltókhoz</string>
     <string name="onboarding_save_changes">Módosítások mentése</string>
     <string name="onboarding_step">%1$s/%2$s. lépés</string>
     <string name="onboarding_diagnoses_title">Diagnózisok és előzmények</string>

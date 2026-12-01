@@ -287,8 +287,6 @@
     <string name="onboarding_continue_to_triggers">Spre factorii declanșatori</string>
     <string name="onboarding_continue_to_medications">Spre medicamente</string>
     <string name="onboarding_finish_setup">Finalizează configurarea</string>
-    <string name="onboarding_back_to_diagnoses">Înapoi la diagnostice</string>
-    <string name="onboarding_back_to_triggers">Înapoi la factori</string>
     <string name="onboarding_save_changes">Salvează modificările</string>
     <string name="onboarding_step">Pasul %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnostice și istoric</string>

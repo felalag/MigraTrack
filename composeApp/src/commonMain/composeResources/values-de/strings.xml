@@ -266,8 +266,6 @@
     <string name="onboarding_continue_to_triggers">Weiter zu den Auslösern</string>
     <string name="onboarding_continue_to_medications">Weiter zu den Medikamenten</string>
     <string name="onboarding_finish_setup">Einrichtung abschließen</string>
-    <string name="onboarding_back_to_diagnoses">Zurück zu den Diagnosen</string>
-    <string name="onboarding_back_to_triggers">Zurück zu den Auslösern</string>
     <string name="onboarding_save_changes">Änderungen speichern</string>
     <string name="onboarding_step">Schritt %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">Diagnosen &amp; Vorgeschichte</string>

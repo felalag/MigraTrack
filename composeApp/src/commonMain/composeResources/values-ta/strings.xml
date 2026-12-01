@@ -268,8 +268,6 @@
     <string name="onboarding_continue_to_triggers">தூண்டிகளுக்குத் தொடர்</string>
     <string name="onboarding_continue_to_medications">மருந்துகளுக்குத் தொடர்</string>
     <string name="onboarding_finish_setup">அமைப்பை முடி</string>
-    <string name="onboarding_back_to_diagnoses">நோயறிதலுக்குத் திரும்பு</string>
-    <string name="onboarding_back_to_triggers">தூண்டிகளுக்குத் திரும்பு</string>
     <string name="onboarding_save_changes">மாற்றங்களைச் சேமி</string>
     <string name="onboarding_step">படி %1$s/%2$s</string>
     <string name="onboarding_diagnoses_title">நோயறிதல் மற்றும் வரலாறு</string>
