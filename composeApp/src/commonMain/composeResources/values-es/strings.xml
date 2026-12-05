@@ -563,4 +563,7 @@
     <string name="report_profile_triggers">Desencadenantes conocidos</string>
     <string name="report_profile_treatments">Plan de tratamiento</string>
     <string name="report_iso_range">%1$s a %2$s</string>
+    <string name="summary_episode_in_progress">Crisis en curso</string>
+    <string name="summary_episode_since">Desde las %1$s</string>
+    <string name="common_end_episode">Terminar crisis</string>
 </resources>

@@ -508,4 +508,7 @@
     <string name="report_profile_triggers">已知诱因</string>
     <string name="report_profile_treatments">治疗方案</string>
     <string name="report_iso_range">%1$s 至 %2$s</string>
+    <string name="summary_episode_in_progress">发作进行中</string>
+    <string name="summary_episode_since">自 %1$s 起</string>
+    <string name="common_end_episode">结束发作</string>
 </resources>

@@ -82,6 +82,7 @@ class PhoneSync(
                     symptoms = incoming.symptoms,
                     medications = incoming.medications,
                     triggers = incoming.triggers,
+                    endedAt = incoming.endedAt,
                 ),
             )
         }

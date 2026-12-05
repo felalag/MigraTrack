@@ -537,4 +537,7 @@
     <string name="report_profile_triggers">Kända triggrar</string>
     <string name="report_profile_treatments">Behandlingsplan</string>
     <string name="report_iso_range">%1$s till %2$s</string>
+    <string name="summary_episode_in_progress">Anfall pågår</string>
+    <string name="summary_episode_since">Sedan %1$s</string>
+    <string name="common_end_episode">Avsluta anfall</string>
 </resources>

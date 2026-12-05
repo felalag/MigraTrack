@@ -180,4 +180,7 @@
     <string name="report_profile_patient">Doente</string>
     <string name="report_profile_tracked_since">Monitorizado desde</string>
     <string name="report_profile_triggers">Desencadeantes conhecidos</string>
+    <string name="summary_episode_in_progress">Crise em curso</string>
+    <string name="summary_episode_since">Desde as %1$s</string>
+    <string name="common_end_episode">Terminar crise</string>
 </resources>

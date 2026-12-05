@@ -6,7 +6,9 @@ CREATE TABLE episode (
     region TEXT,
     -- Symptom names joined by commas.
     symptoms TEXT NOT NULL,
-    source TEXT NOT NULL
+    source TEXT NOT NULL,
+    -- Null while the episode goes on, and for episodes logged before version 4.
+    ended_at INTEGER
 );
 
 CREATE INDEX episode_started_at ON episode(started_at);
@@ -52,8 +54,8 @@ selectTriggers:
 SELECT * FROM episode_trigger WHERE episode_id = :episodeId ORDER BY position;
 
 insertEpisode:
-INSERT OR REPLACE INTO episode(id, started_at, intensity, region, symptoms, source)
-VALUES (?, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO episode(id, started_at, intensity, region, symptoms, source, ended_at)
+VALUES (?, ?, ?, ?, ?, ?, ?);
 
 insertIntake:
 INSERT INTO medication_intake(episode_id, position, medication_id, name, dose, taken_at)

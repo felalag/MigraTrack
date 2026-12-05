@@ -532,4 +532,7 @@
     <string name="report_profile_triggers">Белгілі триггерлер</string>
     <string name="report_profile_treatments">Емдеу жоспары</string>
     <string name="report_iso_range">%1$s – %2$s</string>
+    <string name="summary_episode_in_progress">Ұстама жүріп жатыр</string>
+    <string name="summary_episode_since">%1$s бастап</string>
+    <string name="common_end_episode">Ұстаманы аяқтау</string>
 </resources>

@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">ज्ञात ट्रिगर</string>
     <string name="report_profile_treatments">इलाज की योजना</string>
     <string name="report_iso_range">%1$s से %2$s</string>
+    <string name="summary_episode_in_progress">दौरा जारी है</string>
+    <string name="summary_episode_since">%1$s से</string>
+    <string name="common_end_episode">दौरा समाप्त करें</string>
 </resources>

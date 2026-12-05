@@ -594,4 +594,7 @@
     <string name="report_profile_triggers">Známe spúšťače</string>
     <string name="report_profile_treatments">Liečebný plán</string>
     <string name="report_iso_range">%1$s až %2$s</string>
+    <string name="summary_episode_in_progress">Záchvat prebieha</string>
+    <string name="summary_episode_since">Od %1$s</string>
+    <string name="common_end_episode">Ukončiť záchvat</string>
 </resources>

@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">അറിയാവുന്ന ട്രിഗറുകൾ</string>
     <string name="report_profile_treatments">ചികിത്സാ പദ്ധതി</string>
     <string name="report_iso_range">%1$s മുതൽ %2$s വരെ</string>
+    <string name="summary_episode_in_progress">അറ്റാക്ക് തുടരുന്നു</string>
+    <string name="summary_episode_since">%1$s മുതൽ</string>
+    <string name="common_end_episode">അറ്റാക്ക് അവസാനിപ്പിക്കൂ</string>
 </resources>

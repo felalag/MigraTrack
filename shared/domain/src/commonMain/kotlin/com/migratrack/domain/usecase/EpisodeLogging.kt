@@ -55,6 +55,18 @@ class LogEpisode(
     }
 }
 
+/** Ends an ongoing episode now, or at its start if the clock is behind it. An ended episode stays as it is. */
+class EndEpisode(
+    private val episodes: EpisodeRepository,
+    private val clock: Clock,
+) {
+    suspend operator fun invoke(id: EpisodeId): Episode? {
+        val episode = episodes.find(id) ?: return null
+        if (episode.endedAt != null) return episode
+        return episode.copy(endedAt = maxOf(clock.now(), episode.startedAt)).also { episodes.add(it) }
+    }
+}
+
 /**
  * Saves the edited form over an episode. The id and the source stay, so the watch copy and the export follow the edit.
  * Kept medications move with the start time; added ones count as taken at the start.
@@ -78,6 +90,8 @@ class UpdateEpisode(
                     ?: MedicationIntake(medication.id, medication.name, medication.dose, startedAt)
             },
             triggers = draft.triggers.map { NotedTrigger(it.id, it.name) },
+            // A start moved past the end would make a negative duration.
+            endedAt = original.endedAt?.let { maxOf(it, startedAt) },
         )
         episodes.add(updated)
         return updated

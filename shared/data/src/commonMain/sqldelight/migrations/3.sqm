@@ -1,0 +1,2 @@
+-- Version 4 adds the end of an episode. Episodes logged before it have none.
+ALTER TABLE episode ADD COLUMN ended_at INTEGER;

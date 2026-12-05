@@ -30,6 +30,9 @@ data class WatchStatus(
     val lastEpisodeStartedAt: NSDate?,
     /** False until a context arrives from a phone that finished onboarding; the watch does not log until then. */
     val isLinked: Boolean,
+    /** The episode that goes on, and when it started; null when none does. */
+    val ongoingEpisodeId: String? = null,
+    val ongoingSince: NSDate? = null,
 )
 
 /** An episode the watch just saved, for the Episode logged screen. */
@@ -75,13 +78,22 @@ object WatchCore {
         val all = store.episodes.observeAll().first()
         val today = clock.todayIn(zone)
         val summary = SummaryCalculator.calculate(all, today, zone, trackedSince = sync.trackedSince() ?: today)
+        val ongoing = all.firstOrNull { it.isOngoing(clock.now()) }
         return WatchStatus(
             painFreeDays = summary.painFreeDays,
             trackedDays = summary.trackedDays,
             lastEpisodeStartedAt = summary.lastEpisode?.startedAt?.toNSDate(),
             presetIntensity = sync.preset().intensity.value,
             isLinked = sync.isLinked(),
+            ongoingEpisodeId = ongoing?.id?.value,
+            ongoingSince = ongoing?.startedAt?.toNSDate(),
         )
+    }
+
+    /** Ends the episode now, as End Episode on the iPhone does, and queues the end for the phone. */
+    @Throws(Exception::class)
+    suspend fun endEpisode(id: String) = edit(id) { episode ->
+        if (episode.endedAt != null) episode else episode.copy(endedAt = maxOf(clock.now(), episode.startedAt))
     }
 
     /** Saves the phone's preset with the intensity the user chose on the Digital Crown, and queues it for the phone. */

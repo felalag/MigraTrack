@@ -20,4 +20,7 @@
     <string name="onboarding_add_custom_medication">Añadir medicamento propio</string>
     <string name="medication_propranolol_40_class">Betabloqueante</string>
     <string name="medication_topiramate_50_class">Antiepiléptico</string>
+    <string name="summary_episode_in_progress">Crisis en curso</string>
+    <string name="summary_episode_since">Desde las %1$s</string>
+    <string name="common_end_episode">Terminar crisis</string>
 </resources>

@@ -530,4 +530,7 @@
     <string name="report_profile_triggers">Γνωστοί εκλυτικοί παράγοντες</string>
     <string name="report_profile_treatments">Σχέδιο θεραπείας</string>
     <string name="report_iso_range">%1$s έως %2$s</string>
+    <string name="summary_episode_in_progress">Κρίση σε εξέλιξη</string>
+    <string name="summary_episode_since">Από τις %1$s</string>
+    <string name="common_end_episode">Λήξη κρίσης</string>
 </resources>

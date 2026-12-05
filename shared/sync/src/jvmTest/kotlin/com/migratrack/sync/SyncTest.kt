@@ -282,6 +282,20 @@ class SyncTest {
     }
 
     @Test
+    fun episodeEndedOnTheWatchEndsOnThePhone() = runTest {
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+        watchSync.applyContext(phoneSync.context())
+
+        val ended = watchEdit(logged) { it.copy(endedAt = now) }
+        phoneSync.receive(assertNotNullBatch())
+
+        assertEquals(ended.endedAt, phone.episodes.find(logged.id)?.endedAt)
+        watchSync.applyContext(phoneSync.context())
+        assertNull(watchSync.pendingBatch())
+    }
+
+    @Test
     fun watchTakesTheBaselineTriggersFromThePhone() = runTest {
         phone.profiles.saveBaseline(BaselineProfile.Initial.copy(triggerIds = setOf("poor-sleep")))
         watchSync.applyContext(phoneSync.context())

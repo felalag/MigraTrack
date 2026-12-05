@@ -536,4 +536,7 @@
     <string name="report_profile_triggers">Kendte udløsere</string>
     <string name="report_profile_treatments">Behandlingsplan</string>
     <string name="report_iso_range">%1$s til %2$s</string>
+    <string name="summary_episode_in_progress">Anfald i gang</string>
+    <string name="summary_episode_since">Siden %1$s</string>
+    <string name="common_end_episode">Afslut anfald</string>
 </resources>

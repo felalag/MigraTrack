@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">ತಿಳಿದ ಟ್ರಿಗರ್‌ಗಳು</string>
     <string name="report_profile_treatments">ಚಿಕಿತ್ಸಾ ಯೋಜನೆ</string>
     <string name="report_iso_range">%1$s ರಿಂದ %2$s</string>
+    <string name="summary_episode_in_progress">ಅಟ್ಯಾಕ್ ನಡೆಯುತ್ತಿದೆ</string>
+    <string name="summary_episode_since">%1$s ರಿಂದ</string>
+    <string name="common_end_episode">ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ</string>
 </resources>

@@ -563,4 +563,7 @@
     <string name="report_profile_triggers">Desencadenants coneguts</string>
     <string name="report_profile_treatments">Pla de tractament</string>
     <string name="report_iso_range">%1$s a %2$s</string>
+    <string name="summary_episode_in_progress">Crisi en curs</string>
+    <string name="summary_episode_since">Des de les %1$s</string>
+    <string name="common_end_episode">Finalitza la crisi</string>
 </resources>
