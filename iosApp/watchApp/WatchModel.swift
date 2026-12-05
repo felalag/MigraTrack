@@ -30,6 +30,17 @@ final class WatchModel {
         status = try? await WatchCore.shared.status()
     }
 
+    /// An episode stops counting as ongoing 24 hours after its start, also while the app stays on screen.
+    func refreshWhenOngoingEnds() async {
+        guard let since = status?.ongoingSince else { return }
+        do {
+            try await Task.sleep(for: .seconds(since.addingTimeInterval(24 * 60 * 60).timeIntervalSinceNow + 1))
+        } catch {
+            return
+        }
+        await refresh()
+    }
+
     func endEpisode() async {
         guard let id = status?.ongoingEpisodeId else { return }
         do {

@@ -92,9 +92,7 @@ object WatchCore {
 
     /** Ends the episode now, as End Episode on the iPhone does, and queues the end for the phone. */
     @Throws(Exception::class)
-    suspend fun endEpisode(id: String) = edit(id) { episode ->
-        if (episode.endedAt != null) episode else episode.copy(endedAt = maxOf(clock.now(), episode.startedAt))
-    }
+    suspend fun endEpisode(id: String) = edit(id) { it.ended(clock.now()) }
 
     /** Saves the phone's preset with the intensity the user chose on the Digital Crown, and queues it for the phone. */
     @Throws(Exception::class)
