@@ -53,7 +53,6 @@ struct StatusProvider: TimelineProvider {
 
 /// A tap opens the logger, on the watch face and in the Smart Stack alike.
 /// The watch face cannot run a button's intent, and a log through the app reaches the iPhone at once.
-/// While an episode goes on, End Episode in the Smart Stack ends it without the app; on the face, the tap opens the app.
 struct LogMigraineComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "LogMigraine", provider: StatusProvider()) { entry in
@@ -140,29 +139,22 @@ private struct OngoingEpisodeView: View {
     let since: Date
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Group {
-                Text("Episode in progress")
-                    .font(.headline)
-                    .foregroundStyle(Color.migraPink)
-                    .widgetAccentable()
-                Text("Since \(since.formatted(date: .omitted, time: .shortened))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .privacySensitive()
-            Button(intent: EndOngoingEpisodeIntent()) {
-                Text("End Episode")
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .frame(maxWidth: .infinity)
-            }
-            .tint(Color.migraGreen)
+        VStack(alignment: .leading, spacing: 0) {
+            Spacer(minLength: 0)
+            Text("Episode in progress")
+                .font(.headline)
+                .foregroundStyle(Color.migraPink)
+                .widgetAccentable()
+            Spacer(minLength: 0)
+            Text("Since \(since.formatted(date: .omitted, time: .shortened))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .privacySensitive()
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
 

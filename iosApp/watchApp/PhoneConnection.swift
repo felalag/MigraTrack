@@ -83,7 +83,7 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
     }
 }
 
-/// The Smart Stack widget and the control end an episode in an extension, which cannot use WatchConnectivity.
+/// The End Episode control ends an episode in an extension, which cannot use WatchConnectivity.
 /// While an episode goes on or the outbox holds changes, the app wakes in the background to send them to the iPhone.
 @MainActor
 enum BackgroundSync {
