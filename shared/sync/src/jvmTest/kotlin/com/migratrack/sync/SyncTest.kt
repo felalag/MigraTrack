@@ -297,6 +297,18 @@ class SyncTest {
     }
 
     @Test
+    fun aMedicationKeepsItsRowWhenTheUserUnchecksItOnTheWatch() = runTest {
+        phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
+        watchSync.applyContext(phoneSync.context())
+        val logged = watchLog()
+        val rows = watchSync.medicationChoices(logged)
+
+        val unchecked = watchEdit(logged) { episode -> episode.copy(medications = episode.medications.drop(1)) }
+
+        assertEquals(rows, watchSync.medicationChoices(unchecked))
+    }
+
+    @Test
     fun watchDoesNotLogWhileAnEpisodeFromThePhoneGoesOn() = runTest {
         val ongoing = phoneLog(daysAgo = 0)
         watchSync.applyContext(phoneSync.context())

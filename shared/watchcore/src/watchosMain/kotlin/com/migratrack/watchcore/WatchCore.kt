@@ -113,8 +113,7 @@ object WatchCore {
     suspend fun details(id: String): WatchEpisodeDetails? {
         val episode = store.episodes.find(EpisodeId(id)) ?: return null
         val taken = episode.medications.map { it.medicationId }.toSet()
-        val medications = (episode.medications.map { it.medicationId to it.displayName } +
-            sync.preset().medications.map { it.id to it.displayName }).distinctBy { it.first }
+        val medications = sync.medicationChoices(episode)
         val noted = episode.triggers.map { it.triggerId }.toSet()
         val triggers = (sync.baselineTriggers() + episode.triggers).distinctBy { it.triggerId }
         return WatchEpisodeDetails(
