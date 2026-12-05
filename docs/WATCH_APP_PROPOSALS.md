@@ -125,7 +125,7 @@ All three screens do not scroll. With W2, the user can log with one hand: a tap 
 **Proposal.**
 
 - Add a watch `LogMigraineIntent` that calls `WatchCore.log(intensity:)` with an optional intensity parameter, and an `AppShortcutsProvider` with the same phrases as the iPhone.
-- Siri can then log on the watch, and Siri asks for the intensity if the user does not say it.
+- Siri can then log on the watch with the typical intensity, as on the iPhone. The Shortcuts app can set the intensity.
 - The Shortcuts app and the Action button of Apple Watch Ultra can then run it too.
 - Keep the control as it is: it opens the logger, so the user sets the intensity on the Crown.
 
