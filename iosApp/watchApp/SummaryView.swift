@@ -4,21 +4,20 @@ import SwiftUI
 /// The first screen: the pain-free days of the last 30 days and the way into the logger.
 struct SummaryView: View {
     @Environment(WatchModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            VStack(spacing: 4) {
-                PainFreeDays(status: model.status)
-                if let status = model.status, !status.isLinked {
-                    Text("Open MigraTrack on your iPhone to sync.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
+            // Accessibility text sizes scroll, so that no line runs under the time or loses its end.
+            // ViewThatFits would scroll at every size: it does not count the number that shrinks to fit.
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    ScrollView { summary }
+                } else {
+                    summary
                 }
             }
-            .scenePadding(.horizontal)
             .bottomAction {
                 // A new episode cannot start while one goes on, so ending it takes the place of Log Migraine.
                 // One button that changes, not two, so the view under the closing logger keeps its identity.
@@ -42,6 +41,22 @@ struct SummaryView: View {
             }
         }
         .task { await model.refresh() }
+        .task(id: model.status?.ongoingSince) { await model.refreshWhenOngoingEnds() }
+    }
+
+    private var summary: some View {
+        VStack(spacing: 4) {
+            // Before the link the watch has no days to count, so it shows none, as the complication does.
+            PainFreeDays(status: model.status?.isLinked == true ? model.status : nil)
+            if let status = model.status, !status.isLinked {
+                Text("Open MigraTrack on your iPhone to sync.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .scenePadding(.horizontal)
     }
 }
 
@@ -50,6 +65,7 @@ struct SummaryView: View {
 struct PainFreeDays: View {
     let status: WatchStatus?
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let days = status.map { Int($0.painFreeDays) }
@@ -93,7 +109,8 @@ struct PainFreeDays: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .lineLimit(2)
+                // The summary scrolls at accessibility sizes, where two lines cut "Since" off.
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 .minimumScaleFactor(0.8)
                 .privacySensitive()
             }

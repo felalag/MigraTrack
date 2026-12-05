@@ -27,6 +27,13 @@ data class Episode(
      */
     fun isOngoing(now: Instant): Boolean = endedAt == null && now >= startedAt && now - startedAt < ONGOING_WINDOW
 
+    /**
+     * The episode with its end at [now], or at its start if the clock is behind it. An ended episode, and one past
+     * [ONGOING_WINDOW], stay as they are: a screen that still offers End after the window must not add a day to the episode.
+     */
+    fun ended(now: Instant): Episode =
+        if (endedAt != null || now - startedAt >= ONGOING_WINDOW) this else copy(endedAt = maxOf(now, startedAt))
+
     companion object {
         val ONGOING_WINDOW = 24.hours
     }

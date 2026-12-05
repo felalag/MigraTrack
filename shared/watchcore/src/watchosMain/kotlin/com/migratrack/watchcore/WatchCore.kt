@@ -92,9 +92,7 @@ object WatchCore {
 
     /** Ends the episode now, as End Episode on the iPhone does, and queues the end for the phone. */
     @Throws(Exception::class)
-    suspend fun endEpisode(id: String) = edit(id) { episode ->
-        if (episode.endedAt != null) episode else episode.copy(endedAt = maxOf(clock.now(), episode.startedAt))
-    }
+    suspend fun endEpisode(id: String) = edit(id) { it.ended(clock.now()) }
 
     /** Saves the phone's preset with the intensity the user chose on the Digital Crown, and queues it for the phone. */
     @Throws(Exception::class)
@@ -113,8 +111,7 @@ object WatchCore {
     suspend fun details(id: String): WatchEpisodeDetails? {
         val episode = store.episodes.find(EpisodeId(id)) ?: return null
         val taken = episode.medications.map { it.medicationId }.toSet()
-        val medications = (episode.medications.map { it.medicationId to it.displayName } +
-            sync.preset().medications.map { it.id to it.displayName }).distinctBy { it.first }
+        val medications = sync.medicationChoices(episode)
         val noted = episode.triggers.map { it.triggerId }.toSet()
         val triggers = (sync.baselineTriggers() + episode.triggers).distinctBy { it.triggerId }
         return WatchEpisodeDetails(

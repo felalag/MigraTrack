@@ -69,15 +69,14 @@ class LogEpisode(
 /** An end before the start would make a negative duration, and an end after now has not happened yet. */
 private fun endBetween(end: Instant, start: Instant, now: Instant): Instant = maxOf(minOf(end, now), start)
 
-/** Ends an ongoing episode now, or at its start if the clock is behind it. An ended episode stays as it is. */
+/** Ends an ongoing episode now, as [Episode.ended] describes. */
 class EndEpisode(
     private val episodes: EpisodeRepository,
     private val clock: Clock,
 ) {
     suspend operator fun invoke(id: EpisodeId): Episode? {
         val episode = episodes.find(id) ?: return null
-        if (episode.endedAt != null) return episode
-        return episode.copy(endedAt = maxOf(clock.now(), episode.startedAt)).also { episodes.add(it) }
+        return episode.ended(clock.now()).also { if (it != episode) episodes.add(it) }
     }
 }
 

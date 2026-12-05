@@ -14,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -44,6 +45,16 @@ class EpisodeEndTest {
 
         episodes.add(episode)
         assertEquals(start.toInstant(UTC), EndEpisode(episodes, FixedClock(start.toInstant(UTC) - 5.minutes))(episode.id)?.endedAt)
+    }
+
+    @Test
+    fun endEpisodeLeavesAnEpisodeOlderThan24HoursWithoutAnEnd() = runTest {
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+
+        val ended = EndEpisode(episodes, FixedClock(start.toInstant(UTC) + 30.hours))(episode.id)
+
+        assertNull(ended?.endedAt)
+        assertNull(episodes.find(episode.id)?.endedAt)
     }
 
     @Test
