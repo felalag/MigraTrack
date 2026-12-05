@@ -1,41 +1,16 @@
 import SwiftUI
 
-/// Confirms the save with a checkmark the size of the intensity gauge and names the medications it logged, which
-/// Edit Episode can change. Done and the close button return to the summary.
+/// The last screen of the logger, after Edit Episode. Only the close button leaves it, so the app does not offer
+/// End Episode right after the log; watchOS returns to the watch face after the Return to Clock time.
 struct EpisodeLoggedView: View {
-    @Environment(WatchModel.self) private var model
-
     var body: some View {
-        Checkmark(label: "Episode logged")
-            .bottomAction {
-                VStack(spacing: 4) {
-                    if let medications = model.logged?.medications, !medications.isEmpty {
-                        Label(medications, systemImage: "pills.fill")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.8)
-                    }
-                    Button("Done") {
-                        model.logger = nil
-                    }
-                    .handGestureShortcut(.primaryAction)
-                    .buttonStyle(.borderedProminent)
-                    .tint(.migraPink)
-                }
-            }
-            .toolbar {
-                if let id = model.logged?.id {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        NavigationLink {
-                            EpisodeDetailsView(episodeID: id)
-                        } label: {
-                            Label("Edit Episode", systemImage: "pencil")
-                        }
-                    }
-                }
-            }
-            .presentationBackground { Glow(color: .migraPink) }
+        VStack(spacing: 4) {
+            Checkmark()
+            Text("Episode logged")
+                .font(.headline)
+                .multilineTextAlignment(.center)
+        }
+        .presentationBackground { Glow(color: .migraPink) }
     }
 }
 
@@ -44,8 +19,7 @@ struct EpisodeLoggedView: View {
 struct EpisodeEndedView: View {
     var body: some View {
         VStack(spacing: 4) {
-            Checkmark(label: "Episode ended")
-                .accessibilityHidden(true)
+            Checkmark()
             Text("Episode ended")
                 .font(.headline)
                 .multilineTextAlignment(.center)
@@ -54,9 +28,9 @@ struct EpisodeEndedView: View {
     }
 }
 
-/// A checkmark the size of the intensity gauge, so that it takes the place of the gauge.
+/// A checkmark the size of the intensity gauge, so that it takes the place of the gauge. The text under it names it
+/// for VoiceOver.
 private struct Checkmark: View {
-    let label: LocalizedStringKey
     @State private var hasAppeared = false
 
     var body: some View {
@@ -72,7 +46,7 @@ private struct Checkmark: View {
                 .symbolEffect(.bounce, value: hasAppeared)
                 .frame(width: side, height: side)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityLabel(label)
+                .accessibilityHidden(true)
         }
         .onAppear { hasAppeared = true }
     }

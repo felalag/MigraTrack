@@ -3,8 +3,10 @@ import SwiftUI
 
 /// Edit Episode on the watch: the medications taken, the region, the symptoms and the possible triggers.
 /// Each change saves at once, as in the system Settings lists, and leaves for the iPhone with the next flush.
+/// The logger shows it right after the save; Done there moves on to Episode logged.
 struct EpisodeDetailsView: View {
     let episodeID: String
+    let onDone: () -> Void
     @State private var details: WatchEpisodeDetails?
 
     var body: some View {
@@ -61,6 +63,12 @@ struct EpisodeDetailsView: View {
         }
         .tint(.migraPink)
         .navigationTitle("Edit Episode")
+        .bottomAction {
+            Button("Done", action: onDone)
+                .handGestureShortcut(.primaryAction)
+                .buttonStyle(.borderedProminent)
+                .tint(.migraPink)
+        }
         .task { await reload() }
     }
 

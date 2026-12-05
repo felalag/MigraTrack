@@ -1,7 +1,7 @@
 import MigraCore
 import SwiftUI
 
-/// The sheet behind Log Migraine: Pain Intensity, then Episode logged. watchOS draws the close button.
+/// The sheet behind Log Migraine: Pain Intensity, then Edit Episode, then Episode logged. watchOS draws the close button.
 struct LoggerSheet: View {
     @Environment(WatchModel.self) private var model
     /// Taken when the sheet opens: the episode just saved must not turn the closing sheet into Episode in progress.
@@ -10,7 +10,10 @@ struct LoggerSheet: View {
 
     var body: some View {
         NavigationStack {
-            if model.logger == .logged {
+            if model.logger == .details, let id = model.logged?.id {
+                EpisodeDetailsView(episodeID: id) { model.logger = .logged }
+                    .transition(.blurReplace)
+            } else if model.logger == .logged {
                 EpisodeLoggedView()
                     .transition(.blurReplace)
             } else if model.logger == .ended {
