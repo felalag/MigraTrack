@@ -10,6 +10,7 @@ final class WatchModel {
     enum LoggerStep {
         case intensity
         case logged
+        case ended
     }
 
     var status: WatchStatus?
@@ -32,6 +33,7 @@ final class WatchModel {
         guard let id = status?.ongoingEpisodeId else { return }
         do {
             try await WatchCore.shared.endEpisode(id: id)
+            logger = .ended
             WKInterfaceDevice.current().play(.success)
             await refresh()
             WidgetCenter.shared.reloadAllTimelines()
