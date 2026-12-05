@@ -29,6 +29,8 @@ data class SyncEpisode(
     val triggers: List<SyncTrigger> = emptyList(),
     /** When the watch last edited the episode after the phone had it, in epoch milliseconds; null for a new log. */
     val editedAt: Long? = null,
+    /** When the episode ended, in epoch milliseconds; null while it goes on. */
+    val endedAt: Long? = null,
 )
 
 @Serializable
@@ -76,6 +78,7 @@ internal fun Episode.toSync() = SyncEpisode(
     medications = medications.map { SyncIntake(it.medicationId, it.name, it.dose, it.takenAt.toEpochMilliseconds()) },
     source = source.name,
     triggers = triggers.map { SyncTrigger(it.triggerId, it.name) },
+    endedAt = endedAt?.toEpochMilliseconds(),
 )
 
 /** Null when the payload holds an intensity outside 1–10. */
@@ -90,6 +93,7 @@ internal fun SyncEpisode.toDomain(): Episode? {
         medications = medications.map { MedicationIntake(it.medicationId, it.name, it.dose, Instant.fromEpochMilliseconds(it.takenAt)) },
         triggers = triggers.map { NotedTrigger(it.triggerId, it.name) },
         source = LogSource.entries.firstOrNull { it.name == source } ?: LogSource.QuickLog,
+        endedAt = endedAt?.let(Instant::fromEpochMilliseconds),
     )
 }
 
@@ -99,6 +103,7 @@ internal fun Episode.watchEdits() = listOf(
     symptoms,
     medications.map { it.medicationId }.sorted(),
     triggers.map { it.triggerId }.sorted(),
+    endedAt,
 )
 
 internal fun EpisodeDraft.toSync() = SyncPreset(

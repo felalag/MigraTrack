@@ -524,4 +524,7 @@
     <string name="report_profile_triggers">معلوم محرکات</string>
     <string name="report_profile_treatments">علاج کا منصوبہ</string>
     <string name="report_iso_range">%1$s سے %2$s تک</string>
+    <string name="summary_episode_in_progress">دورہ جاری ہے</string>
+    <string name="summary_episode_since">%1$s سے</string>
+    <string name="common_end_episode">دورہ ختم کریں</string>
 </resources>

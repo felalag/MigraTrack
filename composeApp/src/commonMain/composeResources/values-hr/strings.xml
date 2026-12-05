@@ -567,4 +567,7 @@
     <string name="report_profile_triggers">Poznati okidači</string>
     <string name="report_profile_treatments">Plan liječenja</string>
     <string name="report_iso_range">%1$s do %2$s</string>
+    <string name="summary_episode_in_progress">Napadaj traje</string>
+    <string name="summary_episode_since">Od %1$s</string>
+    <string name="common_end_episode">Završi napadaj</string>
 </resources>

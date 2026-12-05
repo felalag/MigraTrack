@@ -1,6 +1,7 @@
 package com.migratrack.domain.model
 
 import kotlin.jvm.JvmInline
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 
 @JvmInline
@@ -17,7 +18,19 @@ data class Episode(
     /** Possible triggers the user noted. Quick logs have none until the user edits the episode. */
     val triggers: List<NotedTrigger>,
     val source: LogSource,
-)
+    /** Null while the episode goes on. Episodes logged before the end time existed have none either. */
+    val endedAt: Instant? = null,
+) {
+    /**
+     * True for an episode without an end that started within [ONGOING_WINDOW]. Older ones count as ended at an
+     * unknown time, so an episode the user never ended does not stay open for days.
+     */
+    fun isOngoing(now: Instant): Boolean = endedAt == null && now >= startedAt && now - startedAt < ONGOING_WINDOW
+
+    companion object {
+        val ONGOING_WINDOW = 24.hours
+    }
+}
 
 /** Where the log came from. Quick logs use the baseline preset and skip the form. */
 enum class LogSource { App, QuickLog }

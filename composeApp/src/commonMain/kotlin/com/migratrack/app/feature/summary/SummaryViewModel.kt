@@ -35,14 +35,20 @@ sealed interface SleepCard {
     data class Loaded(val sleep: SleepSummary?) : SleepCard
 }
 
-data class SummaryUiState(val snapshot: SummarySnapshot, val sleep: SleepCard)
+/** [ongoing] is the newest episode that has not ended yet, if it started within the last 24 hours. */
+data class SummaryUiState(val snapshot: SummarySnapshot, val sleep: SleepCard, val ongoing: Episode? = null)
 
 class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
     private val sleepCard = MutableStateFlow<SleepCard>(SleepCard.Loading)
 
     val state: StateFlow<SummaryUiState?> = combine(graph.episodes.observeAll(), graph.profiles.observeUser(), sleepCard) { episodes, user, sleep ->
         val today = graph.today()
-        SummaryUiState(SummaryCalculator.calculate(episodes, today, graph.timeZone(), user.trackedSince(today)), sleep)
+        val now = graph.clock.now()
+        SummaryUiState(
+            SummaryCalculator.calculate(episodes, today, graph.timeZone(), user.trackedSince(today)),
+            sleep,
+            ongoing = episodes.firstOrNull { it.isOngoing(now) },
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
@@ -62,6 +68,8 @@ class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
         graph.services.sleep.requestAccess()
         refreshSleep()
     }
+
+    fun endEpisode(id: EpisodeId) = viewModelScope.launch { graph.endEpisode(id) }
 
     /** Offers to edit or delete the last episode. */
     fun manageEpisode(episode: Episode, onEdit: (EpisodeId) -> Unit) = viewModelScope.launch {

@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">ਜਾਣੇ ਟ੍ਰਿਗਰ</string>
     <string name="report_profile_treatments">ਇਲਾਜ ਦੀ ਯੋਜਨਾ</string>
     <string name="report_iso_range">%1$s ਤੋਂ %2$s</string>
+    <string name="summary_episode_in_progress">ਦੌਰਾ ਜਾਰੀ ਹੈ</string>
+    <string name="summary_episode_since">%1$s ਤੋਂ</string>
+    <string name="common_end_episode">ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ</string>
 </resources>

@@ -565,4 +565,7 @@
     <string name="report_profile_triggers">Factori declanșatori cunoscuți</string>
     <string name="report_profile_treatments">Plan de tratament</string>
     <string name="report_iso_range">%1$s până la %2$s</string>
+    <string name="summary_episode_in_progress">Atac în desfășurare</string>
+    <string name="summary_episode_since">De la %1$s</string>
+    <string name="common_end_episode">Încheie atacul</string>
 </resources>

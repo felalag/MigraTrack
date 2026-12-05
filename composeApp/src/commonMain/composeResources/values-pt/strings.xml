@@ -563,4 +563,7 @@
     <string name="report_profile_triggers">Gatilhos conhecidos</string>
     <string name="report_profile_treatments">Plano de tratamento</string>
     <string name="report_iso_range">%1$s a %2$s</string>
+    <string name="summary_episode_in_progress">Crise em andamento</string>
+    <string name="summary_episode_since">Desde %1$s</string>
+    <string name="common_end_episode">Encerrar crise</string>
 </resources>

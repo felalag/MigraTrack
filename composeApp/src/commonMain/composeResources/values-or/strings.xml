@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">ଜଣାଶୁଣା ଟ୍ରିଗର</string>
     <string name="report_profile_treatments">ଚିକିତ୍ସା ଯୋଜନା</string>
     <string name="report_iso_range">%1$sରୁ %2$s</string>
+    <string name="summary_episode_in_progress">ଆଟାକ୍ ଚାଲିଛି</string>
+    <string name="summary_episode_since">%1$s ଠାରୁ</string>
+    <string name="common_end_episode">ଆଟାକ୍ ଶେଷ କରନ୍ତୁ</string>
 </resources>

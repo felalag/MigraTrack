@@ -562,4 +562,7 @@
     <string name="report_profile_triggers">Fattori scatenanti noti</string>
     <string name="report_profile_treatments">Piano terapeutico</string>
     <string name="report_iso_range">dal %1$s al %2$s</string>
+    <string name="summary_episode_in_progress">Attacco in corso</string>
+    <string name="summary_episode_since">Dalle %1$s</string>
+    <string name="common_end_episode">Termina attacco</string>
 </resources>

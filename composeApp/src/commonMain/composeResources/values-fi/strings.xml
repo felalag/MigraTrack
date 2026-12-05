@@ -538,4 +538,7 @@
     <string name="report_profile_triggers">Tunnetut laukaisijat</string>
     <string name="report_profile_treatments">Hoitosuunnitelma</string>
     <string name="report_iso_range">%1$s – %2$s</string>
+    <string name="summary_episode_in_progress">Kohtaus käynnissä</string>
+    <string name="summary_episode_since">Klo %1$s alkaen</string>
+    <string name="common_end_episode">Lopeta kohtaus</string>
 </resources>

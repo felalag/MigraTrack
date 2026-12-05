@@ -28,6 +28,19 @@ final class WatchModel {
         status = try? await WatchCore.shared.status()
     }
 
+    func endEpisode() async {
+        guard let id = status?.ongoingEpisodeId else { return }
+        do {
+            try await WatchCore.shared.endEpisode(id: id)
+            WKInterfaceDevice.current().play(.success)
+            await refresh()
+            WidgetCenter.shared.reloadAllTimelines()
+            PhoneConnection.shared.flush()
+        } catch {
+            WKInterfaceDevice.current().play(.failure)
+        }
+    }
+
     func showLogger() {
         logger = .intensity
     }

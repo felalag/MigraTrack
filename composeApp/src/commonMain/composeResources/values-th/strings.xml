@@ -508,4 +508,7 @@
     <string name="report_profile_triggers">สิ่ง&#8288;กระตุ้นที่ทราบ</string>
     <string name="report_profile_treatments">แผนการรักษา</string>
     <string name="report_iso_range">%1$s ถึง %2$s</string>
+    <string name="summary_episode_in_progress">กำลังมีอาการปวด</string>
+    <string name="summary_episode_since">ตั้งแต่ %1$s</string>
+    <string name="common_end_episode">สิ้นสุดอาการปวด</string>
 </resources>
