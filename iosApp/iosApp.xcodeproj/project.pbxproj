@@ -29,6 +29,8 @@
 		7C0000000000000000000101 /* Complications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* Complications.swift */; };
 		7C0000000000000000000103 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B000000000000000000000B /* Brand.swift */; };
 		7C0000000000000000000104 /* OpenLoggerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B000000000000000000000F /* OpenLoggerIntent.swift */; };
+		7C0000000000000000000107 /* EndOngoingEpisodeIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000015 /* EndOngoingEpisodeIntent.swift */; };
+		7B0000000000000000000113 /* EndOngoingEpisodeIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000015 /* EndOngoingEpisodeIntent.swift */; };
 		7A0000000000000000000107 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000A /* PrivacyInfo.xcprivacy */; };
 		7B000000000000000000010E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 		7C0000000000000000000105 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000005 /* PrivacyInfo.xcprivacy */; };
@@ -123,6 +125,7 @@
 		7B000000000000000000000C /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
 		7B000000000000000000000D /* LogEpisodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogEpisodeView.swift; sourceTree = "<group>"; };
 		7B000000000000000000000E /* EpisodeLoggedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeLoggedView.swift; sourceTree = "<group>"; };
+		7B0000000000000000000015 /* EndOngoingEpisodeIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndOngoingEpisodeIntent.swift; sourceTree = "<group>"; };
 		7B000000000000000000000F /* OpenLoggerIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenLoggerIntent.swift; sourceTree = "<group>"; };
 		7B0000000000000000000012 /* LogMigraineIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogMigraineIntent.swift; sourceTree = "<group>"; };
 		7B0000000000000000000013 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
@@ -247,6 +250,7 @@
 				7B000000000000000000000E /* EpisodeLoggedView.swift */,
 				7B0000000000000000000014 /* EpisodeDetailsView.swift */,
 				7B000000000000000000000F /* OpenLoggerIntent.swift */,
+				7B0000000000000000000015 /* EndOngoingEpisodeIntent.swift */,
 				7B0000000000000000000012 /* LogMigraineIntent.swift */,
 				7B0000000000000000000007 /* Assets.xcassets */,
 				7B0000000000000000000008 /* Info.plist */,
@@ -585,6 +589,7 @@
 				7B0000000000000000000112 /* EpisodeDetailsView.swift in Sources */,
 				7B000000000000000000010D /* OpenLoggerIntent.swift in Sources */,
 				7B0000000000000000000110 /* LogMigraineIntent.swift in Sources */,
+				7B0000000000000000000113 /* EndOngoingEpisodeIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -595,6 +600,7 @@
 				7C0000000000000000000101 /* Complications.swift in Sources */,
 				7C0000000000000000000103 /* Brand.swift in Sources */,
 				7C0000000000000000000104 /* OpenLoggerIntent.swift in Sources */,
+				7C0000000000000000000107 /* EndOngoingEpisodeIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

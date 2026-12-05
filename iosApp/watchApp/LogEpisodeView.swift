@@ -13,6 +13,9 @@ struct LoggerSheet: View {
             if model.logger == .logged {
                 EpisodeLoggedView()
                     .transition(.blurReplace)
+            } else if model.logger == .ended {
+                EpisodeEndedView()
+                    .transition(.blurReplace)
             } else if model.status?.isLinked == false {
                 // The complication opens the logger also before onboarding on the iPhone, when the watch cannot log.
                 Text("Open MigraTrack on your iPhone to sync.")
@@ -44,20 +47,10 @@ struct EpisodeInProgressView: View {
     let since: Date
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Episode in progress")
-                    .font(.headline)
-                    .foregroundStyle(Color.migraPink)
-                Text("Since \(since.formatted(date: .omitted, time: .shortened))")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Text("End the current episode before you log a new one.")
-                    .font(.footnote)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        // Centered while the text fits; the largest text sizes scroll instead.
+        ViewThatFits(in: .vertical) {
+            title.frame(maxWidth: .infinity, maxHeight: .infinity)
+            ScrollView { title.frame(maxWidth: .infinity) }
         }
         .bottomAction {
             Button("End Episode") {
@@ -66,6 +59,19 @@ struct EpisodeInProgressView: View {
             .buttonStyle(.borderedProminent)
             .tint(.migraGreen)
         }
+        .presentationBackground { Glow(color: .migraPink) }
+    }
+
+    private var title: some View {
+        VStack(spacing: 4) {
+            Text("Episode in progress")
+                .font(.headline)
+                .foregroundStyle(Color.migraPink)
+            Text("Since \(since.formatted(date: .omitted, time: .shortened))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
     }
 }
 
