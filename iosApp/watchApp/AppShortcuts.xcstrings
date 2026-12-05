@@ -1,0 +1,237 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Log a migraine in ${applicationName}" : {
+      "comment" : "Siri phrases. Keep ${applicationName}; Siri puts the app name there. Translate only for languages that Siri supports.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "سجّل صداعًا نصفيًا في ${applicationName}",
+              "سجّل نوبة في ${applicationName}"
+            ]
+          }
+        },
+        "da" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrer migræne i ${applicationName}",
+              "Nyt anfald i ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Migräne in ${applicationName} eintragen",
+              "Neue Attacke in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log a migraine in ${applicationName}",
+              "Log migraine with ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrar una migraña en ${applicationName}",
+              "Nueva crisis en ${applicationName}"
+            ]
+          }
+        },
+        "es-ES" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrar una migraña en ${applicationName}",
+              "Nueva crisis en ${applicationName}"
+            ]
+          }
+        },
+        "fi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kirjaa migreeni sovelluksessa ${applicationName}",
+              "Uusi kohtaus sovelluksessa ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Noter une migraine dans ${applicationName}",
+              "Nouvelle crise dans ${applicationName}"
+            ]
+          }
+        },
+        "fr-CA" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Noter une migraine dans ${applicationName}",
+              "Nouvelle crise dans ${applicationName}"
+            ]
+          }
+        },
+        "he" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "תעד מיגרנה ב־${applicationName}",
+              "תעד התקף ב־${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Annota un’emicrania in ${applicationName}",
+              "Nuovo attacco in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で片頭痛を記録",
+              "${applicationName}に片頭痛を記録して"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 편두통 기록",
+              "${applicationName}에 편두통 기록해 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Catat migrain dalam ${applicationName}",
+              "Serangan baru dalam ${applicationName}"
+            ]
+          }
+        },
+        "nb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrer migrene i ${applicationName}",
+              "Nytt anfall i ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Migraine noteren in ${applicationName}",
+              "Nieuwe aanval in ${applicationName}"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrar uma enxaqueca no ${applicationName}",
+              "Nova crise no ${applicationName}"
+            ]
+          }
+        },
+        "pt-PT" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registar uma enxaqueca no ${applicationName}",
+              "Nova crise no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Записать мигрень в ${applicationName}",
+              "Запиши приступ в ${applicationName}"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrera migrän i ${applicationName}",
+              "Nytt anfall i ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "บันทึกไมเกรนใน ${applicationName}",
+              "บันทึกอาการใน ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ile migren kaydet",
+              "${applicationName} ile yeni atak"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ghi migraine trong ${applicationName}",
+              "Ghi cơn mới trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}中记录偏头痛",
+              "用${applicationName}记录偏头痛"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}中記錄偏頭痛",
+              "用${applicationName}記錄偏頭痛"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
