@@ -55,10 +55,6 @@ struct EpisodeInProgressView: View {
                 Text("Since \(since.formatted(date: .omitted, time: .shortened))")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Text("End the current episode before you log a new one.")
-                    .font(.footnote)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -69,6 +65,7 @@ struct EpisodeInProgressView: View {
             .buttonStyle(.borderedProminent)
             .tint(.migraGreen)
         }
+        .presentationBackground { Glow(color: .migraPink) }
     }
 }
 
