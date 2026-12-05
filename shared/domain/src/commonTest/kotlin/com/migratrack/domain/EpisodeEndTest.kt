@@ -1,6 +1,9 @@
 package com.migratrack.domain
 
 import com.migratrack.domain.usecase.EndEpisode
+import com.migratrack.domain.usecase.EpisodeInProgress
+import com.migratrack.domain.usecase.LogEpisode
+import com.migratrack.domain.usecase.toDraft
 import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.UpdateEpisode
 import com.migratrack.domain.model.PainIntensity
@@ -9,6 +12,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
@@ -43,13 +47,55 @@ class EpisodeEndTest {
     }
 
     @Test
+    fun anEditSetsTheEndBetweenTheStartAndNow() = runTest {
+        val startedAt = start.toInstant(UTC)
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        val update = UpdateEpisode(episodes, FixedClock(startedAt + 5.hours))
+        val draft = episode.toDraft(emptyList(), emptyList())
+
+        assertEquals(startedAt + 2.hours, update(episode, draft.copy(endedAt = startedAt + 2.hours)).endedAt)
+        assertEquals(startedAt + 5.hours, update(episode, draft.copy(endedAt = startedAt + 9.hours)).endedAt)
+        assertEquals(startedAt, update(episode, draft.copy(endedAt = startedAt - 1.hours)).endedAt)
+    }
+
+    @Test
+    fun aNewEpisodeCannotStartWhileAnotherGoesOn() = runTest {
+        val startedAt = start.toInstant(UTC)
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        val clock = FixedClock(startedAt + 2.hours)
+
+        val blocked = assertFailsWith<EpisodeInProgress> { LogEpisode(episodes, clock)(EpisodeDraft(PainIntensity(6))) }
+        assertEquals(episode.id, blocked.episode.id)
+
+        EndEpisode(episodes, clock)(episode.id)
+        LogEpisode(episodes, clock)(EpisodeDraft(PainIntensity(6)))
+        assertEquals(2, episodes.state.value.size)
+    }
+
+    @Test
+    fun anEpisodeWithoutAnEndOlderThan24HoursDoesNotBlockANewOne() = runTest {
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        LogEpisode(episodes, FixedClock(start.toInstant(UTC) + 25.hours))(EpisodeDraft(PainIntensity(6)))
+        assertEquals(2, episodes.state.value.size)
+    }
+
+    @Test
+    fun aNewEpisodeKeepsTheEndFromTheForm() = runTest {
+        val startedAt = start.toInstant(UTC)
+        val logged = LogEpisode(InMemoryEpisodes(), FixedClock(startedAt + 5.hours))(
+            EpisodeDraft(PainIntensity(6), startedAt = startedAt, endedAt = startedAt + 3.hours),
+        )
+        assertEquals(startedAt + 3.hours, logged.endedAt)
+    }
+
+    @Test
     fun anEditThatMovesTheStartPastTheEndMovesTheEndToo() = runTest {
         val startedAt = start.toInstant(UTC)
         val ended = episode.copy(endedAt = startedAt + 1.hours)
         val episodes = InMemoryEpisodes().apply { add(ended) }
         val later = startedAt + 2.hours
 
-        val updated = UpdateEpisode(episodes, FixedClock(startedAt + 5.hours))(ended, EpisodeDraft(PainIntensity(5), startedAt = later))
+        val updated = UpdateEpisode(episodes, FixedClock(startedAt + 5.hours))(ended, ended.toDraft(emptyList(), emptyList()).copy(startedAt = later))
 
         assertEquals(later, updated.endedAt)
     }

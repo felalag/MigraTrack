@@ -20,37 +20,22 @@ struct SummaryView: View {
             }
             .scenePadding(.horizontal)
             .bottomAction {
-                // While an episode goes on, ending it is the main action, and a new log moves to the toolbar.
-                if model.status?.ongoingEpisodeId != nil {
-                    Button("End Episode") {
+                // A new episode cannot start while one goes on, so ending it takes the place of Log Migraine.
+                // One button that changes, not two, so the view under the closing logger keeps its identity.
+                let isOngoing = model.status?.ongoingEpisodeId != nil
+                Button(isOngoing ? LocalizedStringKey("End Episode") : LocalizedStringKey("Log Migraine")) {
+                    if isOngoing {
                         Task { await model.endEpisode() }
-                    }
-                    .handGestureShortcut(.primaryAction)
-                    .minimumScaleFactor(0.8)
-                    .buttonStyle(.borderedProminent)
-                    .tint(.migraGreen)
-                } else {
-                    Button("Log Migraine") {
+                    } else {
                         model.showLogger()
                     }
-                    .handGestureShortcut(.primaryAction)
-                    // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
-                    .minimumScaleFactor(0.8)
-                    .buttonStyle(.borderedProminent)
-                    .tint(.migraPink)
-                    .disabled(model.status?.isLinked == false)
                 }
-            }
-            .toolbar {
-                if model.status?.ongoingEpisodeId != nil {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            model.showLogger()
-                        } label: {
-                            Label("Log Migraine", systemImage: "plus")
-                        }
-                    }
-                }
+                .handGestureShortcut(.primaryAction)
+                // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
+                .minimumScaleFactor(0.8)
+                .buttonStyle(.borderedProminent)
+                .tint(isOngoing ? .migraGreen : .migraPink)
+                .disabled(!isOngoing && model.status?.isLinked == false)
             }
             .sheet(isPresented: $model.isLoggerShown) {
                 LoggerSheet()

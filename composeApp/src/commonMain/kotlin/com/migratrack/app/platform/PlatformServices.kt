@@ -40,7 +40,7 @@ interface SystemDialogs {
     suspend fun chooseAction(title: String?, message: String? = null, actions: List<SheetAction>): Int?
 
     /** Shows the system date picker in a sheet and returns the picked moment, or null on cancel. */
-    suspend fun pickDate(title: String, initial: Instant, latest: Instant, mode: DatePickerMode): Instant?
+    suspend fun pickDate(title: String, initial: Instant, latest: Instant, mode: DatePickerMode, earliest: Instant? = null): Instant?
 }
 
 data class SheetAction(val title: String, val destructive: Boolean = false)

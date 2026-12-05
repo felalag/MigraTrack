@@ -511,4 +511,7 @@
     <string name="summary_episode_in_progress">发作进行中</string>
     <string name="summary_episode_since">自 %1$s 起</string>
     <string name="common_end_episode">结束发作</string>
+    <string name="episode_end">发作结束</string>
+    <string name="episode_end_ongoing">进行中</string>
+    <string name="episode_in_progress_message">请先结束当前发作，再记录新的发作。</string>
 </resources>

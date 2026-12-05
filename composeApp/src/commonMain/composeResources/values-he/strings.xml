@@ -553,4 +553,7 @@
     <string name="summary_episode_in_progress">ההתקף נמשך</string>
     <string name="summary_episode_since">החל מ־%1$s</string>
     <string name="common_end_episode">סיום ההתקף</string>
+    <string name="episode_end">סיום ההתקף</string>
+    <string name="episode_end_ongoing">נמשך</string>
+    <string name="episode_in_progress_message">יש לסיים את ההתקף הנוכחי לפני תיעוד התקף חדש.</string>
 </resources>

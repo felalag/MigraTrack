@@ -510,4 +510,7 @@
     <string name="summary_episode_in_progress">Serangan berlangsung</string>
     <string name="summary_episode_since">Sejak %1$s</string>
     <string name="common_end_episode">Akhiri serangan</string>
+    <string name="episode_end">Akhir serangan</string>
+    <string name="episode_end_ongoing">Berlangsung</string>
+    <string name="episode_in_progress_message">Akhiri serangan saat ini sebelum mencatat yang baru.</string>
 </resources>

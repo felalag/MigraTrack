@@ -108,7 +108,7 @@ class UIKitDialogs : SystemDialogs {
         }
     }
 
-    override suspend fun pickDate(title: String, initial: Instant, latest: Instant, mode: DatePickerMode): Instant? =
+    override suspend fun pickDate(title: String, initial: Instant, latest: Instant, mode: DatePickerMode, earliest: Instant?): Instant? =
         withContext(Dispatchers.Main) {
             val host = topViewController() ?: return@withContext null
             suspendCancellableCoroutine { continuation ->
@@ -122,7 +122,8 @@ class UIKitDialogs : SystemDialogs {
                         DatePickerMode.MonthAndYear -> UIDatePickerStyle.UIDatePickerStyleWheels
                     }
                     maximumDate = latest.toNSDate()
-                    date = minOf(initial, latest).toNSDate()
+                    minimumDate = earliest?.toNSDate()
+                    date = initial.coerceIn(earliest ?: initial, latest).toNSDate()
                     translatesAutoresizingMaskIntoConstraints = false
                 }
                 val content = UIViewController().apply {

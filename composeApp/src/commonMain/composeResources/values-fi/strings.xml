@@ -541,4 +541,7 @@
     <string name="summary_episode_in_progress">Kohtaus käynnissä</string>
     <string name="summary_episode_since">Klo %1$s alkaen</string>
     <string name="common_end_episode">Lopeta kohtaus</string>
+    <string name="episode_end">Kohtauksen loppu</string>
+    <string name="episode_end_ongoing">Käynnissä</string>
+    <string name="episode_in_progress_message">Lopeta nykyinen kohtaus ennen uuden kirjaamista.</string>
 </resources>

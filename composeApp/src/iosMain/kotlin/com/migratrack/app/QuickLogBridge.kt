@@ -3,6 +3,7 @@ package com.migratrack.app
 import com.migratrack.app.ui.load
 import com.migratrack.app.ui.text
 import com.migratrack.domain.model.Episode
+import kotlinx.coroutines.flow.first
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -10,6 +11,10 @@ import kotlin.coroutines.cancellation.CancellationException
  * the watch complication and Control Center control will call the same use case.
  */
 object QuickLogBridge {
+    /** True while an episode goes on; Siri then asks the user to end it instead of logging a new one. */
+    @Throws(IllegalStateException::class, CancellationException::class)
+    suspend fun isEpisodeInProgress(): Boolean = appGraph.episodes.observeAll().first().any { it.isOngoing(appGraph.clock.now()) }
+
     /** Logs an episode from the baseline preset and returns what Siri reports, or null before onboarding. */
     @Throws(IllegalStateException::class, CancellationException::class)
     suspend fun logEpisode(): QuickLogSummary? = appGraph.quickLog()?.quickLogSummary()

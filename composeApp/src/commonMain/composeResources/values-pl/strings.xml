@@ -596,4 +596,7 @@
     <string name="summary_episode_in_progress">Napad trwa</string>
     <string name="summary_episode_since">Od %1$s</string>
     <string name="common_end_episode">Zakończ napad</string>
+    <string name="episode_end">Koniec napadu</string>
+    <string name="episode_end_ongoing">Trwa</string>
+    <string name="episode_in_progress_message">Przed zapisaniem nowego napadu należy zakończyć obecny.</string>
 </resources>

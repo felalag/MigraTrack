@@ -632,4 +632,7 @@
     <string name="summary_episode_in_progress">النوبة جارية</string>
     <string name="summary_episode_since">منذ %1$s</string>
     <string name="common_end_episode">إنهاء النوبة</string>
+    <string name="episode_end">نهاية النوبة</string>
+    <string name="episode_end_ongoing">جارية</string>
+    <string name="episode_in_progress_message">أنهِ النوبة الحالية قبل تسجيل نوبة جديدة.</string>
 </resources>

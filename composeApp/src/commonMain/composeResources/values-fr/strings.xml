@@ -566,4 +566,7 @@
     <string name="summary_episode_in_progress">Crise en cours</string>
     <string name="summary_episode_since">Depuis %1$s</string>
     <string name="common_end_episode">Terminer la crise</string>
+    <string name="episode_end">Fin de la crise</string>
+    <string name="episode_end_ongoing">En cours</string>
+    <string name="episode_in_progress_message">Terminez la crise en cours avant d’en noter une nouvelle.</string>
 </resources>

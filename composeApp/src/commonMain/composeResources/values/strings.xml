@@ -938,4 +938,10 @@
     <string name="summary_episode_since">Since %1$s</string>
     <!-- Button on the Summary card that records the end of the episode now. Max 28 characters. -->
     <string name="common_end_episode">End Episode</string>
+    <!-- Row title and date picker title: when the episode ended. -->
+    <string name="episode_end">Episode End</string>
+    <!-- Value of the Episode End row while the episode goes on. -->
+    <string name="episode_end_ongoing">Ongoing</string>
+    <!-- Shown instead of a new log while another episode goes on, above the End Episode button. -->
+    <string name="episode_in_progress_message">End the current episode before you log a new one.</string>
 </resources>

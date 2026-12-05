@@ -532,4 +532,7 @@
     <string name="summary_episode_in_progress">Пристъпът продължава</string>
     <string name="summary_episode_since">От %1$s</string>
     <string name="common_end_episode">Край на пристъпа</string>
+    <string name="episode_end">Край на пристъпа</string>
+    <string name="episode_end_ongoing">Продължава</string>
+    <string name="episode_in_progress_message">Завършете текущия пристъп, преди да запишете нов.</string>
 </resources>

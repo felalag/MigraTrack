@@ -510,4 +510,7 @@
     <string name="summary_episode_in_progress">Cơn đang diễn ra</string>
     <string name="summary_episode_since">Từ %1$s</string>
     <string name="common_end_episode">Kết thúc cơn</string>
+    <string name="episode_end">Kết thúc cơn</string>
+    <string name="episode_end_ongoing">Đang diễn ra</string>
+    <string name="episode_in_progress_message">Hãy kết thúc cơn hiện tại trước khi ghi cơn mới.</string>
 </resources>

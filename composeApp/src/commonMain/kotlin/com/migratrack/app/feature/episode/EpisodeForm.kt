@@ -31,6 +31,8 @@ import com.migratrack.app.generated.resources.episode_add_medication_row
 import com.migratrack.app.generated.resources.episode_aura_symptoms
 import com.migratrack.app.generated.resources.episode_cranial_epicenter
 import com.migratrack.app.generated.resources.episode_pain_intensity_index
+import com.migratrack.app.generated.resources.episode_end
+import com.migratrack.app.generated.resources.episode_end_ongoing
 import com.migratrack.app.generated.resources.episode_start
 import com.migratrack.app.generated.resources.episode_start_now
 import com.migratrack.app.ui.Dates
@@ -152,7 +154,9 @@ private fun ColumnScope.DetailFields(
     }
 
     val start = draft.startedAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) } ?: stringResource(Res.string.episode_start_now)
-    StartRow(start, onClick = viewModel::pickStart)
+    TimeRow(stringResource(Res.string.episode_start), start, onClick = viewModel::pickStart)
+    val end = draft.endedAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) } ?: stringResource(Res.string.episode_end_ongoing)
+    TimeRow(stringResource(Res.string.episode_end), end, onClick = viewModel::pickEnd)
 }
 
 @Composable
@@ -176,11 +180,11 @@ private fun FormSection(
 }
 
 /**
- * When the episode started. The screens have no such field; the calendar implies it,
+ * When the episode started or ended. The screens have no such field; the calendar implies it,
  * because it logs on past days and edits old episodes. Violet is the design system's accent for circadian data.
  */
 @Composable
-private fun StartRow(value: String, onClick: () -> Unit) {
+private fun TimeRow(title: String, value: String, onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.pressable(pressedScale = 0.98f, onClick = onClick),
         contentPadding = PaddingValues(horizontal = MtSpacing.screen, vertical = MtSpacing.md),
@@ -188,7 +192,7 @@ private fun StartRow(value: String, onClick: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Symbols.Schedule, tint = MtColors.Purple, size = 20.dp, modifier = Modifier.glow(MtColors.Purple, 8.dp, alpha = 0.5f))
             Spacer(Modifier.width(MtSpacing.sm))
-            MtText(stringResource(Res.string.episode_start), MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
+            MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
             MtText(value, MtTheme.type.subhead, color = MtColors.TextSecondary, maxLines = 1)
             Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary.copy(alpha = 0.6f), size = 22.dp)
         }

@@ -566,4 +566,7 @@
     <string name="summary_episode_in_progress">Crisi en curs</string>
     <string name="summary_episode_since">Des de les %1$s</string>
     <string name="common_end_episode">Finalitza la crisi</string>
+    <string name="episode_end">Final de la crisi</string>
+    <string name="episode_end_ongoing">En curs</string>
+    <string name="episode_in_progress_message">Finalitzeu la crisi actual abans d’anotar-ne una de nova.</string>
 </resources>

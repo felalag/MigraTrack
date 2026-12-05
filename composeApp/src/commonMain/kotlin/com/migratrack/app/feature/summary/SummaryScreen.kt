@@ -108,7 +108,10 @@ fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEp
                 }
                 LastThirtyDaysCard(snapshot, current.sleep)
                 Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
-                    PrimaryButton(stringResource(Res.string.common_log_migraine_episode), onClick = onLogEpisode, icon = Symbols.AddCircle)
+                    // A new episode cannot start while one goes on; the card above offers End Episode instead.
+                    if (current.ongoing == null) {
+                        PrimaryButton(stringResource(Res.string.common_log_migraine_episode), onClick = onLogEpisode, icon = Symbols.AddCircle)
+                    }
                     MtText(
                         stringResource(Res.string.common_medical_disclaimer),
                         MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
@@ -126,9 +129,12 @@ fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEp
     }
 }
 
-/** The episode that goes on, with the button that ends it. The Live Activity on the Lock Screen offers the same button. */
+/**
+ * The episode that goes on, with the button that ends it. The Live Activity on the Lock Screen offers the same button.
+ * The Log tab shows it with a [note] instead of the form, because a new episode cannot start before this one ends.
+ */
 @Composable
-private fun OngoingEpisodeCard(episode: Episode, timeZone: TimeZone, onEnd: () -> Unit) {
+internal fun OngoingEpisodeCard(episode: Episode, timeZone: TimeZone, onEnd: () -> Unit, note: String? = null) {
     Card(color = MtColors.CardRaised, radius = MtRadius.xl, bordered = true, contentPadding = PaddingValues(MtSpacing.md)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).background(MtColors.Pink.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
@@ -143,6 +149,10 @@ private fun OngoingEpisodeCard(episode: Episode, timeZone: TimeZone, onEnd: () -
                     color = MtColors.TextSecondary,
                 )
             }
+        }
+        if (note != null) {
+            Spacer(Modifier.height(MtSpacing.sm))
+            MtText(note, MtTheme.type.body, color = MtColors.TextSecondary)
         }
         Spacer(Modifier.height(MtSpacing.md))
         SecondaryButton(stringResource(Res.string.common_end_episode), onClick = onEnd, icon = Symbols.CheckCircle, iconTint = MtColors.Green)

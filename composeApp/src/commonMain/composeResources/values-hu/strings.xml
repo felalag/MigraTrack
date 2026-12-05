@@ -542,4 +542,7 @@
     <string name="summary_episode_in_progress">Roham folyamatban</string>
     <string name="summary_episode_since">%1$s óta</string>
     <string name="common_end_episode">Roham befejezése</string>
+    <string name="episode_end">A roham vége</string>
+    <string name="episode_end_ongoing">Folyamatban</string>
+    <string name="episode_in_progress_message">Új roham rögzítése előtt fejezze be a jelenlegit.</string>
 </resources>

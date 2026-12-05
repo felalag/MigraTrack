@@ -511,4 +511,7 @@
     <string name="summary_episode_in_progress">発作が続いています</string>
     <string name="summary_episode_since">%1$sから</string>
     <string name="common_end_episode">発作を終了</string>
+    <string name="episode_end">発作の終了</string>
+    <string name="episode_end_ongoing">継続中</string>
+    <string name="episode_in_progress_message">新しい発作を記録する前に、現在の発作を終了してください。</string>
 </resources>
