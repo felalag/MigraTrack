@@ -629,4 +629,7 @@
     <string name="report_profile_triggers">المحفزات المعروفة</string>
     <string name="report_profile_treatments">خطة العلاج</string>
     <string name="report_iso_range">من %1$s إلى %2$s</string>
+    <string name="summary_episode_in_progress">النوبة جارية</string>
+    <string name="summary_episode_since">منذ %1$s</string>
+    <string name="common_end_episode">إنهاء النوبة</string>
 </resources>

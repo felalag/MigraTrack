@@ -508,4 +508,7 @@
     <string name="report_profile_triggers">알려진 유발 요인</string>
     <string name="report_profile_treatments">치료 계획</string>
     <string name="report_iso_range">%1$s~%2$s</string>
+    <string name="summary_episode_in_progress">발작 진행 중</string>
+    <string name="summary_episode_since">%1$s부터</string>
+    <string name="common_end_episode">발작 종료</string>
 </resources>

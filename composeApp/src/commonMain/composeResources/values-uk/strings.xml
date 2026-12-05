@@ -583,4 +583,7 @@
     <string name="report_profile_triggers">Відомі тригери</string>
     <string name="report_profile_treatments">План лікування</string>
     <string name="report_iso_range">%1$s – %2$s</string>
+    <string name="summary_episode_in_progress">Напад триває</string>
+    <string name="summary_episode_since">З %1$s</string>
+    <string name="common_end_episode">Завершити напад</string>
 </resources>

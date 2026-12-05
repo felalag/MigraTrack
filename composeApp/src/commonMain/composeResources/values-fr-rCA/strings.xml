@@ -10,4 +10,7 @@
     <string name="settings_delete_message">MigraTrack conserve vos données sur cet iPhone et une copie sur votre Apple Watch. Cette action supprime définitivement toutes les crises et votre profil de référence; la montre supprime sa copie à la prochaine synchronisation. Les sauvegardes de l’appareil gardent leur copie. Exportez d’abord un rapport si vous en avez besoin.</string>
     <string name="onboarding_medication_role_message">Quand le prenez-vous?</string>
     <string name="medication_acetaminophen_1000">Acétaminophène</string>
+    <string name="summary_episode_in_progress">Crise en cours</string>
+    <string name="summary_episode_since">Depuis %1$s</string>
+    <string name="common_end_episode">Terminer la crise</string>
 </resources>

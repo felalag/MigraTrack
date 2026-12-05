@@ -536,4 +536,7 @@
     <string name="report_profile_triggers">Bekende triggers</string>
     <string name="report_profile_treatments">Behandelplan</string>
     <string name="report_iso_range">%1$s tot %2$s</string>
+    <string name="summary_episode_in_progress">Aanval bezig</string>
+    <string name="summary_episode_since">Sinds %1$s</string>
+    <string name="common_end_episode">Aanval beëindigen</string>
 </resources>

@@ -23,6 +23,7 @@
 		7B000000000000000000010D /* OpenLoggerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B000000000000000000000F /* OpenLoggerIntent.swift */; };
 		7B0000000000000000000110 /* LogMigraineIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000012 /* LogMigraineIntent.swift */; };
 		7B0000000000000000000111 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000013 /* AppShortcuts.xcstrings */; };
+		7B0000000000000000000112 /* EpisodeDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000014 /* EpisodeDetailsView.swift */; };
 		7B0000000000000000000107 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000007 /* Assets.xcassets */; };
 		7B0000000000000000000108 /* MigraTrackComplications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000004 /* MigraTrackComplications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7C0000000000000000000101 /* Complications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* Complications.swift */; };
@@ -36,6 +37,13 @@
 		7A000000000000000000010A /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000D /* AppShortcuts.xcstrings */; };
 		7B000000000000000000010F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7B0000000000000000000011 /* Localizable.xcstrings */; };
 		7C0000000000000000000106 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000006 /* Localizable.xcstrings */; };
+		7A000000000000000000010B /* EpisodeActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000E /* EpisodeActivity.swift */; };
+		7A000000000000000000010C /* LiveActivityCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000F /* LiveActivityCoordinator.swift */; };
+		7A000000000000000000010D /* MigraTrackWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7D0000000000000000000004 /* MigraTrackWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7D0000000000000000000101 /* MigraineLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0000000000000000000001 /* MigraineLiveActivity.swift */; };
+		7D0000000000000000000102 /* EpisodeActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000E /* EpisodeActivity.swift */; };
+		7D0000000000000000000103 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D0000000000000000000003 /* PrivacyInfo.xcprivacy */; };
+		7D0000000000000000000104 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7D0000000000000000000005 /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +60,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 7C0000000000000000000401;
 			remoteInfo = MigraTrackComplications;
+		};
+		7A0000000000000000000902 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A0000000000000000000501 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D0000000000000000000401;
+			remoteInfo = MigraTrackWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -78,6 +93,17 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A0000000000000000000306 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7A000000000000000000010D /* MigraTrackWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -100,6 +126,7 @@
 		7B000000000000000000000F /* OpenLoggerIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenLoggerIntent.swift; sourceTree = "<group>"; };
 		7B0000000000000000000012 /* LogMigraineIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogMigraineIntent.swift; sourceTree = "<group>"; };
 		7B0000000000000000000013 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		7B0000000000000000000014 /* EpisodeDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeDetailsView.swift; sourceTree = "<group>"; };
 		7B0000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7B0000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7B0000000000000000000009 /* MigraTrackWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MigraTrackWatch.entitlements; sourceTree = "<group>"; };
@@ -116,6 +143,13 @@
 		7A000000000000000000000D /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		7B0000000000000000000011 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		7C0000000000000000000006 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		7A000000000000000000000E /* EpisodeActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeActivity.swift; sourceTree = "<group>"; };
+		7A000000000000000000000F /* LiveActivityCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityCoordinator.swift; sourceTree = "<group>"; };
+		7D0000000000000000000001 /* MigraineLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigraineLiveActivity.swift; sourceTree = "<group>"; };
+		7D0000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7D0000000000000000000003 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7D0000000000000000000004 /* MigraTrackWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MigraTrackWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D0000000000000000000005 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -140,6 +174,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D0000000000000000000303 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -150,6 +191,7 @@
 				7A0000000000000000000202 /* iosApp */,
 				7B0000000000000000000201 /* watchApp */,
 				7C0000000000000000000201 /* watchComplications */,
+				7D0000000000000000000201 /* widgets */,
 				7A0000000000000000000204 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -161,6 +203,8 @@
 				7A0000000000000000000002 /* ContentView.swift */,
 				7A0000000000000000000003 /* LogMigraineIntent.swift */,
 				7A0000000000000000000009 /* WatchSyncCoordinator.swift */,
+				7A000000000000000000000E /* EpisodeActivity.swift */,
+				7A000000000000000000000F /* LiveActivityCoordinator.swift */,
 				7A0000000000000000000004 /* Assets.xcassets */,
 				7A0000000000000000000005 /* Info.plist */,
 				7A0000000000000000000006 /* iosApp.entitlements */,
@@ -186,6 +230,7 @@
 				7A0000000000000000000008 /* MigraTrack.app */,
 				7B000000000000000000000A /* MigraTrackWatch.app */,
 				7C0000000000000000000004 /* MigraTrackComplications.appex */,
+				7D0000000000000000000004 /* MigraTrackWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -200,6 +245,7 @@
 				7B000000000000000000000C /* SummaryView.swift */,
 				7B000000000000000000000D /* LogEpisodeView.swift */,
 				7B000000000000000000000E /* EpisodeLoggedView.swift */,
+				7B0000000000000000000014 /* EpisodeDetailsView.swift */,
 				7B000000000000000000000F /* OpenLoggerIntent.swift */,
 				7B0000000000000000000012 /* LogMigraineIntent.swift */,
 				7B0000000000000000000007 /* Assets.xcassets */,
@@ -224,6 +270,17 @@
 			path = watchComplications;
 			sourceTree = "<group>";
 		};
+		7D0000000000000000000201 /* widgets */ = {
+			isa = PBXGroup;
+			children = (
+				7D0000000000000000000001 /* MigraineLiveActivity.swift */,
+				7D0000000000000000000002 /* Info.plist */,
+				7D0000000000000000000003 /* PrivacyInfo.xcprivacy */,
+				7D0000000000000000000005 /* Localizable.xcstrings */,
+			);
+			path = widgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -236,11 +293,13 @@
 				7A0000000000000000000303 /* Frameworks */,
 				7A0000000000000000000304 /* Resources */,
 				7A0000000000000000000305 /* Embed Watch Content */,
+				7A0000000000000000000306 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				7A0000000000000000000801 /* PBXTargetDependency */,
+				7A0000000000000000000802 /* PBXTargetDependency */,
 			);
 			name = iosApp;
 			productName = iosApp;
@@ -283,6 +342,23 @@
 			name = MigraTrackComplications;
 			productName = MigraTrackComplications;
 			productReference = 7C0000000000000000000004 /* MigraTrackComplications.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7D0000000000000000000401 /* MigraTrackWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D0000000000000000000602 /* Build configuration list for PBXNativeTarget "MigraTrackWidgets" */;
+			buildPhases = (
+				7D0000000000000000000302 /* Sources */,
+				7D0000000000000000000303 /* Frameworks */,
+				7D0000000000000000000304 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MigraTrackWidgets;
+			productName = MigraTrackWidgets;
+			productReference = 7D0000000000000000000004 /* MigraTrackWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -372,6 +448,7 @@
 				7A0000000000000000000401 /* iosApp */,
 				7B0000000000000000000401 /* MigraTrackWatch */,
 				7C0000000000000000000401 /* MigraTrackComplications */,
+				7D0000000000000000000401 /* MigraTrackWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -406,6 +483,15 @@
 			files = (
 				7C0000000000000000000105 /* PrivacyInfo.xcprivacy in Resources */,
 				7C0000000000000000000106 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D0000000000000000000304 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D0000000000000000000103 /* PrivacyInfo.xcprivacy in Resources */,
+				7D0000000000000000000104 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -480,6 +566,8 @@
 				7A0000000000000000000102 /* ContentView.swift in Sources */,
 				7A0000000000000000000103 /* LogMigraineIntent.swift in Sources */,
 				7A0000000000000000000105 /* WatchSyncCoordinator.swift in Sources */,
+				7A000000000000000000010B /* EpisodeActivity.swift in Sources */,
+				7A000000000000000000010C /* LiveActivityCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -494,6 +582,7 @@
 				7B000000000000000000010A /* SummaryView.swift in Sources */,
 				7B000000000000000000010B /* LogEpisodeView.swift in Sources */,
 				7B000000000000000000010C /* EpisodeLoggedView.swift in Sources */,
+				7B0000000000000000000112 /* EpisodeDetailsView.swift in Sources */,
 				7B000000000000000000010D /* OpenLoggerIntent.swift in Sources */,
 				7B0000000000000000000110 /* LogMigraineIntent.swift in Sources */,
 			);
@@ -509,6 +598,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D0000000000000000000302 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D0000000000000000000101 /* MigraineLiveActivity.swift in Sources */,
+				7D0000000000000000000102 /* EpisodeActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -521,6 +619,11 @@
 			isa = PBXTargetDependency;
 			target = 7C0000000000000000000401 /* MigraTrackComplications */;
 			targetProxy = 7B0000000000000000000901 /* PBXContainerItemProxy */;
+		};
+		7A0000000000000000000802 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D0000000000000000000401 /* MigraTrackWidgets */;
+			targetProxy = 7A0000000000000000000902 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -834,6 +937,54 @@
 			};
 			name = Release;
 		};
+		7D0000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7A0000000000000000000007 /* Config.xcconfig */;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "$(TEAM_ID)";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = MigraTrackWidgets;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7D0000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7A0000000000000000000007 /* Config.xcconfig */;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "$(TEAM_ID)";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = MigraTrackWidgets;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -869,6 +1020,15 @@
 			buildConfigurations = (
 				7C0000000000000000000703 /* Debug */,
 				7C0000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D0000000000000000000602 /* Build configuration list for PBXNativeTarget "MigraTrackWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D0000000000000000000703 /* Debug */,
+				7D0000000000000000000704 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

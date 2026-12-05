@@ -593,4 +593,7 @@
     <string name="report_profile_triggers">Znane czynniki wyzwalające</string>
     <string name="report_profile_treatments">Plan leczenia</string>
     <string name="report_iso_range">od %1$s do %2$s</string>
+    <string name="summary_episode_in_progress">Napad trwa</string>
+    <string name="summary_episode_since">Od %1$s</string>
+    <string name="common_end_episode">Zakończ napad</string>
 </resources>

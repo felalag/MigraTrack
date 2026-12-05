@@ -529,4 +529,7 @@
     <string name="report_profile_triggers">Известни тригери</string>
     <string name="report_profile_treatments">План за лечение</string>
     <string name="report_iso_range">%1$s – %2$s</string>
+    <string name="summary_episode_in_progress">Пристъпът продължава</string>
+    <string name="summary_episode_since">От %1$s</string>
+    <string name="common_end_episode">Край на пристъпа</string>
 </resources>

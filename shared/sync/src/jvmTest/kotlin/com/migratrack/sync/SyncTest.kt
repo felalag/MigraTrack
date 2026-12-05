@@ -4,10 +4,12 @@ import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import com.migratrack.data.LocalStore
 import com.migratrack.data.db.MigraTrackDatabase
 import com.migratrack.domain.model.BaselineProfile
+import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.LogSource
 import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
+import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.model.UserProfile
 import com.migratrack.domain.usecase.GetLoggingPreset
 import com.migratrack.domain.usecase.LogEpisode
@@ -208,6 +210,100 @@ class SyncTest {
     }
 
     @Test
+    fun editOnTheWatchReachesThePhoneAndLeavesTheOutboxOnceConfirmed() = runTest {
+        phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400")))
+        watchSync.applyContext(phoneSync.context())
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+        watchSync.applyContext(phoneSync.context())
+        assertNull(watchSync.pendingBatch())
+
+        val edited = watchEdit(logged) {
+            it.copy(region = CranialRegion.LeftTemple, symptoms = setOf(Symptom.Nausea), medications = emptyList(), triggers = poorSleep)
+        }
+        phoneSync.receive(assertNotNullBatch())
+
+        assertEquals(edited.watchEdits(), phone.episodes.find(logged.id)?.watchEdits())
+        watchSync.applyContext(phoneSync.context())
+        assertNull(watchSync.pendingBatch())
+        assertEquals(edited.watchEdits(), watch.episodes.find(logged.id)?.watchEdits())
+    }
+
+    @Test
+    fun editMadeWhileTheFirstLogIsInFlightStillReachesThePhone() = runTest {
+        // The phone stored the log, but its context has not reached the watch yet.
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+
+        watchEdit(logged) { it.copy(symptoms = setOf(Symptom.Photophobia)) }
+        phoneSync.receive(assertNotNullBatch())
+
+        assertEquals(setOf(Symptom.Photophobia), phone.episodes.find(logged.id)?.symptoms)
+    }
+
+    @Test
+    fun watchEditSentAgainDoesNotUndoALaterEditOnThePhone() = runTest {
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+        watchEdit(logged) { it.copy(symptoms = setOf(Symptom.Nausea)) }
+        val edit = assertNotNullBatch()
+        phoneSync.receive(edit)
+
+        phone.episodes.add(phone.episodes.find(logged.id)!!.copy(triggers = poorSleep))
+        phoneSync.receive(edit)
+
+        assertEquals(poorSleep, phone.episodes.find(logged.id)?.triggers)
+    }
+
+    @Test
+    fun logSentAgainDoesNotUndoAnEditOnThePhone() = runTest {
+        val logged = watchLog()
+        val log = assertNotNullBatch()
+        phoneSync.receive(log)
+
+        phone.episodes.add(phone.episodes.find(logged.id)!!.copy(triggers = poorSleep))
+        phoneSync.receive(log)
+
+        assertEquals(poorSleep, phone.episodes.find(logged.id)?.triggers)
+    }
+
+    @Test
+    fun watchKeepsItsEditWhenAContextFromBeforeTheEditArrives() = runTest {
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+        val before = phoneSync.context()
+
+        watchEdit(logged) { it.copy(region = CranialRegion.RetroOrbital) }
+        watchSync.applyContext(before)
+
+        assertEquals(CranialRegion.RetroOrbital, watch.episodes.find(logged.id)?.region)
+        phoneSync.receive(assertNotNullBatch())
+        assertEquals(CranialRegion.RetroOrbital, phone.episodes.find(logged.id)?.region)
+    }
+
+    @Test
+    fun episodeEndedOnTheWatchEndsOnThePhone() = runTest {
+        val logged = watchLog()
+        phoneSync.receive(assertNotNullBatch())
+        watchSync.applyContext(phoneSync.context())
+
+        val ended = watchEdit(logged) { it.copy(endedAt = now) }
+        phoneSync.receive(assertNotNullBatch())
+
+        assertEquals(ended.endedAt, phone.episodes.find(logged.id)?.endedAt)
+        watchSync.applyContext(phoneSync.context())
+        assertNull(watchSync.pendingBatch())
+    }
+
+    @Test
+    fun watchTakesTheBaselineTriggersFromThePhone() = runTest {
+        phone.profiles.saveBaseline(BaselineProfile.Initial.copy(triggerIds = setOf("poor-sleep")))
+        watchSync.applyContext(phoneSync.context())
+
+        assertEquals(poorSleep, watchSync.baselineTriggers())
+    }
+
+    @Test
     fun deleteAllDataOnThePhoneAlsoDeletesAnEpisodeTheWatchHasNotSent() = runTest {
         watchLog()
         now += 1.minutes
@@ -287,6 +383,14 @@ class SyncTest {
     /** What WatchCore.log does when the user saves on the watch. */
     private suspend fun watchLog(intensity: Int = 7): Episode =
         LogEpisode(watch.episodes, clock)(watchSync.draft(intensity), LogSource.App).also { watchSync.queue(it) }
+
+    /** What WatchCore does when the user changes the episode on the watch. */
+    private suspend fun watchEdit(episode: Episode, change: (Episode) -> Episode): Episode {
+        now += 1.minutes
+        return change(watch.episodes.find(episode.id)!!).also { watchSync.edit(it, now) }
+    }
+
+    private val poorSleep = listOf(NotedTrigger("poor-sleep", "Poor / Irregular Sleep"))
 
     private fun deleteRequest(episode: Episode): String =
         SyncJson.encodeToString(WatchBatch.serializer(), WatchBatch(deletedIds = listOf(episode.id.value)))

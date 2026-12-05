@@ -932,4 +932,10 @@
     <string name="report_profile_treatments">Treatment Blueprint</string>
     <!-- Value of Report Range. %1$s and %2$s = first and last day in ISO format, for example "2026-07-20". -->
     <string name="report_iso_range">%1$s to %2$s</string>
+    <!-- Title of the Summary card while an episode goes on. Max 32 characters. -->
+    <string name="summary_episode_in_progress">Episode in progress</string>
+    <!-- Under the title: when the episode started. %1$s = a time, such as 10:42. Max 32 characters. -->
+    <string name="summary_episode_since">Since %1$s</string>
+    <!-- Button on the Summary card that records the end of the episode now. Max 28 characters. -->
+    <string name="common_end_episode">End Episode</string>
 </resources>

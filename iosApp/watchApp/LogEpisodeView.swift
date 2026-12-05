@@ -63,6 +63,7 @@ struct LogEpisodeView: View {
             Button("Save Episode") {
                 Task { await model.save(intensity: level) }
             }
+            .handGestureShortcut(.primaryAction)
             .buttonStyle(.borderedProminent)
             .tint(.migraPink)
             .disabled(model.isSaving)

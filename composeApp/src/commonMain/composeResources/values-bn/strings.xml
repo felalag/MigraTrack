@@ -534,4 +534,7 @@
     <string name="report_profile_triggers">জানা ট্রিগার</string>
     <string name="report_profile_treatments">চিকিৎসার পরিকল্পনা</string>
     <string name="report_iso_range">%1$s থেকে %2$s</string>
+    <string name="summary_episode_in_progress">অ্যাটাক চলছে</string>
+    <string name="summary_episode_since">%1$s থেকে</string>
+    <string name="common_end_episode">অ্যাটাক শেষ করুন</string>
 </resources>

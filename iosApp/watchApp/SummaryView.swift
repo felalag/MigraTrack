@@ -20,14 +20,37 @@ struct SummaryView: View {
             }
             .scenePadding(.horizontal)
             .bottomAction {
-                Button("Log Migraine") {
-                    model.showLogger()
+                // While an episode goes on, ending it is the main action, and a new log moves to the toolbar.
+                if model.status?.ongoingEpisodeId != nil {
+                    Button("End Episode") {
+                        Task { await model.endEpisode() }
+                    }
+                    .handGestureShortcut(.primaryAction)
+                    .minimumScaleFactor(0.8)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.migraGreen)
+                } else {
+                    Button("Log Migraine") {
+                        model.showLogger()
+                    }
+                    .handGestureShortcut(.primaryAction)
+                    // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
+                    .minimumScaleFactor(0.8)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.migraPink)
+                    .disabled(model.status?.isLinked == false)
                 }
-                // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
-                .minimumScaleFactor(0.8)
-                .buttonStyle(.borderedProminent)
-                .tint(.migraPink)
-                .disabled(model.status?.isLinked == false)
+            }
+            .toolbar {
+                if model.status?.ongoingEpisodeId != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            model.showLogger()
+                        } label: {
+                            Label("Log Migraine", systemImage: "plus")
+                        }
+                    }
+                }
             }
             .sheet(isPresented: $model.isLoggerShown) {
                 LoggerSheet()
@@ -38,8 +61,10 @@ struct SummaryView: View {
 }
 
 /// Days without an episode among the tracked days of the window, as a number over a linear gauge.
+/// Apple asks apps to hide health data in Always On, so a lowered wrist redacts the numbers and the date.
 struct PainFreeDays: View {
     let status: WatchStatus?
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
         let days = status.map { Int($0.painFreeDays) }
@@ -60,16 +85,22 @@ struct PainFreeDays: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .privacySensitive()
                 Gauge(value: Double(days ?? 0), in: 0...Double(max(window, 1))) {}
                     .gaugeStyle(.linearCapacity)
                     .tint(.migraGreen)
+                    .privacySensitive()
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Pain-free days")
             .accessibilityValue(days.map { String(localized: "\($0) of \(window)") } ?? "")
             if let status {
                 Group {
-                    if let last = status.lastEpisodeStartedAt {
+                    if let since = status.ongoingSince {
+                        Text("Episode in progress").foregroundStyle(Color.migraPink)
+                            + Text(verbatim: "\n")
+                            + Text("Since \(since.formatted(date: .omitted, time: .shortened))")
+                    } else if let last = status.lastEpisodeStartedAt {
                         Text("Last episode \(last.formatted(Self.lastEpisodeDate))")
                     } else {
                         Text("No episodes logged")
@@ -79,8 +110,10 @@ struct PainFreeDays: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
+                .privacySensitive()
             }
         }
+        .redacted(reason: isLuminanceReduced ? .privacy : [])
         .animation(.smooth, value: days)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }

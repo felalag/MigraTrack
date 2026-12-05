@@ -508,4 +508,7 @@
     <string name="report_profile_triggers">既知の誘因</string>
     <string name="report_profile_treatments">治療プラン</string>
     <string name="report_iso_range">%1$s～%2$s</string>
+    <string name="summary_episode_in_progress">発作が続いています</string>
+    <string name="summary_episode_since">%1$sから</string>
+    <string name="common_end_episode">発作を終了</string>
 </resources>

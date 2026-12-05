@@ -35,9 +35,12 @@ import com.migratrack.app.di.LocalAppGraph
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_intensity_of_ten
 import com.migratrack.app.generated.resources.common_last_30_days
+import com.migratrack.app.generated.resources.common_end_episode
 import com.migratrack.app.generated.resources.common_log_migraine_episode
 import com.migratrack.app.generated.resources.common_medical_disclaimer
 import com.migratrack.app.generated.resources.common_today
+import com.migratrack.app.generated.resources.summary_episode_in_progress
+import com.migratrack.app.generated.resources.summary_episode_since
 import com.migratrack.app.generated.resources.summary_last_episode
 import com.migratrack.app.generated.resources.summary_last_episode_none
 import com.migratrack.app.generated.resources.summary_of_tracked_days
@@ -100,6 +103,9 @@ fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEp
         Panes(
             start = {
                 SectionCaption(stringResource(Res.string.summary_today_date, Dates.monthDay(snapshot.today)))
+                current.ongoing?.let { episode ->
+                    OngoingEpisodeCard(episode, graph.timeZone(), onEnd = { viewModel.endEpisode(episode.id) })
+                }
                 LastThirtyDaysCard(snapshot, current.sleep)
                 Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
                     PrimaryButton(stringResource(Res.string.common_log_migraine_episode), onClick = onLogEpisode, icon = Symbols.AddCircle)
@@ -117,6 +123,29 @@ fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEp
                 LastEventCard(snapshot.lastEpisode, graph.timeZone(), onClick = { viewModel.manageEpisode(it, onEditEpisode) })
             },
         )
+    }
+}
+
+/** The episode that goes on, with the button that ends it. The Live Activity on the Lock Screen offers the same button. */
+@Composable
+private fun OngoingEpisodeCard(episode: Episode, timeZone: TimeZone, onEnd: () -> Unit) {
+    Card(color = MtColors.CardRaised, radius = MtRadius.xl, bordered = true, contentPadding = PaddingValues(MtSpacing.md)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).background(MtColors.Pink.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Symbols.History, tint = MtColors.Pink, size = 20.dp)
+            }
+            Spacer(Modifier.width(MtSpacing.sm))
+            Column(Modifier.weight(1f)) {
+                MtText(stringResource(Res.string.summary_episode_in_progress), MtTheme.type.headline, color = MtColors.TextPrimary)
+                MtText(
+                    stringResource(Res.string.summary_episode_since, Dates.time(episode.startedAt.toLocalDateTime(timeZone))),
+                    MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
+                    color = MtColors.TextSecondary,
+                )
+            }
+        }
+        Spacer(Modifier.height(MtSpacing.md))
+        SecondaryButton(stringResource(Res.string.common_end_episode), onClick = onEnd, icon = Symbols.CheckCircle, iconTint = MtColors.Green)
     }
 }
 

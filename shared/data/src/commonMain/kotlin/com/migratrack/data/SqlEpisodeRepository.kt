@@ -54,6 +54,7 @@ internal class SqlEpisodeRepository(
                 region = episode.region?.name,
                 symptoms = episode.symptoms.joinToString(",") { it.name },
                 source = episode.source.name,
+                ended_at = episode.endedAt?.toEpochMilliseconds(),
             )
             episode.medications.forEachIndexed { position, intake ->
                 queries.insertIntake(
@@ -103,4 +104,5 @@ private fun EpisodeRow.toDomain(intakes: List<Medication_intake>, triggers: List
     },
     triggers = triggers.map { NotedTrigger(it.trigger_id, it.name) },
     source = enumOrNull<LogSource>(source) ?: LogSource.App,
+    endedAt = ended_at?.let(Instant::fromEpochMilliseconds),
 )

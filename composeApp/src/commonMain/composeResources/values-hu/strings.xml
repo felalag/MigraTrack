@@ -539,4 +539,7 @@
     <string name="report_profile_triggers">Ismert kiváltó tényezők</string>
     <string name="report_profile_treatments">Kezelési terv</string>
     <string name="report_iso_range">%1$s – %2$s</string>
+    <string name="summary_episode_in_progress">Roham folyamatban</string>
+    <string name="summary_episode_since">%1$s óta</string>
+    <string name="common_end_episode">Roham befejezése</string>
 </resources>

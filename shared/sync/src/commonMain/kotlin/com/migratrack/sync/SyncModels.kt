@@ -27,6 +27,10 @@ data class SyncEpisode(
     val medications: List<SyncIntake> = emptyList(),
     val source: String = LogSource.QuickLog.name,
     val triggers: List<SyncTrigger> = emptyList(),
+    /** When the watch last edited the episode after the phone had it, in epoch milliseconds; null for a new log. */
+    val editedAt: Long? = null,
+    /** When the episode ended, in epoch milliseconds; null while it goes on. */
+    val endedAt: Long? = null,
 )
 
 @Serializable
@@ -55,6 +59,8 @@ data class PhoneContext(
     val isSetUp: Boolean = true,
     val erasedAt: Long? = null,
     val trackedSince: String? = null,
+    /** The possible triggers of the baseline, which the watch offers when the user edits an episode. */
+    val triggers: List<SyncTrigger> = emptyList(),
 )
 
 /** What the watch sends to the phone: new episodes, and delete requests from earlier builds that had Undo. */
@@ -72,6 +78,7 @@ internal fun Episode.toSync() = SyncEpisode(
     medications = medications.map { SyncIntake(it.medicationId, it.name, it.dose, it.takenAt.toEpochMilliseconds()) },
     source = source.name,
     triggers = triggers.map { SyncTrigger(it.triggerId, it.name) },
+    endedAt = endedAt?.toEpochMilliseconds(),
 )
 
 /** Null when the payload holds an intensity outside 1–10. */
@@ -86,8 +93,18 @@ internal fun SyncEpisode.toDomain(): Episode? {
         medications = medications.map { MedicationIntake(it.medicationId, it.name, it.dose, Instant.fromEpochMilliseconds(it.takenAt)) },
         triggers = triggers.map { NotedTrigger(it.triggerId, it.name) },
         source = LogSource.entries.firstOrNull { it.name == source } ?: LogSource.QuickLog,
+        endedAt = endedAt?.let(Instant::fromEpochMilliseconds),
     )
 }
+
+/** The fields the watch can edit, in an order that does not depend on how a database stored the lists. */
+internal fun Episode.watchEdits() = listOf(
+    region,
+    symptoms,
+    medications.map { it.medicationId }.sorted(),
+    triggers.map { it.triggerId }.sorted(),
+    endedAt,
+)
 
 internal fun EpisodeDraft.toSync() = SyncPreset(
     intensity = intensity.value,

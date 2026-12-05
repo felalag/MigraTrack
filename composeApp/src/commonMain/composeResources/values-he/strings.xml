@@ -550,4 +550,7 @@
     <string name="report_profile_triggers">גורמים מעוררים ידועים</string>
     <string name="report_profile_treatments">תוכנית הטיפול</string>
     <string name="report_iso_range">%1$s עד %2$s</string>
+    <string name="summary_episode_in_progress">ההתקף נמשך</string>
+    <string name="summary_episode_since">החל מ־%1$s</string>
+    <string name="common_end_episode">סיום ההתקף</string>
 </resources>

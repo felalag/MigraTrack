@@ -507,4 +507,7 @@
     <string name="report_profile_triggers">Pencetus diketahui</string>
     <string name="report_profile_treatments">Pelan rawatan</string>
     <string name="report_iso_range">%1$s hingga %2$s</string>
+    <string name="summary_episode_in_progress">Serangan berlangsung</string>
+    <string name="summary_episode_since">Sejak %1$s</string>
+    <string name="common_end_episode">Tamatkan serangan</string>
 </resources>
