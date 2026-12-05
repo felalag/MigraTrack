@@ -1,35 +1,14 @@
 import SwiftUI
 
-/// Confirms the save with a checkmark the size of the intensity gauge and names the medications it logged, which
-/// Edit Episode can change. Only the close button leaves it, so the app does not offer End Episode right after the
-/// log; watchOS returns to the watch face after the Return to Clock time.
+/// The last screen of the logger, after Edit Episode. Only the close button leaves it, so the app does not offer
+/// End Episode right after the log; watchOS returns to the watch face after the Return to Clock time.
 struct EpisodeLoggedView: View {
-    @Environment(WatchModel.self) private var model
-
     var body: some View {
         VStack(spacing: 4) {
             Checkmark()
             Text("Episode logged")
                 .font(.headline)
                 .multilineTextAlignment(.center)
-            if let medications = model.logged?.medications, !medications.isEmpty {
-                Label(medications, systemImage: "pills.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
-            }
-        }
-        .toolbar {
-            if let id = model.logged?.id {
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        EpisodeDetailsView(episodeID: id)
-                    } label: {
-                        Label("Edit Episode", systemImage: "pencil")
-                    }
-                }
-            }
         }
         .presentationBackground { Glow(color: .migraPink) }
     }

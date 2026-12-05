@@ -9,6 +9,7 @@ import WidgetKit
 final class WatchModel {
     enum LoggerStep {
         case intensity
+        case details
         case logged
         case ended
     }
@@ -53,7 +54,7 @@ final class WatchModel {
         defer { isSaving = false }
         do {
             logged = try await WatchCore.shared.log(intensity: Int32(intensity))
-            logger = .logged
+            logger = .details
             WKInterfaceDevice.current().play(.success)
             await refresh()
             WidgetCenter.shared.reloadAllTimelines()
