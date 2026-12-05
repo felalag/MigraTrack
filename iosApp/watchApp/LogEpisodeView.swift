@@ -47,16 +47,10 @@ struct EpisodeInProgressView: View {
     let since: Date
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Episode in progress")
-                    .font(.headline)
-                    .foregroundStyle(Color.migraPink)
-                Text("Since \(since.formatted(date: .omitted, time: .shortened))")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        // Centered while the text fits; the largest text sizes scroll instead.
+        ViewThatFits(in: .vertical) {
+            title.frame(maxWidth: .infinity, maxHeight: .infinity)
+            ScrollView { title.frame(maxWidth: .infinity) }
         }
         .bottomAction {
             Button("End Episode") {
@@ -66,6 +60,18 @@ struct EpisodeInProgressView: View {
             .tint(.migraGreen)
         }
         .presentationBackground { Glow(color: .migraPink) }
+    }
+
+    private var title: some View {
+        VStack(spacing: 4) {
+            Text("Episode in progress")
+                .font(.headline)
+                .foregroundStyle(Color.migraPink)
+            Text("Since \(since.formatted(date: .omitted, time: .shortened))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
     }
 }
 
