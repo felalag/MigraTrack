@@ -1,5 +1,6 @@
 import MigraCore
 import WatchConnectivity
+import WatchKit
 import WidgetKit
 
 /// The watch end of WatchConnectivity: applies the phone's context and sends the outbox.
@@ -19,20 +20,27 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
     /// Sends the outbox. A reachable phone answers with its new context, which confirms the episodes at once.
     /// Otherwise the batch is queued; episodes stay in the outbox until a context lists them, so a lost batch is sent again.
     func flush() {
-        Task { @MainActor in
-            let session = WCSession.default
-            guard session.activationState == .activated,
-                  let batch = try? await WatchCore.shared.pendingBatch() else { return }
-            if session.isReachable {
-                session.sendMessage(["batch": batch], replyHandler: { reply in
-                    self.delivered(batch)
-                    if let context = reply["context"] as? String { self.apply(context: context) }
-                }, errorHandler: { _ in
-                    self.queue(batch)
-                })
-            } else {
+        Task { await send() }
+    }
+
+    @MainActor
+    func send() async {
+        let session = WCSession.default
+        // A background launch runs its task before the activation that start() asked for completes.
+        for _ in 0..<20 where session.activationState != .activated {
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        guard session.activationState == .activated,
+              let batch = try? await WatchCore.shared.pendingBatch() else { return }
+        if session.isReachable {
+            session.sendMessage(["batch": batch], replyHandler: { reply in
+                self.delivered(batch)
+                if let context = reply["context"] as? String { self.apply(context: context) }
+            }, errorHandler: { _ in
                 self.queue(batch)
-            }
+            })
+        } else {
+            queue(batch)
         }
     }
 
@@ -70,6 +78,30 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
             try? await WatchCore.shared.applyPhoneContext(json: context)
             WidgetCenter.shared.reloadAllTimelines()
             self.onContextApplied?()
+            await BackgroundSync.schedule()
         }
+    }
+}
+
+/// The Smart Stack widget and the control end an episode in an extension, which cannot use WatchConnectivity.
+/// While an episode goes on or the outbox holds changes, the app wakes in the background to send them to the iPhone.
+@MainActor
+enum BackgroundSync {
+    static let identifier = "sync"
+
+    /// watchOS gives an app with a complication on the face about four background refreshes an hour.
+    static func schedule() async {
+        let isOngoing = (try? await WatchCore.shared.status())?.ongoingEpisodeId != nil
+        let hasPending = (try? await WatchCore.shared.pendingBatch()) != nil
+        guard isOngoing || hasPending else { return }
+        WKApplication.shared().scheduleBackgroundRefresh(
+            withPreferredDate: .now.addingTimeInterval(15 * 60),
+            userInfo: identifier as NSString
+        ) { _ in }
+    }
+
+    static func run() async {
+        await PhoneConnection.shared.send()
+        await schedule()
     }
 }

@@ -3,7 +3,7 @@ import MigraCore
 import WidgetKit
 
 /// Ends the episode in progress without opening the app: from the Smart Stack widget and from the control.
-/// Both targets compile this file. In the extension the end waits in the outbox until the app next opens and sends it.
+/// Both targets compile this file. In the extension the end waits in the outbox for BackgroundSync in the app.
 struct EndOngoingEpisodeIntent: AppIntent {
     static let title: LocalizedStringResource = "End Episode"
     static let isDiscoverable = false

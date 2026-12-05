@@ -35,9 +35,13 @@ struct MigraTrackWatchApp: App {
             case .background:
                 // The next visit starts on the summary, as Apple's own watch apps do.
                 model.logger = nil
+                Task { await BackgroundSync.schedule() }
             default:
                 break
             }
+        }
+        .backgroundTask(.appRefresh(BackgroundSync.identifier)) {
+            await BackgroundSync.run()
         }
     }
 }
