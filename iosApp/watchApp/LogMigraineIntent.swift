@@ -21,6 +21,9 @@ struct LogMigraineIntent: AppIntent {
         guard status.isLinked else {
             throw SetupNeeded()
         }
+        if status.ongoingEpisodeId != nil {
+            return .result(dialog: "End the current episode before you log a new one.")
+        }
         let episode = try await WatchCore.shared.log(intensity: Int32(intensity ?? Int(status.presetIntensity)))
         WKInterfaceDevice.current().play(.success)
         WidgetCenter.shared.reloadAllTimelines()

@@ -587,4 +587,7 @@
     <string name="summary_episode_in_progress">Приступ продолжается</string>
     <string name="summary_episode_since">С %1$s</string>
     <string name="common_end_episode">Завершить приступ</string>
+    <string name="episode_end">Конец приступа</string>
+    <string name="episode_end_ongoing">Продолжается</string>
+    <string name="episode_in_progress_message">Завершите текущий приступ, прежде чем записывать новый.</string>
 </resources>

@@ -539,4 +539,7 @@
     <string name="summary_episode_in_progress">Attacke läuft</string>
     <string name="summary_episode_since">Seit %1$s</string>
     <string name="common_end_episode">Attacke beenden</string>
+    <string name="episode_end">Ende der Attacke</string>
+    <string name="episode_end_ongoing">Läuft</string>
+    <string name="episode_in_progress_message">Beenden Sie die laufende Attacke, bevor Sie eine neue eintragen.</string>
 </resources>

@@ -533,4 +533,7 @@
     <string name="summary_episode_in_progress">Κρίση σε εξέλιξη</string>
     <string name="summary_episode_since">Από τις %1$s</string>
     <string name="common_end_episode">Λήξη κρίσης</string>
+    <string name="episode_end">Λήξη κρίσης</string>
+    <string name="episode_end_ongoing">Σε εξέλιξη</string>
+    <string name="episode_in_progress_message">Ολοκληρώστε την τρέχουσα κρίση πριν καταγράψετε νέα.</string>
 </resources>

@@ -537,4 +537,7 @@
     <string name="summary_episode_in_progress">હુમલો ચાલુ છે</string>
     <string name="summary_episode_since">%1$s થી</string>
     <string name="common_end_episode">હુમલો સમાપ્ત કરો</string>
+    <string name="episode_end">હુમલાનો અંત</string>
+    <string name="episode_end_ongoing">ચાલુ</string>
+    <string name="episode_in_progress_message">નવો હુમલો નોંધતા પહેલાં હાલનો હુમલો સમાપ્ત કરો.</string>
 </resources>

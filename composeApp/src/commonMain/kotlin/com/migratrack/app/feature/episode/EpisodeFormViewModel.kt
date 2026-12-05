@@ -22,7 +22,10 @@ import com.migratrack.app.generated.resources.episode_other_trigger_action
 import com.migratrack.app.generated.resources.episode_other_trigger_message
 import com.migratrack.app.generated.resources.episode_other_trigger_placeholder
 import com.migratrack.app.generated.resources.episode_other_trigger_title
+import com.migratrack.app.generated.resources.episode_end
+import com.migratrack.app.generated.resources.episode_in_progress_message
 import com.migratrack.app.generated.resources.episode_start
+import com.migratrack.app.generated.resources.summary_episode_in_progress
 import com.migratrack.app.platform.DatePickerMode
 import com.migratrack.app.platform.SheetAction
 import com.migratrack.app.ui.Dates
@@ -39,6 +42,7 @@ import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.model.Trigger
 import com.migratrack.domain.usecase.EpisodeDraft
+import com.migratrack.domain.usecase.EpisodeInProgress
 import com.migratrack.domain.usecase.toDraft
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -203,6 +207,21 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
         edit { it.copy(startedAt = if (keepNow) null else picked) }
     }
 
+    /** The end can lie between the start and now. Before the user picks one, the episode goes on. */
+    fun pickEnd() = viewModelScope.launch {
+        val draft = _state.value.draft ?: return@launch
+        val now = graph.clock.now()
+        val start = draft.startedAt ?: now
+        val picked = graph.services.dialogs.pickDate(
+            title = getString(Res.string.episode_end),
+            initial = draft.endedAt ?: now,
+            latest = now,
+            mode = DatePickerMode.DateAndTime,
+            earliest = start,
+        ) ?: return@launch
+        edit { it.copy(endedAt = picked) }
+    }
+
     fun save(onSaved: () -> Unit) = viewModelScope.launch {
         val current = _state.value
         val draft = current.draft ?: return@launch
@@ -210,7 +229,16 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
         _state.update { it.copy(saving = true) }
         val original = current.original
         when {
-            original == null -> graph.logEpisode(draft)
+            original == null -> try {
+                graph.logEpisode(draft)
+            } catch (_: EpisodeInProgress) {
+                graph.services.dialogs.alert(
+                    title = getString(Res.string.summary_episode_in_progress),
+                    message = getString(Res.string.episode_in_progress_message),
+                )
+                _state.update { it.copy(saving = false) }
+                return@launch
+            }
             graph.episodes.find(original.id) == null -> {
                 graph.services.dialogs.alert(
                     title = getString(Res.string.episode_missing_title),

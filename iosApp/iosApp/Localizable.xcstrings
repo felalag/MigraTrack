@@ -1,6 +1,312 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "End the current episode before you log a new one." : {
+      "comment" : "Siri and the logger say this while another episode goes on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنهِ النوبة الحالية قبل تسجيل نوبة جديدة."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завяршыце бягучы прыступ, перш чым запісваць новы."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завършете текущия пристъп, преди да запишете нов."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নতুন অ্যাটাক রেকর্ড করার আগে চলতি অ্যাটাকটি শেষ করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finalitzeu la crisi actual abans d’anotar-ne una de nova."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Před zaznamenáním nového záchvatu ukončete ten současný."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afslut det igangværende anfald, før du registrerer et nyt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden Sie die laufende Attacke, bevor Sie eine neue eintragen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ολοκληρώστε την τρέχουσα κρίση πριν καταγράψετε νέα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine la crisis actual antes de registrar una nueva."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine la crisis actual antes de registrar una nueva."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta nykyinen kohtaus ennen uuden kirjaamista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminez la crise en cours avant d’en noter une nouvelle."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminez la crise en cours avant d’en noter une nouvelle."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવો હુમલો નોંધતા પહેલાં હાલનો હુમલો સમાપ્ત કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לסיים את ההתקף הנוכחי לפני תיעוד התקף חדש."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया दौरा दर्ज करने से पहले मौजूदा दौरा समाप्त करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Završite trenutačni napadaj prije nego što zabilježite novi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Új roham rögzítése előtt fejezze be a jelenlegit."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akhiri serangan saat ini sebelum mencatat yang baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termini l’attacco in corso prima di annotarne uno nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい発作を記録する前に、現在の発作を終了してください。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жаңасын жазбас бұрын ағымдағы ұстаманы аяқтаңыз."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹೊಸ ಅಟ್ಯಾಕ್ ದಾಖಲಿಸುವ ಮೊದಲು ಈಗಿನ ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 발작을 기록하기 전에 현재 발작을 종료하십시오."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prieš įrašydami naują priepuolį, baikite dabartinį."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പുതിയ അറ്റാക്ക് രേഖപ്പെടുത്തുന്നതിന് മുമ്പ് ഇപ്പോഴത്തേത് അവസാനിപ്പിക്കൂ."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नवा झटका नोंदवण्यापूर्वी सध्याचा झटका संपवा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamatkan serangan semasa sebelum mencatat yang baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avslutt det pågående anfallet før du registrerer et nytt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beëindig de huidige aanval voordat u een nieuwe noteert."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନୂଆ ଆଟାକ୍ ରେକର୍ଡ କରିବା ପୂର୍ବରୁ ବର୍ତ୍ତମାନର ଆଟାକ୍ ଶେଷ କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਵਾਂ ਦੌਰਾ ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przed zapisaniem nowego napadu należy zakończyć obecny."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerre a crise atual antes de registrar uma nova."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine a crise atual antes de registar uma nova."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încheiați atacul curent înainte de a înregistra unul nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершите текущий приступ, прежде чем записывать новый."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pred zaznamenaním nového záchvatu ukončite ten súčasný."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pred zapisom novega napada končajte trenutnega."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta det pågående anfallet innan du registrerar ett nytt."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதிய தாக்குதலைப் பதிவுசெய்யும் முன் தற்போதைய தாக்குதலை முடியுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కొత్త ఎటాక్ నమోదు చేసే ముందు ప్రస్తుత ఎటాక్‌ను ముగించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรดสิ้นสุดอาการปวดครั้งปัจจุบันก่อนบันทึกครั้งใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir atak kaydetmeden önce mevcut atağı bitirin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершіть поточний напад, перш ніж записувати новий."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیا دورہ درج کرنے سے پہلے موجودہ دورہ ختم کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy kết thúc cơn hiện tại trước khi ghi cơn mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先结束当前发作，再记录新的发作。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先結束目前的發作，再記錄新的發作。"
+          }
+        }
+      }
+    },
     "Finish setup in MigraTrack first." : {
       "comment" : "Siri says this when the user has not finished onboarding; Siri then offers to open the app.",
       "localizations" : {

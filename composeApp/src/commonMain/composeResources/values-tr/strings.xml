@@ -543,4 +543,7 @@
     <string name="summary_episode_in_progress">Atak sürüyor</string>
     <string name="summary_episode_since">%1$s itibarıyla</string>
     <string name="common_end_episode">Atağı bitir</string>
+    <string name="episode_end">Atağın bitişi</string>
+    <string name="episode_end_ongoing">Sürüyor</string>
+    <string name="episode_in_progress_message">Yeni bir atak kaydetmeden önce mevcut atağı bitirin.</string>
 </resources>

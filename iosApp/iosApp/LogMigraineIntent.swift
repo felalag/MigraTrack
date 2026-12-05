@@ -12,6 +12,9 @@ struct LogMigraineIntent: ForegroundContinuableIntent {
 
     /// Before onboarding there is no preset to log, so Siri offers to open the app instead.
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        if try await QuickLogBridge.shared.isEpisodeInProgress().boolValue {
+            return .result(dialog: "End the current episode before you log a new one.")
+        }
         guard let summary = try await QuickLogBridge.shared.logEpisode() else {
             throw needsToContinueInForegroundError("Finish setup in MigraTrack first.")
         }

@@ -539,4 +539,7 @@
     <string name="summary_episode_in_progress">Anfall pågår</string>
     <string name="summary_episode_since">Siden %1$s</string>
     <string name="common_end_episode">Avslutt anfall</string>
+    <string name="episode_end">Slutt på anfallet</string>
+    <string name="episode_end_ongoing">Pågår</string>
+    <string name="episode_in_progress_message">Avslutt det pågående anfallet før du registrerer et nytt.</string>
 </resources>

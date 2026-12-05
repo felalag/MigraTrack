@@ -600,4 +600,7 @@
     <string name="summary_episode_in_progress">Napad poteka</string>
     <string name="summary_episode_since">Od %1$s</string>
     <string name="common_end_episode">Končaj napad</string>
+    <string name="episode_end">Konec napada</string>
+    <string name="episode_end_ongoing">Poteka</string>
+    <string name="episode_in_progress_message">Pred zapisom novega napada končajte trenutnega.</string>
 </resources>

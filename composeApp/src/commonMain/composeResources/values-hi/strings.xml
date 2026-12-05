@@ -537,4 +537,7 @@
     <string name="summary_episode_in_progress">दौरा जारी है</string>
     <string name="summary_episode_since">%1$s से</string>
     <string name="common_end_episode">दौरा समाप्त करें</string>
+    <string name="episode_end">दौरे का अंत</string>
+    <string name="episode_end_ongoing">जारी</string>
+    <string name="episode_in_progress_message">नया दौरा दर्ज करने से पहले मौजूदा दौरा समाप्त करें।</string>
 </resources>

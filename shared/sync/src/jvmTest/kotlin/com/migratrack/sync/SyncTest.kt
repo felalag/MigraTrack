@@ -11,6 +11,7 @@ import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.model.UserProfile
+import com.migratrack.domain.usecase.EpisodeInProgress
 import com.migratrack.domain.usecase.GetLoggingPreset
 import com.migratrack.domain.usecase.LogEpisode
 import kotlinx.coroutines.Dispatchers
@@ -293,6 +294,18 @@ class SyncTest {
         assertEquals(ended.endedAt, phone.episodes.find(logged.id)?.endedAt)
         watchSync.applyContext(phoneSync.context())
         assertNull(watchSync.pendingBatch())
+    }
+
+    @Test
+    fun watchDoesNotLogWhileAnEpisodeFromThePhoneGoesOn() = runTest {
+        val ongoing = phoneLog(daysAgo = 0)
+        watchSync.applyContext(phoneSync.context())
+
+        assertFailsWith<EpisodeInProgress> { watchLog() }
+
+        phone.episodes.add(ongoing.copy(endedAt = now))
+        watchSync.applyContext(phoneSync.context())
+        watchLog()
     }
 
     @Test

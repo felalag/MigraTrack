@@ -15,6 +15,7 @@ import com.migratrack.domain.model.TriggerCategory
 import com.migratrack.domain.repository.CatalogRepository
 import com.migratrack.domain.repository.EpisodeRepository
 import com.migratrack.domain.repository.ProfileRepository
+import kotlinx.coroutines.flow.first
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
@@ -29,9 +30,17 @@ data class EpisodeDraft(
     val triggers: List<Trigger> = emptyList(),
     /** Null means "now": a new episode starts at the moment the user saves it. */
     val startedAt: Instant? = null,
+    /** Null while the episode goes on. */
+    val endedAt: Instant? = null,
 )
 
-/** Saves a new episode. A start in the future becomes now; medications count as taken at the start. */
+/** A new episode cannot start while [episode] goes on; the user ends it first. */
+class EpisodeInProgress(val episode: Episode) : IllegalStateException("Episode ${episode.id.value} is in progress")
+
+/**
+ * Saves a new episode. A start in the future becomes now; medications count as taken at the start.
+ * @throws EpisodeInProgress while another episode goes on.
+ */
 class LogEpisode(
     private val episodes: EpisodeRepository,
     private val clock: Clock,
@@ -39,6 +48,7 @@ class LogEpisode(
 ) {
     suspend operator fun invoke(draft: EpisodeDraft, source: LogSource = LogSource.App): Episode {
         val now = clock.now()
+        episodes.observeAll().first().firstOrNull { it.isOngoing(now) }?.let { throw EpisodeInProgress(it) }
         val startedAt = minOf(draft.startedAt ?: now, now)
         val episode = Episode(
             id = EpisodeId(newId()),
@@ -49,11 +59,15 @@ class LogEpisode(
             medications = draft.medications.map { MedicationIntake(it.id, it.name, it.dose, startedAt) },
             triggers = draft.triggers.map { NotedTrigger(it.id, it.name) },
             source = source,
+            endedAt = draft.endedAt?.let { endBetween(it, startedAt, now) },
         )
         episodes.add(episode)
         return episode
     }
 }
+
+/** An end before the start would make a negative duration, and an end after now has not happened yet. */
+private fun endBetween(end: Instant, start: Instant, now: Instant): Instant = maxOf(minOf(end, now), start)
 
 /** Ends an ongoing episode now, or at its start if the clock is behind it. An ended episode stays as it is. */
 class EndEpisode(
@@ -90,8 +104,7 @@ class UpdateEpisode(
                     ?: MedicationIntake(medication.id, medication.name, medication.dose, startedAt)
             },
             triggers = draft.triggers.map { NotedTrigger(it.id, it.name) },
-            // A start moved past the end would make a negative duration.
-            endedAt = original.endedAt?.let { maxOf(it, startedAt) },
+            endedAt = draft.endedAt?.let { endBetween(it, startedAt, now) },
         )
         episodes.add(updated)
         return updated
@@ -125,6 +138,7 @@ fun Episode.toDraft(catalog: List<Medication>, triggerCatalog: List<Trigger>): E
                 ?: Trigger(noted.triggerId, noted.name, category = TriggerCategory.Custom, isCustom = true)
         },
         startedAt = startedAt,
+        endedAt = endedAt,
     )
 }
 

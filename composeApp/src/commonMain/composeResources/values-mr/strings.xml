@@ -537,4 +537,7 @@
     <string name="summary_episode_in_progress">झटका सुरू आहे</string>
     <string name="summary_episode_since">%1$s पासून</string>
     <string name="common_end_episode">झटका संपवा</string>
+    <string name="episode_end">झटक्याचा शेवट</string>
+    <string name="episode_end_ongoing">सुरू आहे</string>
+    <string name="episode_in_progress_message">नवा झटका नोंदवण्यापूर्वी सध्याचा झटका संपवा.</string>
 </resources>

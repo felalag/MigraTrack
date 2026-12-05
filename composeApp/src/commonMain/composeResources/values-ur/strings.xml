@@ -527,4 +527,7 @@
     <string name="summary_episode_in_progress">دورہ جاری ہے</string>
     <string name="summary_episode_since">%1$s سے</string>
     <string name="common_end_episode">دورہ ختم کریں</string>
+    <string name="episode_end">دورے کا اختتام</string>
+    <string name="episode_end_ongoing">جاری</string>
+    <string name="episode_in_progress_message">نیا دورہ درج کرنے سے پہلے موجودہ دورہ ختم کریں۔</string>
 </resources>

@@ -597,4 +597,7 @@
     <string name="summary_episode_in_progress">Záchvat prebieha</string>
     <string name="summary_episode_since">Od %1$s</string>
     <string name="common_end_episode">Ukončiť záchvat</string>
+    <string name="episode_end">Koniec záchvatu</string>
+    <string name="episode_end_ongoing">Prebieha</string>
+    <string name="episode_in_progress_message">Pred zaznamenaním nového záchvatu ukončite ten súčasný.</string>
 </resources>

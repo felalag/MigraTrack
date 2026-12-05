@@ -565,4 +565,7 @@
     <string name="summary_episode_in_progress">Attacco in corso</string>
     <string name="summary_episode_since">Dalle %1$s</string>
     <string name="common_end_episode">Termina attacco</string>
+    <string name="episode_end">Fine dell’attacco</string>
+    <string name="episode_end_ongoing">In corso</string>
+    <string name="episode_in_progress_message">Termini l’attacco in corso prima di annotarne uno nuovo.</string>
 </resources>

@@ -511,4 +511,7 @@
     <string name="summary_episode_in_progress">กำลังมีอาการปวด</string>
     <string name="summary_episode_since">ตั้งแต่ %1$s</string>
     <string name="common_end_episode">สิ้นสุดอาการปวด</string>
+    <string name="episode_end">สิ้นสุดอาการปวด</string>
+    <string name="episode_end_ongoing">กำลังดำเนินอยู่</string>
+    <string name="episode_in_progress_message">โปรดสิ้นสุดอาการปวดครั้งปัจจุบันก่อนบันทึกครั้งใหม่</string>
 </resources>
