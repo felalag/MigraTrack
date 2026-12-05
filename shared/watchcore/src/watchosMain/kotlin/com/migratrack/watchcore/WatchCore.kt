@@ -3,8 +3,12 @@ package com.migratrack.watchcore
 import com.migratrack.data.AppleDatabase
 import com.migratrack.data.LocalStore
 import com.migratrack.domain.analytics.SummaryCalculator
+import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Episode
+import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.LogSource
+import com.migratrack.domain.model.MedicationIntake
+import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.usecase.LogEpisode
 import com.migratrack.sync.WatchSync
 import kotlinx.coroutines.flow.first
@@ -30,9 +34,25 @@ data class WatchStatus(
 
 /** An episode the watch just saved, for the Episode logged screen. */
 data class WatchEpisode(
+    val id: String,
     val intensity: Int,
     /** The acute medications from the phone's preset, for example "Ibuprofen 400mg, Sumatriptan 50mg"; empty when none. */
     val medications: String,
+)
+
+/** One row of the Edit Episode list on the watch. */
+data class WatchChoice(val id: String, val name: String, val isSelected: Boolean)
+
+/**
+ * What the watch can change on an episode. Medications and triggers offer the phone's preset and baseline plus
+ * what the episode already has. [region] and [symptoms] hold enum names, which the watch names in its own catalog.
+ */
+data class WatchEpisodeDetails(
+    val id: String,
+    val medications: List<WatchChoice>,
+    val region: String?,
+    val symptoms: List<String>,
+    val triggers: List<WatchChoice>,
 )
 
 /**
@@ -72,6 +92,63 @@ object WatchCore {
         return episode.toWatch()
     }
 
+    /** The regions and the symptoms in the order of the iPhone form, as enum names. */
+    val regions: List<String> = CranialRegion.entries.map { it.name }
+    val symptoms: List<String> = Symptom.entries.map { it.name }
+
+    /** Null when the episode is gone, for example after Delete All Data on the phone. */
+    @Throws(Exception::class)
+    suspend fun details(id: String): WatchEpisodeDetails? {
+        val episode = store.episodes.find(EpisodeId(id)) ?: return null
+        val taken = episode.medications.map { it.medicationId }.toSet()
+        val medications = (episode.medications.map { it.medicationId to it.displayName } +
+            sync.preset().medications.map { it.id to it.displayName }).distinctBy { it.first }
+        val noted = episode.triggers.map { it.triggerId }.toSet()
+        val triggers = (sync.baselineTriggers() + episode.triggers).distinctBy { it.triggerId }
+        return WatchEpisodeDetails(
+            id = id,
+            medications = medications.map { (medicationId, name) -> WatchChoice(medicationId, name, medicationId in taken) },
+            region = episode.region?.name,
+            symptoms = episode.symptoms.sortedBy { it.ordinal }.map { it.name },
+            triggers = triggers.map { WatchChoice(it.triggerId, it.name, it.triggerId in noted) },
+        )
+    }
+
+    /** A medication the user took counts as taken at the start of the episode, as on the iPhone. */
+    @Throws(Exception::class)
+    suspend fun setMedication(id: String, medicationId: String, isTaken: Boolean) = edit(id) { episode ->
+        val others = episode.medications.filter { it.medicationId != medicationId }
+        val medication = sync.preset().medications.firstOrNull { it.id == medicationId }
+        val intake = episode.medications.firstOrNull { it.medicationId == medicationId }
+            ?: medication?.let { MedicationIntake(it.id, it.name, it.dose, episode.startedAt) }
+        episode.copy(medications = if (isTaken && intake != null) others + intake else others)
+    }
+
+    /** Null clears the region. */
+    @Throws(Exception::class)
+    suspend fun setRegion(id: String, region: String?) = edit(id) { episode ->
+        episode.copy(region = CranialRegion.entries.firstOrNull { it.name == region })
+    }
+
+    @Throws(Exception::class)
+    suspend fun setSymptom(id: String, symptom: String, isOn: Boolean) = edit(id) { episode ->
+        val value = Symptom.entries.firstOrNull { it.name == symptom } ?: return@edit episode
+        episode.copy(symptoms = if (isOn) episode.symptoms + value else episode.symptoms - value)
+    }
+
+    @Throws(Exception::class)
+    suspend fun setTrigger(id: String, triggerId: String, isNoted: Boolean) = edit(id) { episode ->
+        val others = episode.triggers.filter { it.triggerId != triggerId }
+        val trigger = (sync.baselineTriggers() + episode.triggers).firstOrNull { it.triggerId == triggerId }
+        episode.copy(triggers = if (isNoted && trigger != null) others + trigger else others)
+    }
+
+    private suspend fun edit(id: String, change: suspend (Episode) -> Episode) {
+        val episode = store.episodes.find(EpisodeId(id)) ?: return
+        val changed = change(episode)
+        if (changed != episode) sync.edit(changed, clock.now())
+    }
+
     @Throws(Exception::class)
     suspend fun applyPhoneContext(json: String) = sync.applyContext(json)
 
@@ -82,5 +159,5 @@ object WatchCore {
     @Throws(Exception::class)
     suspend fun markDelivered(batch: String) = sync.markDelivered(batch)
 
-    private fun Episode.toWatch() = WatchEpisode(intensity.value, medications.joinToString(", ") { it.displayName })
+    private fun Episode.toWatch() = WatchEpisode(id.value, intensity.value, medications.joinToString(", ") { it.displayName })
 }

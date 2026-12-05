@@ -27,6 +27,8 @@ data class SyncEpisode(
     val medications: List<SyncIntake> = emptyList(),
     val source: String = LogSource.QuickLog.name,
     val triggers: List<SyncTrigger> = emptyList(),
+    /** When the watch last edited the episode after the phone had it, in epoch milliseconds; null for a new log. */
+    val editedAt: Long? = null,
 )
 
 @Serializable
@@ -55,6 +57,8 @@ data class PhoneContext(
     val isSetUp: Boolean = true,
     val erasedAt: Long? = null,
     val trackedSince: String? = null,
+    /** The possible triggers of the baseline, which the watch offers when the user edits an episode. */
+    val triggers: List<SyncTrigger> = emptyList(),
 )
 
 /** What the watch sends to the phone: new episodes, and delete requests from earlier builds that had Undo. */
@@ -88,6 +92,14 @@ internal fun SyncEpisode.toDomain(): Episode? {
         source = LogSource.entries.firstOrNull { it.name == source } ?: LogSource.QuickLog,
     )
 }
+
+/** The fields the watch can edit, in an order that does not depend on how a database stored the lists. */
+internal fun Episode.watchEdits() = listOf(
+    region,
+    symptoms,
+    medications.map { it.medicationId }.sorted(),
+    triggers.map { it.triggerId }.sorted(),
+)
 
 internal fun EpisodeDraft.toSync() = SyncPreset(
     intensity = intensity.value,

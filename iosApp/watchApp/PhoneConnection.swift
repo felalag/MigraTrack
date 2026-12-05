@@ -3,7 +3,7 @@ import WatchConnectivity
 import WidgetKit
 
 /// The watch end of WatchConnectivity: applies the phone's context and sends the outbox.
-/// The Smart Stack widget and the control log in the extension, which has no WatchConnectivity; their episodes leave with the next app run.
+/// The outbox holds new logs and edits; each stays until a phone context shows it.
 final class PhoneConnection: NSObject, WCSessionDelegate {
     static let shared = PhoneConnection()
 
