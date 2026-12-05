@@ -25,6 +25,7 @@ struct EpisodeLoggedView: View {
             Button("Done") {
                 model.logger = nil
             }
+            .handGestureShortcut(.primaryAction)
             .buttonStyle(.borderedProminent)
             .tint(.migraPink)
         }

@@ -95,12 +95,16 @@ private struct LogMigraineView: View {
                 .font(.headline)
                 .widgetAccentable()
                 if entry.isLinked, let days = entry.painFreeDays {
-                    Gauge(value: Double(days), in: 0...Double(max(entry.trackedDays, 1))) {}
-                        .gaugeStyle(.accessoryLinearCapacity)
-                        .tint(Color.migraGreen)
-                    Text("\(days) of \(entry.trackedDays) days pain-free")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    // The face stays visible to others on a lowered wrist; WidgetKit redacts these there and when locked.
+                    Group {
+                        Gauge(value: Double(days), in: 0...Double(max(entry.trackedDays, 1))) {}
+                            .gaugeStyle(.accessoryLinearCapacity)
+                            .tint(Color.migraGreen)
+                        Text("\(days) of \(entry.trackedDays) days pain-free")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .privacySensitive()
                 } else if entry.isLinked {
                     Text("Pain-free days –")
                         .font(.caption)

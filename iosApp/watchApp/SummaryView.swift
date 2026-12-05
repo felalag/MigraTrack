@@ -23,6 +23,7 @@ struct SummaryView: View {
                 Button("Log Migraine") {
                     model.showLogger()
                 }
+                .handGestureShortcut(.primaryAction)
                 // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
                 .minimumScaleFactor(0.8)
                 .buttonStyle(.borderedProminent)
@@ -38,8 +39,10 @@ struct SummaryView: View {
 }
 
 /// Days without an episode among the tracked days of the window, as a number over a linear gauge.
+/// Apple asks apps to hide health data in Always On, so a lowered wrist redacts the numbers and the date.
 struct PainFreeDays: View {
     let status: WatchStatus?
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
         let days = status.map { Int($0.painFreeDays) }
@@ -60,9 +63,11 @@ struct PainFreeDays: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .privacySensitive()
                 Gauge(value: Double(days ?? 0), in: 0...Double(max(window, 1))) {}
                     .gaugeStyle(.linearCapacity)
                     .tint(.migraGreen)
+                    .privacySensitive()
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Pain-free days")
@@ -79,8 +84,10 @@ struct PainFreeDays: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
+                .privacySensitive()
             }
         }
+        .redacted(reason: isLuminanceReduced ? .privacy : [])
         .animation(.smooth, value: days)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
