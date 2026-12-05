@@ -2,6 +2,7 @@ package com.migratrack.sync
 
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
+import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.repository.DocumentStore
 import com.migratrack.domain.repository.EpisodeRepository
@@ -11,6 +12,7 @@ import com.migratrack.domain.usecase.PresetProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlin.time.Instant
 
@@ -43,6 +45,10 @@ class WatchSync(
     /** True once a context arrived from a phone that finished onboarding. The watch logs only then. */
     suspend fun isLinked(): Boolean = storedContext()?.isSetUp == true
 
+    /** The possible triggers of the phone's baseline, as names the phone stored. */
+    suspend fun baselineTriggers(): List<NotedTrigger> =
+        storedContext()?.triggers.orEmpty().map { NotedTrigger(it.triggerId, it.name) }
+
     /**
      * Mirrors the phone. An episode in the context, or its id in the received list, confirms that the phone
      * took it in, so it leaves the outbox. Episodes the context does not list go away, unless they still wait in the outbox.
@@ -52,20 +58,42 @@ class WatchSync(
         val context = SyncJson.decodeFromString(PhoneContext.serializer(), json)
         documents.write(CONTEXT, json)
         val incoming = context.episodes.mapNotNull { it.toDomain() }
-        val incomingIds = incoming.map { it.id }.toSet()
-        val confirmed = incomingIds + context.receivedIds.map(::EpisodeId)
+        val incomingById = incoming.associateBy { it.id }
+        val received = context.receivedIds.map(::EpisodeId).toSet()
+        val local = episodes.observeAll().first().associateBy { it.id }
+        val edited = readEdited()
         val erasedAt = context.erasedAt?.let(Instant::fromEpochMilliseconds)
-        val erased = if (erasedAt == null) emptySet() else {
-            episodes.observeAll().first().filter { it.startedAt < erasedAt }.map { it.id }.toSet()
+        val erased = if (erasedAt == null) emptySet() else local.values.filter { it.startedAt < erasedAt }.map { it.id }.toSet()
+        val confirmed = outbox.pending().filter { id ->
+            val phoneCopy = incomingById[id]
+            when {
+                id in erased -> true
+                // An edit waits until the phone's copy shows it, or until the phone deleted the episode.
+                id.value in edited -> if (phoneCopy == null) id in received else phoneCopy.watchEdits() == local[id]?.watchEdits()
+                else -> phoneCopy != null || id in received
+            }
         }
-        outbox.remove(outbox.pending().filter { it in confirmed || it in erased })
-        val keep = incomingIds + outbox.pending()
-        episodes.observeAll().first().filter { it.id !in keep }.forEach { episodes.delete(it.id) }
-        incoming.forEach { episodes.add(it) }
+        outbox.remove(confirmed)
+        writeEdited(edited - confirmed.map { it.value }.toSet())
+        val pending = outbox.pending().toSet()
+        val keep = incomingById.keys + pending
+        local.values.filter { it.id !in keep }.forEach { episodes.delete(it.id) }
+        // A waiting edit stays on the watch until the phone confirms it.
+        incoming.filter { it.id !in pending }.forEach { episodes.add(it) }
     }
 
     /** Remembers an episode logged on the watch until a phone context lists it. */
     suspend fun queue(episode: Episode) = outbox.enqueue(episode.id)
+
+    /**
+     * Saves an edit of [episode] and queues it for the phone. The edit carries [at] even while the first log still
+     * waits, because the phone may already have that log without the watch knowing it.
+     */
+    suspend fun edit(episode: Episode, at: Instant) {
+        episodes.add(episode)
+        if (episode.id !in outbox.pending()) outbox.enqueue(episode.id)
+        writeEdited(readEdited() + (episode.id.value to at.toEpochMilliseconds()))
+    }
 
     /** JSON for WatchConnectivity, or null when nothing waits. */
     suspend fun pendingBatch(): String? {
@@ -76,7 +104,9 @@ class WatchSync(
         // Only builds with Undo wrote delete requests. One still stored after an update must reach the phone.
         val deleted = readDeleted()
         if (waiting.isEmpty() && deleted.isEmpty()) return null
-        return SyncJson.encodeToString(WatchBatch.serializer(), WatchBatch(waiting.map { it.toSync() }, deleted))
+        val edited = readEdited()
+        val sent = waiting.map { it.toSync().copy(editedAt = edited[it.id.value]) }
+        return SyncJson.encodeToString(WatchBatch.serializer(), WatchBatch(sent, deleted))
     }
 
     /**
@@ -91,6 +121,11 @@ class WatchSync(
     private suspend fun storedContext(): PhoneContext? =
         documents.read(CONTEXT)?.let { SyncJson.decodeFromString(PhoneContext.serializer(), it) }
 
+    private suspend fun readEdited(): Map<String, Long> =
+        documents.read(EDITED)?.let { SyncJson.decodeFromString(EditTimes, it) }.orEmpty()
+
+    private suspend fun writeEdited(times: Map<String, Long>) = documents.write(EDITED, SyncJson.encodeToString(EditTimes, times))
+
     private suspend fun readDeleted(): List<String> =
         documents.read(DELETED)?.let { SyncJson.decodeFromString(IdList, it) }.orEmpty()
 
@@ -100,6 +135,8 @@ class WatchSync(
     internal companion object {
         private const val CONTEXT = "phone-context"
         const val DELETED = "deleted-episode-ids"
+        private const val EDITED = "edited-episode-times"
         private val IdList = ListSerializer(String.serializer())
+        private val EditTimes = MapSerializer(String.serializer(), Long.serializer())
     }
 }

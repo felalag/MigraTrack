@@ -13,6 +13,8 @@ final class WatchModel {
     }
 
     var status: WatchStatus?
+    /** The episode the logger just saved, for Episode logged and Edit Episode. */
+    private(set) var logged: WatchEpisode?
     /// The logger sheet over the summary; nil when it is closed.
     var logger: LoggerStep?
     private(set) var isSaving = false
@@ -35,7 +37,7 @@ final class WatchModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            _ = try await WatchCore.shared.log(intensity: Int32(intensity))
+            logged = try await WatchCore.shared.log(intensity: Int32(intensity))
             logger = .logged
             WKInterfaceDevice.current().play(.success)
             await refresh()

@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
@@ -46,6 +47,8 @@ class PhoneSync(
      * Adds the episodes the phone does not have and deletes the ones an earlier watch build undid.
      * Batches can arrive twice and out of order with a delete, so both steps are idempotent.
      * An id the phone took in once is never added again: the user may have deleted that episode here since.
+     * An edit from the watch replaces only the fields the watch edits, and each edit applies once,
+     * so a batch that arrives again does not undo an edit made on the phone since.
      * Before onboarding the phone takes in nothing, and the watch keeps its episodes until a later batch.
      * Episodes that started before Delete All Data stay deleted, also from a batch that was on its way.
      * @return the number of episodes added.
@@ -60,10 +63,31 @@ class PhoneSync(
             .filter { it.id !in known && it.id.value !in received && it.id.value !in decoded.deletedIds }
             .filter { erasedAt == null || it.startedAt >= erasedAt }
         fresh.forEach { episodes.add(it) }
+        applyEdits(decoded.episodes.filter { EpisodeId(it.id) in known && it.id !in decoded.deletedIds })
         decoded.deletedIds.map(::EpisodeId).filter { it in known }.forEach { episodes.delete(it) }
         writeReceived(received + decoded.episodes.map { it.id } + decoded.deletedIds)
         receivedChanges.value++
         return fresh.size
+    }
+
+    private suspend fun applyEdits(edits: List<SyncEpisode>) {
+        val applied = readAppliedEdits()
+        val newer = edits.filter { edit -> edit.editedAt != null && edit.editedAt > (applied[edit.id] ?: Long.MIN_VALUE) }
+        for (edit in newer) {
+            val incoming = edit.toDomain() ?: continue
+            val stored = episodes.find(incoming.id) ?: continue
+            episodes.add(
+                stored.copy(
+                    region = incoming.region,
+                    symptoms = incoming.symptoms,
+                    medications = incoming.medications,
+                    triggers = incoming.triggers,
+                ),
+            )
+        }
+        if (newer.isNotEmpty()) {
+            writeAppliedEdits(applied + newer.associate { it.id to requireNotNull(it.editedAt) })
+        }
     }
 
     // The watch shows a 30-day ring and the current month; 60 days covers both with room to spare.
@@ -76,9 +100,22 @@ class PhoneSync(
             isSetUp = profiles.baseline() != null,
             erasedAt = eraser.erasedAt()?.toEpochMilliseconds(),
             trackedSince = profiles.user()?.memberSince?.toString(),
+            triggers = baselineTriggers(),
         )
         return SyncJson.encodeToString(PhoneContext.serializer(), context)
     }
+
+    private suspend fun baselineTriggers(): List<SyncTrigger> {
+        val ids = profiles.baseline()?.triggerIds.orEmpty()
+        return catalog.triggers().filter { it.id in ids }.map { SyncTrigger(it.id, it.name) }
+    }
+
+    private suspend fun readAppliedEdits(): Map<String, Long> =
+        documents.read(APPLIED_EDITS)?.let { SyncJson.decodeFromString(EditTimes, it) }.orEmpty()
+
+    // Only recent episodes can be edited on the watch, so the newest entries are the only ones that matter.
+    private suspend fun writeAppliedEdits(times: Map<String, Long>) =
+        documents.write(APPLIED_EDITS, SyncJson.encodeToString(EditTimes, times.entries.toList().takeLast(MAX_RECEIVED_IDS).associate { it.toPair() }))
 
     private suspend fun readReceived(): List<String> =
         documents.read(RECEIVED)?.let { SyncJson.decodeFromString(IdList, it) }.orEmpty()
@@ -91,6 +128,8 @@ class PhoneSync(
         const val CONTEXT_DAYS = 60
         const val MAX_RECEIVED_IDS = 200
         private const val RECEIVED = "received-watch-episode-ids"
+        private const val APPLIED_EDITS = "applied-watch-edits"
         private val IdList = ListSerializer(String.serializer())
+        private val EditTimes = MapSerializer(String.serializer(), Long.serializer())
     }
 }
