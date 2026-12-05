@@ -63,11 +63,11 @@ struct EpisodeDetailsView: View {
         }
         .tint(.migraPink)
         .navigationTitle("Edit Episode")
-        .toolbar {
-            ToolbarItem(placement: .bottomBar) {
-                Button("Done", systemImage: "checkmark", action: onDone)
-                    .handGestureShortcut(.primaryAction)
-            }
+        .bottomAction {
+            Button("Done", action: onDone)
+                .handGestureShortcut(.primaryAction)
+                .buttonStyle(.borderedProminent)
+                .tint(.migraPink)
         }
         .task { await reload() }
     }
