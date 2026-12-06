@@ -46,6 +46,10 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -163,6 +167,7 @@ fun BrandHeader(
  * A scrolling page under a fixed header, padded for the status bar and the tab bar.
  * Content scrolls beneath the header as it does under a UINavigationBar.
  * With [panes], a wide page of regular width grows to [MaxTwoPaneWidth] and shows the content's [Panes] side by side.
+ * [bottomBar] stays above the tab bar, in the column of the content, and the content scrolls above it.
  */
 @Composable
 fun Page(
@@ -173,6 +178,7 @@ fun Page(
     scrollState: ScrollState = rememberScrollState(),
     spacing: Dp = MtSpacing.lg,
     panes: Boolean = false,
+    bottomBar: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -188,17 +194,31 @@ fun Page(
         val columnWidth = if (twoPanes) MaxTwoPaneWidth else MaxContentWidth
         val side = if (twoPanes) Modifier else Modifier.besideFold(fold, pageLeft, maxWidth)
         CompositionLocalProvider(LocalTwoPanes provides twoPanes) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .pageScroll(scrollState)
-                    .padding(top = top + HeaderHeight + MtSpacing.xs, bottom = bottom + MtSpacing.lg)
-                    .then(side)
-                    .contentColumn(columnWidth)
-                    .padding(horizontal = MtSpacing.screen),
-                verticalArrangement = Arrangement.spacedBy(spacing),
-                content = content,
-            )
+            Column(Modifier.fillMaxSize()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .pageScroll(scrollState)
+                        .padding(top = top + HeaderHeight + MtSpacing.xs, bottom = if (bottomBar == null) bottom + MtSpacing.lg else MtSpacing.md)
+                        .then(side)
+                        .contentColumn(columnWidth)
+                        .padding(horizontal = MtSpacing.screen),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                    content = content,
+                )
+                if (bottomBar != null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .fadeAbove(MtSpacing.md)
+                            .padding(top = MtSpacing.sm, bottom = bottom + MtSpacing.md)
+                            .then(side)
+                            .contentColumn(columnWidth)
+                            .padding(horizontal = MtSpacing.screen),
+                        content = bottomBar,
+                    )
+                }
+            }
         }
         BrandHeader(
             title = title,
@@ -207,6 +227,16 @@ fun Page(
             modifier = Modifier.background(MtColors.Canvas).padding(top = top).then(side).contentColumn(columnWidth),
         )
     }
+}
+
+/** Fades the content that scrolls above the bar into the canvas, so the bar does not cut a card with a hard edge. */
+private fun Modifier.fadeAbove(height: Dp): Modifier = drawBehind {
+    val fade = height.toPx()
+    drawRect(
+        brush = Brush.verticalGradient(listOf(Color.Transparent, MtColors.Canvas), startY = -fade, endY = 0f),
+        topLeft = Offset(0f, -fade),
+        size = Size(size.width, fade),
+    )
 }
 
 /** Moves a single column to the wider side of the fold, so that no control lies across it. */
