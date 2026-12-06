@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -42,6 +43,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.migratrack.app.di.LocalAppGraph
+import com.migratrack.app.feature.summary.LegendMark
+import com.migratrack.app.feature.summary.StripDay
+import com.migratrack.app.feature.summary.dayMark
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_collapsed
 import com.migratrack.app.generated.resources.common_expanded
@@ -78,7 +82,6 @@ import com.migratrack.app.ui.Numbers
 import com.migratrack.app.ui.accent
 import com.migratrack.app.ui.compareForDisplay
 import com.migratrack.app.ui.components.Card
-import com.migratrack.app.ui.components.Dot
 import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.Page
 import com.migratrack.app.ui.components.Panes
@@ -320,19 +323,19 @@ private fun AttackCard(insights: Insights) {
             horizontalArrangement = Arrangement.spacedBy(MtSpacing.lg, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(MtSpacing.xs),
         ) {
-            LegendItem(stringResource(Res.string.insights_legend_migraine_day), MtColors.Pink)
-            LegendItem(stringResource(Res.string.insights_legend_pain_free_day), MtColors.Green)
+            LegendItem(stringResource(Res.string.insights_legend_migraine_day), StripDay.Attack)
+            LegendItem(stringResource(Res.string.insights_legend_pain_free_day), StripDay.PainFree)
             if (insights.bars.any { it.elapsedDays > 0 && it.trackedDays == 0 }) {
-                LegendItem(stringResource(Res.string.insights_legend_not_tracked), MtColors.TextTertiary)
+                LegendItem(stringResource(Res.string.insights_legend_not_tracked), StripDay.NotTracked)
             }
         }
     }
 }
 
 @Composable
-private fun LegendItem(text: String, color: androidx.compose.ui.graphics.Color) {
+private fun LegendItem(text: String, day: StripDay) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Dot(color)
+        LegendMark(day)
         Spacer(Modifier.width(6.dp))
         MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.Caption, maxLines = 1)
     }
@@ -360,9 +363,9 @@ private fun TrendBadge(percent: Int) {
 }
 
 /**
- * One stacked pill: migraine share of the tracked days on top in pink, pain-free share below in green.
+ * One stacked pill: migraine share of the tracked days on top in pink with a hole, pain-free share below in solid green.
  * In the week view a single day has no share, so the pink part shows that day's peak pain instead.
- * A bucket in the future or before the tracking start is a grey pill.
+ * A bucket in the future or before the tracking start is a grey pill. A past bucket also has the not-tracked dot.
  */
 @Composable
 private fun AttackBar(bar: InsightsBar, period: InsightsPeriod, modifier: Modifier) {
@@ -390,7 +393,12 @@ private fun AttackBar(bar: InsightsBar, period: InsightsPeriod, modifier: Modifi
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom),
     ) {
         when {
-            bar.trackedDays == 0 -> Box(Modifier.fillMaxWidth().weight(1f).background(MtColors.ControlHigh.copy(alpha = 0.4f), CircleShape))
+            bar.trackedDays == 0 -> Box(
+                Modifier.fillMaxWidth().weight(1f).background(MtColors.ControlHigh.copy(alpha = 0.4f), CircleShape),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                if (bar.elapsedDays > 0) Box(Modifier.fillMaxWidth().aspectRatio(1f).dayMark(StripDay.NotTracked))
+            }
             bar.migraineDays == 0 -> {
                 if (period != InsightsPeriod.Week) {
                     Box(Modifier.fillMaxWidth().height(8.dp).background(MtColors.ControlHigh.copy(alpha = 0.4f), CircleShape))
@@ -399,7 +407,7 @@ private fun AttackBar(bar: InsightsBar, period: InsightsPeriod, modifier: Modifi
             }
             else -> {
                 val pink = pinkWeight(share)
-                Box(Modifier.fillMaxWidth().weight(pink).background(MtColors.Pink, CircleShape))
+                Box(Modifier.fillMaxWidth().weight(pink).dayMark(StripDay.Attack))
                 if (pink < 1f) GreenPill(Modifier.weight(1f - pink))
             }
         }
