@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -256,27 +257,30 @@ private fun SleepConnectCard(onConnect: () -> Unit) {
 }
 
 @Composable
-private fun LastEventCard(episode: Episode?, timeZone: TimeZone, onClick: (Episode) -> Unit) {
-    Row(
+internal fun LastEventCard(episode: Episode?, timeZone: TimeZone, onClick: (Episode) -> Unit) {
+    Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(MtRadius.lg))
             .background(MtColors.CardRaised)
             .then(if (episode != null) Modifier.pressable(pressedScale = 0.98f) { onClick(episode) } else Modifier)
             .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(40.dp).background(MtColors.Control, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(Symbols.History, tint = MtColors.BrandLabel, size = 20.dp)
-        }
-        Spacer(Modifier.width(MtSpacing.sm))
-        Column(Modifier.weight(1f)) {
-            SectionCaption(stringResource(Res.string.summary_last_episode), modifier = Modifier.padding(start = 0.dp))
-            val date = episode?.startedAt?.toLocalDateTime(timeZone)?.date
-            MtText(date?.let(Dates::monthDay) ?: stringResource(Res.string.summary_last_episode_none), MtTheme.type.headline, color = MtColors.TextPrimary)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).background(MtColors.Control, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Symbols.History, tint = MtColors.BrandLabel, size = 20.dp)
+            }
+            Spacer(Modifier.width(MtSpacing.sm))
+            Column(Modifier.weight(1f)) {
+                SectionCaption(stringResource(Res.string.summary_last_episode), modifier = Modifier.padding(start = 0.dp))
+                val date = episode?.startedAt?.toLocalDateTime(timeZone)?.date
+                MtText(date?.let(Dates::monthDay) ?: stringResource(Res.string.summary_last_episode_none), MtTheme.type.headline, color = MtColors.TextPrimary)
+            }
         }
         if (episode != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Spacer(Modifier.height(12.dp))
+            // Beside the label, the chips take its width and the label breaks inside the words.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val symptom = episode.symptoms.minByOrNull { it.ordinal }
                 if (symptom != null) EventChip(stringResource(symptom.shortTitle), symptom.icon)
                 EventChip(stringResource(Res.string.common_intensity_of_ten, Numbers.integer(episode.intensity.value)), null)
