@@ -18,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +47,7 @@ import com.migratrack.app.ui.components.MedicationCard
 import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.PainScale
 import com.migratrack.app.ui.components.Panes
+import com.migratrack.app.ui.components.PrimaryButton
 import com.migratrack.app.ui.components.RegionOption
 import com.migratrack.app.ui.components.SelectableCapsule
 import com.migratrack.app.ui.components.TextAction
@@ -82,13 +85,37 @@ fun ColumnScope.EpisodeFormFields(
     today: LocalDate,
     now: Instant,
     timeZone: TimeZone,
-    actions: @Composable ColumnScope.() -> Unit,
+    actions: @Composable ColumnScope.() -> Unit = {},
 ) {
     Panes(
         start = { PainFields(draft, viewModel) },
         end = {
             DetailFields(draft, baselineTriggers, viewModel, today, now, timeZone)
             actions()
+        },
+    )
+}
+
+/**
+ * For the bottom bar of the page: only the pain intensity is required, so the user can save from the first card.
+ * The empty start pane puts the button under the details in a wide page.
+ */
+@Composable
+fun ColumnScope.SaveEpisodeButton(text: String, enabled: Boolean, onSave: () -> Unit) {
+    val haptics = LocalHapticFeedback.current
+    Panes(
+        start = {},
+        end = {
+            PrimaryButton(
+                text = text,
+                icon = Symbols.Save,
+                enabled = enabled,
+                height = 56.dp,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    onSave()
+                },
+            )
         },
     )
 }

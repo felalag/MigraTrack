@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.compose)
@@ -13,6 +15,7 @@ kotlin {
             // SQLDelight's native driver uses the system SQLite; a static framework leaves the link to the app.
             linkerOpts("-lsqlite3")
         }
+        target.binaries.withType<TestExecutable>().configureEach { linkerOpts("-lsqlite3") }
     }
 
     sourceSets {
