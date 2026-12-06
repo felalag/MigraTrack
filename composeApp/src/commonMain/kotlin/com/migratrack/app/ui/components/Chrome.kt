@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -182,6 +183,7 @@ fun Page(
     val window = LocalHostWindow.current
     val fold = window.fold
     var pageLeft by remember { mutableStateOf(0.dp) }
+    val overscroll = rememberOverscrollEffect()
     BoxWithConstraints(
         modifier.fillMaxSize().background(MtColors.Canvas).onPlaced { pageLeft = with(density) { it.positionInRoot().x.toDp() } },
     ) {
@@ -192,7 +194,8 @@ fun Page(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(scrollState)
+                    .settleOverscroll(overscroll, scrollState)
+                    .verticalScroll(scrollState, overscrollEffect = overscroll)
                     .padding(top = top + HeaderHeight + MtSpacing.xs, bottom = bottom + MtSpacing.lg)
                     .then(side)
                     .contentColumn(columnWidth)
