@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Analysis date | November 14, 2026. The first analysis was on November 8, 2026, at `822ec9f`. |
-| Commit | `bfbeed295333dd2f96b70edb4a812e0ccdc3a843` (`origin/main`, merge of PR #49) |
-| Toolchain on the build Mac | Xcode 27.2 (27B52), installed on November 4, 2026. iOS 27.2 and watchOS 27.2 SDKs. |
+| Analysis date | December 6, 2026. Earlier analyses: November 8, 2026, at `822ec9f`, and November 14, 2026, at `bfbeed2`. |
+| Commit | `e7fda36da9e8628fc5efdf7b82140b931a37154d` (`origin/main`, merge of PR #78). PR #78 changes only the build number, so the checks of section 6 ran on `54b90e3` (PR #77). |
+| Toolchain on the build Mac | Xcode 27.2 (27B52), installed on November 4, 2026. iOS 27.2 and watchOS 27.2 SDKs. Simulator runtimes iOS 27.0, iOS 27.1 and watchOS 27.0. |
 | Earlier reports | [REVIEW_READINESS.md](REVIEW_READINESS.md) (October 14, 2026), [APP_STORE.md](APP_STORE.md), [LOCALIZATION_PLAN.md](LOCALIZATION_PLAN.md) |
 
 This file is the only list of the work that remains before the release. [REVIEW_READINESS.md](REVIEW_READINESS.md) keeps the analysis of October 14, 2026 and links here. [APP_STORE.md](APP_STORE.md) keeps the text that you enter in App Store Connect.
@@ -14,29 +14,33 @@ Each step has an owner:
 - **Code** is a Claude session in this repository. It ends in a pull request.
 - **Owner** is the account holder. The step is in Apple Developer, in App Store Connect, or is a legal decision.
 
+Each status gives its date. A status from before December 6, 2026 has a note that says why nobody checked it again.
+
 ## 1. Conclusion
 
-The code is ready for the submission. PRs #47, #48 and #49 closed the code blockers of November 8: the privacy manifest (N12), the Terms page (N6) and the signing team (B1 in the code). The simulators work again (N7).
+The code is ready for the submission. Since November 14, 2026, PRs #50–#78 added the Apple Watch changes W1–W6, the end of an episode with a Live Activity, and fixes from two walks through every iPhone and watch flow. `./gradlew check` and the unsigned Release archive pass on December 6, 2026 (section 6).
 
-The work that remains is in App Store Connect, with one code step:
+Builds 1–7 of version 1.0.0 are in App Store Connect, as PRs #61–#78 say. Build 7 is the current TestFlight build. Build 8 (PR #78) adds the iPhone fixes of PR #77. Nobody reported its upload.
 
-1. **No store screenshots (B2).** Step 7 takes them. It is the only open code step.
-2. **No build in App Store Connect (B1, upload).** The archive signs with team `V3D2X838L7`, but nobody uploaded it.
-3. **The App Store Connect forms are not complete (B3).** This includes the two new age rating questions from November 16, 2026 (N8).
-4. **This file is not in `main` (N13).** PR #47 links to `RELEASE_PLAN.md` from [APP_STORE.md](APP_STORE.md) and [REVIEW_READINESS.md](REVIEW_READINESS.md). On `main`, the links go to a missing file until this file is merged.
+The work that remains:
+
+1. **Upload build 8 and test it on devices (B1, step 9).** The submission build must contain PR #77.
+2. **New store screenshots (B2, steps 7 and 13).** The screenshots of November 15, 2026 show an older UI (N20). A Code session must take a new set before the owner uploads it.
+3. **The App Store Connect forms are not complete (B3).** The two age rating questions of November 16, 2026 need an answer by January 12, 2027 (step 14).
+4. **The new App ID `com.migratrack.app.widgets` (N19).** The owner checks it in Apple Developer (step 8).
 
 ## 2. Current state
 
 ### 2.1 Pull requests
 
-On November 14, 2026, `origin/main` contains all pull requests from #1 to #49, except #5.
+On December 6, 2026, `origin/main` contains all pull requests from #1 to #78, except #5 and #62. Number #67 is not a pull request: the GitHub API returns 404 for it.
 
 | PR | State | What is necessary to merge it | Conflicts |
 |---|---|---|---|
-| #47 Release documents for November 2026 | Merged on November 8, 2026 | — | — |
-| #48 Release blockers N12 and N6 | Merged on November 8, 2026 | — | — |
-| #49 Signing team `V3D2X838L7` | Merged on November 14, 2026 | — | — |
-| #5 Decision on accounts and cloud storage | Open, draft, since October 14, 2026 | Mark it ready for review, then merge it. It adds only `docs/AUTH_AND_SYNC_PROPOSAL.md`. It does not block the release. | None |
+| #47–#49 Release documents, N12 and N6, signing team | Merged on November 8 and November 14, 2026 | — | — |
+| #50–#78, except #62 and #67 | Merged from November 14 to December 6, 2026. Section 2.2 lists them. | — | — |
+| #5 Decision on accounts and cloud storage | Open, draft, since October 14, 2026 | Mark it ready for review, then merge it. It adds only `docs/AUTH_AND_SYNC_PROPOSAL.md`. It does not block the release. | None. GitHub reports it as mergeable on December 6, 2026. |
+| #62 Apple Watch proposals W1–W12 | Open, draft, since December 5, 2026 | Mark it ready for review, then merge it. It adds only `docs/WATCH_APP_PROPOSALS.md` and an `exclude` entry in [_config.yml](_config.yml). W1–W6 are merged (PRs #63–#66). W7–W12 do not block the release. | None. GitHub reports it as mergeable on December 6, 2026. |
 
 ### 2.2 Work merged since October 16, 2026
 
@@ -52,50 +56,71 @@ On November 14, 2026, `origin/main` contains all pull requests from #1 to #49, e
 | Release documents: new age rating questions, iPhone Duo sizes, decision on the languages | #47 | Closes step 3 and step 5 |
 | User Defaults read only in Debug, Pages `exclude` entries end with `/` | #48 | Closes N12 and N6 |
 | Signing team | #49 | Closes B1 in the code. Automatic signing registered the App IDs and the App Group. |
+| This file, store name "MigraTrack: Migraine Diary" | #50, #53 | Closes N13 and step 22. #53 records step 7. |
+| iPhone Duo proposals and adaptation: tab rail, two panes, fold avoidance, popovers, landscape | #51, #52 | No open finding. iPhone Duo screenshots stay for 1.1 (section 7). |
+| Health update purpose string, `verifyPurposeStrings` in `check` | #54 | The first upload of build 1 failed without `NSHealthUpdateUsageDescription`. With it, build 1 reached App Store Connect. |
+| iPhone UI: onboarding back chevron only, "Today" under the Summary strip, Export tiles, calendar day count and month swipes, tab swipe | #55–#60 | The store screenshots of November 15 are older (N20). |
+| Apple Watch W1–W6: privacy on a lowered wrist, Double Tap, Siri on the watch, medications and Edit Episode, end of an episode | #63–#66 | #66 adds the Live Activity extension (N19) and closes J1. |
+| Episode end time, one ongoing episode, end and log flows on the watch | #69, #71, #73 | The Summary shows an "Episode in progress" card (N20). |
+| Bug fixes from walks through every watch and iPhone flow | #75, #77 | #77 adds the end and the duration of each episode to the PDF and XLSX reports (J6). |
+| Build numbers 2–8 for TestFlight | #61, #68, #70, #72, #74, #76, #78 | Section 2.3, B1 |
 
 ### 2.3 Status of each finding
 
-The section "Remaining before release" of October 16, 2026 was never committed. This table replaces it.
+The section "Remaining before release" of October 16, 2026 was never committed. This table replaces it. A row without a date has the state of December 6, 2026.
 
 | ID | Status | Evidence |
 |---|---|---|
-| B1 | Open: upload only | [Config.xcconfig:3](../iosApp/Configuration/Config.xcconfig#L3) has `TEAM_ID = V3D2X838L7` (PR #49). The signed archive succeeds. No build is in App Store Connect. |
-| B2 | Open | No store screenshots exist. [APP_STORE.md](APP_STORE.md#screenshots) has the plan. |
-| B3 | Open | The forms are in App Store Connect (section 5, steps 10–19). |
+| B1 | Open: build 8 | [Config.xcconfig:3](../iosApp/Configuration/Config.xcconfig#L3) has `TEAM_ID = V3D2X838L7` (PR #49). [Config.xcconfig:14](../iosApp/Configuration/Config.xcconfig#L14) has build 8 (PR #78). The PRs that set each build number say that builds 1–7 are in App Store Connect, and PR #78 says that build 7 is the current TestFlight build. Build 8 has PR #77. Nobody reported its upload. |
+| B2 | Open | The screenshots of November 15, 2026 show an older UI (N20). A new set is necessary. |
+| B3 | Open | The forms are in App Store Connect (section 5, steps 11–19). |
 | R1 | Closed by PRs #13, #18 | The icon is a 5 × 5 day-dot grid. The Summary uses a day strip, and the watch uses a gauge. |
-| R2 | Closed by PR #15 | [Info.plist:30](../iosApp/iosApp/Info.plist#L30) promises only last night's sleep on the Summary. |
+| R2 | Closed by PR #15 | [Info.plist:31](../iosApp/iosApp/Info.plist#L31) promises only last night's sleep on the Summary. [Info.plist:33](../iosApp/iosApp/Info.plist#L33) says that the app saves nothing to Health (PR #54). |
 | R3 | Closed by PRs #13, #15 | No code contains "Biometric". The Summary and the last onboarding step show the doctor reminder. |
 | D1 | Open, accepted for 1.0 | [Theme.kt:95](../composeApp/src/commonMain/kotlin/com/migratrack/app/ui/theme/Theme.kt#L95) caps the text at 135%. Do not declare Larger Text. |
 | D2 | Open | VoiceOver is not tested on a device. Do not declare VoiceOver. |
-| D3 | Closed by PR #13 | [SummaryView.swift:49](../iosApp/watchApp/SummaryView.swift#L49) shows the caption "Pain-free days". |
+| D3 | Closed by PR #13 | [SummaryView.swift:75](../iosApp/watchApp/SummaryView.swift#L75) shows the caption "Pain-free days". |
 | D4 | Closed by PR #15 | The complication shows "–" when the read fails. |
-| D5 | Closed by PR #15 | The report shows only the start time of an episode. |
-| D6 | Closed by PR #16 | [strings.xml:533](../composeApp/src/commonMain/composeResources/values/strings.xml#L533) says "15 or more headache days a month". The ranges are "5–7" and "8+" ([strings.xml:551](../composeApp/src/commonMain/composeResources/values/strings.xml#L551)). |
+| D5 | Superseded by PR #77 | The report shows the start, the end and the duration of an episode. |
+| D6 | Closed by PR #16 | [strings.xml:529](../composeApp/src/commonMain/composeResources/values/strings.xml#L529) says "15 or more headache days a month". The ranges are "5–7" and "8+" ([strings.xml:547](../composeApp/src/commonMain/composeResources/values/strings.xml#L547)). |
 | D7 | Open, low risk | Guideline 5.1.1(ix) asks for a legal entity in healthcare. The review notes say that the app is a diary with no diagnosis and no treatment. |
 | D8 | Closed by PR #16 | [privacy-policy.md:15](legal/files/privacy-policy.md#L15) names the developer. Line 21 gives the retention. |
 | D9 | Closed by PR #15 | The Delete All Data dialog names the watch copy and the backups. |
 | D10 | Closed by PR #29 | [SystemFormats.kt](../composeApp/src/iosMain/kotlin/com/migratrack/app/ui/SystemFormats.kt) uses the region format. PR #47 updated the D10 row in REVIEW_READINESS.md. |
 | D11 | Closed by PR #15 | Settings has no online dot. |
 | J1 | Closed by PR #66 | [Episode.kt](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/model/Episode.kt) has `endedAt`. The user ends an episode on the iPhone, in a Live Activity and on the watch. |
-| J2 | Open, for 1.1 | [EpisodeLogging.kt:49](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L49) gives each medication the start time. [EpisodeLogging.kt:70](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L70) keys intakes by medication ID. |
+| J2 | Open, for 1.1 | [EpisodeLogging.kt:62](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L62) gives each medication the start time. [EpisodeLogging.kt:98](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L98) keys intakes by medication ID. |
 | J3 | Open, for 1.1 | [ClinicalReport.kt](../shared/export/src/commonMain/kotlin/com/migratrack/export/report/ClinicalReport.kt) has no table by month. |
 | J4 | Open, for 1.1 | The project does not use `UserNotifications`. |
-| J5 | Open, for 1.1 | Only the watch has a widget and a control ([Complications.swift](../iosApp/watchComplications/Complications.swift)). |
+| J5 | Open, for 1.1 | The watch has a widget and a control ([Complications.swift](../iosApp/watchComplications/Complications.swift)). The iPhone has only the Live Activity ([MigraineLiveActivity.swift](../iosApp/widgets/MigraineLiveActivity.swift), PR #66), with no Home Screen widget and no control. |
 | J6 | Open, for 1.1 | The report has no monthly migraine days. PR #77 added the end and the duration of each episode. |
 | J7 | Open, for 1.1 | The app cannot import data. |
 | J8 | Open, for 1.1 | The schema in [shared/data](../shared/data/src/commonMain/sqldelight) stores no UTC offset. |
 | J9 | Open, for 1.1 | [HealthKitSleepDataSource.kt:39](../composeApp/src/iosMain/kotlin/com/migratrack/app/platform/HealthKitSleepDataSource.kt#L39) reads only sleep analysis. |
-| J10 | Open, for 1.1 | The watch cannot set a past time or a medication. |
+| J10 | Open, for 1.1 | The watch cannot set a past time. Since PR #65, Edit Episode on the watch sets the medications, the region, the symptoms and the triggers. |
 | J11 | Open, low | The delete dialog tells the user to export first, but has no Export button. |
-| J12 | No gap | Migrations `1.sqm`, `2.sqm` and the schemas `1.db`–`3.db` are in [shared/data](../shared/data/src/commonMain/sqldelight). `MigrationTest` passes. |
-| N1 | Closed by PR #17 | The layouts keep out of the side status bar and show a vertical tab bar on the inner display ([iphone-duo](iphone-duo/)). |
+| J12 | No gap | Migrations `1.sqm`–`3.sqm` and the schemas `1.db`–`4.db` are in [shared/data](../shared/data/src/commonMain/sqldelight). `MigrationTest` and `verifyCommonMainMigraTrackDatabaseMigration` pass. |
+| N1 | Closed by PRs #17, #52 | The layouts keep out of the side status bar and show a tab rail on the inner display ([iphone-duo](iphone-duo/)). |
 | N2 | Closed | [APP_STORE.md](APP_STORE.md#review-risks-found-on-october-14-2026) no longer has the stale line about pain-free days before the first launch. |
 | N3 | No gap | From April 2027, uploads need the iOS 27 and watchOS 27 SDKs and iOS 15 as the lowest target. Xcode 27.2 and the targets (iOS 18.5, watchOS 11) agree. |
 | N4 | Recurs as N7 | — |
-| N6 | Closed by PR #48 | `/terms/` returns HTTP 200 on November 14, 2026. |
-| N7 | Closed | `xcrun simctl list runtimes` answers at once on November 14, 2026. |
-| N12 | Closed by PR #48 | [MainViewController.kt:43](../composeApp/src/iosMain/kotlin/com/migratrack/app/MainViewController.kt#L43) reads the key only when `Platform.isDebugBinary` is true. Section 6 has the `nm` result. |
 | N5 | Closed | PR #17 tested iPhone Duo with the iOS 27.1 runtime. |
+| N6 | Closed by PR #48 | `/terms/` returns HTTP 200 on December 6, 2026. |
+| N7 | Closed | `xcrun simctl list runtimes` answers in 0.4 s on December 6, 2026. |
+| N8 | Open | Step 14 |
+| N9 | Closed | Step 2 |
+| N10 | Open for the new screenshots | Step 7 |
+| N11 | Accepted for 1.0 | Step 3 |
+| N12 | Closed by PR #48 | [MainViewController.kt:68](../composeApp/src/iosMain/kotlin/com/migratrack/app/MainViewController.kt#L68) reads the key only when `Platform.isDebugBinary` is true. Section 6 has the `nm` result. |
+| N13 | Closed by PR #50 | `RELEASE_PLAN.md` is in `main`. |
+| N14 | Changed by PR #66 | Section 2.5 |
+| N15 | Open | Step 14 |
+| N16 | Closed | The app record uses "MigraTrack: Migraine Diary" (step 10). |
+| N17 | Closed | The website is at `https://felalag.github.io/MigraTrack/`. |
+| N18 | Closed by PR #50 | PR #50 merged before build 1, so builds 1–8 contain the legal name "Iryna Babayed". |
+| N19 | Open | Section 2.6, step 8 |
+| N20 | Open | Section 2.6, steps 7 and 13 |
+| N21 | Open | Section 2.6, step 9 |
 
 ### 2.4 Findings of November 8, 2026
 
@@ -104,19 +129,36 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 - **N8. New age rating questions.** From November 16, 2026, the questionnaire asks about Shared Location and about Dating and Relationships. All apps must answer them by January 12, 2027 ([Apple Developer News](https://developer.apple.com/news/), November 2, 2026). The answer for MigraTrack is "No" for both. PR #47 added them to [APP_STORE.md](APP_STORE.md#age-rating).
 - **N9. New agreements.** Apple updated the Apple Developer Program License Agreement on October 13 and on October 29, 2026. App Store Connect blocks new submissions until the account holder accepts the latest version.
 - **N10. App Review Guidelines of October 16, 2026.** The new guideline 2.5.19 is about hidden features. Only Debug builds read the `-MigraTrackScreen` launch argument and show the Developer section, so the Release build has no hidden feature. Do not take store screenshots of the Settings screen from a Debug build, because it shows the Developer section.
-- **N11. Translations without a native reader.** Nobody who speaks the language read 45 of the 47 translations. The owner reads only Russian and Belarusian (README, "Known limits"). The owner decided on November 8, 2026 that all 47 languages ship in 1.0 (step 3).
-- **N12. A required-reason API without a reason.** PR #32 added the screenshot launch argument. [MainViewController.kt:43](../composeApp/src/iosMain/kotlin/com/migratrack/app/MainViewController.kt#L43) reads `NSUserDefaults` in every build, and `takeIf` drops the value only after the read. `nm -u` on the Release binary finds `_OBJC_CLASS_$_NSUserDefaults` next to `_stat` and `_fstat`. The manifest declares only `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`). Since May 1, 2024, App Store Connect refuses such an upload ([Describing use of required reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)). PR #48 reads the key only in a Debug build. Kotlin/Native removes the Debug branch from the Release binary, so the binary does not import `NSUserDefaults`, and the manifest needs no new reason. The watch binaries use no required-reason API.
+- **N11. Translations without a native reader.** Nobody who speaks the language read 45 of the 47 translations. The owner reads only Russian and Belarusian (README, "Known limits"). The owner decided on November 8, 2026 that all 47 languages ship in 1.0 (step 3). PRs #66 and #77 added new strings in all languages, and nobody who speaks them read these either.
+- **N12. A required-reason API without a reason.** PR #32 added the screenshot launch argument. Before PR #48, `MainViewController.kt` read `NSUserDefaults` in every build, and `takeIf` dropped the value only after the read. `nm -u` on the Release binary found `_OBJC_CLASS_$_NSUserDefaults` next to `_stat` and `_fstat`. The manifest declares only `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`). Since May 1, 2024, App Store Connect refuses such an upload ([Describing use of required reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)). PR #48 reads the key only in a Debug build. Kotlin/Native removes the Debug branch from the Release binary, so the binary does not import `NSUserDefaults`, and the manifest needs no new reason.
 
-### 2.5 New findings on November 14, 2026
+### 2.5 Findings of November 14, 2026
 
-- **N13. Broken links on `main`.** [APP_STORE.md:5](APP_STORE.md#L5), [APP_STORE.md:30](APP_STORE.md#L30) and the D10 row of [REVIEW_READINESS.md](REVIEW_READINESS.md) link to `RELEASE_PLAN.md`. The file is only in the branch `docs/release-plan`. Merge this file to close N13.
-- **N14. The iPhone app has no App Group.** Only the watch app and the complications share the database ([MigraTrackWatch.entitlements](../iosApp/watchApp/MigraTrackWatch.entitlements)). The iPhone App ID needs HealthKit, and no App Group. Step 8 now says this.
-- **N15. The new age rating questions are not in App Store Connect before November 16, 2026.** If you answer the questionnaire before that date, open it again after November 16 and answer the two new questions. The deadline is January 12, 2027.
+- **N13. Broken links on `main`.** [APP_STORE.md](APP_STORE.md) and [REVIEW_READINESS.md](REVIEW_READINESS.md) linked to `RELEASE_PLAN.md` before the file was in `main`. Closed by PR #50.
+- **N14. The iPhone app has no App Group.** Only the watch app and the complications share the database ([MigraTrackWatch.entitlements](../iosApp/watchApp/MigraTrackWatch.entitlements)). The iPhone App ID needs HealthKit, and no App Group. This is still true on December 6, 2026. The new widget extension (N19) has no entitlements file, so its App ID needs no capability.
+- **N15. The new age rating questions are not in App Store Connect before November 16, 2026.** If you answered the questionnaire before that date, open it again and answer the two new questions. The deadline is January 12, 2027.
 - **N16. The name "MigraTrack" is reserved.** On November 14, 2026, App Store Connect refused the name "MigraTrack", because another developer has an app record with it. No storefront of 24 that the iTunes Search API checked has a published app with this name. The owner created the record as "MigraTrack: Migraine Diary". [APP_STORE.md](APP_STORE.md#app-information) and the 46 files in [app-store](app-store/) use this name. The Home Screen still shows "MigraTrack".
 - **N17. The repository name had a typo.** The repository was `felalag/MirgaTrack`, so the website was `felalag.github.io/MirgaTrack/`. On November 14, 2026, the repository became `felalag/MigraTrack`. The website is now `https://felalag.github.io/MigraTrack/`, and the old address returns HTTP 404. The app binary contains no website address. Git and the GitHub API redirect the old repository name.
-- **N18. The developer name.** The legal name on the account is "Iryna Babayed". The Privacy Policy, its 47 translations and the copyright said "Ira Babayed". On November 15, 2026, all of them changed to "Iryna Babayed", so that they agree with the seller name on the product page. The app bundles the legal texts, so the next archive includes the change.
+- **N18. The developer name.** The legal name on the account is "Iryna Babayed". The Privacy Policy, its 47 translations and the copyright said "Ira Babayed". On November 15, 2026, all of them changed to "Iryna Babayed", so that they agree with the seller name on the product page.
+
+### 2.6 New findings on December 6, 2026
+
+- **N19. A fourth App ID.** PR #66 added the widget extension `MigraTrackWidgets` with the bundle ID `com.migratrack.app.widgets` ([project.pbxproj](../iosApp/iosApp.xcodeproj/project.pbxproj)). It shows the Live Activity on the Lock Screen, in the Dynamic Island and in the Apple Watch Smart Stack. The iPhone app embeds it, and it has its own privacy manifest ([widgets/PrivacyInfo.xcprivacy](../iosApp/widgets/PrivacyInfo.xcprivacy)). It has no entitlements file, so its App ID needs no capability. Builds 3–7 contain it and reached App Store Connect, so automatic signing registered the App ID. The owner did not report this directly. Step 8 now lists the App ID.
+- **N20. The store screenshots show an older UI.** Step 7 took them on November 15, 2026, at `9afb055`. PRs #55–#77 changed the screens that they show.
+  On December 6, 2026, a Debug build of `54b90e3` ran on the iPhone 18 Pro and Apple Watch Series 12 (46 mm) simulators. The comparison with the set of November 15:
+  - **01 Summary: changed.** The old screenshot shows "Oct 17" under the left end of the 30-day strip. Since PR #56, the app shows only "Today" under the right end.
+  - **04 PDF report: changed.** Since PR #77, the episode table has a Duration column. The old screenshot shows the table header at the bottom.
+  - **02 Log Episode, 03 Insights, 05 Export: no visible change.** PRs #57, #58 and #60 changed these screens, but not in the parts that the screenshots show.
+  - **06 onboarding: no visible change.** PR #55 removed the "Back to …" button at the bottom of steps 2 and 3, but the old screenshot does not show the bottom of the step.
+  - **Watch 01–03: no visible change** without an ongoing episode.
+  - **Not in the set:** the "Episode in progress" card on the Summary, the Live Activity, and End Episode on the watch (PRs #66, #69, #71). These are the main changes since November 15.
+
+  So step 13 needs a new set. Take all 15 screenshots again with the same data and order, so that the dates agree in all of them. Add the "Episode in progress" card or the Live Activity if the owner wants to show the end of an episode. The comparison screenshots are in `screenshot-check-2026-12-06/` of the session notes, outside Git.
+- **N21. Build 7 lacks PR #77.** PR #76 set build 7 before PR #77 merged. So build 7 does not have the six iPhone fixes of PR #77, among them the duration in the reports and the Live Activity after an edit of the start. PR #78 sets build 8 for them. Submit build 8 or later (step 20).
 
 ## 3. Apple requirements on November 8, 2026
+
+Nobody read these pages again after November 8, 2026. Read the Apple Developer News page again before the submission (step 20).
 
 | Topic | Requirement | Effect on MigraTrack | Source |
 |---|---|---|---|
@@ -129,23 +171,22 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | Age rating | The questionnaire of 2026 gives 4+, 9+, 13+, 16+ or 18+. "Medical or Treatment Information": Infrequent gives 13+, Frequent gives 16+. "Health or Wellness Topics" gives 9+. New questions from November 16, 2026 (N8). | Expected 4+. The answers are in [APP_STORE.md](APP_STORE.md#age-rating). | [Age ratings values and definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions) |
 | App Privacy | "Collect" means to send data off the device so that the developer or a partner can access it longer than the request takes. Data that the app processes only on the device is not collected. | "Data Not Collected". The transfer between the user's iPhone and watch gives nobody else access. | [App privacy details](https://developer.apple.com/app-store/app-privacy-details/) |
 | Accessibility Nutrition Labels | Voluntary now. Apple says that they become mandatory later, with no date. Larger Text needs 200% or the largest system size. | Declare Dark Interface only. Do not declare Larger Text (D1) or VoiceOver (D2). | [Overview of Accessibility Nutrition Labels](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels) |
-| EU Digital Services Act | Every account declares a trader status, also without EU distribution. A non-trader gives no contact data. EU users then see that consumer law does not apply. | The owner declares "not a trader" (step 6). | [Manage DSA trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements) |
+| EU Digital Services Act | Every account declares a trader status, also without EU distribution. A non-trader gives no contact data. EU users then see that consumer law does not apply. | The owner declared "not a trader" (step 6). | [Manage DSA trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements) |
 | Regulated medical device | Necessary for apps in the EU/EEA, UK or US with the category Health & Fitness or Medical. | Answer "No". The app has no clearance and no CE or UKCA mark. | [Declare regulated medical device status](https://developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/) |
-| China mainland | "Some apps" need an ICP filing number from the MIIT. Apple does not say which apps. | The owner decides the China mainland availability (step 3). | [App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information) |
+| China mainland | "Some apps" need an ICP filing number from the MIIT. Apple does not say which apps. | No China mainland in 1.0 (step 3). | [App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information) |
 | App Review Guidelines | Last updated October 16, 2026. 1.4.1 (doctor reminder), 5.1.1(ix) (regulated fields), 5.1.3 (no health data in iCloud). | No new gap (N10, D7). | [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) |
 
 ## 4. What blocks the release
 
 | ID | Blocker | Owner | Steps |
 |---|---|---|---|
-| B1 | Upload of a signed build to TestFlight | Owner | 9 |
-| B2 | Upload of the store screenshots | Owner | 13 |
-| B3 | App Store Connect forms, with the new age rating questions | Owner | 11, 12, 14, 19 |
-| N13 | This file is not in `main` | Code, then the owner merges | 22 |
+| B1 | Upload of build 8, and a test on an iPhone with a paired Apple Watch | Owner | 9 |
+| B2 | A new set of store screenshots (N20), then the upload | Code, then the owner | 7, 13 |
+| B3 | App Store Connect forms, with the two age rating questions of November 16, 2026 | Owner | 11, 12, 14, 19 |
 
 ## 5. Step-by-step plan
 
-Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on November 14, 2026. "Not known" means that the owner did not report the state.
+Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on December 6, 2026. "Not known" means that the owner did not report the state. A status of November 14, 2026 is the last state that the owner reported.
 
 | # | Step | Owner | Needs | Status | Done when |
 |---|---|---|---|---|---|
@@ -155,42 +196,45 @@ Do the steps in this order. A step can start when the steps in its "Needs" colum
 | 4 | **Fix the two code blockers** N12 and N6. | Code | — | Done, PR #48 | — |
 | 5 | **Refresh the release documents.** | Code | 3 | Done, PR #47 | — |
 | 6 | **DSA.** In Business › Agreements › Compliance, declare "I'm not a trader under the DSA". Change it if the app later earns money. | Owner | 2 | Done. Business › Compliance shows the Digital Services Act as Active for 27 countries or regions, updated on November 8, 2026. | — |
-| 7 | **Simulator check and store screenshots.** Do a clean install on iPhone 18 Pro, a run with data on iPhone 18 Pro Max, the watch on Series 12 (46 mm), and one Arabic and one Japanese run. Then take the English screenshots: iPhone 18 Pro (1206 × 2622), iPhone 18 Pro Max (1320 × 2868), and the watch (416 × 496). Use a Release build, or a Debug build without the Settings screen (N10). | Code | 1, 4 | Done on November 15, 2026. Release build, sample data, en_US region. No blocker in the clean install, the update, the watch, Arabic and Japanese. 6 + 6 iPhone and 3 watch PNG files, without alpha, in `screenshots-app-store-1.0/` of the session notes. | The PNG files are in the session notes, outside Git. |
-| 8 | **Identifiers.** The App Group `group.com.migratrack.app`, and the App IDs `com.migratrack.app` (HealthKit), `com.migratrack.app.watchkitapp` (App Groups) and `com.migratrack.app.watchkitapp.complications` (App Groups). | Owner | 2 | Done. Automatic signing registered them for PR #49. | — |
-| 9 | **Signing and TestFlight.** Archive `main` in Xcode. Open **Generate Privacy Report**. In Organizer, select Distribute App › App Store Connect. Xcode makes the Distribution certificate on the first upload. Install the build from TestFlight on an iPhone with a paired Apple Watch. Do the review notes of APP_STORE.md as a test. | Owner | 2, 8, 10 | `TEAM_ID` done (PR #49). Upload: not done | TestFlight shows the build as "Ready to Test". |
+| 7 | **Simulator check and store screenshots.** Do a clean install on iPhone 18 Pro, a run with data on iPhone 18 Pro Max, the watch on Series 12 (46 mm), and one Arabic and one Japanese run. Then take the English screenshots: iPhone 18 Pro (1206 × 2622), iPhone 18 Pro Max (1320 × 2868), and the watch (416 × 496). Use a Release build, or a Debug build without the Settings screen (N10). Use the data and the order of the set of November 15, 2026 (its README in the session notes). | Code | 1, 4 | Open again on December 6, 2026 (N20). The set of November 15, 2026 (PR #53) is in `screenshots-app-store-1.0/` of the session notes, outside Git. A new set is necessary (N20). | The PNG files of the new set are in the session notes, outside Git. |
+| 8 | **Identifiers.** The App Group `group.com.migratrack.app`, and the App IDs `com.migratrack.app` (HealthKit), `com.migratrack.app.widgets` (no capability, N19), `com.migratrack.app.watchkitapp` (App Groups) and `com.migratrack.app.watchkitapp.complications` (App Groups). | Owner | 2 | Done for PR #49, without `com.migratrack.app.widgets`. Builds 3–7 contain the widget extension and reached App Store Connect, so automatic signing registered it. The owner did not report it. | Certificates, Identifiers & Profiles lists the four App IDs. |
+| 9 | **Signing and TestFlight.** Archive `main` in Xcode. Open **Generate Privacy Report**. In Organizer, select Distribute App › App Store Connect. Install the build from TestFlight on an iPhone with a paired Apple Watch. Do the review notes of APP_STORE.md as a test. Also test what the simulator cannot: Double Tap, the Live Activity on the Lock Screen and in the Smart Stack, sleep from Health, and the sync between the watch and the iPhone. | Owner | 2, 8, 10 | Builds 1–7 are in App Store Connect. PRs #61, #68, #70, #72, #74, #76 and #78 say so, and PR #78 says that build 7 is the current TestFlight build. Build 8 is prepared (PR #78). Its upload state is not known. The device test: not known. | TestFlight shows build 8 or later as "Ready to Test", and the device test passes. |
 | 10 | **App record.** Add a new iOS app: primary language English (U.S.), bundle ID `com.migratrack.app`, a SKU. | Owner | 8 | Done on November 14, 2026, with the name "MigraTrack: Migraine Diary" (N16). | — |
 | 11 | **App information.** Subtitle "Headache Log & Doctor Reports", categories (Health & Fitness, Medical), Privacy Policy URL, Support URL, copyright, description, keywords, promotional text from [APP_STORE.md](APP_STORE.md). | Owner | 10 | App Information done on November 14, 2026. The fields of version 1.0: not known | The English (U.S.) page is complete. |
 | 12 | **Localizations.** Add the 46 localizations that have a file in [app-store](app-store/). Copy the fields from the file. The name is "MigraTrack: Migraine Diary" in each localization. | Owner | 11 | Not known | Each added localization has a name, subtitle, description and keywords. |
-| 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Open | The iPhone and watch sets show no warning. |
-| 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on November 14, 2026, without the two questions of November 16. Answer them after that date. | The result is 4+. |
+| 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Open. Do not upload the set of November 15, 2026 (N20). | The iPhone and watch sets show no warning. |
+| 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on November 14, 2026, without the two questions of November 16, 2026. They still need an answer, before January 12, 2027. The owner did not report an answer. | The two new questions have the answer "No", and the result is 4+. |
 | 15 | **App Privacy.** Answer "No, we do not collect data from this app". | Owner | 10 | Done on November 14, 2026 | The page shows "Data Not Collected". |
 | 16 | **Regulated medical device.** Answer "No". | Owner | 10 | Done on November 14, 2026 | The declaration is saved. |
 | 17 | **App Accessibility.** Moved after step 21: App Store Connect publishes the labels only for an app with a version on the App Store. | Owner | 21 | Waits for the release | — |
 | 18 | **Price and availability.** Free. All countries and regions except China mainland. Clear Apple Vision Pro and Apple silicon Macs, because nobody tested the app there and the watch and the sleep data are not available. | Owner | 10 | Done on November 14, 2026 | — |
 | 19 | **App Review information.** Contact data and the notes from APP_STORE.md. Sign-in is not necessary. Export compliance asks nothing, because `ITSAppUsesNonExemptEncryption` is `false` ([Info.plist:25](../iosApp/iosApp/Info.plist#L25)). | Owner | 10 | Not known | The section is complete. |
-| 20 | **Submit.** Add the TestFlight build to version 1.0. Select manual release, so that you can check the product page before the release. Submit for review. | Owner | 9, 11–16, 18, 19 | Open | The state is "Waiting for Review". |
-| 21 | **After the approval.** Check the product page in two storefronts, for example the US and Germany. Release the version. Declare Dark Interface for iPhone and Apple Watch in App Accessibility (step 17). Merge or close PR #5. | Owner | 20 | Open | The app is on the App Store. |
-| 22 | **Merge this file** (N13). | Code, then the owner merges | — | Open | `RELEASE_PLAN.md` is in `main`. |
+| 20 | **Submit.** Read the Apple Developer News page again (section 3). Add build 8 or later to version 1.0 (N21). Select manual release, so that you can check the product page before the release. Submit for review. | Owner | 9, 11–16, 18, 19 | Open | The state is "Waiting for Review". |
+| 21 | **After the approval.** Check the product page in two storefronts, for example the US and Germany. Release the version. Declare Dark Interface for iPhone and Apple Watch in App Accessibility (step 17). Merge or close PRs #5 and #62. | Owner | 20 | Open | The app is on the App Store. |
+| 22 | **Merge this file** (N13). | Code, then the owner merges | — | Done, PR #50 | — |
 
-## 6. Test record on November 14, 2026
+## 6. Test record on December 6, 2026
 
-All checks ran on `bfbeed2`.
+All checks ran on `54b90e3` (PR #77). `origin/main` is at `e7fda36` (PR #78), which changes only `CURRENT_PROJECT_VERSION` from 7 to 8.
 
 | Check | Command or source | Result |
 |---|---|---|
-| All tests, with the iOS and watchOS simulators, and the translation check | `./gradlew check --continue` | BUILD SUCCESSFUL. 236 test cases, 0 failures. Of them, 100 ran on the iOS simulator and 41 on the watchOS simulator. |
-| Release archive, unsigned | `xcodebuild -scheme iosApp -configuration Release -destination 'generic/platform=iOS' archive CODE_SIGNING_ALLOWED=NO` | Succeeded, 0 warnings. SDK `iphoneos27.2`. Version 1.0.0 (1). |
-| Release archive, signed | PR #49, `-allowProvisioningUpdates` | Succeeded. Team `V3D2X838L7` signs the three targets. Not uploaded. |
-| Privacy manifests | `find` in the archive | Three manifests: the app, the watch app, the complications. |
-| Required-reason API scan | `nm -u` on the three binaries | Only `stat` and `fstat` in the iPhone app, which `C617.1` covers. No `NSUserDefaults`. The binary has no `MigraTrackScreen` string. Nothing in the watch app and the complications. |
-| Languages of the binary | `.lproj` folders in the archive | 51 in the iPhone app, 50 in the watch app (no `en.lproj`, as on November 8). |
+| All tests, with the iOS and watchOS simulators, `verifyPurposeStrings` and the translation check | `./gradlew check --continue` | BUILD SUCCESSFUL in 41 s. 305 test cases, 0 failures, 0 skipped: 115 on the JVM, 139 on the iOS simulator, 51 on the watchOS simulator. The project has no linter. |
+| Release archive, unsigned | `xcodebuild -scheme iosApp -configuration Release -destination 'generic/platform=iOS' archive CODE_SIGNING_ALLOWED=NO`, into a temporary folder | ARCHIVE SUCCEEDED, 0 warnings. SDKs `iphoneos27.2` and `watchos27.2`. Version 1.0.0 (7) in all four bundles. Not signed and not uploaded. |
+| Bundles in the archive | `Info.plist` of each bundle | `com.migratrack.app`, `com.migratrack.app.widgets` (in `PlugIns`), `com.migratrack.app.watchkitapp`, `com.migratrack.app.watchkitapp.complications` |
+| Release archive, signed | PRs #61–#78 | Not run in this update. Builds 1–7 reached App Store Connect, so the owner signed them with team `V3D2X838L7`. |
+| Privacy manifests | `find` in the archive | Four manifests: the app, the widget extension, the watch app, the complications. |
+| Required-reason API scan | `nm -u` and `strings` on the four binaries | The iPhone app imports `stat` and `fstat`, which `C617.1` covers. It also imports the classes `NSProcessInfo` and `UIDevice`, but contains no `systemUptime` selector or other required-reason selector. No `NSUserDefaults`. No `MigraTrackScreen` string. The widget extension, the watch app and the complications import none. |
+| Languages of the binary | `.lproj` folders in the archive | 51 in each of the four bundles, with `en.lproj`. |
 | Public URLs | `curl` on `/`, `/privacy/`, `/support/`, `/terms/` | 200, 200, 200, 200 |
-| GitHub Pages build | GitHub API | Built on November 14, 2026, from `bfbeed2`. |
-| Simulator run and store screenshots | — | Not done. Step 7 does them. |
+| GitHub Pages build | GitHub API | Built from `54b90e3` on December 6, 2026. The build of `e7fda36` was in progress. |
+| Simulator runtimes | `xcrun simctl list runtimes` | Answers in 0.4 s. |
+| Store screenshots against the current UI | Debug build of `54b90e3` on the iPhone 18 Pro and Apple Watch Series 12 (46 mm) simulators, with the launch argument `-MigraTrackScreen` | 01 Summary and 04 PDF report differ from the set of November 15, 2026. The other screenshots show no visible change (N20). |
 
 ## 7. Postpone to version 1.1
 
-- **The journeys J1–J11.** Start with J2 (medication times), then J3 and J6 (month table for the doctor). They change the database and the report.
+- **The journeys J2–J11.** PR #66 closed J1. Start with J2 (medication times), then J3 and J6 (month table for the doctor). J6 keeps only the monthly migraine days, because PR #77 added the end and the duration of each episode. They change the database and the report.
+- **Apple Watch proposals W7–W12** of PR #62.
 - **Larger Text (D1) and VoiceOver (D2).** Let lists and forms grow to 200%. Test VoiceOver on a device. Then declare both labels.
 - **iPhone Duo screenshots.** Necessary for the first update after April 2027.
 - **Localized screenshots.** `scripts/l10n-screenshots.sh` makes them. They are optional on the store.
@@ -201,7 +245,7 @@ All checks ran on `bfbeed2`.
 
 ## Sources
 
-All pages were read on November 8, 2026. The update of November 14, 2026 did not read them again.
+All pages were read on November 8, 2026. The updates of November 14 and December 6, 2026 did not read them again.
 
 - [Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/) and [Submit your apps](https://developer.apple.com/app-store/submissions/).
 - [Apple Developer News](https://developer.apple.com/news/): iPhone Duo (October 5, 2026), License Agreement (October 13 and 29, 2026), App Review Guidelines (October 16, 2026), age rating descriptors (November 2, 2026).
