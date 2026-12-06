@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">উপসর্গ</string>
     <string name="report_column_medications">ওষুধ</string>
     <string name="report_column_triggers">ট্রিগার</string>
+    <string name="report_column_duration">সময়কাল</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s মিনিট</string>
+    <string name="report_duration_hours_minutes">%1$s ঘণ্টা %2$s মিনিট</string>
     <string name="report_not_set">সেট করা নেই</string>
     <string name="report_none">কিছু নেই</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">দৈনিক ব্যথা</string>
     <string name="report_sheet_profile">প্রোফাইল</string>
     <string name="report_header_started">শুরু</string>
+    <string name="report_header_ended">শেষ</string>
+    <string name="report_header_duration">সময়কাল (মিনিট)</string>
     <string name="report_header_pain_intensity">ব্যথার তীব্রতা (1–10)</string>
     <string name="report_header_epicenter">মাথায় ব্যথার জায়গা</string>
     <string name="report_header_symptoms">অরা ও সংবেদনগত উপসর্গ</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">অ্যাটাক শেষ করুন</string>
     <string name="episode_end">অ্যাটাকের শেষ</string>
     <string name="episode_end_ongoing">চলছে</string>
+    <string name="episode_end_not_recorded">রেকর্ড নেই</string>
     <string name="episode_in_progress_message">নতুন অ্যাটাক রেকর্ড করার আগে চলতি অ্যাটাকটি শেষ করুন।</string>
 </resources>

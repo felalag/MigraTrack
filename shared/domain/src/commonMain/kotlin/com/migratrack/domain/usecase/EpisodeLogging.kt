@@ -32,7 +32,10 @@ data class EpisodeDraft(
     val startedAt: Instant? = null,
     /** Null while the episode goes on. */
     val endedAt: Instant? = null,
-)
+) {
+    /** As [Episode.isOngoing]. A draft without a start starts at the save, so it goes on. */
+    fun isOngoing(now: Instant): Boolean = endedAt == null && (startedAt == null || now - startedAt < Episode.ONGOING_WINDOW)
+}
 
 /** A new episode cannot start while [episode] goes on; the user ends it first. */
 class EpisodeInProgress(val episode: Episode) : IllegalStateException("Episode ${episode.id.value} is in progress")

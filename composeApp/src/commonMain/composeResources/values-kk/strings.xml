@@ -496,7 +496,10 @@
     <string name="report_column_symptoms">Белгілер</string>
     <string name="report_column_medications">Дәрілер</string>
     <string name="report_column_triggers">Триггерлер</string>
+    <string name="report_column_duration">Ұзақтығы</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s мин</string>
+    <string name="report_duration_hours_minutes">%1$s сағ %2$s мин</string>
     <string name="report_not_set">Көрсетілмеген</string>
     <string name="report_none">Жоқ</string>
 
@@ -506,6 +509,8 @@
     <string name="report_sheet_daily_pain">Күнделікті ауырсыну</string>
     <string name="report_sheet_profile">Профиль</string>
     <string name="report_header_started">Басталуы</string>
+    <string name="report_header_ended">Аяқталуы</string>
+    <string name="report_header_duration">Ұзақтығы, мин</string>
     <string name="report_header_pain_intensity">Ауырсыну қарқындылығы (1–10)</string>
     <string name="report_header_epicenter">Ауырсыну орны</string>
     <string name="report_header_symptoms">Аура және сенсорлық белгілер</string>
@@ -537,5 +542,6 @@
     <string name="common_end_episode">Ұстаманы аяқтау</string>
     <string name="episode_end">Ұстаманың соңы</string>
     <string name="episode_end_ongoing">Жүріп жатыр</string>
+    <string name="episode_end_not_recorded">Тіркелмеген</string>
     <string name="episode_in_progress_message">Жаңасын жазбас бұрын ағымдағы ұстаманы аяқтаңыз.</string>
 </resources>

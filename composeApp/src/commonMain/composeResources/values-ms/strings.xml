@@ -471,7 +471,10 @@
     <string name="report_column_symptoms">Simptom</string>
     <string name="report_column_medications">Ubat</string>
     <string name="report_column_triggers">Pencetus</string>
+    <string name="report_column_duration">Tempoh</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s j %2$s min</string>
     <string name="report_not_set">Belum ditetapkan</string>
     <string name="report_none">Tiada</string>
 
@@ -481,6 +484,8 @@
     <string name="report_sheet_daily_pain">Sakit harian</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Bermula</string>
+    <string name="report_header_ended">Tamat</string>
+    <string name="report_header_duration">Tempoh (min)</string>
     <string name="report_header_pain_intensity">Keamatan sakit (1–10)</string>
     <string name="report_header_epicenter">Lokasi sakit</string>
     <string name="report_header_symptoms">Aura dan simptom deria</string>
@@ -512,5 +517,6 @@
     <string name="common_end_episode">Tamatkan serangan</string>
     <string name="episode_end">Akhir serangan</string>
     <string name="episode_end_ongoing">Berlangsung</string>
+    <string name="episode_end_not_recorded">Tidak direkodkan</string>
     <string name="episode_in_progress_message">Tamatkan serangan semasa sebelum mencatat yang baharu.</string>
 </resources>

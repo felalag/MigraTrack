@@ -862,8 +862,14 @@
     <string name="report_column_medications">Medications</string>
     <!-- Column header of the episode table, shown in upper case. Glossary: possible trigger. One line, max 15 characters. -->
     <string name="report_column_triggers">Triggers</string>
+    <!-- Column header of the episode table, shown in upper case: how long the episode lasted. One line, max 15 characters. -->
+    <string name="report_column_duration">Duration</string>
     <!-- Pain intensity in the PDF and the spreadsheet. %1$s = intensity, 1 to 10. Max 5 characters. -->
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <!-- How long an episode lasted, in the episode table. Under one hour. %1$s = minutes. -->
+    <string name="report_duration_minutes">%1$s min</string>
+    <!-- How long an episode lasted, in the episode table. %1$s = hours, %2$s = minutes. -->
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <!-- Value when the user entered no name or no diagnosis. -->
     <string name="report_not_set">Not set</string>
     <!-- Value when the user chose no triggers or no treatment. -->
@@ -880,6 +886,10 @@
     <string name="report_sheet_profile">Profile</string>
     <!-- Column header: start date and time of the episode. -->
     <string name="report_header_started">Started</string>
+    <!-- Column header: end date and time of the episode. -->
+    <string name="report_header_ended">Ended</string>
+    <!-- Column header: how long the episode lasted, in minutes. -->
+    <string name="report_header_duration">Duration (min)</string>
     <!-- Column header: intensity of the episode. -->
     <string name="report_header_pain_intensity">Pain Intensity (1–10)</string>
     <!-- Column header: where the pain is in the head. -->
@@ -942,6 +952,8 @@
     <string name="episode_end">Episode End</string>
     <!-- Value of the Episode End row while the episode goes on. -->
     <string name="episode_end_ongoing">Ongoing</string>
+    <!-- Value of the Episode End row for an episode with no end that started 24 hours ago or more. The app no longer counts it as ongoing. -->
+    <string name="episode_end_not_recorded">Not recorded</string>
     <!-- Shown instead of a new log while another episode goes on, above the End Episode button. -->
     <string name="episode_in_progress_message">End the current episode before you log a new one.</string>
 </resources>

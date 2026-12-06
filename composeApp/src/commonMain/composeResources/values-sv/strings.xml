@@ -500,7 +500,10 @@
     <string name="report_column_symptoms">Symtom</string>
     <string name="report_column_medications">Läkemedel</string>
     <string name="report_column_triggers">Triggrar</string>
+    <string name="report_column_duration">Längd</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Inte angivet</string>
     <string name="report_none">Inga</string>
 
@@ -511,6 +514,8 @@
     <string name="report_sheet_daily_pain">Daglig smärta</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Start</string>
+    <string name="report_header_ended">Slut</string>
+    <string name="report_header_duration">Längd (min)</string>
     <string name="report_header_pain_intensity">Smärtintensitet (1–10)</string>
     <string name="report_header_epicenter">Smärtans placering</string>
     <string name="report_header_symptoms">Aura och sinnessymtom</string>
@@ -542,5 +547,6 @@
     <string name="common_end_episode">Avsluta anfall</string>
     <string name="episode_end">Anfallets slut</string>
     <string name="episode_end_ongoing">Pågår</string>
+    <string name="episode_end_not_recorded">Inte registrerad</string>
     <string name="episode_in_progress_message">Avsluta det pågående anfallet innan du registrerar ett nytt.</string>
 </resources>

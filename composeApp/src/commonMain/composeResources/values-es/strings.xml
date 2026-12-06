@@ -526,7 +526,10 @@
     <string name="report_column_symptoms">Síntomas</string>
     <string name="report_column_medications">Medicamentos</string>
     <string name="report_column_triggers">Desencadenantes</string>
+    <string name="report_column_duration">Duración</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Sin indicar</string>
     <string name="report_none">Ninguno</string>
 
@@ -537,6 +540,8 @@
     <string name="report_sheet_daily_pain">Dolor diario</string>
     <string name="report_sheet_profile">Perfil</string>
     <string name="report_header_started">Inicio</string>
+    <string name="report_header_ended">Fin</string>
+    <string name="report_header_duration">Duración (min)</string>
     <string name="report_header_pain_intensity">Intensidad del dolor (1–10)</string>
     <string name="report_header_epicenter">Localización del dolor</string>
     <string name="report_header_symptoms">Aura y síntomas sensoriales</string>
@@ -568,5 +573,6 @@
     <string name="common_end_episode">Terminar crisis</string>
     <string name="episode_end">Fin de la crisis</string>
     <string name="episode_end_ongoing">En curso</string>
+    <string name="episode_end_not_recorded">Sin registro</string>
     <string name="episode_in_progress_message">Termine la crisis actual antes de registrar una nueva.</string>
 </resources>

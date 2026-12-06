@@ -556,7 +556,10 @@
     <string name="report_column_symptoms">Objawy</string>
     <string name="report_column_medications">Leki</string>
     <string name="report_column_triggers">Czynniki</string>
+    <string name="report_column_duration">Czas trwania</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s godz. %2$s min</string>
     <string name="report_not_set">Nie podano</string>
     <string name="report_none">Brak</string>
 
@@ -567,6 +570,8 @@
     <string name="report_sheet_daily_pain">Ból dzienny</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Początek</string>
+    <string name="report_header_ended">Koniec</string>
+    <string name="report_header_duration">Czas trwania (min)</string>
     <string name="report_header_pain_intensity">Natężenie bólu (1–10)</string>
     <string name="report_header_epicenter">Lokalizacja bólu</string>
     <string name="report_header_symptoms">Aura i objawy towarzyszące</string>
@@ -598,5 +603,6 @@
     <string name="common_end_episode">Zakończ napad</string>
     <string name="episode_end">Koniec napadu</string>
     <string name="episode_end_ongoing">Trwa</string>
+    <string name="episode_end_not_recorded">Brak zapisu</string>
     <string name="episode_in_progress_message">Przed zapisaniem nowego napadu należy zakończyć obecny.</string>
 </resources>

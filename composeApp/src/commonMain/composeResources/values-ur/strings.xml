@@ -489,7 +489,10 @@
     <string name="report_column_symptoms">علامات</string>
     <string name="report_column_medications">دوائیں</string>
     <string name="report_column_triggers">محرکات</string>
+    <string name="report_column_duration">دورانیہ</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s منٹ</string>
+    <string name="report_duration_hours_minutes">%1$s گھنٹے %2$s منٹ</string>
     <string name="report_not_set">سیٹ نہیں</string>
     <string name="report_none">کوئی نہیں</string>
 
@@ -498,6 +501,8 @@
     <string name="report_sheet_daily_pain">روزانہ درد</string>
     <string name="report_sheet_profile">پروفائل</string>
     <string name="report_header_started">آغاز</string>
+    <string name="report_header_ended">اختتام</string>
+    <string name="report_header_duration">دورانیہ (منٹ)</string>
     <string name="report_header_pain_intensity">درد کی شدت (1&#8288;–&#8288;10)</string>
     <string name="report_header_epicenter">سر میں درد کی جگہ</string>
     <string name="report_header_symptoms">اورا اور حسی علامات</string>
@@ -529,5 +534,6 @@
     <string name="common_end_episode">دورہ ختم کریں</string>
     <string name="episode_end">دورے کا اختتام</string>
     <string name="episode_end_ongoing">جاری</string>
+    <string name="episode_end_not_recorded">درج نہیں</string>
     <string name="episode_in_progress_message">نیا دورہ درج کرنے سے پہلے موجودہ دورہ ختم کریں۔</string>
 </resources>

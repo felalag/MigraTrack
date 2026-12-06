@@ -57,6 +57,7 @@ class LoadSampleData(
                 Episode(
                     id = EpisodeId("sample-$daysAgo"),
                     startedAt = startedAt,
+                    endedAt = startedAt + random.nextInt(2 * 60, 20 * 60).minutes,
                     intensity = intensity,
                     region = CranialRegion.entries.random(random),
                     symptoms = Symptom.entries.shuffled(random).take(random.nextInt(0, 4)).toSet(),

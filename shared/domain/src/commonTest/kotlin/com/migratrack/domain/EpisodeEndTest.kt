@@ -1,6 +1,7 @@
 package com.migratrack.domain
 
 import com.migratrack.domain.usecase.EndEpisode
+import com.migratrack.domain.usecase.LoadSampleData
 import com.migratrack.domain.usecase.EpisodeInProgress
 import com.migratrack.domain.usecase.LogEpisode
 import com.migratrack.domain.usecase.toDraft
@@ -14,6 +15,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
@@ -29,6 +31,17 @@ class EpisodeEndTest {
         assertTrue(episode.isOngoing(startedAt + 23.hours))
         assertFalse(episode.isOngoing(startedAt + 24.hours))
         assertFalse(episode.copy(endedAt = startedAt + 1.hours).isOngoing(startedAt + 2.hours))
+    }
+
+    @Test
+    fun aDraftWithoutAnEndIsOngoingOnlyFor24HoursAfterItsStart() {
+        val startedAt = start.toInstant(UTC)
+        val draft = EpisodeDraft(PainIntensity(5), startedAt = startedAt)
+
+        assertTrue(EpisodeDraft(PainIntensity(5)).isOngoing(startedAt))
+        assertTrue(draft.isOngoing(startedAt + 23.hours))
+        assertFalse(draft.isOngoing(startedAt + 24.hours))
+        assertFalse(draft.copy(endedAt = startedAt + 1.hours).isOngoing(startedAt + 2.hours))
     }
 
     @Test
@@ -109,5 +122,19 @@ class EpisodeEndTest {
         val updated = UpdateEpisode(episodes, FixedClock(startedAt + 5.hours))(ended, ended.toDraft(emptyList(), emptyList()).copy(startedAt = later))
 
         assertEquals(later, updated.endedAt)
+    }
+
+    @Test
+    fun sampleEpisodesHaveAnEndAfterTheirStart() = runTest {
+        val episodes = InMemoryEpisodes()
+        val now = start.toInstant(UTC)
+
+        LoadSampleData(episodes, InMemoryProfiles(), FixedClock(now)) { UTC }()
+
+        assertTrue(episodes.state.value.isNotEmpty())
+        episodes.state.value.forEach {
+            val endedAt = assertNotNull(it.endedAt, "${it.id} has no end")
+            assertTrue(endedAt > it.startedAt && endedAt < now, "${it.id} ends at $endedAt")
+        }
     }
 }

@@ -145,6 +145,12 @@ interface ReportStrings {
     /** "Triggers" */
     val columnTriggers: String
 
+    /** "Duration" */
+    val columnDuration: String
+
+    /** "3 h 20 min", or "45 min" under an hour */
+    fun duration(hours: Int, minutes: Int): String
+
     // PDF and XLSX
 
     /** "6/10" */
@@ -177,6 +183,12 @@ interface ReportStrings {
 
     /** "Started" */
     val headerStarted: String
+
+    /** "Ended" */
+    val headerEnded: String
+
+    /** "Duration (min)" */
+    val headerDuration: String
 
     /** "Pain Intensity (1–10)" */
     val headerPainIntensity: String

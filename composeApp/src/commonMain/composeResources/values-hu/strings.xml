@@ -502,7 +502,10 @@
     <string name="report_column_symptoms">Tünetek</string>
     <string name="report_column_medications">Gyógyszerek</string>
     <string name="report_column_triggers">Kiváltók</string>
+    <string name="report_column_duration">Időtartam</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s perc</string>
+    <string name="report_duration_hours_minutes">%1$s ó %2$s perc</string>
     <string name="report_not_set">Nincs megadva</string>
     <string name="report_none">Nincs</string>
 
@@ -513,6 +516,8 @@
     <string name="report_sheet_daily_pain">Napi fájdalom</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Kezdet</string>
+    <string name="report_header_ended">Vége</string>
+    <string name="report_header_duration">Időtartam (perc)</string>
     <string name="report_header_pain_intensity">Fájdalom erőssége (1–10)</string>
     <string name="report_header_epicenter">Fájdalom helye</string>
     <string name="report_header_symptoms">Aura és érzékszervi tünetek</string>
@@ -544,5 +549,6 @@
     <string name="common_end_episode">Roham befejezése</string>
     <string name="episode_end">A roham vége</string>
     <string name="episode_end_ongoing">Folyamatban</string>
+    <string name="episode_end_not_recorded">Nincs rögzítve</string>
     <string name="episode_in_progress_message">Új roham rögzítése előtt fejezze be a jelenlegit.</string>
 </resources>

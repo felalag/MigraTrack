@@ -548,7 +548,10 @@
     <string name="report_column_symptoms">Симптомы</string>
     <string name="report_column_medications">Лекарства</string>
     <string name="report_column_triggers">Триггеры</string>
+    <string name="report_column_duration">Длительность</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s мин</string>
+    <string name="report_duration_hours_minutes">%1$s ч %2$s мин</string>
     <string name="report_not_set">Не указано</string>
     <string name="report_none">Нет</string>
 
@@ -558,6 +561,8 @@
     <string name="report_sheet_daily_pain">Боль по дням</string>
     <string name="report_sheet_profile">Профиль</string>
     <string name="report_header_started">Начало</string>
+    <string name="report_header_ended">Конец</string>
+    <string name="report_header_duration">Длительность (мин)</string>
     <string name="report_header_pain_intensity">Интенсивность боли (1–10)</string>
     <string name="report_header_epicenter">Локализация боли</string>
     <string name="report_header_symptoms">Аура и сенсорные симптомы</string>
@@ -589,5 +594,6 @@
     <string name="common_end_episode">Завершить приступ</string>
     <string name="episode_end">Конец приступа</string>
     <string name="episode_end_ongoing">Продолжается</string>
+    <string name="episode_end_not_recorded">Нет данных</string>
     <string name="episode_in_progress_message">Завершите текущий приступ, прежде чем записывать новый.</string>
 </resources>

@@ -14,6 +14,8 @@ class ReportTextTest {
         assertEquals("Clinical Migraine Report", strings.title)
         assertEquals("MigraTrack · Page 2", strings.page(2))
         assertEquals("Mild 1–3", strings.legendMild(1, 3))
+        assertEquals("45 min", strings.duration(0, 45))
+        assertEquals("3 h 20 min", strings.duration(3, 20))
         assertEquals("3 of 11 episodes (27%)", strings.shareOfEpisodes(3, 11, 27))
         assertEquals("1 of 1 episode (100%)", strings.shareOfEpisodes(1, 1, 100))
         assertEquals("1 of 3 episodes has no triggers noted.", strings.withoutTriggers(1, 3))

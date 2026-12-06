@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">लक्षणे</string>
     <string name="report_column_medications">औषधे</string>
     <string name="report_column_triggers">ट्रिगर</string>
+    <string name="report_column_duration">कालावधी</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s मिनिटे</string>
+    <string name="report_duration_hours_minutes">%1$s तास %2$s मिनिटे</string>
     <string name="report_not_set">सेट नाही</string>
     <string name="report_none">काहीही नाही</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">दररोजची वेदना</string>
     <string name="report_sheet_profile">प्रोफाइल</string>
     <string name="report_header_started">सुरुवात</string>
+    <string name="report_header_ended">शेवट</string>
+    <string name="report_header_duration">कालावधी (मिनिटे)</string>
     <string name="report_header_pain_intensity">वेदनेची तीव्रता (1–10)</string>
     <string name="report_header_epicenter">डोक्यात वेदनेची जागा</string>
     <string name="report_header_symptoms">ऑरा आणि संवेदी लक्षणे</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">झटका संपवा</string>
     <string name="episode_end">झटक्याचा शेवट</string>
     <string name="episode_end_ongoing">सुरू आहे</string>
+    <string name="episode_end_not_recorded">नोंद नाही</string>
     <string name="episode_in_progress_message">नवा झटका नोंदवण्यापूर्वी सध्याचा झटका संपवा.</string>
 </resources>

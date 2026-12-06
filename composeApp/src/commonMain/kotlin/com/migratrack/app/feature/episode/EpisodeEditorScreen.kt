@@ -45,7 +45,7 @@ fun EpisodeEditorScreen(target: EpisodeTarget, onBack: () -> Unit, onDone: (mess
 
     Page(title = stringResource(if (editing) Res.string.common_edit_episode else Res.string.episode_log_title), onBack = onBack, panes = true) {
         val draft = state.draft ?: return@Page
-        EpisodeFormFields(draft, state.baselineTriggers, viewModel, graph.today(), graph.timeZone()) {
+        EpisodeFormFields(draft, state.baselineTriggers, viewModel, graph.today(), graph.clock.now(), graph.timeZone()) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PrimaryButton(
                     text = stringResource(if (editing) Res.string.episode_update else Res.string.common_save_episode),

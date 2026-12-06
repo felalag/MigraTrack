@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">ಲಕ್ಷಣಗಳು</string>
     <string name="report_column_medications">ಔಷಧಗಳು</string>
     <string name="report_column_triggers">ಟ್ರಿಗರ್‌ಗಳು</string>
+    <string name="report_column_duration">ಅವಧಿ</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s ನಿಮಿಷ</string>
+    <string name="report_duration_hours_minutes">%1$s ಗಂ %2$s ನಿಮಿಷ</string>
     <string name="report_not_set">ಹೊಂದಿಸಿಲ್ಲ</string>
     <string name="report_none">ಯಾವುದೂ ಇಲ್ಲ</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">ದೈನಂದಿನ ನೋವು</string>
     <string name="report_sheet_profile">ಪ್ರೊಫೈಲ್</string>
     <string name="report_header_started">ಆರಂಭ</string>
+    <string name="report_header_ended">ಅಂತ್ಯ</string>
+    <string name="report_header_duration">ಅವಧಿ (ನಿಮಿಷ)</string>
     <string name="report_header_pain_intensity">ನೋವಿನ ತೀವ್ರತೆ (1–10)</string>
     <string name="report_header_epicenter">ತಲೆಯಲ್ಲಿ ನೋವಿನ ಸ್ಥಳ</string>
     <string name="report_header_symptoms">ಔರಾ ಮತ್ತು ಸಂವೇದನಾ ಲಕ್ಷಣಗಳು</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ</string>
     <string name="episode_end">ಅಟ್ಯಾಕ್ ಅಂತ್ಯ</string>
     <string name="episode_end_ongoing">ನಡೆಯುತ್ತಿದೆ</string>
+    <string name="episode_end_not_recorded">ದಾಖಲಾಗಿಲ್ಲ</string>
     <string name="episode_in_progress_message">ಹೊಸ ಅಟ್ಯಾಕ್ ದಾಖಲಿಸುವ ಮೊದಲು ಈಗಿನ ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ.</string>
 </resources>

@@ -11,7 +11,7 @@ This report replaces no other document. [APP_STORE.md](APP_STORE.md) keeps the m
 
 ## Remaining before release
 
-[RELEASE_PLAN.md](RELEASE_PLAN.md) has the current status of each finding of this report and the steps that remain before the release. The sections below are the analysis of October 14, 2026, and do not change.
+[RELEASE_PLAN.md](RELEASE_PLAN.md) has the current status of each finding of this report and the steps that remain before the release. The sections below are the analysis of October 14, 2026, and do not change. A note that starts with "Superseded on" gives a later status.
 
 ## Summary
 
@@ -26,6 +26,8 @@ Three things can cause a rejection after the submission:
 3. **The app shows a health score without a method.** "Biometric balance" shows 100 on the first day, without data. Guideline 1.4.1 asks for the method behind health measurements and for a reminder to see a doctor.
 
 The most important missing user journeys are these: an attack that is still in progress (no end time, no duration), a medication taken later or a second dose, the count of days with acute medication for the doctor, and quick logging during an attack with photophobia.
+
+Superseded on December 6, 2026. PR #66 added the end of an attack and the "in progress" state. PR #77 added the duration to the PDF and the Excel file. The medication times (J2) and the month table (J3) are still open.
 
 Do the work in this order:
 
@@ -47,7 +49,7 @@ The earlier analysis of October 14, 2026 listed the gaps below. All four pull re
 | Deleted data comes back from the watch | No, closed | PR #8 | [PhoneSync.kt:61](../shared/sync/src/commonMain/kotlin/com/migratrack/sync/PhoneSync.kt#L61) drops episodes older than the erase time. |
 | Siri saves an episode before onboarding | No, closed | PR #8 | [EpisodeLogging.kt:149](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L149) returns null without a baseline. |
 | Days before tracking count as pain-free | No, closed | PR #10 | [MigraineDays.kt:30](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/analytics/MigraineDays.kt#L30). The PDF explains the untracked days. |
-| No end of attack, no duration, no second dose, no medication effect | Yes | — | J1, J2 |
+| No end of attack, no duration, no second dose, no medication effect | Yes | — | J1, J2. Superseded on December 6, 2026. PR #66 closed the end of attack, and PR #77 added the duration to the report. The second dose and the medication effect are still open (J2). |
 | No reminders | Yes | — | The project does not use `UserNotifications`. J4 |
 | No count of days with acute medication | Yes | — | J3 |
 | No import or transfer of data | Yes | — | J7 |
@@ -169,12 +171,12 @@ The journeys come from two roles: a patient with migraine, and a doctor who read
 
 | ID | Journey | What happens now | Value | Review risk | Priority |
 |---|---|---|---|---|---|
-| J1 | **The attack is still in progress.** The patient logs the start and wants to add the end later. | An episode has only a start ([Episode.kt:10-20](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/model/Episode.kt#L10)). There is no end, no duration, and no "ongoing" state. An attack from 22:00 to 10:00 counts as one migraine day. The doctor cannot check the 4–72 hour criterion. | High | Low | 1 |
+| J1 | **The attack is still in progress.** The patient logs the start and wants to add the end later. | An episode has only a start ([Episode.kt:10-20](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/model/Episode.kt#L10)). There is no end, no duration, and no "ongoing" state. An attack from 22:00 to 10:00 counts as one migraine day. The doctor cannot check the 4–72 hour criterion. Superseded on December 6, 2026. Closed by PR #66. An episode has `endedAt`. An episode without an end counts as in progress for 24 hours. The user ends it on the Summary, in a Live Activity, or on the watch. PR #77 shows the duration in the report. | High | Low | 1 |
 | J2 | **The medication comes later, or a second dose follows.** | Every medication gets the start time ([EpisodeLogging.kt:49](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L49)). The edit form keys medications by ID ([EpisodeLogging.kt:70](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L70)), so a second dose of the same drug has no place. There is no "did it help after 2 hours" answer. | High | Low (D5 is the review part) | 1 |
 | J3 | **The doctor checks medication overuse.** The doctor needs the days with acute medication for each month (10 days for triptans, 15 for simple analgesics). | The report counts intakes for the whole range ([ClinicalReport.kt:108](../shared/export/src/commonMain/kotlin/com/migratrack/export/report/ClinicalReport.kt#L108), [ReportPdf.kt:217-225](../shared/export/src/commonMain/kotlin/com/migratrack/export/pdf/ReportPdf.kt#L217)). It has no month table and no days. | High | Low | 1 |
 | J4 | **The patient forgets to log.** | A day without a log counts as pain-free ([MigraineDays.kt:30-36](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/analytics/MigraineDays.kt#L30)). There are no reminders and no daily "Any headache today?" check-in. Quick logs from Siri and the watch have no symptoms or triggers, and nothing asks the patient to complete them later (`LogSource.QuickLog` is not used in the UI). | High | Low | 2 |
 | J5 | **Logging during an attack with photophobia.** | Siri and the Action button log with one command. In the app, Save Episode Log is at the end of a long form: three swipes on iPhone 18 Pro Max ([log-form-top.jpg](review-readiness/log-form-top.jpg), [log-form-bottom.jpg](review-readiness/log-form-bottom.jpg)). The iPhone has no Lock Screen widget and no Control Center control. The dark theme helps. | High | Low | 2 |
-| J6 | **The doctor reads the report.** | The report has totals, a pain timeline, baseline, medications, symptoms, triggers, and a log. It has no monthly migraine days and headache days, no duration, no treatment response, no disability score (for example MIDAS or HIT-6), and no start dates of preventive treatment. "Pain-free days" means "days without a logged migraine". | High | Low | 2 |
+| J6 | **The doctor reads the report.** | The report has totals, a pain timeline, baseline, medications, symptoms, triggers, and a log. It has no monthly migraine days and headache days, no duration, no treatment response, no disability score (for example MIDAS or HIT-6), and no start dates of preventive treatment. "Pain-free days" means "days without a logged migraine". Superseded on December 6, 2026. PR #77 adds the end and the duration of each episode to the PDF and the Excel file. The other gaps are still open. | High | Low | 2 |
 | J7 | **A new phone, or the app is deleted.** | An iCloud or computer backup restores the database. Without a backup, the data is lost. PDF and Excel cannot be imported again. Guideline 5.1.3(ii) blocks an iCloud sync of health data. | Medium | Low | 3 |
 | J8 | **Travel across time zones.** | The app stores instants and uses the current time zone for days and times ([AppGraph.kt:26](../composeApp/src/commonMain/kotlin/com/migratrack/app/di/AppGraph.kt#L26), [MigraineDays.kt:19](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/analytics/MigraineDays.kt#L19)). After a flight, an attack can move to another day in the calendar and in the report. | Medium | Low | 3 |
 | J9 | **Menstrual migraine.** | The trigger "Hormonal Shifts / Cycle" exists, but the app does not read cycle data from Health. | Medium | Low (a new Health type needs a new purpose string) | 3 |
@@ -184,7 +186,7 @@ The journeys come from two roles: a patient with migraine, and a doctor who read
 
 ### Recommended designs for the top journeys
 
-- **J1 and J2.** Add `endedAt` (null means "in progress") and a list of intakes with their own time and an optional "relief after 2 h" answer. Show an "In progress" card on the Summary with **End Attack** and **Took Medication**. Add an App Intent "End my migraine" for Siri and the watch. Show duration and medication times in the report.
+- **J1 and J2.** Add `endedAt` (null means "in progress") and a list of intakes with their own time and an optional "relief after 2 h" answer. Show an "In progress" card on the Summary with **End Attack** and **Took Medication**. Add an App Intent "End my migraine" for Siri and the watch. Show duration and medication times in the report. Superseded on December 6, 2026. PR #66 added `endedAt`, the "Episode in progress" card with **End Episode**, and End in a Live Activity and on the watch. Siri has no "End my migraine" phrase. PR #77 shows the duration in the report. The intakes, **Took Medication**, and the relief answer are still open.
 - **J3 and J6.** Add a month table to the PDF and Excel: migraine days, headache days, days with acute medication by class, and the average peak pain. Mark months above the overuse limits without a diagnosis, for example "10 or more days with triptans".
 - **J4.** Add an optional daily reminder at a time that the user selects, and a "quick logs to complete" row on the Summary.
 - **J5.** Keep **Save Episode Log** fixed above the tab bar. Add an iOS Control (iOS 18) and a Lock Screen widget that run the existing `LogMigraineIntent`.

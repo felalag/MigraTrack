@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">அறிகுறிகள்</string>
     <string name="report_column_medications">மருந்துகள்</string>
     <string name="report_column_triggers">தூண்டிகள்</string>
+    <string name="report_column_duration">நேரம்</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s நிமிடம்</string>
+    <string name="report_duration_hours_minutes">%1$s மணி %2$s நிமிடம்</string>
     <string name="report_not_set">அமைக்கவில்லை</string>
     <string name="report_none">எதுவுமில்லை</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">தினசரி வலி</string>
     <string name="report_sheet_profile">சுயவிவரம்</string>
     <string name="report_header_started">தொடக்கம்</string>
+    <string name="report_header_ended">முடிவு</string>
+    <string name="report_header_duration">நேரம் (நிமிடம்)</string>
     <string name="report_header_pain_intensity">வலியின் தீவிரம் (1–10)</string>
     <string name="report_header_epicenter">தலையில் வலி உள்ள இடம்</string>
     <string name="report_header_symptoms">ஆரா மற்றும் உணர்வு அறிகுறிகள்</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">தாக்குதலை முடி</string>
     <string name="episode_end">தாக்குதலின் முடிவு</string>
     <string name="episode_end_ongoing">நடக்கிறது</string>
+    <string name="episode_end_not_recorded">பதிவில்லை</string>
     <string name="episode_in_progress_message">புதிய தாக்குதலைப் பதிவுசெய்யும் முன் தற்போதைய தாக்குதலை முடியுங்கள்.</string>
 </resources>

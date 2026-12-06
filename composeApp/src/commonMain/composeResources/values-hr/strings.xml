@@ -530,7 +530,10 @@
     <string name="report_column_symptoms">Simptomi</string>
     <string name="report_column_medications">Lijekovi</string>
     <string name="report_column_triggers">Okidači</string>
+    <string name="report_column_duration">Trajanje</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Nije postavljeno</string>
     <string name="report_none">Ništa</string>
 
@@ -541,6 +544,8 @@
     <string name="report_sheet_daily_pain">Dnevna bol</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Početak</string>
+    <string name="report_header_ended">Kraj</string>
+    <string name="report_header_duration">Trajanje (min)</string>
     <string name="report_header_pain_intensity">Jačina boli (1–10)</string>
     <string name="report_header_epicenter">Mjesto boli</string>
     <string name="report_header_symptoms">Aura i osjetilni simptomi</string>
@@ -572,5 +577,6 @@
     <string name="common_end_episode">Završi napadaj</string>
     <string name="episode_end">Kraj napadaja</string>
     <string name="episode_end_ongoing">Traje</string>
+    <string name="episode_end_not_recorded">Nije zabilježeno</string>
     <string name="episode_in_progress_message">Završite trenutačni napadaj prije nego što zabilježite novi.</string>
 </resources>

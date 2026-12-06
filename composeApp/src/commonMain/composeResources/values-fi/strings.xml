@@ -501,7 +501,10 @@
     <string name="report_column_symptoms">Oireet</string>
     <string name="report_column_medications">Lääkkeet</string>
     <string name="report_column_triggers">Laukaisijat</string>
+    <string name="report_column_duration">Kesto</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Ei asetettu</string>
     <string name="report_none">Ei mitään</string>
 
@@ -512,6 +515,8 @@
     <string name="report_sheet_daily_pain">Päivittäinen kipu</string>
     <string name="report_sheet_profile">Profiili</string>
     <string name="report_header_started">Alkoi</string>
+    <string name="report_header_ended">Päättyi</string>
+    <string name="report_header_duration">Kesto (min)</string>
     <string name="report_header_pain_intensity">Kivun voimakkuus (1–10)</string>
     <string name="report_header_epicenter">Kivun sijainti</string>
     <string name="report_header_symptoms">Aura ja aistioireet</string>
@@ -543,5 +548,6 @@
     <string name="common_end_episode">Lopeta kohtaus</string>
     <string name="episode_end">Kohtauksen loppu</string>
     <string name="episode_end_ongoing">Käynnissä</string>
+    <string name="episode_end_not_recorded">Ei kirjattu</string>
     <string name="episode_in_progress_message">Lopeta nykyinen kohtaus ennen uuden kirjaamista.</string>
 </resources>

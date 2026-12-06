@@ -493,7 +493,10 @@
     <string name="report_column_symptoms">Симптоми</string>
     <string name="report_column_medications">Лекарства</string>
     <string name="report_column_triggers">Тригери</string>
+    <string name="report_column_duration">Времетраене</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s мин</string>
+    <string name="report_duration_hours_minutes">%1$s ч %2$s мин</string>
     <string name="report_not_set">Не е зададено</string>
     <string name="report_none">Няма</string>
 
@@ -503,6 +506,8 @@
     <string name="report_sheet_daily_pain">Болка по дни</string>
     <string name="report_sheet_profile">Профил</string>
     <string name="report_header_started">Начало</string>
+    <string name="report_header_ended">Край</string>
+    <string name="report_header_duration">Времетраене (мин)</string>
     <string name="report_header_pain_intensity">Интензитет на болката (1–10)</string>
     <string name="report_header_epicenter">Локализация на болката</string>
     <string name="report_header_symptoms">Аура и сензорни симптоми</string>
@@ -534,5 +539,6 @@
     <string name="common_end_episode">Край на пристъпа</string>
     <string name="episode_end">Край на пристъпа</string>
     <string name="episode_end_ongoing">Продължава</string>
+    <string name="episode_end_not_recorded">Няма запис</string>
     <string name="episode_in_progress_message">Завършете текущия пристъп, преди да запишете нов.</string>
 </resources>

@@ -515,7 +515,10 @@
     <string name="report_column_symptoms">תסמינים</string>
     <string name="report_column_medications">תרופות</string>
     <string name="report_column_triggers">גורמים מעוררים</string>
+    <string name="report_column_duration">משך</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s דק׳</string>
+    <string name="report_duration_hours_minutes">%1$s שע׳ %2$s דק׳</string>
     <string name="report_not_set">לא הוגדר</string>
     <string name="report_none">אין</string>
 
@@ -524,6 +527,8 @@
     <string name="report_sheet_daily_pain">כאב יומי</string>
     <string name="report_sheet_profile">פרופיל</string>
     <string name="report_header_started">התחלה</string>
+    <string name="report_header_ended">סיום</string>
+    <string name="report_header_duration">משך (דק׳)</string>
     <string name="report_header_pain_intensity">עוצמת הכאב (1&#8288;–&#8288;10)</string>
     <string name="report_header_epicenter">מיקום הכאב בראש</string>
     <string name="report_header_symptoms">אאורה ותסמינים תחושתיים</string>
@@ -555,5 +560,6 @@
     <string name="common_end_episode">סיום ההתקף</string>
     <string name="episode_end">סיום ההתקף</string>
     <string name="episode_end_ongoing">נמשך</string>
+    <string name="episode_end_not_recorded">לא נרשם</string>
     <string name="episode_in_progress_message">יש לסיים את ההתקף הנוכחי לפני תיעוד התקף חדש.</string>
 </resources>

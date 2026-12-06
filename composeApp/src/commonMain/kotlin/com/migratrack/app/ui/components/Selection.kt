@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -190,12 +191,17 @@ fun SelectableCapsule(
     ) {
         Icon(icon, tint = if (selected) accent else MtColors.Caption, size = 18.dp)
         Spacer(Modifier.width(6.dp))
-        MtText(
-            title,
-            MtTheme.type.subhead.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, fontSize = MtTheme.type.body.fontSize),
-            color = if (selected) accent else MtColors.Caption,
-            maxLines = 2,
-        )
+        val style = MtTheme.type.subhead.copy(fontSize = MtTheme.type.body.fontSize)
+        Box(contentAlignment = Alignment.Center) {
+            // The bold copy holds the width, so a selected capsule does not reflow the FlowRow it sits in.
+            MtText(title, style.copy(fontWeight = FontWeight.Bold), Modifier.clearAndSetSemantics {}, color = Color.Transparent, maxLines = 2)
+            MtText(
+                title,
+                style.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
+                color = if (selected) accent else MtColors.Caption,
+                maxLines = 2,
+            )
+        }
     }
 }
 

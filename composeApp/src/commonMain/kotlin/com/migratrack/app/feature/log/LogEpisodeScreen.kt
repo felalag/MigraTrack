@@ -46,7 +46,7 @@ fun LogEpisodeScreen(onOpenSettings: () -> Unit, onSaved: () -> Unit) {
             return@Page
         }
         val draft = state.draft ?: return@Page
-        EpisodeFormFields(draft, state.baselineTriggers, viewModel, graph.today(), graph.timeZone()) {
+        EpisodeFormFields(draft, state.baselineTriggers, viewModel, graph.today(), graph.clock.now(), graph.timeZone()) {
             PrimaryButton(
                 text = stringResource(Res.string.common_save_episode),
                 icon = Symbols.Save,

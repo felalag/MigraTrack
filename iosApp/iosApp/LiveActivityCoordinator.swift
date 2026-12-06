@@ -20,11 +20,14 @@ final class LiveActivityCoordinator {
     /// Call when the app comes to the foreground, to start an activity that the background could not.
     func update() async {
         let episode = ongoing
-        for activity in Activity<MigraineActivityAttributes>.activities where activity.attributes.episodeID != episode?.id {
+        let showsEpisode = { (activity: Activity<MigraineActivityAttributes>) in
+            episode?.isShownBy(episodeId: activity.attributes.episodeID, startedAt: activity.attributes.startedAt) ?? false
+        }
+        for activity in Activity<MigraineActivityAttributes>.activities where !showsEpisode(activity) {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
         guard let episode, ActivityAuthorizationInfo().areActivitiesEnabled,
-              !Activity<MigraineActivityAttributes>.activities.contains(where: { $0.attributes.episodeID == episode.id })
+              !Activity<MigraineActivityAttributes>.activities.contains(where: showsEpisode)
         else { return }
         let attributes = MigraineActivityAttributes(episodeID: episode.id, startedAt: episode.startedAt)
         // The app counts an episode as ongoing for 24 hours; the activity goes stale at the same time.

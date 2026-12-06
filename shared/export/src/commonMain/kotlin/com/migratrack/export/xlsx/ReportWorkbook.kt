@@ -21,6 +21,8 @@ object ReportWorkbook {
     private fun episodesSheet(report: ClinicalReport, strings: ReportStrings): Sheet {
         val columns = buildList {
             add(Column(strings.headerStarted, 18.0))
+            add(Column(strings.headerEnded, 18.0))
+            add(Column(strings.headerDuration, 16.0))
             add(Column(strings.headerPainIntensity, 20.0))
             add(Column(strings.headerEpicenter, 26.0))
             if (report.options.includeSymptoms) add(Column(strings.headerSymptoms, 48.0))
@@ -30,6 +32,8 @@ object ReportWorkbook {
         val rows = report.episodes.map { episode ->
             buildList {
                 add(Cell.DateTime(episode.startedAt))
+                add(episode.endedAt?.let(Cell::DateTime) ?: Cell.Empty)
+                add(episode.duration?.let { Cell.Number(it.inWholeMinutes.toDouble()) } ?: Cell.Empty)
                 add(Cell.Number(episode.intensity.toDouble()))
                 add(episode.region?.let(Cell::Text) ?: Cell.Empty)
                 if (report.options.includeSymptoms) add(Cell.Text(episode.symptoms.joinToString(strings.listSeparator)))

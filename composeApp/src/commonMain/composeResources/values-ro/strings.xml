@@ -528,7 +528,10 @@
     <string name="report_column_symptoms">Simptome</string>
     <string name="report_column_medications">Medicamente</string>
     <string name="report_column_triggers">Declanșatori</string>
+    <string name="report_column_duration">Durată</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Nesetat</string>
     <string name="report_none">Niciunul</string>
 
@@ -539,6 +542,8 @@
     <string name="report_sheet_daily_pain">Durere zilnică</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Început</string>
+    <string name="report_header_ended">Sfârșit</string>
+    <string name="report_header_duration">Durată (min)</string>
     <string name="report_header_pain_intensity">Intensitatea durerii (1–10)</string>
     <string name="report_header_epicenter">Locul durerii</string>
     <string name="report_header_symptoms">Aură și simptome senzoriale</string>
@@ -570,5 +575,6 @@
     <string name="common_end_episode">Încheie atacul</string>
     <string name="episode_end">Sfârșitul atacului</string>
     <string name="episode_end_ongoing">În desfășurare</string>
+    <string name="episode_end_not_recorded">Neînregistrat</string>
     <string name="episode_in_progress_message">Încheiați atacul curent înainte de a înregistra unul nou.</string>
 </resources>

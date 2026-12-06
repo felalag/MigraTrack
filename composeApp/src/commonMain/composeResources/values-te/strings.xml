@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">లక్షణాలు</string>
     <string name="report_column_medications">మందులు</string>
     <string name="report_column_triggers">ట్రిగ్గర్‌లు</string>
+    <string name="report_column_duration">వ్యవధి</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s నిమిషాలు</string>
+    <string name="report_duration_hours_minutes">%1$s గం %2$s నిమి</string>
     <string name="report_not_set">సెట్ చేయలేదు</string>
     <string name="report_none">ఏమీ లేవు</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">రోజువారీ నొప్పి</string>
     <string name="report_sheet_profile">ప్రొఫైల్</string>
     <string name="report_header_started">ప్రారంభం</string>
+    <string name="report_header_ended">ముగింపు</string>
+    <string name="report_header_duration">వ్యవధి (నిమిషాలు)</string>
     <string name="report_header_pain_intensity">నొప్పి తీవ్రత (1–10)</string>
     <string name="report_header_epicenter">తలలో నొప్పి ఉన్న చోటు</string>
     <string name="report_header_symptoms">ఆరా, ఇంద్రియ లక్షణాలు</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">ఎటాక్‌ను ముగించండి</string>
     <string name="episode_end">ఎటాక్ ముగింపు</string>
     <string name="episode_end_ongoing">కొనసాగుతోంది</string>
+    <string name="episode_end_not_recorded">నమోదు లేదు</string>
     <string name="episode_in_progress_message">కొత్త ఎటాక్ నమోదు చేసే ముందు ప్రస్తుత ఎటాక్‌ను ముగించండి.</string>
 </resources>

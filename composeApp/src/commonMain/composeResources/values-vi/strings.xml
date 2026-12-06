@@ -471,7 +471,10 @@
     <string name="report_column_symptoms">Triệu chứng</string>
     <string name="report_column_medications">Thuốc</string>
     <string name="report_column_triggers">Yếu tố</string>
+    <string name="report_column_duration">Thời lượng</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s phút</string>
+    <string name="report_duration_hours_minutes">%1$s giờ %2$s phút</string>
     <string name="report_not_set">Chưa đặt</string>
     <string name="report_none">Không có</string>
 
@@ -481,6 +484,8 @@
     <string name="report_sheet_daily_pain">Đau theo ngày</string>
     <string name="report_sheet_profile">Hồ sơ</string>
     <string name="report_header_started">Bắt đầu</string>
+    <string name="report_header_ended">Kết thúc</string>
+    <string name="report_header_duration">Thời lượng (phút)</string>
     <string name="report_header_pain_intensity">Cường độ đau (1–10)</string>
     <string name="report_header_epicenter">Vị trí đau</string>
     <string name="report_header_symptoms">Thoáng báo và triệu chứng cảm giác</string>
@@ -512,5 +517,6 @@
     <string name="common_end_episode">Kết thúc cơn</string>
     <string name="episode_end">Kết thúc cơn</string>
     <string name="episode_end_ongoing">Đang diễn ra</string>
+    <string name="episode_end_not_recorded">Chưa ghi nhận</string>
     <string name="episode_in_progress_message">Hãy kết thúc cơn hiện tại trước khi ghi cơn mới.</string>
 </resources>

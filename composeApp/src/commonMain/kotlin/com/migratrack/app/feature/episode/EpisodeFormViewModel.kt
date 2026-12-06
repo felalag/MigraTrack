@@ -28,6 +28,7 @@ import com.migratrack.app.generated.resources.episode_start
 import com.migratrack.app.generated.resources.summary_episode_in_progress
 import com.migratrack.app.platform.DatePickerMode
 import com.migratrack.app.platform.SheetAction
+import com.migratrack.app.platform.SystemDialogs
 import com.migratrack.app.ui.Dates
 import com.migratrack.app.ui.Numbers
 import com.migratrack.app.ui.getString
@@ -55,6 +56,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
@@ -255,7 +257,7 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
 
     fun delete(onDeleted: () -> Unit) = viewModelScope.launch {
         val original = _state.value.original ?: return@launch
-        if (confirmDelete(graph, original)) {
+        if (graph.services.dialogs.confirmDelete(original, graph.timeZone())) {
             graph.episodes.delete(original.id)
             onDeleted()
         }
@@ -263,9 +265,9 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
 }
 
 /** The system confirmation sheet before an episode is deleted. */
-suspend fun confirmDelete(graph: AppGraph, episode: Episode): Boolean {
-    val dateTime = episode.startedAt.toLocalDateTime(graph.timeZone())
-    val choice = graph.services.dialogs.chooseAction(
+suspend fun SystemDialogs.confirmDelete(episode: Episode, timeZone: TimeZone): Boolean {
+    val dateTime = episode.startedAt.toLocalDateTime(timeZone)
+    val choice = chooseAction(
         title = getString(Res.string.common_date_at_time, Dates.fullDate(dateTime.date), Dates.time(dateTime)),
         message = getString(Res.string.episode_delete_message, Numbers.integer(episode.intensity.value)),
         actions = listOf(SheetAction(getString(Res.string.common_delete_episode), destructive = true)),

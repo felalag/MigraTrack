@@ -499,7 +499,10 @@
     <string name="report_column_symptoms">Symptome</string>
     <string name="report_column_medications">Medikamente</string>
     <string name="report_column_triggers">Auslöser</string>
+    <string name="report_column_duration">Dauer</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s Min.</string>
+    <string name="report_duration_hours_minutes">%1$s Std. %2$s Min.</string>
     <string name="report_not_set">Nicht angegeben</string>
     <string name="report_none">Keine</string>
 
@@ -510,6 +513,8 @@
     <string name="report_sheet_daily_pain">Schmerz pro Tag</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Beginn</string>
+    <string name="report_header_ended">Ende</string>
+    <string name="report_header_duration">Dauer (Min.)</string>
     <string name="report_header_pain_intensity">Schmerzintensität (1–10)</string>
     <string name="report_header_epicenter">Schmerzlokalisation</string>
     <string name="report_header_symptoms">Aura &amp; sensorische Symptome</string>
@@ -541,5 +546,6 @@
     <string name="common_end_episode">Attacke beenden</string>
     <string name="episode_end">Ende der Attacke</string>
     <string name="episode_end_ongoing">Läuft</string>
+    <string name="episode_end_not_recorded">Nicht aufgezeichnet</string>
     <string name="episode_in_progress_message">Beenden Sie die laufende Attacke, bevor Sie eine neue eintragen.</string>
 </resources>

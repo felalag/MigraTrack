@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">ലക്ഷണങ്ങൾ</string>
     <string name="report_column_medications">മരുന്നുകൾ</string>
     <string name="report_column_triggers">ട്രിഗറുകൾ</string>
+    <string name="report_column_duration">ദൈർഘ്യം</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s മിനിറ്റ്</string>
+    <string name="report_duration_hours_minutes">%1$s മണിക്കൂർ %2$s മിനിറ്റ്</string>
     <string name="report_not_set">സജ്ജമാക്കിയിട്ടില്ല</string>
     <string name="report_none">ഒന്നുമില്ല</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">ദിവസേനയുള്ള വേദന</string>
     <string name="report_sheet_profile">പ്രൊഫൈൽ</string>
     <string name="report_header_started">തുടക്കം</string>
+    <string name="report_header_ended">അവസാനം</string>
+    <string name="report_header_duration">ദൈർഘ്യം (മിനിറ്റ്)</string>
     <string name="report_header_pain_intensity">വേദനയുടെ തീവ്രത (1–10)</string>
     <string name="report_header_epicenter">തലയിൽ വേദനയുള്ള ഭാഗം</string>
     <string name="report_header_symptoms">ഓറയും ഇന്ദ്രിയ ലക്ഷണങ്ങളും</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">അറ്റാക്ക് അവസാനിപ്പിക്കൂ</string>
     <string name="episode_end">അറ്റാക്കിന്റെ അവസാനം</string>
     <string name="episode_end_ongoing">തുടരുന്നു</string>
+    <string name="episode_end_not_recorded">രേഖയില്ല</string>
     <string name="episode_in_progress_message">പുതിയ അറ്റാക്ക് രേഖപ്പെടുത്തുന്നതിന് മുമ്പ് ഇപ്പോഴത്തേത് അവസാനിപ്പിക്കൂ.</string>
 </resources>

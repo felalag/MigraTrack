@@ -302,13 +302,16 @@ private class PageCursor(
         y += 18f
     }
 
-    private enum class ColumnId { DateTime, Pain, Epicenter, Symptoms, Medications, Triggers }
+    private enum class ColumnId { DateTime, Duration, Pain, Epicenter, Symptoms, Medications, Triggers }
 
     private class TableColumn(val id: ColumnId, val title: String, val width: Float, val value: (ReportEpisode) -> String)
 
     private fun tableColumns(report: ClinicalReport): List<TableColumn> {
         val fixed = listOf(
             TableColumn(ColumnId.DateTime, strings.columnDateTime, 92f) { "${dates.fullDate(it.startedAt.date)}\n${dates.time(it.startedAt)}" },
+            TableColumn(ColumnId.Duration, strings.columnDuration, 60f) { episode ->
+                episode.duration?.let { strings.duration(it.inWholeHours.toInt(), (it.inWholeMinutes % 60).toInt()) } ?: "–"
+            },
             TableColumn(ColumnId.Pain, strings.columnPain, 36f) { strings.intensityOfTen(it.intensity) },
             TableColumn(ColumnId.Epicenter, strings.columnEpicenter, 96f) { it.region ?: "–" },
         )
@@ -328,7 +331,8 @@ private class PageCursor(
 
     private fun tableHeader(columns: List<TableColumn>) {
         val style = TextStyle(8.5f, Weight.Bold, Palette.SECONDARY)
-        val height = 20f
+        // A title of a narrow column can wrap in a long language, and must not run into the first row.
+        val height = maxOf(20f, columns.maxOf { canvas.measureHeight(strings.uppercase(it.title), style, it.width - 8f) } + 11f)
         ensure(height + 24f)
         canvas.fillRect(left, y, width, height, Palette.DIVIDER, cornerRadius = 4f)
         var x = left

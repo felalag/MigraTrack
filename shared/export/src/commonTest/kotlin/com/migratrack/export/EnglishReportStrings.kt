@@ -60,6 +60,8 @@ object EnglishReportStrings : ReportStrings {
     override val columnSymptoms = "Symptoms"
     override val columnMedications = "Medications"
     override val columnTriggers = "Triggers"
+    override val columnDuration = "Duration"
+    override fun duration(hours: Int, minutes: Int) = if (hours == 0) "$minutes min" else "$hours h $minutes min"
 
     override fun intensityOfTen(intensity: Int) = "$intensity/10"
     override val notSet = "Not set"
@@ -71,6 +73,8 @@ object EnglishReportStrings : ReportStrings {
     override val sheetProfile = "Profile"
 
     override val headerStarted = "Started"
+    override val headerEnded = "Ended"
+    override val headerDuration = "Duration (min)"
     override val headerPainIntensity = "Pain Intensity (1–10)"
     override val headerEpicenter = "Cranial Epicenter"
     override val headerSymptoms = "Aura & Sensory Symptoms"

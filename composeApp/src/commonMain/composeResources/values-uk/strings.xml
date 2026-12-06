@@ -547,7 +547,10 @@
     <string name="report_column_symptoms">Симптоми</string>
     <string name="report_column_medications">Ліки</string>
     <string name="report_column_triggers">Тригери</string>
+    <string name="report_column_duration">Тривалість</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s хв</string>
+    <string name="report_duration_hours_minutes">%1$s год %2$s хв</string>
     <string name="report_not_set">Не вказано</string>
     <string name="report_none">Немає</string>
 
@@ -557,6 +560,8 @@
     <string name="report_sheet_daily_pain">Біль за днями</string>
     <string name="report_sheet_profile">Профіль</string>
     <string name="report_header_started">Початок</string>
+    <string name="report_header_ended">Кінець</string>
+    <string name="report_header_duration">Тривалість (хв)</string>
     <string name="report_header_pain_intensity">Інтенсивність болю (1–10)</string>
     <string name="report_header_epicenter">Локалізація болю</string>
     <string name="report_header_symptoms">Аура і сенсорні симптоми</string>
@@ -588,5 +593,6 @@
     <string name="common_end_episode">Завершити напад</string>
     <string name="episode_end">Кінець нападу</string>
     <string name="episode_end_ongoing">Триває</string>
+    <string name="episode_end_not_recorded">Немає даних</string>
     <string name="episode_in_progress_message">Завершіть поточний напад, перш ніж записувати новий.</string>
 </resources>

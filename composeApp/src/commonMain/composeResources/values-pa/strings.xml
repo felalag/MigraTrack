@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">ਲੱਛਣ</string>
     <string name="report_column_medications">ਦਵਾਈਆਂ</string>
     <string name="report_column_triggers">ਟ੍ਰਿਗਰ</string>
+    <string name="report_column_duration">ਮਿਆਦ</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s ਮਿੰਟ</string>
+    <string name="report_duration_hours_minutes">%1$s ਘੰਟੇ %2$s ਮਿੰਟ</string>
     <string name="report_not_set">ਸੈੱਟ ਨਹੀਂ</string>
     <string name="report_none">ਕੋਈ ਨਹੀਂ</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">ਰੋਜ਼ਾਨਾ ਦਰਦ</string>
     <string name="report_sheet_profile">ਪ੍ਰੋਫਾਈਲ</string>
     <string name="report_header_started">ਸ਼ੁਰੂਆਤ</string>
+    <string name="report_header_ended">ਅੰਤ</string>
+    <string name="report_header_duration">ਮਿਆਦ (ਮਿੰਟ)</string>
     <string name="report_header_pain_intensity">ਦਰਦ ਦੀ ਤੀਬਰਤਾ (1–10)</string>
     <string name="report_header_epicenter">ਸਿਰ ਵਿੱਚ ਦਰਦ ਦੀ ਥਾਂ</string>
     <string name="report_header_symptoms">ਔਰਾ ਅਤੇ ਸੰਵੇਦੀ ਲੱਛਣ</string>
@@ -539,5 +544,6 @@
     <string name="common_end_episode">ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ</string>
     <string name="episode_end">ਦੌਰੇ ਦਾ ਅੰਤ</string>
     <string name="episode_end_ongoing">ਜਾਰੀ</string>
+    <string name="episode_end_not_recorded">ਦਰਜ ਨਹੀਂ</string>
     <string name="episode_in_progress_message">ਨਵਾਂ ਦੌਰਾ ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ।</string>
 </resources>
