@@ -76,12 +76,12 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | D9 | Closed by PR #15 | The Delete All Data dialog names the watch copy and the backups. |
 | D10 | Closed by PR #29 | [SystemFormats.kt](../composeApp/src/iosMain/kotlin/com/migratrack/app/ui/SystemFormats.kt) uses the region format. PR #47 updated the D10 row in REVIEW_READINESS.md. |
 | D11 | Closed by PR #15 | Settings has no online dot. |
-| J1 | Open, for 1.1 | [Episode.kt:10](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/model/Episode.kt#L10) has `startedAt`, but no end. |
+| J1 | Closed by PR #66 | [Episode.kt](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/model/Episode.kt) has `endedAt`. The user ends an episode on the iPhone, in a Live Activity and on the watch. |
 | J2 | Open, for 1.1 | [EpisodeLogging.kt:49](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L49) gives each medication the start time. [EpisodeLogging.kt:70](../shared/domain/src/commonMain/kotlin/com/migratrack/domain/usecase/EpisodeLogging.kt#L70) keys intakes by medication ID. |
 | J3 | Open, for 1.1 | [ClinicalReport.kt](../shared/export/src/commonMain/kotlin/com/migratrack/export/report/ClinicalReport.kt) has no table by month. |
 | J4 | Open, for 1.1 | The project does not use `UserNotifications`. |
 | J5 | Open, for 1.1 | Only the watch has a widget and a control ([Complications.swift](../iosApp/watchComplications/Complications.swift)). |
-| J6 | Open, for 1.1 | The report has no monthly migraine days and no duration. |
+| J6 | Open, for 1.1 | The report has no monthly migraine days. PR #77 added the end and the duration of each episode. |
 | J7 | Open, for 1.1 | The app cannot import data. |
 | J8 | Open, for 1.1 | The schema in [shared/data](../shared/data/src/commonMain/sqldelight) stores no UTC offset. |
 | J9 | Open, for 1.1 | [HealthKitSleepDataSource.kt:39](../composeApp/src/iosMain/kotlin/com/migratrack/app/platform/HealthKitSleepDataSource.kt#L39) reads only sleep analysis. |
@@ -190,7 +190,7 @@ All checks ran on `bfbeed2`.
 
 ## 7. Postpone to version 1.1
 
-- **The journeys J1–J11.** Start with J1 and J2 (end of an attack, medication times), then J3 and J6 (month table for the doctor). They change the database and the report.
+- **The journeys J1–J11.** Start with J2 (medication times), then J3 and J6 (month table for the doctor). They change the database and the report.
 - **Larger Text (D1) and VoiceOver (D2).** Let lists and forms grow to 200%. Test VoiceOver on a device. Then declare both labels.
 - **iPhone Duo screenshots.** Necessary for the first update after April 2027.
 - **Localized screenshots.** `scripts/l10n-screenshots.sh` makes them. They are optional on the store.

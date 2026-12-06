@@ -95,7 +95,7 @@ The third Stitch export adds the Edit Episode screen and a calendar in Insights.
 - **The month pill next to W / M / 6M / Y has one look on every period.** The HTML draws it two ways, three files each. The look of the calendar screens won, because two of the three valid images show it.
 - **The pill month drives the whole tab.** The chart shows the period that ends in that month: the month itself, six months, its year, or the week of its last day. The trend compares spans that end on the same day.
 - **Buttons in the calendar have the full 56 pt height.** "Edit Episode Details" is smaller in one screen, but "Log Migraine Episode" fills the same place at full height.
-- **The day preview follows `analytics_insights_calendar_expanded`.** The hidden drawer in `analytics_insights` has an older preview with an episode duration, which the app does not record.
+- **The day preview follows `analytics_insights_calendar_expanded`.** The hidden drawer in `analytics_insights` has an older preview with an episode duration.
 - **The tokens stay with the specification.** The `DESIGN.md` of the third export is an older palette with a lime accent on a black canvas.
 
 The fourth Stitch export redraws the Apple Watch app in three screens: `apple_watch_summary_ring`, `apple_watch_log_episode` and `apple_watch_episode_logged`. The watch app now has only what they show. Their web layout became native watchOS controls:
