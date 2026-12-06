@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +86,8 @@ import com.migratrack.app.ui.components.Page
 import com.migratrack.app.ui.components.Panes
 import com.migratrack.app.ui.components.SegmentedControl
 import com.migratrack.app.ui.components.glow
-import com.migratrack.app.ui.components.pressable
+import com.migratrack.app.ui.components.pressFeedback
+import com.migratrack.app.ui.components.touchArea
 import com.migratrack.app.ui.icons.Icon
 import com.migratrack.app.ui.icons.Symbols
 import com.migratrack.app.ui.pluralStringResource
@@ -225,14 +228,16 @@ private const val MAX_TRIGGER_ROWS = 5
 
 /** "Oct 2026" next to the period control; it opens and closes the calendar. */
 @Composable
-private fun MonthPill(month: YearMonth, expanded: Boolean, onClick: () -> Unit) {
+internal fun MonthPill(month: YearMonth, expanded: Boolean, onClick: () -> Unit) {
     val rotation by animateFloatAsState(if (expanded) 180f else 0f)
     val background by animateColorAsState(if (expanded) MtColors.ControlHigh else MtColors.Card)
     val description = stringResource(Res.string.insights_calendar_a11y, Dates.monthYear(month))
     val state = stringResource(if (expanded) Res.string.common_expanded else Res.string.common_collapsed)
+    val press = remember { MutableInteractionSource() }
     Row(
         Modifier
-            .heightIn(min = 40.dp)
+            .touchArea(press, vertical = (MtSpacing.minTouch - MonthPillHeight) / 2, onClick = onClick)
+            .heightIn(min = MonthPillHeight)
             .clip(CircleShape)
             .background(background)
             .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
@@ -241,7 +246,7 @@ private fun MonthPill(month: YearMonth, expanded: Boolean, onClick: () -> Unit) 
                 stateDescription = state
                 role = Role.Button
             }
-            .pressable(pressedScale = 0.95f, onClick = onClick)
+            .pressFeedback(press, pressedScale = 0.95f)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -252,6 +257,8 @@ private fun MonthPill(month: YearMonth, expanded: Boolean, onClick: () -> Unit) 
         Icon(Symbols.ExpandMore, tint = MtColors.TextSecondary, size = 16.dp, modifier = Modifier.rotate(rotation))
     }
 }
+
+private val MonthPillHeight = 40.dp
 
 private val InsightsPeriod.shortLabel: StringResource
     get() = when (this) {

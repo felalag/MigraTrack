@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -230,7 +231,7 @@ fun SettingsScreen(onBack: () -> Unit, onEditBaseline: (step: Int) -> Unit, onOp
 }
 
 @Composable
-private fun ProfileCard(state: SettingsUiState, onEditName: () -> Unit) {
+internal fun ProfileCard(state: SettingsUiState, onEditName: () -> Unit) {
     val editNameLabel = stringResource(Res.string.settings_edit_name_a11y)
     Column(
         Modifier
@@ -258,9 +259,10 @@ private fun ProfileCard(state: SettingsUiState, onEditName: () -> Unit) {
         }
         Row(
             Modifier
-                .heightIn(min = MtSpacing.minTouch)
+                .sizeIn(minWidth = MtSpacing.minTouch, minHeight = MtSpacing.minTouch)
                 .semantics { contentDescription = editNameLabel }
                 .pressable(onClick = onEditName),
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MtText(

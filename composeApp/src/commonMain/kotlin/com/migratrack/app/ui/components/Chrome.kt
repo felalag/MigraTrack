@@ -1,6 +1,7 @@
 package com.migratrack.app.ui.components
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.runtime.CompositionLocalProvider
@@ -78,6 +79,7 @@ import org.jetbrains.compose.resources.StringResource
 
 val HeaderHeight = 64.dp
 val TabBarHeight = 60.dp
+private val HeaderCircle = 40.dp
 
 /** Narrowest [TabRail]. On iPhone Duo the rail fills the 84 pt column under the status bar. */
 val TabRailWidth = 84.dp
@@ -114,23 +116,26 @@ fun BrandHeader(
         modifier = modifier.fillMaxWidth().height(HeaderHeight).padding(horizontal = MtSpacing.screen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(MtColors.Card)
-                .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
-                .then(
-                    if (onBack != null) Modifier.semantics { contentDescription = backLabel }.pressable(onClick = onBack)
-                    else Modifier,
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (onBack != null) {
+        val circle = Modifier
+            .size(HeaderCircle)
+            .clip(CircleShape)
+            .background(MtColors.Card)
+            .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
+        if (onBack != null) {
+            val press = remember { MutableInteractionSource() }
+            val outset = (MtSpacing.minTouch - HeaderCircle) / 2
+            Box(
+                Modifier
+                    .touchArea(press, horizontal = outset, vertical = outset, onClick = onBack)
+                    .then(circle)
+                    .semantics { contentDescription = backLabel }
+                    .pressFeedback(press),
+                contentAlignment = Alignment.Center,
+            ) {
                 Icon(Symbols.ArrowBackIosNew, tint = MtColors.BrandLabel, size = 20.dp)
-            } else {
-                BrandMark()
             }
+        } else {
+            Box(circle, contentAlignment = Alignment.Center) { BrandMark() }
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {

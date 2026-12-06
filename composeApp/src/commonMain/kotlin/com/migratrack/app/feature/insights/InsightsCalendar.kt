@@ -10,6 +10,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -88,7 +91,8 @@ import com.migratrack.app.ui.components.Dot
 import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.PrimaryButton
 import com.migratrack.app.ui.components.glow
-import com.migratrack.app.ui.components.pressable
+import com.migratrack.app.ui.components.pressFeedback
+import com.migratrack.app.ui.components.touchArea
 import com.migratrack.app.ui.icons.Icon
 import com.migratrack.app.ui.icons.Symbols
 import com.migratrack.app.ui.pluralStringResource
@@ -111,6 +115,9 @@ import kotlinx.datetime.plusMonth
 import kotlinx.datetime.toLocalDateTime
 
 private val CellGap = 6.dp
+
+/** A day takes the taps on half of the gap to each neighbour, so its touch area is [MtSpacing.minTouch] high. */
+private val CellHeight = MtSpacing.minTouch - CellGap
 
 /**
  * The month calendar under the Insights chart. A horizontal swipe on the grid moves by a month,
@@ -210,6 +217,7 @@ private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
     val title = MtTheme.type.title2.copy(fontWeight = FontWeight.Bold)
     val pillText = MtTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = MtTheme.type.subhead.letterSpacing)
     val measurer = rememberTextMeasurer()
+    val press = remember { MutableInteractionSource() }
     Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.xs)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val fixed = with(LocalDensity.current) { (MonthIcons + MtSpacing.sm + PillChrome).roundToPx() }
@@ -223,11 +231,13 @@ private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
                 Row(
                     Modifier
                         .weight(1f, fill = false)
+                        .touchArea(press, vertical = (MtSpacing.minTouch - TitleLine) / 2, onClick = onPickMonth)
+                        .heightIn(min = TitleLine)
                         .semantics(mergeDescendants = true) {
                             contentDescription = description
                             role = Role.Button
                         }
-                        .pressable(pressedScale = 0.97f, onClick = onPickMonth),
+                        .pressFeedback(press),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Symbols.CalendarMonth, tint = MtColors.PinkSoft, size = 20.dp)
@@ -256,6 +266,9 @@ private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
 }
 
 private val MinTitleSize = 15.sp
+
+/** The line height of the month title at the default text size. Smaller text does not shrink the touch area. */
+private val TitleLine = 24.dp
 
 /** The calendar icon, its gap and the chevron around the month. */
 private val MonthIcons = 20.dp + MtSpacing.sm + 18.dp
@@ -316,9 +329,20 @@ private fun DayCell(day: CalendarDay, selected: Boolean, onSelect: (LocalDate) -
     }
     val ring = if (attack) MtColors.Pink else Color.White.copy(alpha = 0.8f)
     val spoken = day.spoken()
+    val press = remember { MutableInteractionSource() }
     Box(
         modifier
-            .height(36.dp)
+            .then(
+                if (selectable) {
+                    Modifier.touchArea(press, horizontal = CellGap / 2, vertical = CellGap / 2) {
+                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(day.date)
+                    }
+                } else {
+                    Modifier
+                },
+            )
+            .height(CellHeight)
             .then(
                 if (selectable) {
                     Modifier
@@ -326,10 +350,7 @@ private fun DayCell(day: CalendarDay, selected: Boolean, onSelect: (LocalDate) -
                             contentDescription = spoken
                             this.selected = selected
                         }
-                        .pressable(pressedScale = 0.95f) {
-                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            onSelect(day.date)
-                        }
+                        .pressFeedback(press, pressedScale = 0.95f)
                 } else {
                     Modifier.semantics { contentDescription = spoken }
                 },

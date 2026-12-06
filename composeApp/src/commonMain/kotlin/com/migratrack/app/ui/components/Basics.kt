@@ -6,6 +6,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -30,12 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import com.migratrack.app.ui.icons.Icon
 import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtRadius
@@ -81,6 +84,12 @@ fun Modifier.pressable(
     onClick: () -> Unit,
 ): Modifier = composed {
     val interaction = remember { MutableInteractionSource() }
+    pressFeedback(interaction, pressedScale)
+        .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = role, onClick = onClick)
+}
+
+/** The press feedback of [pressable], for a tap that [touchArea] takes with the same [interaction]. */
+fun Modifier.pressFeedback(interaction: InteractionSource, pressedScale: Float = 0.97f): Modifier = composed {
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
@@ -90,8 +99,30 @@ fun Modifier.pressable(
         scaleX = scale
         scaleY = scale
         alpha = if (pressed) 0.8f else 1f
-    }.clickable(interactionSource = interaction, indication = null, enabled = enabled, role = role, onClick = onClick)
+    }
 }
+
+/**
+ * The tap handling of [pressable] on an area that extends past the drawing by [horizontal] and [vertical] on each side.
+ * The parent measures and places the node without the extension, so the layout stays the same.
+ * Put this before the modifiers that draw, and [pressFeedback] where [pressable] would be.
+ */
+fun Modifier.touchArea(
+    interaction: MutableInteractionSource,
+    horizontal: Dp = 0.dp,
+    vertical: Dp = 0.dp,
+    enabled: Boolean = true,
+    role: Role = Role.Button,
+    onClick: () -> Unit,
+): Modifier = this
+    .layout { measurable, constraints ->
+        val dx = horizontal.roundToPx()
+        val dy = vertical.roundToPx()
+        val placeable = measurable.measure(constraints.offset(2 * dx, 2 * dy))
+        layout(placeable.width - 2 * dx, placeable.height - 2 * dy) { placeable.place(-dx, -dy) }
+    }
+    .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = role, onClick = onClick)
+    .padding(horizontal, vertical)
 
 /** A colored blur behind a shape, the "luminescent halo" of the specification. */
 fun Modifier.glow(color: Color, radius: Dp = 16.dp, cornerRadius: Dp = 999.dp, alpha: Float = 0.45f): Modifier =
