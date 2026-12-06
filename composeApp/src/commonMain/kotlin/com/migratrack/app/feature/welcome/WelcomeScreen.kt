@@ -23,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +64,7 @@ import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.PrimaryButton
 import com.migratrack.app.ui.components.SectionCaption
 import com.migratrack.app.ui.components.contentColumn
+import com.migratrack.app.ui.components.pageScroll
 import com.migratrack.app.ui.keepKoreanWords
 import com.migratrack.app.ui.pluralStringResource
 import com.migratrack.app.ui.stringResource
@@ -84,7 +84,7 @@ fun WelcomeScreen(onGetStarted: () -> Unit, onOpenDocument: (LegalDocument) -> U
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .pageScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
                 .padding(top = top + MtSpacing.md, bottom = bottom + MtSpacing.md)
                 .contentColumn()

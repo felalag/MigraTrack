@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -75,6 +74,7 @@ import com.migratrack.app.ui.components.SelectionCard
 import com.migratrack.app.ui.components.SelectionStyle
 import com.migratrack.app.ui.components.contentColumn
 import com.migratrack.app.ui.components.glow
+import com.migratrack.app.ui.components.pageScroll
 import com.migratrack.app.ui.components.pressable
 import com.migratrack.app.ui.descriptionText
 import com.migratrack.app.ui.icon
@@ -286,7 +286,7 @@ private fun TreatmentStepScreen(
 
 /** Step header with the back chevron, "Step N/3", the progress bar, and the large title. */
 @Composable
-private fun StepPage(
+internal fun StepPage(
     step: Int?,
     title: String,
     subtitle: String,
@@ -300,7 +300,7 @@ private fun StepPage(
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .pageScroll(rememberScrollState())
                 .padding(top = top + 56.dp, bottom = bottom + MtSpacing.lg)
                 .contentColumn()
                 .padding(horizontal = MtSpacing.screen),

@@ -4,6 +4,9 @@ import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.rememberOverscrollEffect
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -11,6 +14,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Velocity
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+
+/** The vertical scroll of a full-screen page. Use it instead of [verticalScroll], so the page gets [settleOverscroll]. */
+@Composable
+internal fun Modifier.pageScroll(state: ScrollState): Modifier {
+    val overscroll = rememberOverscrollEffect()
+    return settleOverscroll(overscroll, state).verticalScroll(state, overscrollEffect = overscroll)
+}
 
 /**
  * Springs [overscroll] back when a touch ends and nothing else does. In Compose 1.12.1 on iOS, a tap during the bounce
