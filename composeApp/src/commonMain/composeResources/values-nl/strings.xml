@@ -541,5 +541,6 @@
     <string name="common_end_episode">Aanval beëindigen</string>
     <string name="episode_end">Einde van de aanval</string>
     <string name="episode_end_ongoing">Bezig</string>
+    <string name="episode_end_not_recorded">Niet geregistreerd</string>
     <string name="episode_in_progress_message">Beëindig de huidige aanval voordat u een nieuwe noteert.</string>
 </resources>

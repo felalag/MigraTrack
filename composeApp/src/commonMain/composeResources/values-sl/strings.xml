@@ -602,5 +602,6 @@
     <string name="common_end_episode">Končaj napad</string>
     <string name="episode_end">Konec napada</string>
     <string name="episode_end_ongoing">Poteka</string>
+    <string name="episode_end_not_recorded">Ni zabeleženo</string>
     <string name="episode_in_progress_message">Pred zapisom novega napada končajte trenutnega.</string>
 </resources>

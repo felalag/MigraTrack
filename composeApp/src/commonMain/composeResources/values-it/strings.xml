@@ -567,5 +567,6 @@
     <string name="common_end_episode">Termina attacco</string>
     <string name="episode_end">Fine dell’attacco</string>
     <string name="episode_end_ongoing">In corso</string>
+    <string name="episode_end_not_recorded">Non registrata</string>
     <string name="episode_in_progress_message">Termini l’attacco in corso prima di annotarne uno nuovo.</string>
 </resources>

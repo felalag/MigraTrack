@@ -529,5 +529,6 @@
     <string name="common_end_episode">دورہ ختم کریں</string>
     <string name="episode_end">دورے کا اختتام</string>
     <string name="episode_end_ongoing">جاری</string>
+    <string name="episode_end_not_recorded">درج نہیں</string>
     <string name="episode_in_progress_message">نیا دورہ درج کرنے سے پہلے موجودہ دورہ ختم کریں۔</string>
 </resources>

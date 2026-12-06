@@ -599,5 +599,6 @@
     <string name="common_end_episode">Ukončiť záchvat</string>
     <string name="episode_end">Koniec záchvatu</string>
     <string name="episode_end_ongoing">Prebieha</string>
+    <string name="episode_end_not_recorded">Nezaznamenané</string>
     <string name="episode_in_progress_message">Pred zaznamenaním nového záchvatu ukončite ten súčasný.</string>
 </resources>

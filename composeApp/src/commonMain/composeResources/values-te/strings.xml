@@ -539,5 +539,6 @@
     <string name="common_end_episode">ఎటాక్‌ను ముగించండి</string>
     <string name="episode_end">ఎటాక్ ముగింపు</string>
     <string name="episode_end_ongoing">కొనసాగుతోంది</string>
+    <string name="episode_end_not_recorded">నమోదు లేదు</string>
     <string name="episode_in_progress_message">కొత్త ఎటాక్ నమోదు చేసే ముందు ప్రస్తుత ఎటాక్‌ను ముగించండి.</string>
 </resources>

@@ -539,5 +539,6 @@
     <string name="common_end_episode">അറ്റാക്ക് അവസാനിപ്പിക്കൂ</string>
     <string name="episode_end">അറ്റാക്കിന്റെ അവസാനം</string>
     <string name="episode_end_ongoing">തുടരുന്നു</string>
+    <string name="episode_end_not_recorded">രേഖയില്ല</string>
     <string name="episode_in_progress_message">പുതിയ അറ്റാക്ക് രേഖപ്പെടുത്തുന്നതിന് മുമ്പ് ഇപ്പോഴത്തേത് അവസാനിപ്പിക്കൂ.</string>
 </resources>

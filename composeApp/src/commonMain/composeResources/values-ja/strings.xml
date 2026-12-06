@@ -513,5 +513,6 @@
     <string name="common_end_episode">発作を終了</string>
     <string name="episode_end">発作の終了</string>
     <string name="episode_end_ongoing">継続中</string>
+    <string name="episode_end_not_recorded">記録なし</string>
     <string name="episode_in_progress_message">新しい発作を記録する前に、現在の発作を終了してください。</string>
 </resources>

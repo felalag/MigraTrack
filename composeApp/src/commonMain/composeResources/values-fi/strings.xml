@@ -543,5 +543,6 @@
     <string name="common_end_episode">Lopeta kohtaus</string>
     <string name="episode_end">Kohtauksen loppu</string>
     <string name="episode_end_ongoing">Käynnissä</string>
+    <string name="episode_end_not_recorded">Ei kirjattu</string>
     <string name="episode_in_progress_message">Lopeta nykyinen kohtaus ennen uuden kirjaamista.</string>
 </resources>

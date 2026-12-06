@@ -513,5 +513,6 @@
     <string name="common_end_episode">발작 종료</string>
     <string name="episode_end">발작 종료 시각</string>
     <string name="episode_end_ongoing">진행 중</string>
+    <string name="episode_end_not_recorded">기록 없음</string>
     <string name="episode_in_progress_message">새 발작을 기록하기 전에 현재 발작을 종료하십시오.</string>
 </resources>

@@ -570,5 +570,6 @@
     <string name="common_end_episode">Încheie atacul</string>
     <string name="episode_end">Sfârșitul atacului</string>
     <string name="episode_end_ongoing">În desfășurare</string>
+    <string name="episode_end_not_recorded">Neînregistrat</string>
     <string name="episode_in_progress_message">Încheiați atacul curent înainte de a înregistra unul nou.</string>
 </resources>

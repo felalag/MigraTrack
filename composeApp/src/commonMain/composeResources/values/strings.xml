@@ -942,6 +942,8 @@
     <string name="episode_end">Episode End</string>
     <!-- Value of the Episode End row while the episode goes on. -->
     <string name="episode_end_ongoing">Ongoing</string>
+    <!-- Value of the Episode End row for an episode with no end that started 24 hours ago or more. The app no longer counts it as ongoing. -->
+    <string name="episode_end_not_recorded">Not recorded</string>
     <!-- Shown instead of a new log while another episode goes on, above the End Episode button. -->
     <string name="episode_in_progress_message">End the current episode before you log a new one.</string>
 </resources>

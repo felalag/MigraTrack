@@ -32,6 +32,7 @@ import com.migratrack.app.generated.resources.episode_aura_symptoms
 import com.migratrack.app.generated.resources.episode_cranial_epicenter
 import com.migratrack.app.generated.resources.episode_pain_intensity_index
 import com.migratrack.app.generated.resources.episode_end
+import com.migratrack.app.generated.resources.episode_end_not_recorded
 import com.migratrack.app.generated.resources.episode_end_ongoing
 import com.migratrack.app.generated.resources.episode_start
 import com.migratrack.app.generated.resources.episode_start_now
@@ -67,6 +68,7 @@ import com.migratrack.domain.usecase.EpisodeDraft
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 /**
  * The cards of the Log Episode and Edit Episode screens, then the screen's [actions].
@@ -78,13 +80,14 @@ fun ColumnScope.EpisodeFormFields(
     baselineTriggers: List<Trigger>,
     viewModel: EpisodeFormViewModel,
     today: LocalDate,
+    now: Instant,
     timeZone: TimeZone,
     actions: @Composable ColumnScope.() -> Unit,
 ) {
     Panes(
         start = { PainFields(draft, viewModel) },
         end = {
-            DetailFields(draft, baselineTriggers, viewModel, today, timeZone)
+            DetailFields(draft, baselineTriggers, viewModel, today, now, timeZone)
             actions()
         },
     )
@@ -122,6 +125,7 @@ private fun ColumnScope.DetailFields(
     baselineTriggers: List<Trigger>,
     viewModel: EpisodeFormViewModel,
     today: LocalDate,
+    now: Instant,
     timeZone: TimeZone,
 ) {
     FormSection(stringResource(Res.string.episode_aura_symptoms), Symbols.Sensors, MtColors.Cyan, onClear = viewModel::clearSymptoms) {
@@ -155,7 +159,8 @@ private fun ColumnScope.DetailFields(
 
     val start = draft.startedAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) } ?: stringResource(Res.string.episode_start_now)
     TimeRow(stringResource(Res.string.episode_start), start, onClick = viewModel::pickStart)
-    val end = draft.endedAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) } ?: stringResource(Res.string.episode_end_ongoing)
+    val end = draft.endedAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) }
+        ?: stringResource(if (draft.isOngoing(now)) Res.string.episode_end_ongoing else Res.string.episode_end_not_recorded)
     TimeRow(stringResource(Res.string.episode_end), end, onClick = viewModel::pickEnd)
 }
 

@@ -600,5 +600,6 @@
     <string name="common_end_episode">Baigti priepuolį</string>
     <string name="episode_end">Priepuolio pabaiga</string>
     <string name="episode_end_ongoing">Tęsiasi</string>
+    <string name="episode_end_not_recorded">Neįrašyta</string>
     <string name="episode_in_progress_message">Prieš įrašydami naują priepuolį, baikite dabartinį.</string>
 </resources>

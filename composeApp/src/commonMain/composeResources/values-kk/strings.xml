@@ -537,5 +537,6 @@
     <string name="common_end_episode">Ұстаманы аяқтау</string>
     <string name="episode_end">Ұстаманың соңы</string>
     <string name="episode_end_ongoing">Жүріп жатыр</string>
+    <string name="episode_end_not_recorded">Тіркелмеген</string>
     <string name="episode_in_progress_message">Жаңасын жазбас бұрын ағымдағы ұстаманы аяқтаңыз.</string>
 </resources>

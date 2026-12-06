@@ -541,5 +541,6 @@
     <string name="common_end_episode">Attacke beenden</string>
     <string name="episode_end">Ende der Attacke</string>
     <string name="episode_end_ongoing">Läuft</string>
+    <string name="episode_end_not_recorded">Nicht aufgezeichnet</string>
     <string name="episode_in_progress_message">Beenden Sie die laufende Attacke, bevor Sie eine neue eintragen.</string>
 </resources>

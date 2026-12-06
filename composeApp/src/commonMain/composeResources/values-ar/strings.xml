@@ -634,5 +634,6 @@
     <string name="common_end_episode">إنهاء النوبة</string>
     <string name="episode_end">نهاية النوبة</string>
     <string name="episode_end_ongoing">جارية</string>
+    <string name="episode_end_not_recorded">غير مسجلة</string>
     <string name="episode_in_progress_message">أنهِ النوبة الحالية قبل تسجيل نوبة جديدة.</string>
 </resources>

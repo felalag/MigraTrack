@@ -539,5 +539,6 @@
     <string name="common_end_episode">தாக்குதலை முடி</string>
     <string name="episode_end">தாக்குதலின் முடிவு</string>
     <string name="episode_end_ongoing">நடக்கிறது</string>
+    <string name="episode_end_not_recorded">பதிவில்லை</string>
     <string name="episode_in_progress_message">புதிய தாக்குதலைப் பதிவுசெய்யும் முன் தற்போதைய தாக்குதலை முடியுங்கள்.</string>
 </resources>

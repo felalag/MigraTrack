@@ -542,5 +542,6 @@
     <string name="common_end_episode">Avsluta anfall</string>
     <string name="episode_end">Anfallets slut</string>
     <string name="episode_end_ongoing">Pågår</string>
+    <string name="episode_end_not_recorded">Inte registrerad</string>
     <string name="episode_in_progress_message">Avsluta det pågående anfallet innan du registrerar ett nytt.</string>
 </resources>

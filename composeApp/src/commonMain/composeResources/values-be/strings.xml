@@ -592,5 +592,6 @@
     <string name="common_end_episode">Завяршыць прыступ</string>
     <string name="episode_end">Канец прыступу</string>
     <string name="episode_end_ongoing">Працягваецца</string>
+    <string name="episode_end_not_recorded">Няма даных</string>
     <string name="episode_in_progress_message">Завяршыце бягучы прыступ, перш чым запісваць новы.</string>
 </resources>

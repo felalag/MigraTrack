@@ -512,5 +512,6 @@
     <string name="common_end_episode">Kết thúc cơn</string>
     <string name="episode_end">Kết thúc cơn</string>
     <string name="episode_end_ongoing">Đang diễn ra</string>
+    <string name="episode_end_not_recorded">Chưa ghi nhận</string>
     <string name="episode_in_progress_message">Hãy kết thúc cơn hiện tại trước khi ghi cơn mới.</string>
 </resources>

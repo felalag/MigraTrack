@@ -568,5 +568,6 @@
     <string name="common_end_episode">Finalitza la crisi</string>
     <string name="episode_end">Final de la crisi</string>
     <string name="episode_end_ongoing">En curs</string>
+    <string name="episode_end_not_recorded">Sense registre</string>
     <string name="episode_in_progress_message">Finalitzeu la crisi actual abans d’anotar-ne una de nova.</string>
 </resources>

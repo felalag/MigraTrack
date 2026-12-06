@@ -539,5 +539,6 @@
     <string name="common_end_episode">ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ</string>
     <string name="episode_end">ਦੌਰੇ ਦਾ ਅੰਤ</string>
     <string name="episode_end_ongoing">ਜਾਰੀ</string>
+    <string name="episode_end_not_recorded">ਦਰਜ ਨਹੀਂ</string>
     <string name="episode_in_progress_message">ਨਵਾਂ ਦੌਰਾ ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਦੌਰਾ ਖ਼ਤਮ ਕਰੋ।</string>
 </resources>

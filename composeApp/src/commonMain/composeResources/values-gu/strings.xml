@@ -539,5 +539,6 @@
     <string name="common_end_episode">હુમલો સમાપ્ત કરો</string>
     <string name="episode_end">હુમલાનો અંત</string>
     <string name="episode_end_ongoing">ચાલુ</string>
+    <string name="episode_end_not_recorded">નોંધ નથી</string>
     <string name="episode_in_progress_message">નવો હુમલો નોંધતા પહેલાં હાલનો હુમલો સમાપ્ત કરો.</string>
 </resources>

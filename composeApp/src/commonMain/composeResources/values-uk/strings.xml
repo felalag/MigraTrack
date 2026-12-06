@@ -588,5 +588,6 @@
     <string name="common_end_episode">Завершити напад</string>
     <string name="episode_end">Кінець нападу</string>
     <string name="episode_end_ongoing">Триває</string>
+    <string name="episode_end_not_recorded">Немає даних</string>
     <string name="episode_in_progress_message">Завершіть поточний напад, перш ніж записувати новий.</string>
 </resources>

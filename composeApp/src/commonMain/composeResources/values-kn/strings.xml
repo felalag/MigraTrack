@@ -539,5 +539,6 @@
     <string name="common_end_episode">ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ</string>
     <string name="episode_end">ಅಟ್ಯಾಕ್ ಅಂತ್ಯ</string>
     <string name="episode_end_ongoing">ನಡೆಯುತ್ತಿದೆ</string>
+    <string name="episode_end_not_recorded">ದಾಖಲಾಗಿಲ್ಲ</string>
     <string name="episode_in_progress_message">ಹೊಸ ಅಟ್ಯಾಕ್ ದಾಖಲಿಸುವ ಮೊದಲು ಈಗಿನ ಅಟ್ಯಾಕ್ ಮುಗಿಸಿ.</string>
 </resources>

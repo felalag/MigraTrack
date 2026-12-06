@@ -513,5 +513,6 @@
     <string name="common_end_episode">สิ้นสุดอาการปวด</string>
     <string name="episode_end">สิ้นสุดอาการปวด</string>
     <string name="episode_end_ongoing">กำลังดำเนินอยู่</string>
+    <string name="episode_end_not_recorded">ไม่มีข้อมูล</string>
     <string name="episode_in_progress_message">โปรดสิ้นสุดอาการปวดครั้งปัจจุบันก่อนบันทึกครั้งใหม่</string>
 </resources>

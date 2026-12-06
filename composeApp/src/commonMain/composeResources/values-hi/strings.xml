@@ -539,5 +539,6 @@
     <string name="common_end_episode">दौरा समाप्त करें</string>
     <string name="episode_end">दौरे का अंत</string>
     <string name="episode_end_ongoing">जारी</string>
+    <string name="episode_end_not_recorded">दर्ज नहीं</string>
     <string name="episode_in_progress_message">नया दौरा दर्ज करने से पहले मौजूदा दौरा समाप्त करें।</string>
 </resources>

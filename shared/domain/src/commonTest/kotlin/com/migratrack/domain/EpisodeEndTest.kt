@@ -32,6 +32,17 @@ class EpisodeEndTest {
     }
 
     @Test
+    fun aDraftWithoutAnEndIsOngoingOnlyFor24HoursAfterItsStart() {
+        val startedAt = start.toInstant(UTC)
+        val draft = EpisodeDraft(PainIntensity(5), startedAt = startedAt)
+
+        assertTrue(EpisodeDraft(PainIntensity(5)).isOngoing(startedAt))
+        assertTrue(draft.isOngoing(startedAt + 23.hours))
+        assertFalse(draft.isOngoing(startedAt + 24.hours))
+        assertFalse(draft.copy(endedAt = startedAt + 1.hours).isOngoing(startedAt + 2.hours))
+    }
+
+    @Test
     fun endEpisodeSetsTheEndOnceAndNeverBeforeTheStart() = runTest {
         val episodes = InMemoryEpisodes().apply { add(episode) }
         val clock = FixedClock(start.toInstant(UTC) + 90.minutes)

@@ -572,5 +572,6 @@
     <string name="common_end_episode">Završi napadaj</string>
     <string name="episode_end">Kraj napadaja</string>
     <string name="episode_end_ongoing">Traje</string>
+    <string name="episode_end_not_recorded">Nije zabilježeno</string>
     <string name="episode_in_progress_message">Završite trenutačni napadaj prije nego što zabilježite novi.</string>
 </resources>

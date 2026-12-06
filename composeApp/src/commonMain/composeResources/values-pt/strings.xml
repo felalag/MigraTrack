@@ -568,5 +568,6 @@
     <string name="common_end_episode">Encerrar crise</string>
     <string name="episode_end">Fim da crise</string>
     <string name="episode_end_ongoing">Em andamento</string>
+    <string name="episode_end_not_recorded">Sem registro</string>
     <string name="episode_in_progress_message">Encerre a crise atual antes de registrar uma nova.</string>
 </resources>
