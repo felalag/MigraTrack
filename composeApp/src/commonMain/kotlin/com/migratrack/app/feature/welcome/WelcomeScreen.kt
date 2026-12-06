@@ -142,7 +142,7 @@ private fun SampleStripCard(stripPadding: Dp) {
         contentPadding = PaddingValues(MtSpacing.md),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionCaption(stringResource(Res.string.common_last_30_days), Modifier.weight(1f))
+            SectionCaption(stringResource(Res.string.common_last_30_days), Modifier.weight(1f), inset = 0.dp)
             MtText(
                 stringResource(Res.string.welcome_example),
                 MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold),

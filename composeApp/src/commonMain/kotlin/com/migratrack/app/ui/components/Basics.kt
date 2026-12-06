@@ -65,10 +65,13 @@ fun MtText(
     )
 }
 
-/** Uppercase caption above sections, as in "CLINICAL BASELINE & PROTOCOL". */
+/**
+ * Uppercase caption above sections, as in "CLINICAL BASELINE & PROTOCOL".
+ * [inset] moves a caption above a card in from the card edge. In a card, pass zero, or the caption starts after the text below it.
+ */
 @Composable
-fun SectionCaption(text: String, modifier: Modifier = Modifier, color: Color = MtColors.Caption) {
-    MtText(text.uppercaseInAppLanguage(), MtTheme.type.caption, modifier.padding(horizontal = MtSpacing.xs), color = color)
+fun SectionCaption(text: String, modifier: Modifier = Modifier, color: Color = MtColors.Caption, inset: Dp = MtSpacing.xs) {
+    MtText(text.uppercaseInAppLanguage(), MtTheme.type.caption, modifier.padding(horizontal = inset), color = color)
 }
 
 /**
