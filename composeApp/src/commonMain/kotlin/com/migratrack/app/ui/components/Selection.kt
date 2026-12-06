@@ -3,6 +3,7 @@ package com.migratrack.app.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -174,18 +176,21 @@ fun SelectableCapsule(
 ) {
     val haptics = LocalHapticFeedback.current
     val background by animateColorAsState(if (selected) accent.copy(alpha = 0.2f) else MtColors.Control)
+    val press = remember { MutableInteractionSource() }
     Row(
         modifier = modifier
-            .heightIn(min = 40.dp)
+            // The capsules of a FlowRow are 8 pt apart, so the touch areas of two rows do not meet.
+            .touchArea(press, vertical = (MtSpacing.minTouch - CapsuleHeight) / 2, role = Role.Checkbox) {
+                haptics.performHapticFeedback(if (selected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
+                onClick()
+            }
+            .heightIn(min = CapsuleHeight)
             .then(if (selected) Modifier.glow(accent, 10.dp, alpha = 0.3f) else Modifier)
             .clip(CircleShape)
             .background(background)
             .then(if (selected) Modifier.border(1.dp, accent.copy(alpha = 0.4f), CircleShape) else Modifier)
             .semantics(mergeDescendants = true) { this.selected = selected }
-            .pressable(role = Role.Checkbox, pressedScale = 0.95f) {
-                haptics.performHapticFeedback(if (selected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
-                onClick()
-            }
+            .pressFeedback(press, pressedScale = 0.95f)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -204,6 +209,8 @@ fun SelectableCapsule(
         }
     }
 }
+
+private val CapsuleHeight = 40.dp
 
 /** A medication taken during the episode, green as in the Acute Abortive Therapy card. */
 @Composable

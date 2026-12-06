@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -159,19 +161,21 @@ fun IosSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Mo
         targetValue = if (checked) 22.dp else 2.dp,
         animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
     )
+    val press = remember { MutableInteractionSource() }
     Box(
         modifier = modifier
-            .size(width = 51.dp, height = 31.dp)
+            .touchArea(press, vertical = (MtSpacing.minTouch - SwitchHeight) / 2, role = Role.Switch) {
+                haptics.performHapticFeedback(if (checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
+                onCheckedChange(!checked)
+            }
+            .size(width = 51.dp, height = SwitchHeight)
             .clip(CircleShape)
             .background(track)
             .semantics {
                 role = Role.Switch
                 stateDescription = state
             }
-            .pressable(role = Role.Switch, pressedScale = 1f) {
-                haptics.performHapticFeedback(if (checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
-                onCheckedChange(!checked)
-            },
+            .pressFeedback(press, pressedScale = 1f),
     ) {
         Box(
             Modifier
@@ -182,6 +186,8 @@ fun IosSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Mo
         )
     }
 }
+
+private val SwitchHeight = 31.dp
 
 /** Sliding segmented control of the Insights tab (W / M / 6M / Y). */
 @Composable
@@ -196,10 +202,10 @@ fun <T> SegmentedControl(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 44.dp)
+            .heightIn(min = MtSpacing.minTouch)
             .clip(CircleShape)
             .background(MtColors.Card)
-            .padding(4.dp),
+            .padding(TrackPadding),
     ) {
         val segmentWidth = maxWidth / options.size
         val indicatorOffset by animateDpAsState(
@@ -219,18 +225,21 @@ fun <T> SegmentedControl(
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             options.forEach { option ->
                 val isSelected = option == selected
+                val press = remember { MutableInteractionSource() }
                 Box(
                     modifier = Modifier
                         .width(segmentWidth)
                         .fillMaxHeight()
-                        .heightIn(min = 36.dp)
-                        .semantics { this.selected = isSelected; role = Role.Tab }
-                        .pressable(role = Role.Tab, pressedScale = 0.95f) {
+                        // A segment takes the taps on the full height of the track.
+                        .touchArea(press, vertical = TrackPadding, role = Role.Tab) {
                             if (!isSelected) {
                                 haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                                 onSelect(option)
                             }
-                        },
+                        }
+                        .heightIn(min = MtSpacing.minTouch - TrackPadding * 2)
+                        .semantics { this.selected = isSelected; role = Role.Tab }
+                        .pressFeedback(press, pressedScale = 0.95f),
                     contentAlignment = Alignment.Center,
                 ) {
                     MtText(
@@ -243,6 +252,8 @@ fun <T> SegmentedControl(
         }
     }
 }
+
+private val TrackPadding = 4.dp
 
 /** A row of equal chips where one is chosen, as the frequency and duration pickers of onboarding. */
 @Composable
@@ -274,21 +285,23 @@ fun <T> ChoiceChips(
                     else -> MtColors.CardRaised
                 },
             )
+            val press = remember { MutableInteractionSource() }
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .heightIn(min = 42.dp)
-                    .then(if (isSelected) Modifier.glow(MtColors.Pink, radius = 12.dp, cornerRadius = MtRadius.md, alpha = 0.5f) else Modifier)
-                    .clip(RoundedCornerShape(if (grouped) MtRadius.sm else MtRadius.md))
-                    .background(background)
-                    .semantics { this.selected = isSelected }
-                    .pressable(pressedScale = 0.95f) {
+                    .touchArea(press, vertical = (MtSpacing.minTouch - ChipHeight) / 2) {
                         if (!isSelected) {
                             haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                             onSelect(option)
                         }
-                    },
+                    }
+                    .heightIn(min = ChipHeight)
+                    .then(if (isSelected) Modifier.glow(MtColors.Pink, radius = 12.dp, cornerRadius = MtRadius.md, alpha = 0.5f) else Modifier)
+                    .clip(RoundedCornerShape(if (grouped) MtRadius.sm else MtRadius.md))
+                    .background(background)
+                    .semantics { this.selected = isSelected }
+                    .pressFeedback(press, pressedScale = 0.95f),
                 contentAlignment = Alignment.Center,
             ) {
                 MtText(
@@ -302,3 +315,5 @@ fun <T> ChoiceChips(
         }
     }
 }
+
+private val ChipHeight = 42.dp
