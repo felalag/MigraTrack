@@ -121,7 +121,7 @@ class InsightsViewModel(private val graph: AppGraph) : ViewModel() {
 
     fun deleteEpisode(day: DayEpisodes) = viewModelScope.launch {
         val episode = if (day.episodes.size == 1) {
-            day.episodes.single().takeIf { confirmDelete(graph, it) }
+            day.episodes.single().takeIf { graph.services.dialogs.confirmDelete(it, graph.timeZone()) }
         } else {
             chooseEpisode(day, getString(Res.string.common_delete_episode), destructive = true)
         }

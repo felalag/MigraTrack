@@ -3,12 +3,14 @@ package com.migratrack.app.feature.summary
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.migratrack.app.di.AppGraph
+import com.migratrack.app.feature.episode.confirmDelete
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_date_at_time
 import com.migratrack.app.generated.resources.common_delete_episode
 import com.migratrack.app.generated.resources.common_edit_episode
 import com.migratrack.app.generated.resources.common_intensity_of_ten
 import com.migratrack.app.platform.SheetAction
+import com.migratrack.app.platform.SystemDialogs
 import com.migratrack.app.ui.Dates
 import com.migratrack.app.ui.Numbers
 import com.migratrack.app.ui.getString
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
 sealed interface SleepCard {
@@ -73,18 +76,30 @@ class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** Offers to edit or delete the last episode. */
     fun manageEpisode(episode: Episode, onEdit: (EpisodeId) -> Unit) = viewModelScope.launch {
-        val dateTime = episode.startedAt.toLocalDateTime(graph.timeZone())
-        val choice = graph.services.dialogs.chooseAction(
-            title = getString(Res.string.common_date_at_time, Dates.fullDate(dateTime.date), Dates.time(dateTime)),
-            message = getString(Res.string.common_intensity_of_ten, Numbers.integer(episode.intensity.value)),
-            actions = listOf(
-                SheetAction(getString(Res.string.common_edit_episode)),
-                SheetAction(getString(Res.string.common_delete_episode), destructive = true),
-            ),
-        )
-        when (choice) {
-            0 -> onEdit(episode.id)
-            1 -> graph.episodes.delete(episode.id)
+        when (graph.services.dialogs.manageEpisode(episode, graph.timeZone())) {
+            EpisodeChoice.Edit -> onEdit(episode.id)
+            EpisodeChoice.Delete -> graph.episodes.delete(episode.id)
+            null -> Unit
         }
+    }
+}
+
+enum class EpisodeChoice { Edit, Delete }
+
+/** A delete asks again, as on the Edit Episode screen and in Insights. */
+internal suspend fun SystemDialogs.manageEpisode(episode: Episode, timeZone: TimeZone): EpisodeChoice? {
+    val dateTime = episode.startedAt.toLocalDateTime(timeZone)
+    val choice = chooseAction(
+        title = getString(Res.string.common_date_at_time, Dates.fullDate(dateTime.date), Dates.time(dateTime)),
+        message = getString(Res.string.common_intensity_of_ten, Numbers.integer(episode.intensity.value)),
+        actions = listOf(
+            SheetAction(getString(Res.string.common_edit_episode)),
+            SheetAction(getString(Res.string.common_delete_episode), destructive = true),
+        ),
+    )
+    return when (choice) {
+        0 -> EpisodeChoice.Edit
+        1 -> EpisodeChoice.Delete.takeIf { confirmDelete(episode, timeZone) }
+        else -> null
     }
 }
