@@ -558,7 +558,10 @@
     <string name="report_column_symptoms">Příznaky</string>
     <string name="report_column_medications">Léky</string>
     <string name="report_column_triggers">Spouštěče</string>
+    <string name="report_column_duration">Délka</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Neuvedeno</string>
     <string name="report_none">Žádné</string>
 
@@ -569,6 +572,8 @@
     <string name="report_sheet_daily_pain">Denní bolest</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Začátek</string>
+    <string name="report_header_ended">Konec</string>
+    <string name="report_header_duration">Délka (min)</string>
     <string name="report_header_pain_intensity">Intenzita bolesti (1–10)</string>
     <string name="report_header_epicenter">Místo bolesti</string>
     <string name="report_header_symptoms">Aura a smyslové příznaky</string>

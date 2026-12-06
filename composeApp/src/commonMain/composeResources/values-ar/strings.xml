@@ -594,7 +594,10 @@
     <string name="report_column_symptoms">الأعراض</string>
     <string name="report_column_medications">الأدوية</string>
     <string name="report_column_triggers">المحفزات</string>
+    <string name="report_column_duration">المدة</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s د</string>
+    <string name="report_duration_hours_minutes">%1$s س %2$s د</string>
     <string name="report_not_set">غير محدد</string>
     <string name="report_none">لا شيء</string>
 
@@ -603,6 +606,8 @@
     <string name="report_sheet_daily_pain">الألم اليومي</string>
     <string name="report_sheet_profile">الملف</string>
     <string name="report_header_started">البداية</string>
+    <string name="report_header_ended">النهاية</string>
+    <string name="report_header_duration">المدة (د)</string>
     <string name="report_header_pain_intensity">شدة الألم (1&#8288;–&#8288;10)</string>
     <string name="report_header_epicenter">موضع الألم في الرأس</string>
     <string name="report_header_symptoms">الأورة والأعراض الحسية</string>

@@ -499,7 +499,10 @@
     <string name="report_column_symptoms">Symptomer</string>
     <string name="report_column_medications">Medicin</string>
     <string name="report_column_triggers">Udløsere</string>
+    <string name="report_column_duration">Varighed</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min.</string>
+    <string name="report_duration_hours_minutes">%1$s t. %2$s min.</string>
     <string name="report_not_set">Ikke angivet</string>
     <string name="report_none">Ingen</string>
 
@@ -510,6 +513,8 @@
     <string name="report_sheet_daily_pain">Daglig smerte</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Startet</string>
+    <string name="report_header_ended">Sluttet</string>
+    <string name="report_header_duration">Varighed (min.)</string>
     <string name="report_header_pain_intensity">Smerteintensitet (1–10)</string>
     <string name="report_header_epicenter">Smertens placering</string>
     <string name="report_header_symptoms">Aura og sansesymptomer</string>

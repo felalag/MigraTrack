@@ -472,7 +472,10 @@
     <string name="report_column_symptoms">증상</string>
     <string name="report_column_medications">약</string>
     <string name="report_column_triggers">유발 요인</string>
+    <string name="report_column_duration">지속 시간</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s분</string>
+    <string name="report_duration_hours_minutes">%1$s시간 %2$s분</string>
     <string name="report_not_set">설정 안 됨</string>
     <string name="report_none">없음</string>
 
@@ -482,6 +485,8 @@
     <string name="report_sheet_daily_pain">일별 통증</string>
     <string name="report_sheet_profile">프로필</string>
     <string name="report_header_started">시작 시각</string>
+    <string name="report_header_ended">종료 시각</string>
+    <string name="report_header_duration">지속 시간(분)</string>
     <string name="report_header_pain_intensity">통증 강도(1–10)</string>
     <string name="report_header_epicenter">통증 부위</string>
     <string name="report_header_symptoms">조짐 및 감각 증상</string>

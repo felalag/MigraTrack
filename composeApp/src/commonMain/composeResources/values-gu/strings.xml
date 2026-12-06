@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">લક્ષણો</string>
     <string name="report_column_medications">દવાઓ</string>
     <string name="report_column_triggers">ટ્રિગર</string>
+    <string name="report_column_duration">સમયગાળો</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s મિનિટ</string>
+    <string name="report_duration_hours_minutes">%1$s કલાક %2$s મિનિટ</string>
     <string name="report_not_set">સેટ નથી</string>
     <string name="report_none">કંઈ નહીં</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">રોજની પીડા</string>
     <string name="report_sheet_profile">પ્રોફાઇલ</string>
     <string name="report_header_started">શરૂઆત</string>
+    <string name="report_header_ended">અંત</string>
+    <string name="report_header_duration">સમયગાળો (મિનિટ)</string>
     <string name="report_header_pain_intensity">પીડાની તીવ્રતા (1–10)</string>
     <string name="report_header_epicenter">માથામાં પીડાની જગ્યા</string>
     <string name="report_header_symptoms">ઓરા અને સંવેદનાનાં લક્ષણો</string>

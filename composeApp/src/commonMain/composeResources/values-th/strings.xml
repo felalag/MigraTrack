@@ -472,7 +472,10 @@
     <string name="report_column_symptoms">อาการ</string>
     <string name="report_column_medications">ยา</string>
     <string name="report_column_triggers">สิ่ง&#8288;กระตุ้น</string>
+    <string name="report_column_duration">ระยะเวลา</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s นาที</string>
+    <string name="report_duration_hours_minutes">%1$s ชม. %2$s นาที</string>
     <string name="report_not_set">ไม่ได้ระบุ</string>
     <string name="report_none">ไม่มี</string>
 
@@ -482,6 +485,8 @@
     <string name="report_sheet_daily_pain">อาการปวดรายวัน</string>
     <string name="report_sheet_profile">โปรไฟล์</string>
     <string name="report_header_started">เริ่มเมื่อ</string>
+    <string name="report_header_ended">สิ้นสุดเมื่อ</string>
+    <string name="report_header_duration">ระยะเวลา (นาที)</string>
     <string name="report_header_pain_intensity">ความรุนแรงของอาการปวด (1–10)</string>
     <string name="report_header_epicenter">ตำแหน่งที่ปวด</string>
     <string name="report_header_symptoms">ออร่าและอาการทางประสาทสัมผัส</string>

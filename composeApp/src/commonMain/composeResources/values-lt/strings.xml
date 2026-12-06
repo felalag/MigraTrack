@@ -558,7 +558,10 @@
     <string name="report_column_symptoms">Simptomai</string>
     <string name="report_column_medications">Vaistai</string>
     <string name="report_column_triggers">Veiksniai</string>
+    <string name="report_column_duration">Trukmė</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min.</string>
+    <string name="report_duration_hours_minutes">%1$s val. %2$s min.</string>
     <string name="report_not_set">Nenustatyta</string>
     <string name="report_none">Nėra</string>
 
@@ -569,6 +572,8 @@
     <string name="report_sheet_daily_pain">Dienos skausmas</string>
     <string name="report_sheet_profile">Profilis</string>
     <string name="report_header_started">Pradžia</string>
+    <string name="report_header_ended">Pabaiga</string>
+    <string name="report_header_duration">Trukmė (min.)</string>
     <string name="report_header_pain_intensity">Skausmo intensyvumas (1–10)</string>
     <string name="report_header_epicenter">Skausmo vieta</string>
     <string name="report_header_symptoms">Aura ir jutimų simptomai</string>

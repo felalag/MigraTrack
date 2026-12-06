@@ -16,6 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -75,7 +76,7 @@ class ReportTest {
         val all = ReportWorkbook.sheets(report(listOf(episode(20))), EnglishReportStrings)
         assertEquals(listOf("Episodes", "Medications", "Daily Pain", "Profile"), all.map { it.name })
         assertEquals("Possible Triggers", all.first().columns.last().title)
-        assertEquals(6, all.first().columns.size)
+        assertEquals(8, all.first().columns.size)
 
         val bare = ReportWorkbook.sheets(
             report(
@@ -85,7 +86,7 @@ class ReportTest {
             EnglishReportStrings,
         )
         assertEquals(listOf("Episodes", "Profile"), bare.map { it.name })
-        assertEquals(3, bare.first().columns.size)
+        assertEquals(5, bare.first().columns.size)
     }
 
     @Test
@@ -165,6 +166,21 @@ class ReportTest {
         val medications = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Medications" }
         assertEquals("Episode Started", medications.columns.first().title)
         assertEquals(Cell.DateTime(LocalDateTime(2026, 10, 20, 9, 30)), medications.rows.single().first())
+    }
+
+    @Test
+    fun reportShowsTheEndAndTheDurationOfAnEndedEpisode() {
+        val ended = episode(20).let { it.copy(endedAt = it.startedAt + 3.hours + 20.minutes) }
+        val report = report(listOf(ended, episode(21)))
+
+        val canvas = RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
+        assertTrue("DURATION" in canvas.texts)
+        assertTrue("3 h 20 min" in canvas.texts)
+
+        val episodes = ReportWorkbook.sheets(report, EnglishReportStrings).first()
+        assertEquals(listOf("Started", "Ended", "Duration (min)"), episodes.columns.take(3).map { it.title })
+        assertEquals(listOf(Cell.DateTime(LocalDateTime(2026, 10, 20, 12, 50)), Cell.Number(200.0)), episodes.rows[0].subList(1, 3))
+        assertEquals(listOf(Cell.Empty, Cell.Empty), episodes.rows[1].subList(1, 3))
     }
 
     @Test

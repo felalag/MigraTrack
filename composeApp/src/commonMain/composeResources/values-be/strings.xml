@@ -551,7 +551,10 @@
     <string name="report_column_symptoms">Сімптомы</string>
     <string name="report_column_medications">Лякарствы</string>
     <string name="report_column_triggers">Трыгеры</string>
+    <string name="report_column_duration">Працягласць</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s хв</string>
+    <string name="report_duration_hours_minutes">%1$s гадз %2$s хв</string>
     <string name="report_not_set">Не ўказана</string>
     <string name="report_none">Няма</string>
 
@@ -561,6 +564,8 @@
     <string name="report_sheet_daily_pain">Боль па днях</string>
     <string name="report_sheet_profile">Профіль</string>
     <string name="report_header_started">Пачатак</string>
+    <string name="report_header_ended">Канец</string>
+    <string name="report_header_duration">Працягласць (хв)</string>
     <string name="report_header_pain_intensity">Інтэнсіўнасць болю (1–10)</string>
     <string name="report_header_epicenter">Лакалізацыя болю</string>
     <string name="report_header_symptoms">Аўра і сэнсарныя сімптомы</string>

@@ -526,7 +526,10 @@
     <string name="report_column_symptoms">Sintomas</string>
     <string name="report_column_medications">Medicamentos</string>
     <string name="report_column_triggers">Gatilhos</string>
+    <string name="report_column_duration">Duração</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Não informado</string>
     <string name="report_none">Nenhum</string>
 
@@ -537,6 +540,8 @@
     <string name="report_sheet_daily_pain">Dor diária</string>
     <string name="report_sheet_profile">Perfil</string>
     <string name="report_header_started">Início</string>
+    <string name="report_header_ended">Fim</string>
+    <string name="report_header_duration">Duração (min)</string>
     <string name="report_header_pain_intensity">Intensidade da dor (1–10)</string>
     <string name="report_header_epicenter">Localização da dor</string>
     <string name="report_header_symptoms">Aura e sintomas sensoriais</string>

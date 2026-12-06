@@ -525,7 +525,10 @@
     <string name="report_column_symptoms">Sintomi</string>
     <string name="report_column_medications">Farmaci</string>
     <string name="report_column_triggers">Scatenanti</string>
+    <string name="report_column_duration">Durata</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s h %2$s min</string>
     <string name="report_not_set">Non indicato</string>
     <string name="report_none">Nessuno</string>
 
@@ -536,6 +539,8 @@
     <string name="report_sheet_daily_pain">Dolore giornaliero</string>
     <string name="report_sheet_profile">Profilo</string>
     <string name="report_header_started">Inizio</string>
+    <string name="report_header_ended">Fine</string>
+    <string name="report_header_duration">Durata (min)</string>
     <string name="report_header_pain_intensity">Intensità del dolore (1–10)</string>
     <string name="report_header_epicenter">Sede del dolore</string>
     <string name="report_header_symptoms">Aura e sintomi sensoriali</string>

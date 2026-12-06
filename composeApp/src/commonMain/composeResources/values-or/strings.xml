@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">ଲକ୍ଷଣ</string>
     <string name="report_column_medications">ଔଷଧ</string>
     <string name="report_column_triggers">ଟ୍ରିଗର</string>
+    <string name="report_column_duration">ଅବଧି</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s ମିନିଟ୍</string>
+    <string name="report_duration_hours_minutes">%1$s ଘଣ୍ଟା %2$s ମିନିଟ୍</string>
     <string name="report_not_set">ସେଟ୍ ହୋଇନାହିଁ</string>
     <string name="report_none">କିଛି ନାହିଁ</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">ଦୈନିକ ପୀଡ଼ା</string>
     <string name="report_sheet_profile">ପ୍ରୋଫାଇଲ୍</string>
     <string name="report_header_started">ଆରମ୍ଭ</string>
+    <string name="report_header_ended">ଶେଷ</string>
+    <string name="report_header_duration">ଅବଧି (ମିନିଟ୍)</string>
     <string name="report_header_pain_intensity">ପୀଡ଼ାର ତୀବ୍ରତା (1–10)</string>
     <string name="report_header_epicenter">ମୁଣ୍ଡରେ ପୀଡ଼ାର ସ୍ଥାନ</string>
     <string name="report_header_symptoms">ଅରା ଓ ସମ୍ବେଦନଶୀଳ ଲକ୍ଷଣ</string>

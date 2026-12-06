@@ -11,6 +11,7 @@ import com.migratrack.app.generated.resources.report_baseline_title
 import com.migratrack.app.generated.resources.report_baseline_treatments
 import com.migratrack.app.generated.resources.report_baseline_triggers
 import com.migratrack.app.generated.resources.report_column_date_time
+import com.migratrack.app.generated.resources.report_column_duration
 import com.migratrack.app.generated.resources.report_column_epicenter
 import com.migratrack.app.generated.resources.report_column_medications
 import com.migratrack.app.generated.resources.report_column_pain
@@ -20,12 +21,16 @@ import com.migratrack.app.generated.resources.report_day_migraine
 import com.migratrack.app.generated.resources.report_day_not_tracked
 import com.migratrack.app.generated.resources.report_day_pain_free
 import com.migratrack.app.generated.resources.report_disclaimer
+import com.migratrack.app.generated.resources.report_duration_hours_minutes
+import com.migratrack.app.generated.resources.report_duration_minutes
 import com.migratrack.app.generated.resources.report_episode_count
 import com.migratrack.app.generated.resources.report_episodes_title
 import com.migratrack.app.generated.resources.report_generated
 import com.migratrack.app.generated.resources.report_header_date
 import com.migratrack.app.generated.resources.report_header_day
 import com.migratrack.app.generated.resources.report_header_dose
+import com.migratrack.app.generated.resources.report_header_duration
+import com.migratrack.app.generated.resources.report_header_ended
 import com.migratrack.app.generated.resources.report_header_epicenter
 import com.migratrack.app.generated.resources.report_header_episode_started
 import com.migratrack.app.generated.resources.report_header_field
@@ -166,6 +171,9 @@ private class ResourceReportStrings(
     override val columnSymptoms = text(Res.string.report_column_symptoms)
     override val columnMedications = text(Res.string.report_column_medications)
     override val columnTriggers = text(Res.string.report_column_triggers)
+    override val columnDuration = text(Res.string.report_column_duration)
+    override fun duration(hours: Int, minutes: Int) =
+        if (hours == 0) text(Res.string.report_duration_minutes, n(minutes)) else text(Res.string.report_duration_hours_minutes, n(hours), n(minutes))
 
     override fun intensityOfTen(intensity: Int) = text(Res.string.report_intensity_of_ten, n(intensity))
     override val notSet = text(Res.string.report_not_set)
@@ -177,6 +185,8 @@ private class ResourceReportStrings(
     override val sheetProfile = text(Res.string.report_sheet_profile)
 
     override val headerStarted = text(Res.string.report_header_started)
+    override val headerEnded = text(Res.string.report_header_ended)
+    override val headerDuration = text(Res.string.report_header_duration)
     override val headerPainIntensity = text(Res.string.report_header_pain_intensity)
     override val headerEpicenter = text(Res.string.report_header_epicenter)
     override val headerSymptoms = text(Res.string.report_header_symptoms)

@@ -472,7 +472,10 @@
     <string name="report_column_symptoms">症狀</string>
     <string name="report_column_medications">藥物</string>
     <string name="report_column_triggers">誘發因子</string>
+    <string name="report_column_duration">時長</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s 分鐘</string>
+    <string name="report_duration_hours_minutes">%1$s 小時 %2$s 分鐘</string>
     <string name="report_not_set">未設定</string>
     <string name="report_none">無</string>
 
@@ -482,6 +485,8 @@
     <string name="report_sheet_daily_pain">每日疼痛</string>
     <string name="report_sheet_profile">基本資料</string>
     <string name="report_header_started">開始時間</string>
+    <string name="report_header_ended">結束時間</string>
+    <string name="report_header_duration">時長（分鐘）</string>
     <string name="report_header_pain_intensity">疼痛強度（1–10）</string>
     <string name="report_header_epicenter">疼痛部位</string>
     <string name="report_header_symptoms">預兆和感覺症狀</string>

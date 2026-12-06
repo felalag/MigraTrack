@@ -472,7 +472,10 @@
     <string name="report_column_symptoms">症状</string>
     <string name="report_column_medications">薬</string>
     <string name="report_column_triggers">誘因</string>
+    <string name="report_column_duration">長さ</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s分</string>
+    <string name="report_duration_hours_minutes">%1$s時間%2$s分</string>
     <string name="report_not_set">未設定</string>
     <string name="report_none">なし</string>
 
@@ -482,6 +485,8 @@
     <string name="report_sheet_daily_pain">毎日の痛み</string>
     <string name="report_sheet_profile">プロフィール</string>
     <string name="report_header_started">開始日時</string>
+    <string name="report_header_ended">終了日時</string>
+    <string name="report_header_duration">長さ（分）</string>
     <string name="report_header_pain_intensity">痛みの強さ（1–10）</string>
     <string name="report_header_epicenter">痛みの部位</string>
     <string name="report_header_symptoms">前兆と感覚症状</string>

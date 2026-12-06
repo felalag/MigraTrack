@@ -494,7 +494,10 @@
     <string name="report_column_symptoms">Συμπτώματα</string>
     <string name="report_column_medications">Φάρμακα</string>
     <string name="report_column_triggers">Παράγοντες</string>
+    <string name="report_column_duration">Διάρκεια</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s λ.</string>
+    <string name="report_duration_hours_minutes">%1$s ώ. %2$s λ.</string>
     <string name="report_not_set">Δεν ορίστηκε</string>
     <string name="report_none">Κανένα</string>
 
@@ -504,6 +507,8 @@
     <string name="report_sheet_daily_pain">Πόνος ανά ημέρα</string>
     <string name="report_sheet_profile">Προφίλ</string>
     <string name="report_header_started">Έναρξη</string>
+    <string name="report_header_ended">Λήξη</string>
+    <string name="report_header_duration">Διάρκεια (λ.)</string>
     <string name="report_header_pain_intensity">Ένταση πόνου (1–10)</string>
     <string name="report_header_epicenter">Εντόπιση πόνου</string>
     <string name="report_header_symptoms">Αύρα και αισθητηριακά συμπτώματα</string>

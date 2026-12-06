@@ -498,7 +498,10 @@
     <string name="report_column_symptoms">लक्षण</string>
     <string name="report_column_medications">दवाएँ</string>
     <string name="report_column_triggers">ट्रिगर</string>
+    <string name="report_column_duration">अवधि</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s मिनट</string>
+    <string name="report_duration_hours_minutes">%1$s घंटे %2$s मिनट</string>
     <string name="report_not_set">सेट नहीं</string>
     <string name="report_none">कोई नहीं</string>
 
@@ -508,6 +511,8 @@
     <string name="report_sheet_daily_pain">रोज़ का दर्द</string>
     <string name="report_sheet_profile">प्रोफ़ाइल</string>
     <string name="report_header_started">शुरुआत</string>
+    <string name="report_header_ended">अंत</string>
+    <string name="report_header_duration">अवधि (मिनट)</string>
     <string name="report_header_pain_intensity">दर्द की तीव्रता (1–10)</string>
     <string name="report_header_epicenter">सिर में दर्द की जगह</string>
     <string name="report_header_symptoms">ऑरा और संवेदी लक्षण</string>

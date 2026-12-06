@@ -503,7 +503,10 @@
     <string name="report_column_symptoms">Belirtiler</string>
     <string name="report_column_medications">İlaçlar</string>
     <string name="report_column_triggers">Tetikleyiciler</string>
+    <string name="report_column_duration">Süre</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s dk</string>
+    <string name="report_duration_hours_minutes">%1$s sa %2$s dk</string>
     <string name="report_not_set">Belirtilmedi</string>
     <string name="report_none">Yok</string>
 
@@ -514,6 +517,8 @@
     <string name="report_sheet_daily_pain">Günlük ağrı</string>
     <string name="report_sheet_profile">Profil</string>
     <string name="report_header_started">Başlangıç</string>
+    <string name="report_header_ended">Bitiş</string>
+    <string name="report_header_duration">Süre (dk)</string>
     <string name="report_header_pain_intensity">Ağrı şiddeti (1–10)</string>
     <string name="report_header_epicenter">Ağrının yeri</string>
     <string name="report_header_symptoms">Aura ve duyusal belirtiler</string>

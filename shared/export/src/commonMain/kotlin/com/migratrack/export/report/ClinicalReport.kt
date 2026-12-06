@@ -18,6 +18,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.math.roundToInt
+import kotlin.time.Duration
 
 /** Everything an export shows, already filtered by the export toggles and the date range. */
 data class ClinicalReport(
@@ -61,6 +62,9 @@ data class ReportBaseline(
 
 data class ReportEpisode(
     val startedAt: LocalDateTime,
+    /** Null while the episode goes on, and for an episode the user never ended. */
+    val endedAt: LocalDateTime?,
+    val duration: Duration?,
     val intensity: Int,
     val region: String?,
     val symptoms: List<String>,
@@ -126,6 +130,8 @@ object ClinicalReportBuilder {
             episodes = inRange.map { episode ->
                 ReportEpisode(
                     startedAt = episode.startedAt.toLocalDateTime(timeZone),
+                    endedAt = episode.endedAt?.toLocalDateTime(timeZone),
+                    duration = episode.endedAt?.let { it - episode.startedAt },
                     intensity = episode.intensity.value,
                     region = episode.region?.let(names::region),
                     symptoms = episode.symptoms.sortedBy { it.ordinal }.map(names::symptom),

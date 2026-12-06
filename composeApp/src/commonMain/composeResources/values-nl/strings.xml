@@ -499,7 +499,10 @@
     <string name="report_column_symptoms">Klachten</string>
     <string name="report_column_medications">Medicatie</string>
     <string name="report_column_triggers">Triggers</string>
+    <string name="report_column_duration">Duur</string>
     <string name="report_intensity_of_ten">%1$s/10</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s u %2$s min</string>
     <string name="report_not_set">Niet ingevuld</string>
     <string name="report_none">Geen</string>
 
@@ -510,6 +513,8 @@
     <string name="report_sheet_daily_pain">Pijn per dag</string>
     <string name="report_sheet_profile">Profiel</string>
     <string name="report_header_started">Begin</string>
+    <string name="report_header_ended">Einde</string>
+    <string name="report_header_duration">Duur (min)</string>
     <string name="report_header_pain_intensity">Pijnintensiteit (1–10)</string>
     <string name="report_header_epicenter">Plaats van de pijn</string>
     <string name="report_header_symptoms">Aura en zintuiglijke klachten</string>
