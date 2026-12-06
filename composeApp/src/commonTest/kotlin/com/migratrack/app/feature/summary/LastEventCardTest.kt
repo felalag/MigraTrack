@@ -67,6 +67,15 @@ class LastEventCardTest {
     }
 
     @Test
+    fun theLabelStartsWhereTheDateStarts() = runComposeUiTest {
+        show(episode, fontScale = 1f, width = 362.dp)
+
+        val label = onNodeWithText("LAST EPISODE", useUnmergedTree = true).getBoundsInRoot()
+        val date = onNodeWithText(Dates.monthDay(day), useUnmergedTree = true).getBoundsInRoot()
+        assertEquals(date.left, label.left)
+    }
+
+    @Test
     fun theCardWithoutAnEpisodeHasNoChips() = runComposeUiTest {
         show(null, fontScale = 1f, width = 362.dp)
 

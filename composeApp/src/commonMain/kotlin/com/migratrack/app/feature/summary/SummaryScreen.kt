@@ -170,7 +170,7 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
             Numbers.integer(snapshot.trackedDays),
         )
         Column(Modifier.clearAndSetSemantics { contentDescription = summary }) {
-            SectionCaption(stringResource(Res.string.common_last_30_days), modifier = Modifier.padding(start = 0.dp))
+            SectionCaption(stringResource(Res.string.common_last_30_days), inset = 0.dp)
             Spacer(Modifier.height(MtSpacing.xs))
             Row(verticalAlignment = Alignment.Bottom) {
                 MtText(Numbers.integer(snapshot.painFreeDays), MtTheme.type.hero, color = MtColors.TextPrimary)
@@ -272,7 +272,7 @@ internal fun LastEventCard(episode: Episode?, timeZone: TimeZone, onClick: (Epis
             }
             Spacer(Modifier.width(MtSpacing.sm))
             Column(Modifier.weight(1f)) {
-                SectionCaption(stringResource(Res.string.summary_last_episode), modifier = Modifier.padding(start = 0.dp))
+                SectionCaption(stringResource(Res.string.summary_last_episode), inset = 0.dp)
                 val date = episode?.startedAt?.toLocalDateTime(timeZone)?.date
                 MtText(date?.let(Dates::monthDay) ?: stringResource(Res.string.summary_last_episode_none), MtTheme.type.headline, color = MtColors.TextPrimary)
             }
