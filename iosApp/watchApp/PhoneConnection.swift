@@ -83,17 +83,15 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
     }
 }
 
-/// The End Episode control ends an episode in an extension, which cannot use WatchConnectivity.
-/// While an episode goes on or the outbox holds changes, the app wakes in the background to send them to the iPhone.
+/// A change can stay in the outbox after the app leaves the screen: watchOS can suspend the app before the send,
+/// and a lost transfer is sent again only by a later flush. While the outbox holds changes, the app wakes to send them.
 @MainActor
 enum BackgroundSync {
     static let identifier = "sync"
 
     /// watchOS gives an app with a complication on the face about four background refreshes an hour.
     static func schedule() async {
-        let isOngoing = (try? await WatchCore.shared.status())?.ongoingEpisodeId != nil
-        let hasPending = (try? await WatchCore.shared.pendingBatch()) != nil
-        guard isOngoing || hasPending else { return }
+        guard (try? await WatchCore.shared.pendingBatch()) != nil else { return }
         WKApplication.shared().scheduleBackgroundRefresh(
             withPreferredDate: .now.addingTimeInterval(15 * 60),
             userInfo: identifier as NSString

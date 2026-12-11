@@ -8,15 +8,13 @@ struct StatusEntry: TimelineEntry {
     let painFreeDays: Int?
     let trackedDays: Int
     let isLinked: Bool
-    var ongoingSince: Date?
 
     /// Sample data for the widget gallery only. A real watch face must not show days that the user never logged.
     static let placeholder = StatusEntry(date: .now, painFreeDays: 26, trackedDays: 30, isLinked: true)
     static let unavailable = StatusEntry(date: .now, painFreeDays: nil, trackedDays: 30, isLinked: true)
 }
 
-/// Reads the shared database through MigraCore. Pain-free days change at midnight, so the timeline ends there,
-/// or earlier when the episode in progress stops counting as ongoing.
+/// Reads the shared database through MigraCore. Pain-free days change at midnight, so the timeline ends there.
 struct StatusProvider: TimelineProvider {
     func placeholder(in context: Context) -> StatusEntry { .placeholder }
 
@@ -30,8 +28,7 @@ struct StatusProvider: TimelineProvider {
             let entry = await Self.load()
             let tomorrow = Calendar.current.startOfDay(for: .now).addingTimeInterval(24 * 60 * 60 + 60)
             let retry = Date.now.addingTimeInterval(15 * 60)
-            let ongoingEnds = entry.ongoingSince.map { $0.addingTimeInterval(24 * 60 * 60 + 60) } ?? .distantFuture
-            let next = entry.painFreeDays == nil ? retry : min(tomorrow, ongoingEnds)
+            let next = entry.painFreeDays == nil ? retry : tomorrow
             completion(Timeline(entries: [entry], policy: .after(next)))
         }
     }
@@ -43,15 +40,15 @@ struct StatusProvider: TimelineProvider {
             date: .now,
             painFreeDays: Int(status.painFreeDays),
             trackedDays: Int(status.trackedDays),
-            isLinked: status.isLinked,
-            ongoingSince: status.ongoingSince
+            isLinked: status.isLinked
         )
     }
 }
 
 // MARK: - Log Migraine
 
-/// A tap opens the logger, on the watch face and in the Smart Stack alike.
+/// A tap opens the logger, on the watch face and in the Smart Stack alike. While an episode goes on, the app shows
+/// its summary with End Episode instead; the iPhone Live Activity shows that episode in the Smart Stack.
 /// The watch face cannot run a button's intent, and a log through the app reaches the iPhone at once.
 struct LogMigraineComplication: Widget {
     var body: some WidgetConfiguration {
@@ -91,11 +88,7 @@ private struct LogMigraineView: View {
                 .widgetAccentable()
                 .widgetLabel("Log Migraine")
         case .accessoryRectangular:
-            if let since = entry.ongoingSince {
-                OngoingEpisodeView(since: since)
-            } else {
-                rectangular
-            }
+            rectangular
         default:
             Label("Log Migraine", systemImage: "plus.circle")
         }
@@ -135,51 +128,9 @@ private struct LogMigraineView: View {
     }
 }
 
-private struct OngoingEpisodeView: View {
-    let since: Date
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 0)
-            Text("Episode in progress")
-                .font(.headline)
-                .foregroundStyle(Color.migraPink)
-                .widgetAccentable()
-            Spacer(minLength: 0)
-            Text("Since \(since.formatted(date: .omitted, time: .shortened))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Spacer(minLength: 0)
-        }
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .privacySensitive()
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    }
-}
-
-// MARK: - Control
-
-/// Ends the episode in progress without the app. A separate control, because one control cannot change its action.
-@available(watchOS 26.0, *)
-struct EndEpisodeControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "EndEpisodeControl") {
-            ControlWidgetButton(action: EndOngoingEpisodeIntent()) {
-                Label("End Episode", systemImage: "stop.circle")
-            }
-        }
-        .displayName("End Episode")
-        .description("Ends the episode in progress.")
-    }
-}
-
 @main
 struct MigraTrackComplications: WidgetBundle {
     var body: some Widget {
         LogMigraineComplication()
-        if #available(watchOS 26.0, *) {
-            EndEpisodeControl()
-        }
     }
 }

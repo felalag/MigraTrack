@@ -4,7 +4,7 @@ MigraTrack is a migraine tracker for iPhone. You log attacks and their possible 
 The data stays on the device.
 
 The app uses Kotlin Multiplatform. Compose Multiplatform draws the iPhone UI, and Swift and Kotlin/Native call iOS frameworks where the platform needs them.
-An Apple Watch app in SwiftUI shows your pain-free days and logs an episode with the Digital Crown. A complication and a control open the logger. The watch app shares the Kotlin core with the iPhone.
+An Apple Watch app in SwiftUI shows your pain-free days and logs an episode with the Digital Crown. A complication opens the logger. During an episode, the iPhone Live Activity shows it on the watch and ends it there. The watch app shares the Kotlin core with the iPhone.
 Android comes later. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) gives the seams for it.
 
 ## Run the app
@@ -50,12 +50,15 @@ The watch app has three screens:
 2. **Pain Intensity.** Turn the Digital Crown to set 1–10, then tap **Save Episode**. The logger starts at your typical intensity.
 3. **Episode logged.** A checkmark confirms the save. **Done** or the close button returns to the summary.
 
+During an episode, the summary shows "Episode in progress" and its start time, and **End Episode** takes the place of **Log Migraine**. A new episode cannot start before that one ends. After **End Episode**, "Episode ended" confirms the end.
+
 The episode gets the acute medications of your treatment blueprint, and it goes to the iPhone at once. It has no triggers. To add them, edit the episode on the iPhone.
 
 | Where | What a tap does |
 |---|---|
 | Watch app: **Log Migraine** | Opens Pain Intensity. |
-| Complication "Log Migraine", on the watch face or in the Smart Stack | Opens the watch app on Pain Intensity. The rectangular style also shows your pain-free days, or "–" if it cannot read them. |
+| Complication "Log Migraine", on the watch face or in the Smart Stack | Opens the watch app on Pain Intensity. During an episode, it opens the summary with **End Episode**. The rectangular style also shows your pain-free days, or "–" if it cannot read them. |
+| iPhone Live Activity, in the watch Smart Stack and as an icon on the watch face | Shows the episode in progress. **End Episode** ends it on the iPhone, and the iPhone sends the end to the watch. |
 | iPhone: Spotlight, Siri, Shortcuts, Action button | Saves on the iPhone at once with your typical intensity: "Log a migraine in MigraTrack". Before onboarding, Siri says "Finish setup in MigraTrack first." and offers to open the app. |
 
 ## Test
@@ -78,7 +81,7 @@ The command runs the shared tests on the JVM, the iOS simulator, and the watchOS
 | `composeApp` | Compose Multiplatform UI, view models, and the iOS platform services. Produces `ComposeApp.framework`. |
 | `iosApp/iosApp` | iPhone app: SwiftUI entry point, App Intent, WatchConnectivity, Info.plist, HealthKit entitlement. |
 | `iosApp/watchApp` | watchOS app in SwiftUI: the summary of pain-free days, the logger with the Digital Crown, the confirmation, and WatchConnectivity. |
-| `iosApp/watchComplications` | WidgetKit extension: the Log Migraine complication and the watchOS 26 control. |
+| `iosApp/watchComplications` | WidgetKit extension: the Log Migraine complication. |
 | `docs` | The GitHub Pages site: Support, Privacy Policy, and Terms. `docs/legal/files` holds the legal texts that the app also bundles. [docs/APP_STORE.md](docs/APP_STORE.md) has the App Store metadata and review notes. |
 
 ## Design decisions
