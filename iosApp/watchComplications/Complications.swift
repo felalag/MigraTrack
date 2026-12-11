@@ -160,20 +160,6 @@ private struct OngoingEpisodeView: View {
 
 // MARK: - Control
 
-/// Control Center, the Smart Stack and the Action button of Apple Watch Ultra: a tap opens the logger.
-@available(watchOS 26.0, *)
-struct LogMigraineControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "LogMigraineControl") {
-            ControlWidgetButton(action: OpenLoggerIntent()) {
-                Label("Log Migraine", systemImage: "brain.head.profile")
-            }
-        }
-        .displayName("Log Migraine")
-        .description("Opens the logger.")
-    }
-}
-
 /// Ends the episode in progress without the app. A separate control, because one control cannot change its action.
 @available(watchOS 26.0, *)
 struct EndEpisodeControl: ControlWidget {
@@ -193,7 +179,6 @@ struct MigraTrackComplications: WidgetBundle {
     var body: some Widget {
         LogMigraineComplication()
         if #available(watchOS 26.0, *) {
-            LogMigraineControl()
             EndEpisodeControl()
         }
     }

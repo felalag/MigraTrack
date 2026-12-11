@@ -41,7 +41,7 @@ iosApp/watchComplications ← WidgetKit: the Log Migraine complication and a con
 ```
 
 Nothing in `shared/domain`, `shared/data` or `shared/sync` depends on Compose or UIKit, so the watch links them without the UI.
-The watch app and its extension link the same `MigraCore.framework`. `Brand.swift` and `OpenLoggerIntent.swift` in `watchApp` compile into both targets.
+The watch app and its extension link the same `MigraCore.framework`. `Brand.swift` and `EndOngoingEpisodeIntent.swift` in `watchApp` compile into both targets.
 
 ## Seams
 
@@ -110,7 +110,6 @@ Watch complications are WidgetKit accessory widgets in four families: circular, 
 | Surface | Implementation |
 |---|---|
 | Watch face and Smart Stack | `widgetURL(migratrack://log)`. The system opens the app with the URL, and `onOpenURL` shows the logger. |
-| Control Center, Smart Stack, Action button (watchOS 26+) | `LogMigraineControl` runs `OpenLoggerIntent`. Its `supportedModes` is `.foreground`, so the system runs it in the app, which shows the logger. |
 
 Why no button logs in place:
 

@@ -178,7 +178,7 @@ APPLE WATCH
 Install the app on a paired watch. Open the iPhone app once so that it sends the logging preset. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. The episode shows on the iPhone.
 
 COMPLICATION AND CONTROL
-Touch and hold the watch face, tap Edit, and add MigraTrack > Log Migraine to a complication slot. A tap opens the watch app on the intensity screen. On watchOS 26 and later, the same Log Migraine control is available in Control Center and the Smart Stack.
+Touch and hold the watch face, tap Edit, and add MigraTrack > Log Migraine to a complication slot. A tap opens the watch app on the intensity screen.
 
 APP SHORTCUT
 Say "Log a migraine in MigraTrack" to Siri, or run Log Migraine from Spotlight or the Shortcuts app. The shortcut saves an episode with the typical intensity and confirms it in a dialog.

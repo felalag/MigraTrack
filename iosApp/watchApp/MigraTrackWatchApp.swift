@@ -8,7 +8,6 @@ struct MigraTrackWatchApp: App {
     init() {
         let model = WatchModel()
         _model = State(initialValue: model)
-        LoggerLauncher.open = { model.showLogger() }
         PhoneConnection.shared.start()
     }
 

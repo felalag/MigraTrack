@@ -56,7 +56,6 @@ The episode gets the acute medications of your treatment blueprint, and it goes 
 |---|---|
 | Watch app: **Log Migraine** | Opens Pain Intensity. |
 | Complication "Log Migraine", on the watch face or in the Smart Stack | Opens the watch app on Pain Intensity. The rectangular style also shows your pain-free days, or "–" if it cannot read them. |
-| Control "Log Migraine" (watchOS 26 and later) | Opens Pain Intensity from Control Center, the Smart Stack, or the Action button of Apple Watch Ultra. |
 | iPhone: Spotlight, Siri, Shortcuts, Action button | Saves on the iPhone at once with your typical intensity: "Log a migraine in MigraTrack". Before onboarding, Siri says "Finish setup in MigraTrack first." and offers to open the app. |
 
 ## Test
