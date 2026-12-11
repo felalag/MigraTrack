@@ -4,9 +4,6 @@ import SwiftUI
 /// The sheet behind Log Migraine: Pain Intensity, then Edit Episode, then Episode logged. watchOS draws the close button.
 struct LoggerSheet: View {
     @Environment(WatchModel.self) private var model
-    /// Taken when the sheet opens: the episode just saved must not turn the closing sheet into Episode in progress.
-    @State private var ongoingSince: Date?
-    @State private var hasOpened = false
 
     var body: some View {
         NavigationStack {
@@ -23,58 +20,12 @@ struct LoggerSheet: View {
                 // The complication opens the logger also before onboarding on the iPhone, when the watch cannot log.
                 Text("Open MigraTrack on your iPhone to sync.")
                     .multilineTextAlignment(.center)
-            } else if let since = ongoingSince {
-                // The complication and the control open the logger also while an episode goes on.
-                EpisodeInProgressView(since: since)
             } else {
                 LogEpisodeView()
                     .transition(.blurReplace)
             }
         }
         .animation(.smooth, value: model.logger)
-        .onAppear {
-            guard !hasOpened else { return }
-            hasOpened = true
-            ongoingSince = model.status?.ongoingSince
-        }
-        // The status can load after the sheet opens from the complication.
-        .onChange(of: model.status?.ongoingSince) { _, since in
-            if model.logger == .intensity { ongoingSince = since }
-        }
-    }
-}
-
-/// Shown instead of the intensity while an episode goes on: a new one cannot start before that one ends.
-struct EpisodeInProgressView: View {
-    @Environment(WatchModel.self) private var model
-    let since: Date
-
-    var body: some View {
-        // Centered while the text fits; the largest text sizes scroll instead.
-        ViewThatFits(in: .vertical) {
-            title.frame(maxWidth: .infinity, maxHeight: .infinity)
-            ScrollView { title.frame(maxWidth: .infinity) }
-        }
-        .bottomAction {
-            Button("End Episode") {
-                Task { await model.endEpisode() }
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(.migraGreen)
-        }
-        .presentationBackground { Glow(color: .migraPink) }
-    }
-
-    private var title: some View {
-        VStack(spacing: 4) {
-            Text("Episode in progress")
-                .font(.headline)
-                .foregroundStyle(Color.migraPink)
-            Text("Since \(since.formatted(date: .omitted, time: .shortened))")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .multilineTextAlignment(.center)
     }
 }
 

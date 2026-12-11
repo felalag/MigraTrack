@@ -28,6 +28,10 @@ final class WatchModel {
 
     func refresh() async {
         status = try? await WatchCore.shared.status()
+        // An episode that the iPhone sends while Pain Intensity shows blocks the save, so the summary returns.
+        if logger == .intensity, !isSaving, status?.ongoingEpisodeId != nil {
+            logger = nil
+        }
     }
 
     /// An episode stops counting as ongoing 24 hours after its start, also while the app stays on screen.
@@ -57,6 +61,14 @@ final class WatchModel {
 
     func showLogger() {
         logger = .intensity
+    }
+
+    /// A tap on the complication can launch the app before the first refresh, so the status loads first.
+    func showLoggerIfNoEpisodeGoesOn() async {
+        await refresh()
+        if status?.ongoingEpisodeId == nil {
+            showLogger()
+        }
     }
 
     func save(intensity: Int) async {
