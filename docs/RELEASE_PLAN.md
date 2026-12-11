@@ -28,7 +28,6 @@ The work that remains:
 2. **New store screenshots (B2, steps 7 and 13).** The screenshots of November 15, 2026 show an older UI (N20). PRs #80–#83 changed the Summary, Log Episode and Insights screens again. A Code session must take a new set before the owner uploads it.
 3. **The App Store Connect forms are not complete (B3).** The two age rating questions of November 16, 2026 need an answer by January 12, 2027 (step 14).
 4. **The new App ID `com.migratrack.app.widgets` (N19).** The owner checks it in Apple Developer (step 8).
-5. **The localized descriptions name a control that the watch no longer has (B4, N22).** A Code session must fix the 46 files in [app-store](app-store/) before the owner copies them (step 12).
 
 ## 2. Current state
 
@@ -67,7 +66,7 @@ On December 11, 2026, `origin/main` contains all pull requests from #1 to #90, e
 | Episode end time, one ongoing episode, end and log flows on the watch | #69, #71, #73 | The Summary shows an "Episode in progress" card (N20). |
 | Bug fixes from walks through every watch and iPhone flow | #75, #77 | #77 adds the end and the duration of each episode to the PDF and XLSX reports (J6). |
 | Fixes from the review against the Apple Human Interface Guidelines of December 6, 2026: the chips of the Last Episode card below the label and the date, a shape for each day state, touch areas of at least 44 × 44 pt, Save Episode in a bar above the tab bar | #80–#83 | The Summary, Log Episode and Insights screens look different from the store screenshots (N20). |
-| One path for an episode on the watch: the iPhone Live Activity is the one display and the one stop outside the app. No Log Migraine control and no End Episode control. The complication has no "Episode in progress" state. End Episode stays on the watch Summary. | #87, #88 | The localized descriptions still name the control (N22). |
+| One path for an episode on the watch: the iPhone Live Activity is the one display and the one stop outside the app. No Log Migraine control and no End Episode control. The complication has no "Episode in progress" state. End Episode stays on the watch Summary. | #87, #88 | PR #92 removes the control from the localized descriptions (N22). |
 | Build numbers 2–10 for TestFlight | #61, #68, #70, #72, #74, #76, #78, #84, #90 | Section 2.3, B1 |
 
 ### 2.3 Status of each finding
@@ -79,7 +78,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | B1 | Open: device test of build 10 | [Config.xcconfig:3](../iosApp/Configuration/Config.xcconfig#L3) has `TEAM_ID = V3D2X838L7` (PR #49). [Config.xcconfig:14](../iosApp/Configuration/Config.xcconfig#L14) has build 10 (PR #90). The PRs that set each build number say that builds 1–8 are in App Store Connect, and the archive of build 9 records its upload on December 6, 2026. Build 10 has PRs #87 and #88. On December 11, 2026, a Code session archived `aa805f3`, signed it with team `V3D2X838L7` and uploaded it with `xcodebuild -exportArchive`. The result was "Upload succeeded", and the archive on the build Mac records the upload (section 6). The processing in App Store Connect was not complete when the session ended. Nobody reported the TestFlight state of builds 9 and 10. Nobody tested them on a device. |
 | B2 | Open | The screenshots of November 15, 2026 show an older UI (N20). PRs #80–#83 changed the Summary, Log Episode and Insights screens again. A new set is necessary. |
 | B3 | Open | The forms are in App Store Connect (section 5, steps 11–19). |
-| B4 | Open | 46 localized descriptions in [app-store](app-store/) name the removed control (N22). |
+| B4 | Closed by PR #92 | The 46 localized descriptions in [app-store](app-store/) name only the complication (N22). |
 | R1 | Closed by PRs #13, #18 | The icon is a 5 × 5 day-dot grid. The Summary uses a day strip, and the watch uses a gauge. |
 | R2 | Closed by PR #15 | [Info.plist:31](../iosApp/iosApp/Info.plist#L31) promises only last night's sleep on the Summary. [Info.plist:33](../iosApp/iosApp/Info.plist#L33) says that the app saves nothing to Health (PR #54). |
 | R3 | Closed by PRs #13, #15 | No code contains "Biometric". The Summary and the last onboarding step show the doctor reminder. |
@@ -127,6 +126,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | N19 | Open | Section 2.6, step 8 |
 | N20 | Open | Section 2.6, steps 7 and 13 |
 | N21 | Open | Section 2.6, step 9 |
+| N22 | Closed by PR #92 | Step 12 |
 
 ### 2.4 Findings of November 8, 2026
 
@@ -172,7 +172,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 
 ### 2.7 New finding on December 11, 2026
 
-- **N22. The localized descriptions name the removed control.** PRs #87 and #88 removed the Log Migraine and End Episode controls from the watch, and the English description in [APP_STORE.md](APP_STORE.md) no longer names a control. The third APPLE WATCH line of the 46 files in [app-store](app-store/) still offers a control in Control Center, for example in [de.md:46](app-store/de.md#L46). A description that promises a feature the app does not have can fail App Review (guideline 2.3, Accurate Metadata). A Code session must remove that part of the line in each language before step 12. Step 12 copies the fields, so the owner must not copy them before the fix.
+- **N22. The localized descriptions name the removed control.** PRs #87 and #88 removed the Log Migraine and End Episode controls from the watch, and the English description in [APP_STORE.md](APP_STORE.md) no longer names a control. The third APPLE WATCH line of the 46 files in [app-store](app-store/) offered a control in Control Center, for example in [de.md:46](app-store/de.md#L46). A description that promises a feature the app does not have can fail App Review (guideline 2.3, Accurate Metadata). PR #92 removes that part of the line in each language, so step 12 can copy the fields.
 
 ## 3. Apple requirements on November 8, 2026
 
@@ -201,7 +201,6 @@ Nobody read these pages again after November 8, 2026. Read the Apple Developer N
 | B1 | A test of build 10 on an iPhone with a paired Apple Watch | Owner | 9 |
 | B2 | A new set of store screenshots (N20), then the upload | Code, then the owner | 7, 13 |
 | B3 | App Store Connect forms, with the two age rating questions of November 16, 2026 | Owner | 11, 12, 14, 19 |
-| B4 | The control in the 46 localized descriptions (N22) | Code | 12 |
 
 ## 5. Step-by-step plan
 
@@ -220,7 +219,7 @@ Do the steps in this order. A step can start when the steps in its "Needs" colum
 | 9 | **Signing and TestFlight.** Archive `main` in Xcode. Open **Generate Privacy Report**. In Organizer, select Distribute App › App Store Connect. Install the build from TestFlight on an iPhone with a paired Apple Watch. Do the review notes of APP_STORE.md as a test. Also test what the simulator cannot: Double Tap, the Live Activity on the Lock Screen and in the Smart Stack, sleep from Health, and the sync between the watch and the iPhone. PR #84 names three more checks for a device. They are the Save Episode bar with the keyboard, the touch areas with a finger, and the day marks on the display. PR #88 adds two: during an episode, the Live Activity shows in the watch Smart Stack and as an icon on the watch face, and its End Episode ends the episode on the iPhone and on the watch. With the iPhone away, End Episode on the watch Summary ends it, and the iPhone gets the end when it comes back. | Owner | 2, 8, 10 | Builds 1–9 are in App Store Connect. PRs #61, #68, #70, #72, #74, #76, #78 and #84 say so for builds 1–8, and the archive of build 9 records its upload on December 6, 2026. Build 10 (PR #90) was uploaded on December 11, 2026: a Code session archived `aa805f3` with team `V3D2X838L7`, and `xcodebuild -exportArchive` reported "Upload succeeded". The TestFlight state of builds 9 and 10: not known. The device test: not done. | TestFlight shows build 10 or later as "Ready to Test", and the device test passes. |
 | 10 | **App record.** Add a new iOS app: primary language English (U.S.), bundle ID `com.migratrack.app`, a SKU. | Owner | 8 | Done on November 14, 2026, with the name "MigraTrack: Migraine Diary" (N16). | — |
 | 11 | **App information.** Subtitle "Headache Log & Doctor Reports", categories (Health & Fitness, Medical), Privacy Policy URL, Support URL, copyright, description, keywords, promotional text from [APP_STORE.md](APP_STORE.md). | Owner | 10 | App Information done on November 14, 2026. The fields of version 1.0: not known | The English (U.S.) page is complete. |
-| 12 | **Localizations.** Add the 46 localizations that have a file in [app-store](app-store/). Copy the fields from the file. The name is "MigraTrack: Migraine Diary" in each localization. | Owner | 11 | Not known. Do not copy the descriptions before the fix of N22 (B4). | Each added localization has a name, subtitle, description and keywords. |
+| 12 | **Localizations.** Add the 46 localizations that have a file in [app-store](app-store/). Copy the fields from the file. The name is "MigraTrack: Migraine Diary" in each localization. | Owner | 11 | Not known | Each added localization has a name, subtitle, description and keywords. |
 | 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Open. Do not upload the set of November 15, 2026 (N20). | The iPhone and watch sets show no warning. |
 | 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on November 14, 2026, without the two questions of November 16, 2026. They still need an answer, before January 12, 2027. The owner did not report an answer. | The two new questions have the answer "No", and the result is 4+. |
 | 15 | **App Privacy.** Answer "No, we do not collect data from this app". | Owner | 10 | Done on November 14, 2026 | The page shows "Data Not Collected". |
