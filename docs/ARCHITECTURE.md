@@ -37,11 +37,11 @@ shared/watchcore  ← MigraCore.framework: Swift facade for the watch           
 composeApp        ← Compose UI, view models, iosMain platform services         (iOS) → ComposeApp.framework
 iosApp/iosApp             ← SwiftUI host, App Intent, WatchConnectivity
 iosApp/watchApp           ← watchOS app in SwiftUI
-iosApp/watchComplications ← WidgetKit: the Log Migraine complication and a control
+iosApp/watchComplications ← WidgetKit: the Log Migraine complication
 ```
 
 Nothing in `shared/domain`, `shared/data` or `shared/sync` depends on Compose or UIKit, so the watch links them without the UI.
-The watch app and its extension link the same `MigraCore.framework`. `Brand.swift` and `OpenLoggerIntent.swift` in `watchApp` compile into both targets.
+The watch app and its extension link the same `MigraCore.framework`. `Brand.swift` in `watchApp` compiles into both targets.
 
 ## Seams
 
@@ -99,18 +99,17 @@ The Log Episode form starts from it, and quick logging saves it unchanged. The w
 
 The watch app follows the three watch screens of the fourth Stitch export.
 
-- `SummaryView`: the pain-free days of the last 30 days as a number and a linear gauge, the last attack date, and the **Log Migraine** button.
+- `SummaryView`: the pain-free days of the last 30 days as a number and a linear gauge, the last attack date, and the **Log Migraine** button. During an episode, "Episode in progress" takes the place of the date, and **End Episode** takes the place of the button. `EpisodeEndedView` then confirms the end in the logger sheet.
 - `LoggerSheet`: a sheet with two steps. `LogEpisodeView` takes the intensity from the Digital Crown. After **Save Episode**, `EpisodeLoggedView` replaces it in the same sheet.
 - `WatchModel.logger` holds the step. It is nil while the summary shows, and the app clears it when it goes to the background.
 
-### Complications and the control
+### Complications and the episode in progress
 
 Watch complications are WidgetKit accessory widgets in four families: circular, corner, rectangular and inline. The app has one, "Log Migraine". Every surface opens the logger and saves nothing by itself:
 
 | Surface | Implementation |
 |---|---|
-| Watch face and Smart Stack | `widgetURL(migratrack://log)`. The system opens the app with the URL, and `onOpenURL` shows the logger. |
-| Control Center, Smart Stack, Action button (watchOS 26+) | `LogMigraineControl` runs `OpenLoggerIntent`. Its `supportedModes` is `.foreground`, so the system runs it in the app, which shows the logger. |
+| Watch face and Smart Stack | `widgetURL(migratrack://log)`. The system opens the app with the URL, and `onOpenURL` shows the logger. During an episode, the app shows the summary instead. |
 
 Why no button logs in place:
 
@@ -118,7 +117,11 @@ Why no button logs in place:
 - An intent that runs in the WidgetKit extension cannot use WatchConnectivity. Its episode would reach the phone only at the next app run. A log in the app goes to the phone at once.
 - An accidental tap saves nothing, so the watch needs no Undo.
 
-An `OpenURLIntent` that the extension returns does not open the app on watchOS 27 in the simulator. The intent therefore runs in the app.
+Outside the app, the watch has one display and one stop for an episode: the iPhone Live Activity (`iosApp/widgets/MigraineLiveActivity.swift`). watchOS shows it in the Smart Stack, and its **End Episode** button runs on the iPhone. Code cannot hide it from the watch, so the watch adds no surface of its own:
+
+- The complication has no "Episode in progress" state.
+- The watch has no control in Control Center or the Smart Stack. A Log Migraine control repeated the complication, and an End Episode control repeated the Live Activity.
+- **End Episode** on the summary is the fallback when the iPhone is away or shows no Live Activity.
 
 Sources: WWDC24 "What's new in watchOS 11" (interactive widgets), WWDC25 session 334 (controls on watchOS 26), and Apple developer forum thread 734855 (on the watch face, buttons open the app).
 

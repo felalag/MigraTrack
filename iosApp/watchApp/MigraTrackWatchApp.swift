@@ -8,7 +8,6 @@ struct MigraTrackWatchApp: App {
     init() {
         let model = WatchModel()
         _model = State(initialValue: model)
-        LoggerLauncher.open = { model.showLogger() }
         PhoneConnection.shared.start()
     }
 
@@ -18,7 +17,7 @@ struct MigraTrackWatchApp: App {
                 .environment(model)
                 .onOpenURL { url in
                     if url.host == URL.logger.host {
-                        model.showLogger()
+                        Task { await model.showLoggerIfNoEpisodeGoesOn() }
                     }
                 }
                 .task {
