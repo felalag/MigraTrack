@@ -9,6 +9,7 @@ struct MigraTrackWatchApp: App {
         let model = WatchModel()
         _model = State(initialValue: model)
         LoggerLauncher.open = { model.showLogger() }
+        EpisodeEndLauncher.end = { await model.endOngoingEpisode() }
         PhoneConnection.shared.start()
     }
 

@@ -174,7 +174,7 @@ struct LogMigraineControl: ControlWidget {
     }
 }
 
-/// Ends the episode in progress without the app. A separate control, because one control cannot change its action.
+/// Opens the app to end the episode in progress. A separate control, because one control cannot change its action.
 @available(watchOS 26.0, *)
 struct EndEpisodeControl: ControlWidget {
     var body: some ControlWidgetConfiguration {

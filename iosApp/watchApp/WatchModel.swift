@@ -55,6 +55,12 @@ final class WatchModel {
         }
     }
 
+    /// The control can launch the app, so the status may not be loaded yet.
+    func endOngoingEpisode() async {
+        await refresh()
+        await endEpisode()
+    }
+
     func showLogger() {
         logger = .intensity
     }
