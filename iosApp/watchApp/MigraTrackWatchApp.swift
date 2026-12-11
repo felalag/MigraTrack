@@ -32,8 +32,7 @@ struct MigraTrackWatchApp: App {
                 Task { await model.refresh() }
                 PhoneConnection.shared.flush()
             case .background:
-                // The next visit starts on the summary, as Apple's own watch apps do.
-                model.logger = nil
+                model.reset()
                 Task { await BackgroundSync.schedule() }
             default:
                 break

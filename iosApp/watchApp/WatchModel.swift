@@ -20,6 +20,10 @@ final class WatchModel {
     /// The logger sheet over the summary; nil when it is closed.
     var logger: LoggerStep?
     private(set) var isSaving = false
+    /// A complication tap that found an episode in progress. The iPhone can end that episode while the app is
+    /// suspended; its context then arrives a moment after the tap, and the logger opens if that is within 10 s.
+    private var loggerRequestedAt: Date?
+    private static let loggerRequestWindow: TimeInterval = 10
 
     var isLoggerShown: Bool {
         get { logger != nil }
@@ -28,9 +32,16 @@ final class WatchModel {
 
     func refresh() async {
         status = try? await WatchCore.shared.status()
+        let isOngoing = status?.ongoingEpisodeId != nil
         // An episode that the iPhone sends while Pain Intensity shows blocks the save, so the summary returns.
-        if logger == .intensity, !isSaving, status?.ongoingEpisodeId != nil {
+        if logger == .intensity, !isSaving, isOngoing {
             logger = nil
+        }
+        if let requestedAt = loggerRequestedAt, !isOngoing {
+            loggerRequestedAt = nil
+            if logger == nil, Date.now.timeIntervalSince(requestedAt) < Self.loggerRequestWindow {
+                showLogger()
+            }
         }
     }
 
@@ -46,6 +57,7 @@ final class WatchModel {
     }
 
     func endEpisode() async {
+        loggerRequestedAt = nil
         guard let id = status?.ongoingEpisodeId else { return }
         do {
             try await WatchCore.shared.endEpisode(id: id)
@@ -60,15 +72,20 @@ final class WatchModel {
     }
 
     func showLogger() {
+        loggerRequestedAt = nil
         logger = .intensity
     }
 
     /// A tap on the complication can launch the app before the first refresh, so the status loads first.
     func showLoggerIfNoEpisodeGoesOn() async {
+        loggerRequestedAt = .now
         await refresh()
-        if status?.ongoingEpisodeId == nil {
-            showLogger()
-        }
+    }
+
+    /// The next visit starts on the summary, as Apple's own watch apps do.
+    func reset() {
+        loggerRequestedAt = nil
+        logger = nil
     }
 
     func save(intensity: Int) async {
