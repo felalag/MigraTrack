@@ -22,7 +22,7 @@ Zapis napadów migreny na iPhonie lub Apple Watch, przegląd wzorców i raport d
 
 ### Description
 
-1540 characters of 4000.
+1508 characters of 4000.
 
 ```text
 MigraTrack to dziennik napadów migreny. Zapis napadu zajmuje kilka sekund, wzorce widać w czasie, a na wizytę można zabrać przejrzysty raport.
@@ -43,7 +43,7 @@ APLIKACJA ZDROWIE
 APPLE WATCH
 - Dni bez bólu na nadgarstku.
 - Natężenie ustawia się koronką Digital Crown, a napad trafia na iPhone’a.
-- Komplikacja „Nowy napad” na tarczy zegarka i przycisk w Centrum sterowania.
+- Komplikacja „Nowy napad” na tarczy zegarka.
 
 SKRÓTY
 - Czynność „Nowy napad” w aplikacji Skróty i w Spotlight zapisuje napad z typowym natężeniem.

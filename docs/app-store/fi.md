@@ -22,7 +22,7 @@ Kirjaa migreenikohtaukset iPhonella tai Apple Watchilla, tunnista toistuvat kuvi
 
 ### Description
 
-1679 characters of 4000.
+1642 characters of 4000.
 
 ```text
 MigraTrack on migreenikohtaustesi päiväkirja. Kirjaa kohtaus sekunneissa, seuraa kuvioitasi ajan mittaan ja vie selkeä raportti seuraavalle vastaanotolle.
@@ -43,7 +43,7 @@ TERVEYS-APPI
 APPLE WATCH
 - Kivuttomat päivät ranteessasi.
 - Säädä voimakkuus Digital Crownia kääntämällä ja kirjaa kohtaus. Kohtaus näkyy iPhonessasi.
-- Lisää komplikaatio ”Uusi kohtaus” kellotauluun tai käytä säädintä Ohjauskeskuksessa.
+- Lisää komplikaatio ”Uusi kohtaus” kellotauluun.
 
 SIRI JA PIKAKOMENNOT
 - Sano ”Kirjaa migreeni sovelluksessa MigraTrack”, niin kohtaus kirjataan tavallisella voimakkuudellasi.

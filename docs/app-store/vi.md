@@ -22,7 +22,7 @@ Ghi lại cơn migraine trên iPhone hoặc Apple Watch, xem quy luật của b�
 
 ### Description
 
-1668 characters of 4000.
+1616 characters of 4000.
 
 ```text
 MigraTrack là nhật ký cho các cơn migraine của bạn. Ghi lại một cơn chỉ trong vài giây, theo dõi quy luật theo thời gian và mang một báo cáo rõ ràng đến buổi khám tiếp theo.
@@ -43,7 +43,7 @@ QUY LUẬT CỦA BẠN
 APPLE WATCH
 - Những ngày không đau ngay trên cổ tay.
 - Xoay Digital Crown để đặt cường độ và ghi lại cơn. Cơn xuất hiện trên iPhone của bạn.
-- Thêm tiện ích "Ghi cơn mới" vào mặt đồng hồ hoặc dùng nút điều khiển trong Trung tâm điều khiển.
+- Thêm tiện ích "Ghi cơn mới" vào mặt đồng hồ.
 
 SIRI VÀ PHÍM TẮT
 - Nói "Ghi migraine trong MigraTrack" để ghi lại một cơn với cường độ thường gặp của bạn.

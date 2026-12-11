@@ -22,7 +22,7 @@ App Store Connect localization "Romanian". The English source and the field limi
 
 ### Description
 
-1774 characters of 4000.
+1730 characters of 4000.
 
 ```text
 MigraTrack este un jurnal pentru atacurile dvs. de migrenă. Notați un atac în câteva secunde, urmăriți-vă tiparele în timp și duceți un raport clar la următoarea consultație.
@@ -43,7 +43,7 @@ APLICAȚIA SĂNĂTATE
 APPLE WATCH
 - Zilele fără durere la încheietură.
 - Rotiți Digital Crown pentru a seta intensitatea și notați atacul. Atacul apare pe iPhone.
-- Adăugați complicația „Atac nou” pe cadranul ceasului sau folosiți comanda din Centrul de control.
+- Adăugați complicația „Atac nou” pe cadranul ceasului.
 
 SCURTĂTURI
 - Acțiunea „Atac nou” din aplicația Scurtături sau din Spotlight notează un atac cu intensitatea dvs. obișnuită.

@@ -22,7 +22,7 @@ Catat serangan migren di iPhone atau Apple Watch, lihat pola Anda, dan bagikan l
 
 ### Description
 
-1755 characters of 4000.
+1716 characters of 4000.
 
 ```text
 MigraTrack adalah buku harian untuk serangan migren Anda. Catat serangan dalam hitungan detik, ikuti pola Anda dari waktu ke waktu, dan bawa laporan yang jelas ke kunjungan berikutnya.
@@ -43,7 +43,7 @@ APP KESEHATAN
 APPLE WATCH
 - Hari bebas nyeri Anda langsung di pergelangan tangan.
 - Putar Digital Crown untuk mengatur intensitas dan catat serangan. Serangan muncul di iPhone Anda.
-- Tambahkan komplikasi "Serangan baru" ke tampilan jam, atau gunakan kontrol di Pusat Kontrol.
+- Tambahkan komplikasi "Serangan baru" ke tampilan jam.
 
 PINTASAN
 - Tindakan "Serangan baru" di app Pintasan dan di Spotlight mencatat serangan dengan intensitas yang biasa.

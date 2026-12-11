@@ -22,7 +22,7 @@ Annoti gli attacchi di emicrania su iPhone o Apple Watch, scopra le ricorrenze e
 
 ### Description
 
-1783 characters of 4000.
+1741 characters of 4000.
 
 ```text
 MigraTrack è un diario dei suoi attacchi di emicrania. Annoti un attacco in pochi secondi, scopra le ricorrenze nel tempo e porti un report chiaro alla prossima visita.
@@ -43,7 +43,7 @@ APP SALUTE
 APPLE WATCH
 - I giorni senza dolore al polso.
 - Ruoti la Digital Crown per impostare l’intensità e annoti l’attacco. L’attacco compare sul suo iPhone.
-- Aggiunga la complicazione «Nuovo attacco» al quadrante o usi il controllo in Centro di Controllo.
+- Aggiunga la complicazione «Nuovo attacco» al quadrante.
 
 SIRI E COMANDI RAPIDI
 - Dica «Annota un’emicrania in MigraTrack» per annotare un attacco con la sua intensità abituale.

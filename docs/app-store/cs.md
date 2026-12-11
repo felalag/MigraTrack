@@ -22,7 +22,7 @@ Zaznamenávejte záchvaty migrény v iPhonu nebo na Apple Watch, sledujte své v
 
 ### Description
 
-1613 characters of 4000.
+1572 characters of 4000.
 
 ```text
 MigraTrack je deník vašich záchvatů migrény. Zaznamenejte záchvat během pár sekund, sledujte své vzorce v čase a přineste na další návštěvu přehlednou zprávu.
@@ -43,7 +43,7 @@ APLIKACE ZDRAVÍ
 APPLE WATCH
 - Dny bez bolesti na zápěstí.
 - Otáčením korunky Digital Crown nastavíte intenzitu a záchvat zapíšete. Záchvat se objeví ve vašem iPhonu.
-- Přidejte si na ciferník komplikaci „Nový záchvat“ nebo použijte ovladač v Ovládacím centru.
+- Přidejte si na ciferník komplikaci „Nový záchvat“.
 
 ZKRATKY
 - Akce „Nový záchvat“ v aplikaci Zkratky nebo ve Spotlightu zapíše záchvat s vaší obvyklou intenzitou.

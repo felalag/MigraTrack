@@ -24,7 +24,7 @@ Notez vos crises de migraine sur iPhone ou Apple Watch, repérez vos tendances e
 
 ### Description
 
-1837 characters of 4000.
+1791 characters of 4000.
 
 ```text
 MigraTrack est un journal de vos crises de migraine. Notez une crise en quelques secondes, repérez vos tendances et apportez un rapport clair à votre prochain rendez-vous.
@@ -45,7 +45,7 @@ APP SANTÉ
 APPLE WATCH
 - Vos jours sans douleur au poignet.
 - Tournez la Digital Crown pour régler l’intensité et notez la crise. Elle s’affiche sur votre iPhone.
-- Ajoutez la complication « Nouvelle crise » à votre cadran ou utilisez la commande du Centre de contrôle.
+- Ajoutez la complication « Nouvelle crise » à votre cadran.
 
 SIRI ET RACCOURCIS
 - Dites « Noter une migraine dans MigraTrack » pour noter une crise avec votre intensité habituelle.

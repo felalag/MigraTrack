@@ -22,7 +22,7 @@ Bilježite napadaje migrene na iPhoneu ili Apple Watchu, uočite svoje obrasce i
 
 ### Description
 
-1698 characters of 4000.
+1655 characters of 4000.
 
 ```text
 MigraTrack je dnevnik vaših napadaja migrene. Zabilježite napadaj u nekoliko sekundi, pratite svoje obrasce kroz vrijeme i donesite jasno izvješće na sljedeći pregled.
@@ -43,7 +43,7 @@ APLIKACIJA ZDRAVLJE
 APPLE WATCH
 - Dani bez boli na zapešću.
 - Okretanjem krunice Digital Crown postavite jačinu i zabilježite napadaj. Napadaj se pojavljuje na iPhoneu.
-- Dodajte komplikaciju „Novi napadaj” na brojčanik ili koristite kontrolu u Kontrolnom centru.
+- Dodajte komplikaciju „Novi napadaj” na brojčanik.
 
 PREČACI
 - Radnja „Novi napadaj” u aplikaciji Prečaci ili u Spotlightu bilježi napadaj s vašom uobičajenom jačinom.

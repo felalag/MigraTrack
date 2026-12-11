@@ -24,7 +24,7 @@ Registre sus crisis de migraña en el iPhone o el Apple Watch, vea sus patrones 
 
 ### Description
 
-1687 characters of 4000.
+1648 characters of 4000.
 
 ```text
 MigraTrack es un diario de sus crisis de migraña. Registre una crisis en segundos, vea sus patrones y lleve un informe claro a su próxima consulta.
@@ -45,7 +45,7 @@ APP SALUD
 APPLE WATCH
 - Sus días sin dolor en la muñeca.
 - Gire la Digital Crown para ajustar la intensidad y registre la crisis. Aparece en su iPhone.
-- Añada la complicación «Nueva crisis» a la carátula o use el control del Centro de control.
+- Añada la complicación «Nueva crisis» a la carátula.
 
 SIRI Y ATAJOS
 - Diga «Registrar una migraña en MigraTrack» para registrar una crisis con su intensidad habitual.

@@ -22,7 +22,7 @@ Noteer migraineaanvallen op uw iPhone of Apple Watch, ontdek uw patronen en deel
 
 ### Description
 
-1731 characters of 4000.
+1684 characters of 4000.
 
 ```text
 MigraTrack is een dagboek voor uw migraineaanvallen. Noteer een aanval in een paar seconden, ontdek uw patronen en neem een duidelijk rapport mee naar uw volgende afspraak.
@@ -43,7 +43,7 @@ GEZONDHEID-APP
 APPLE WATCH
 - Uw pijnvrije dagen om uw pols.
 - Draai aan de Digital Crown om de intensiteit in te stellen en noteer de aanval. De aanval verschijnt op uw iPhone.
-- Voeg de complicatie 'Nieuwe aanval' toe aan uw wijzerplaat of gebruik de regelaar in het bedieningspaneel.
+- Voeg de complicatie 'Nieuwe aanval' toe aan uw wijzerplaat.
 
 SIRI EN OPDRACHTEN
 - Zeg 'Migraine noteren in MigraTrack' om een aanval met uw gewone intensiteit te noteren.
