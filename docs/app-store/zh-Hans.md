@@ -22,7 +22,7 @@ App Store Connect localization "Chinese (Simplified)". The English source and th
 
 ### Description
 
-646 characters of 4000.
+634 characters of 4000.
 
 ```text
 MigraTrack 是您的偏头痛日记。几秒钟即可记录一次发作，随时间追踪您的规律，并在下次就诊时带上一份清晰的报告。
@@ -43,7 +43,7 @@ MigraTrack 是您的偏头痛日记。几秒钟即可记录一次发作，随时
 APPLE WATCH
 - 在手腕上查看无痛日。
 - 转动数码表冠设置强度并记录发作，记录会显示在您的 iPhone 上。
-- 在表盘上添加“记录偏头痛”复杂功能，或使用控制中心中的控制。
+- 在表盘上添加“记录偏头痛”复杂功能。
 
 SIRI 和快捷指令
 - 说“在 MigraTrack 中记录偏头痛”，即可用您的通常强度记录一次发作。

@@ -22,7 +22,7 @@ Catat serangan migrain pada iPhone atau Apple Watch, lihat corak anda dan kongsi
 
 ### Description
 
-1796 characters of 4000.
+1754 characters of 4000.
 
 ```text
 MigraTrack ialah diari untuk serangan migrain anda. Catat serangan dalam beberapa saat, ikuti corak anda dari semasa ke semasa dan bawa laporan yang jelas ke temu janji seterusnya.
@@ -43,7 +43,7 @@ APP KESIHATAN
 APPLE WATCH
 - Hari tanpa sakit anda terus di pergelangan tangan.
 - Putar Digital Crown untuk menetapkan keamatan dan catat serangan. Serangan dipaparkan pada iPhone anda.
-- Tambah komplikasi "Serangan baru" pada muka jam, atau gunakan kawalan dalam Pusat Kawalan.
+- Tambah komplikasi "Serangan baru" pada muka jam.
 
 SIRI DAN PINTASAN
 - Sebut "Catat migrain dalam MigraTrack" untuk mencatat serangan dengan keamatan biasa anda.

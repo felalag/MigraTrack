@@ -22,7 +22,7 @@ Registre suas crises de enxaqueca no iPhone ou no Apple Watch, veja seus padrõe
 
 ### Description
 
-1719 characters of 4000.
+1678 characters of 4000.
 
 ```text
 O MigraTrack é um diário das suas crises de enxaqueca. Registre uma crise em segundos, veja os seus padrões e leve um relatório claro à próxima consulta.
@@ -43,7 +43,7 @@ APP SAÚDE
 APPLE WATCH
 - Os seus dias sem dor no pulso.
 - Gire a Digital Crown para ajustar a intensidade e registre a crise. Ela aparece no seu iPhone.
-- Adicione a complicação "Nova crise" ao mostrador ou use o controle da Central de Controle.
+- Adicione a complicação "Nova crise" ao mostrador.
 
 SIRI E ATALHOS
 - Diga "Registrar uma enxaqueca no MigraTrack" para registre uma crise com a sua intensidade habitual.

@@ -22,7 +22,7 @@ Beležite napade migrene v iPhonu ali uri Apple Watch, spoznajte svoje vzorce in
 
 ### Description
 
-1689 characters of 4000.
+1643 characters of 4000.
 
 ```text
 MigraTrack je dnevnik vaših napadov migrene. Napad zabeležite v nekaj sekundah, spremljajte svoje vzorce skozi čas in na naslednji pregled prinesite jasno poročilo.
@@ -43,7 +43,7 @@ APLIKACIJA ZDRAVJE
 APPLE WATCH
 - Dnevi brez bolečin na zapestju.
 - Z vrtenjem krone Digital Crown nastavite jakost in zabeležite napad. Napad se prikaže v iPhonu.
-- Na številčnico dodajte zaplet »Nov napad« ali uporabite kontrolnik v Nadzornem središču.
+- Na številčnico dodajte zaplet »Nov napad«.
 
 BLIŽNJICE
 - Dejanje »Nov napad« v aplikaciji Bližnjice ali v Spotlightu zabeleži napad z vašo običajno jakostjo.

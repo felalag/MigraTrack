@@ -22,7 +22,7 @@ Registrer migræneanfald på iPhone eller Apple Watch, se dine mønstre, og del 
 
 ### Description
 
-1639 characters of 4000.
+1603 characters of 4000.
 
 ```text
 MigraTrack er en dagbog over dine migræneanfald. Registrer et anfald på få sekunder, se dine mønstre over tid, og tag en klar rapport med til næste aftale.
@@ -43,7 +43,7 @@ APPEN SUNDHED
 APPLE WATCH
 - Se dine smertefri dage på håndleddet.
 - Drej på Digital Crown for at indstille intensiteten, og registrer anfaldet. Anfaldet vises på din iPhone.
-- Føj komplikationen "Nyt anfald" til urskiven, eller brug knappen i Kontrolcenter.
+- Føj komplikationen "Nyt anfald" til urskiven.
 
 SIRI OG GENVEJE
 - Sig "Registrer migræne i MigraTrack" for at registrere et anfald med din typiske intensitet.

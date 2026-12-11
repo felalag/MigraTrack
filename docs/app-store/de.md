@@ -22,7 +22,7 @@ Tragen Sie Migräneattacken auf dem iPhone oder der Apple Watch ein, erkennen Si
 
 ### Description
 
-1903 characters of 4000.
+1854 characters of 4000.
 
 ```text
 MigraTrack ist ein Tagebuch für Ihre Migräneattacken. Tragen Sie eine Attacke in Sekunden ein, erkennen Sie Muster und bringen Sie einen klaren Bericht zum nächsten Termin.
@@ -43,7 +43,7 @@ APPLE HEALTH
 APPLE WATCH
 - Ihre schmerzfreien Tage am Handgelenk.
 - Drehen Sie die Digital Crown, um die Intensität einzustellen, und tragen Sie die Attacke ein. Sie erscheint auf Ihrem iPhone.
-- Fügen Sie die Komplikation „Neue Attacke“ zu Ihrem Zifferblatt hinzu oder nutzen Sie die Steuerung im Kontrollzentrum.
+- Fügen Sie die Komplikation „Neue Attacke“ zu Ihrem Zifferblatt hinzu.
 
 SIRI UND KURZBEFEHLE
 - Sagen Sie „Migräne in MigraTrack eintragen“, um eine Attacke mit Ihrer typischen Intensität einzutragen.

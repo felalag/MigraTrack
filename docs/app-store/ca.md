@@ -22,7 +22,7 @@ Anoteu les crisis de migranya a l’iPhone o a l’Apple Watch, descobriu els vo
 
 ### Description
 
-1735 characters of 4000.
+1689 characters of 4000.
 
 ```text
 MigraTrack és un diari de les vostres crisis de migranya. Anoteu una crisi en pocs segons, descobriu els vostres patrons i porteu un informe clar a la propera visita.
@@ -43,7 +43,7 @@ APP SALUT
 APPLE WATCH
 - Els dies sense dolor al canell.
 - Gireu la Digital Crown per ajustar la intensitat i anoteu la crisi. La crisi apareix a l’iPhone.
-- Afegiu la complicació «Nova crisi» a l’esfera o feu servir el control del Centre de control.
+- Afegiu la complicació «Nova crisi» a l’esfera.
 
 DRECERES
 - Feu servir l’acció «Nova crisi» a l’app Dreceres o a Spotlight per anotar una crisi amb la vostra intensitat habitual.

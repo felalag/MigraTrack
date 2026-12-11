@@ -22,7 +22,7 @@ Migren ataklarını iPhone’da veya Apple Watch’ta kaydedin, örüntüleriniz
 
 ### Description
 
-1641 characters of 4000.
+1596 characters of 4000.
 
 ```text
 MigraTrack, migren ataklarınız için bir günlüktür. Bir atağı saniyeler içinde kaydedin, örüntülerinizi zaman içinde izleyin ve bir sonraki randevunuza açık bir rapor götürün.
@@ -43,7 +43,7 @@ SAĞLIK UYGULAMASI
 APPLE WATCH
 - Ağrısız günleriniz bileğinizde.
 - Digital Crown’u çevirerek şiddeti ayarlayın ve atağı kaydedin. Atak iPhone’unuzda görünür.
-- “Yeni atak” komplikasyonunu saat kadranına ekleyin veya Denetim Merkezi’ndeki denetimi kullanın.
+- “Yeni atak” komplikasyonunu saat kadranına ekleyin.
 
 SİRİ VE KESTİRMELER
 - Olağan şiddetinizle bir atak kaydetmek için “MigraTrack ile migren kaydet” deyin.

@@ -22,7 +22,7 @@ Rögzítse migrénrohamait iPhone-on vagy Apple Watchon, ismerje meg mintázatai
 
 ### Description
 
-1763 characters of 4000.
+1719 characters of 4000.
 
 ```text
 A MigraTrack a migrénrohamai naplója. Rögzítsen egy rohamot másodpercek alatt, kövesse mintázatait az idő során, és vigyen áttekinthető jelentést a következő vizsgálatra.
@@ -43,7 +43,7 @@ EGÉSZSÉG APP
 APPLE WATCH
 - Fájdalommentes napok a csuklóján.
 - A Digital Crown elforgatásával beállíthatja az erősséget és rögzítheti a rohamot. A roham megjelenik az iPhone-on.
-- Tegye a számlapra az „Új roham” komplikációt, vagy használja a Vezérlőközpont vezérlőjét.
+- Tegye a számlapra az „Új roham” komplikációt.
 
 PARANCSOK
 - Az „Új roham” művelet a Parancsok appban vagy a Spotlightban rögzít egy rohamot a szokásos erősséggel.

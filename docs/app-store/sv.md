@@ -22,7 +22,7 @@ Registrera migränanfall på iPhone eller Apple Watch, se dina mönster och dela
 
 ### Description
 
-1696 characters of 4000.
+1657 characters of 4000.
 
 ```text
 MigraTrack är en dagbok för dina migränanfall. Registrera ett anfall på några sekunder, se dina mönster över tid och ta med en tydlig rapport till nästa besök.
@@ -43,7 +43,7 @@ APPEN HÄLSA
 APPLE WATCH
 - Se dina smärtfria dagar på handleden.
 - Vrid på Digital Crown för att ställa in intensiteten och registrera anfallet. Anfallet visas på din iPhone.
-- Lägg till komplikationen ”Nytt anfall” på urtavlan eller använd reglaget i Kontrollcenter.
+- Lägg till komplikationen ”Nytt anfall” på urtavlan.
 
 SIRI OCH GENVÄGAR
 - Säg ”Registrera migrän i MigraTrack” för att registrera ett anfall med din typiska intensitet.
