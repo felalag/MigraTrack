@@ -25,8 +25,7 @@ struct MigraineLiveActivity: Widget {
             } compactLeading: {
                 AppIcon(size: 24)
             } compactTrailing: {
-                ElapsedTime(since: context.attributes.startedAt)
-                    .frame(maxWidth: 52)
+                CompactElapsedTime(since: context.attributes.startedAt)
             } minimal: {
                 AppIcon(size: 24)
             }
@@ -144,6 +143,23 @@ private struct StopButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("End Episode")
+    }
+}
+
+/// A timer text takes all the width that it gets, so a hidden text with hours sets the width.
+/// From 10 hours the timer has one more digit and shrinks to fit.
+private struct CompactElapsedTime: View {
+    let since: Date
+
+    var body: some View {
+        Text(verbatim: "0:00:00")
+            .monospacedDigit()
+            .hidden()
+            .overlay(alignment: .trailing) {
+                ElapsedTime(since: since)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
     }
 }
 
