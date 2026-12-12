@@ -19,27 +19,15 @@ struct MigraineLiveActivity: Widget {
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) {
-                    EpisodeIcon()
-                }
-                DynamicIslandExpandedRegion(.trailing) {
-                    ElapsedTime(since: context.attributes.startedAt)
-                        .font(.title3.weight(.semibold))
-                }
-                DynamicIslandExpandedRegion(.center) {
-                    Text("Episode in progress")
-                        .font(.headline)
-                        .lineLimit(1)
-                }
                 DynamicIslandExpandedRegion(.bottom) {
-                    EndEpisodeButton(episodeID: context.attributes.episodeID)
+                    EpisodeRow(attributes: context.attributes)
                 }
             } compactLeading: {
-                EpisodeIcon()
+                AppIcon(size: 24)
             } compactTrailing: {
                 CompactElapsedTime(since: context.attributes.startedAt)
             } minimal: {
-                EpisodeIcon()
+                AppIcon(size: 24)
             }
         }
         .supplementalActivityFamilies([.small])
@@ -63,30 +51,69 @@ private struct EpisodeActivityView: View {
             }
             .padding(8)
         default:
-            HStack(spacing: 12) {
-                EpisodeIcon()
-                    .font(.title2)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Episode in progress")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                    ElapsedTime(since: attributes.startedAt)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                EndEpisodeButton(episodeID: attributes.episodeID)
-                    .fixedSize()
-            }
-            .padding()
+            EpisodeRow(attributes: attributes)
+                .padding()
         }
     }
+}
+
+/// The Lock Screen and the expanded Dynamic Island.
+private struct EpisodeRow: View {
+    let attributes: MigraineActivityAttributes
+
+    var body: some View {
+        HStack(spacing: 12) {
+            AppIcon(size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Episode in progress")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                ElapsedTime(since: attributes.startedAt, alignment: .leading)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            StopButton(episodeID: attributes.episodeID)
+        }
+    }
+}
+
+/// The dots of the app icon without its wide margin, which would make them too small to see here.
+/// Like the logo in the app, it does not mirror in right-to-left languages.
+private struct AppIcon: View {
+    let size: CGFloat
+
+    var body: some View {
+        let dot = size * 0.13
+        VStack(spacing: size * 0.032) {
+            ForEach(0..<5) { row in
+                HStack(spacing: size * 0.032) {
+                    ForEach(0..<5) { column in
+                        Circle()
+                            .fill(row == 1 && column == 3 ? Color.attack : Color.painFree)
+                            .frame(width: dot, height: dot)
+                    }
+                }
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .frame(width: size, height: size)
+        .background(Color(white: 15 / 255), in: RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
+        .accessibilityHidden(true)
+    }
+}
+
+private extension Color {
+    static let attack = Color(red: 1, green: 45 / 255, blue: 85 / 255)
+    static let painFree = Color(red: 1, green: 128 / 255, blue: 147 / 255)
 }
 
 private struct EpisodeIcon: View {
     var body: some View {
         Image(systemName: "brain.head.profile")
-            .foregroundStyle(Color(red: 1, green: 45 / 255, blue: 85 / 255))
+            .foregroundStyle(Color.attack)
             .accessibilityHidden(true)
     }
 }
@@ -94,11 +121,28 @@ private struct EpisodeIcon: View {
 /// Counts up from the start; the system updates it without new content from the app.
 private struct ElapsedTime: View {
     let since: Date
+    var alignment = TextAlignment.trailing
 
     var body: some View {
         Text(since, style: .timer)
             .monospacedDigit()
-            .multilineTextAlignment(.trailing)
+            .multilineTextAlignment(alignment)
+    }
+}
+
+private struct StopButton: View {
+    let episodeID: String
+
+    var body: some View {
+        Button(intent: EndEpisodeIntent(episodeID: episodeID)) {
+            Image(systemName: "stop.fill")
+                .font(.system(size: 20))
+                .foregroundStyle(Color.attack)
+                .frame(width: 48, height: 48)
+                .background(Color.attack.opacity(0.28), in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("End Episode")
     }
 }
 
