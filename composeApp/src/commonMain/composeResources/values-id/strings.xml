@@ -13,6 +13,7 @@
     <string name="common_back">Kembali</string>
     <string name="common_settings">Pengaturan</string>
     <string name="common_cancel">Batalkan</string>
+    <string name="common_undo">Urungkan</string>
     <string name="common_ok">OKE</string>
     <string name="common_save">Simpan</string>
     <string name="common_add">Tambah</string>
@@ -88,6 +89,9 @@
     <string name="episode_update">Perbarui serangan</string>
     <string name="episode_updated_banner">Serangan diperbarui.</string>
     <string name="episode_deleted_banner">Serangan dihapus.</string>
+    <string name="episode_discard_title">Buang perubahan?</string>
+    <string name="episode_discard_confirm">Buang perubahan</string>
+    <string name="episode_ended_banner">Serangan berakhir.</string>
     <string name="episode_saved_banner">Serangan disimpan. Beristirahatlah dan tetap di tempat yang redup.</string>
     <string name="episode_pain_intensity_index">Indeks intensitas nyeri</string>
     <string name="episode_cranial_epicenter">Lokasi nyeri</string>
@@ -131,6 +135,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s persen lebih sedikit serangan daripada periode sebelumnya</string>
     <string name="insights_trend_more">%1$s persen lebih banyak serangan daripada periode sebelumnya</string>
+    <string name="insights_trend_same">Tidak ada perubahan dari periode sebelumnya</string>
     <string name="insights_legend_migraine_day">Hari migren</string>
     <string name="insights_legend_pain_free_day">Hari bebas nyeri</string>
     <string name="insights_legend_not_tracked">Belum dipantau</string>

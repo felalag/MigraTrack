@@ -13,6 +13,7 @@
     <string name="common_back">Nazaj</string>
     <string name="common_settings">Nastavitve</string>
     <string name="common_cancel">Prekliči</string>
+    <string name="common_undo">Razveljavi</string>
     <string name="common_ok">V redu</string>
     <string name="common_save">Shrani</string>
     <string name="common_add">Dodaj</string>
@@ -95,6 +96,9 @@
     <string name="episode_update">Posodobi napad</string>
     <string name="episode_updated_banner">Napad je posodobljen.</string>
     <string name="episode_deleted_banner">Napad je izbrisan.</string>
+    <string name="episode_discard_title">Želite zavreči spremembe?</string>
+    <string name="episode_discard_confirm">Zavrzi spremembe</string>
+    <string name="episode_ended_banner">Napad končan.</string>
     <string name="episode_saved_banner">Napad je shranjen. Počivajte in ostanite v zatemnjenem prostoru.</string>
     <string name="episode_pain_intensity_index">Indeks jakosti bolečine</string>
     <string name="episode_cranial_epicenter">Mesto bolečine</string>
@@ -153,6 +157,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s odstotkov manj napadov kot v prejšnjem obdobju</string>
     <string name="insights_trend_more">%1$s odstotkov več napadov kot v prejšnjem obdobju</string>
+    <string name="insights_trend_same">Brez spremembe glede na prejšnje obdobje</string>
     <string name="insights_legend_migraine_day">Dan z migreno</string>
     <string name="insights_legend_pain_free_day">Dan brez bolečin</string>
     <string name="insights_legend_not_tracked">Ni spremljano</string>

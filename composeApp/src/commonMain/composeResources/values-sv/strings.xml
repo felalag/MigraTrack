@@ -12,6 +12,7 @@
     <string name="common_back">Tillbaka</string>
     <string name="common_settings">Inställningar</string>
     <string name="common_cancel">Avbryt</string>
+    <string name="common_undo">Ångra</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Spara</string>
     <string name="common_add">Lägg till</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">Uppdatera anfall</string>
     <string name="episode_updated_banner">Anfallet har uppdaterats.</string>
     <string name="episode_deleted_banner">Anfallet har raderats.</string>
+    <string name="episode_discard_title">Vill du slänga ändringarna?</string>
+    <string name="episode_discard_confirm">Släng ändringarna</string>
+    <string name="episode_ended_banner">Anfall avslutat.</string>
     <string name="episode_saved_banner">Anfallet har sparats. Ta det lugnt och håll dig i dämpat ljus.</string>
     <string name="episode_pain_intensity_index">Smärtintensitetsindex</string>
     <string name="episode_cranial_epicenter">Smärtans placering</string>
@@ -137,6 +141,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s procent färre anfall än föregående period</string>
     <string name="insights_trend_more">%1$s procent fler anfall än föregående period</string>
+    <string name="insights_trend_same">Ingen förändring jämfört med föregående period</string>
     <string name="insights_legend_migraine_day">Migrändag</string>
     <string name="insights_legend_pain_free_day">Smärtfri dag</string>
     <string name="insights_legend_not_tracked">Inte registrerad</string>

@@ -187,4 +187,7 @@
     <string name="episode_end_ongoing">Em curso</string>
     <string name="episode_end_not_recorded">Sem registo</string>
     <string name="episode_in_progress_message">Termine a crise atual antes de registar uma nova.</string>
+    <string name="episode_ended_banner">Crise terminada.</string>
+    <string name="episode_discard_confirm">Ignorar alterações</string>
+    <string name="episode_discard_title">Ignorar as alterações?</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="common_back">Retour</string>
     <string name="common_settings">Réglages</string>
     <string name="common_cancel">Annuler</string>
+    <string name="common_undo">Annuler</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Enregistrer</string>
     <string name="common_add">Ajouter</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">Mettre à jour la crise</string>
     <string name="episode_updated_banner">Crise mise à jour.</string>
     <string name="episode_deleted_banner">Crise supprimée.</string>
+    <string name="episode_discard_title">Abandonner les modifications ?</string>
+    <string name="episode_discard_confirm">Abandonner</string>
+    <string name="episode_ended_banner">Crise terminée.</string>
     <string name="episode_saved_banner">Crise enregistrée. Ménagez-vous et restez dans une lumière douce.</string>
     <string name="episode_pain_intensity_index">Intensité de la douleur</string>
     <string name="episode_cranial_epicenter">Localisation de la douleur</string>
@@ -144,6 +148,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s pour cent de crises en moins que la période précédente</string>
     <string name="insights_trend_more">%1$s pour cent de crises en plus que la période précédente</string>
+    <string name="insights_trend_same">Aucun changement par rapport à la période précédente</string>
     <string name="insights_legend_migraine_day">Jour de migraine</string>
     <string name="insights_legend_pain_free_day">Sans douleur</string>
     <string name="insights_legend_not_tracked">Non suivi</string>

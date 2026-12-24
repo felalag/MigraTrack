@@ -12,6 +12,7 @@
     <string name="common_back">Артқа</string>
     <string name="common_settings">Параметрлер</string>
     <string name="common_cancel">Бас тарту</string>
+    <string name="common_undo">Қайтару</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Сақтау</string>
     <string name="common_add">Қосу</string>
@@ -90,6 +91,9 @@
     <string name="episode_update">Ұстаманы жаңарту</string>
     <string name="episode_updated_banner">Ұстама жаңартылды.</string>
     <string name="episode_deleted_banner">Ұстама жойылды.</string>
+    <string name="episode_discard_title">Өзгерістерді жою керек пе?</string>
+    <string name="episode_discard_confirm">Өзгерістерді жою</string>
+    <string name="episode_ended_banner">Ұстама аяқталды.</string>
     <string name="episode_saved_banner">Ұстама сақталды. Демалып, күңгірт жарықта болыңыз.</string>
     <string name="episode_pain_intensity_index">Ауырсыну қарқындылығы</string>
     <string name="episode_cranial_epicenter">Ауырсыну орны</string>
@@ -138,6 +142,7 @@
     </plurals>
     <string name="insights_trend_fewer">Ұстама алдыңғы кезеңнен %1$s пайыз аз</string>
     <string name="insights_trend_more">Ұстама алдыңғы кезеңнен %1$s пайыз көп</string>
+    <string name="insights_trend_same">Алдыңғы кезеңмен салыстырғанда өзгеріс жоқ</string>
     <string name="insights_legend_migraine_day">Мигрень күні</string>
     <string name="insights_legend_pain_free_day">Ауырсынусыз күн</string>
     <string name="insights_legend_not_tracked">Деректер жоқ</string>

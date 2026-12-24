@@ -11,6 +11,7 @@
     <string name="common_back">Назад</string>
     <string name="common_settings">Параметри</string>
     <string name="common_cancel">Скасувати</string>
+    <string name="common_undo">Скасувати дію</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Зберегти</string>
     <string name="common_add">Додати</string>
@@ -92,6 +93,9 @@
     <string name="episode_update">Оновити напад</string>
     <string name="episode_updated_banner">Напад оновлено.</string>
     <string name="episode_deleted_banner">Напад видалено.</string>
+    <string name="episode_discard_title">Відхилити зміни?</string>
+    <string name="episode_discard_confirm">Відхилити зміни</string>
+    <string name="episode_ended_banner">Напад завершено.</string>
     <string name="episode_saved_banner">Напад збережено. Відпочиньте й побудьте в приглушеному світлі.</string>
     <string name="episode_pain_intensity_index">Інтенсивність болю</string>
     <string name="episode_cranial_epicenter">Локалізація болю</string>
@@ -150,6 +154,7 @@
     </plurals>
     <string name="insights_trend_fewer">Нападів на %1$s відсотків менше, ніж у попередньому періоді</string>
     <string name="insights_trend_more">Нападів на %1$s відсотків більше, ніж у попередньому періоді</string>
+    <string name="insights_trend_same">Без змін порівняно з попереднім періодом</string>
     <string name="insights_legend_migraine_day">День з мігренню</string>
     <string name="insights_legend_pain_free_day">День без болю</string>
     <string name="insights_legend_not_tracked">Немає даних</string>

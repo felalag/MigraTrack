@@ -14,6 +14,7 @@
     <string name="common_back">వెనుకకు</string>
     <string name="common_settings">సెట్టింగ్స్</string>
     <string name="common_cancel">రద్దు</string>
+    <string name="common_undo">చర్య రద్దు చేయండి</string>
     <string name="common_ok">సరే</string>
     <string name="common_save">సేవ్</string>
     <string name="common_add">జోడించండి</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">ఎటాక్‌ను అప్‌డేట్ చేయండి</string>
     <string name="episode_updated_banner">ఎటాక్ అప్‌డేట్ అయింది.</string>
     <string name="episode_deleted_banner">ఎటాక్ డిలీట్ అయింది.</string>
+    <string name="episode_discard_title">మార్పులను వదిలేయాలా?</string>
+    <string name="episode_discard_confirm">మార్పులను వదిలేయండి</string>
+    <string name="episode_ended_banner">ఎటాక్ ముగిసింది.</string>
     <string name="episode_saved_banner">ఎటాక్ సేవ్ అయింది. విశ్రాంతి తీసుకోండి, తక్కువ వెలుతురులో ఉండండి.</string>
     <string name="episode_pain_intensity_index">నొప్పి తీవ్రత</string>
     <string name="episode_cranial_epicenter">తలలో నొప్పి ఉన్న చోటు</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">గత వ్యవధి కంటే %1$s శాతం తక్కువ ఎటాక్‌లు</string>
     <string name="insights_trend_more">గత వ్యవధి కంటే %1$s శాతం ఎక్కువ ఎటాక్‌లు</string>
+    <string name="insights_trend_same">గత వ్యవధితో పోలిస్తే మార్పు లేదు</string>
     <string name="insights_legend_migraine_day">మైగ్రేన్ రోజు</string>
     <string name="insights_legend_pain_free_day">నొప్పిలేని రోజు</string>
     <string name="insights_legend_not_tracked">ట్రాక్ కాలేదు</string>

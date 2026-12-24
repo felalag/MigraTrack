@@ -83,6 +83,20 @@ class EndEpisode(
     }
 }
 
+/** Takes back [EndEpisode], unless the end changed since or another episode goes on. */
+class ReopenEpisode(
+    private val episodes: EpisodeRepository,
+    private val clock: Clock,
+) {
+    suspend operator fun invoke(ended: Episode) {
+        val stored = episodes.find(ended.id) ?: return
+        // The store keeps milliseconds, and the clock is finer.
+        if (stored.endedAt?.toEpochMilliseconds() != ended.endedAt?.toEpochMilliseconds()) return
+        val now = clock.now()
+        if (episodes.observeAll().first().none { it.isOngoing(now) }) episodes.add(stored.copy(endedAt = null))
+    }
+}
+
 /**
  * Saves the edited form over an episode. The id and the source stay, so the watch copy and the export follow the edit.
  * Kept medications move with the start time; added ones count as taken at the start.

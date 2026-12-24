@@ -4,6 +4,7 @@ import com.migratrack.domain.usecase.EndEpisode
 import com.migratrack.domain.usecase.LoadSampleData
 import com.migratrack.domain.usecase.EpisodeInProgress
 import com.migratrack.domain.usecase.LogEpisode
+import com.migratrack.domain.usecase.ReopenEpisode
 import com.migratrack.domain.usecase.toDraft
 import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.UpdateEpisode
@@ -68,6 +69,42 @@ class EpisodeEndTest {
 
         assertNull(ended?.endedAt)
         assertNull(episodes.find(episode.id)?.endedAt)
+    }
+
+    @Test
+    fun reopenTakesBackTheEnd() = runTest {
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        val clock = FixedClock(start.toInstant(UTC) + 1.hours)
+        val ended = assertNotNull(EndEpisode(episodes, clock)(episode.id))
+
+        ReopenEpisode(episodes, clock)(ended)
+
+        assertEquals(episode, episodes.find(episode.id))
+    }
+
+    @Test
+    fun reopenKeepsAnEndThatChangedSince() = runTest {
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        val clock = FixedClock(start.toInstant(UTC) + 1.hours)
+        val ended = assertNotNull(EndEpisode(episodes, clock)(episode.id))
+        val edited = ended.copy(endedAt = start.toInstant(UTC) + 30.minutes)
+        episodes.add(edited)
+
+        ReopenEpisode(episodes, clock)(ended)
+
+        assertEquals(edited, episodes.find(episode.id))
+    }
+
+    @Test
+    fun reopenDoesNotMakeTwoEpisodesGoOn() = runTest {
+        val episodes = InMemoryEpisodes().apply { add(episode) }
+        val clock = FixedClock(start.toInstant(UTC) + 1.hours)
+        val ended = assertNotNull(EndEpisode(episodes, clock)(episode.id))
+        LogEpisode(episodes, clock)(EpisodeDraft(PainIntensity(6)))
+
+        ReopenEpisode(episodes, clock)(ended)
+
+        assertEquals(ended, episodes.find(episode.id))
     }
 
     @Test

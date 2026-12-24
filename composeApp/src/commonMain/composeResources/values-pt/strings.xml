@@ -12,6 +12,7 @@
     <string name="common_back">Voltar</string>
     <string name="common_settings">Ajustes</string>
     <string name="common_cancel">Cancelar</string>
+    <string name="common_undo">Desfazer</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Salvar</string>
     <string name="common_add">Adicionar</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">Atualizar crise</string>
     <string name="episode_updated_banner">Crise atualizada.</string>
     <string name="episode_deleted_banner">Crise apagada.</string>
+    <string name="episode_discard_title">Descartar as alterações?</string>
+    <string name="episode_discard_confirm">Descartar alterações</string>
+    <string name="episode_ended_banner">Crise encerrada.</string>
     <string name="episode_saved_banner">Crise salva. Descanse e fique em um lugar com pouca luz.</string>
     <string name="episode_pain_intensity_index">Intensidade da dor</string>
     <string name="episode_cranial_epicenter">Localização da dor</string>
@@ -144,6 +148,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s por cento menos crises que no período anterior</string>
     <string name="insights_trend_more">%1$s por cento mais crises que no período anterior</string>
+    <string name="insights_trend_same">Sem mudança em relação ao período anterior</string>
     <string name="insights_legend_migraine_day">Dia de enxaqueca</string>
     <string name="insights_legend_pain_free_day">Dia sem dor</string>
     <string name="insights_legend_not_tracked">Não monitorado</string>

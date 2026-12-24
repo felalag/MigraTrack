@@ -14,6 +14,7 @@
     <string name="common_back">પાછા</string>
     <string name="common_settings">સેટિંગ્સ</string>
     <string name="common_cancel">રદ કરો</string>
+    <string name="common_undo">પૂર્વવત્ કરો</string>
     <string name="common_ok">બરાબર</string>
     <string name="common_save">સેવ કરો</string>
     <string name="common_add">ઉમેરો</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">હુમલો અપડેટ કરો</string>
     <string name="episode_updated_banner">હુમલો અપડેટ થયો.</string>
     <string name="episode_deleted_banner">હુમલો ડિલીટ થયો.</string>
+    <string name="episode_discard_title">ફેરફારો કાઢી નાખવા છે?</string>
+    <string name="episode_discard_confirm">ફેરફારો કાઢી નાખો</string>
+    <string name="episode_ended_banner">હુમલો સમાપ્ત થયો.</string>
     <string name="episode_saved_banner">હુમલો સેવ થયો. આરામ કરો અને ઓછા પ્રકાશમાં રહો.</string>
     <string name="episode_pain_intensity_index">પીડાની તીવ્રતા</string>
     <string name="episode_cranial_epicenter">માથામાં પીડાની જગ્યા</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">અગાઉના સમયગાળા કરતાં %1$s ટકા ઓછા હુમલા</string>
     <string name="insights_trend_more">અગાઉના સમયગાળા કરતાં %1$s ટકા વધુ હુમલા</string>
+    <string name="insights_trend_same">અગાઉના સમયગાળા કરતાં કોઈ ફેરફાર નથી</string>
     <string name="insights_legend_migraine_day">માઇગ્રેનનો દિવસ</string>
     <string name="insights_legend_pain_free_day">પીડામુક્ત દિવસ</string>
     <string name="insights_legend_not_tracked">ટ્રૅક થયું નથી</string>

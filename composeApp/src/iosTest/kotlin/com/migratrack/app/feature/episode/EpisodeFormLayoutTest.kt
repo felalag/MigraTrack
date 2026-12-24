@@ -68,7 +68,7 @@ class EpisodeFormLayoutTest {
 
     @Test
     fun saveIsAboveTheTabBarBeforeAnyScroll() = runComposeUiTest {
-        show { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}) }
+        show { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}, onEnded = {}) }
 
         val save = bounds("Save Episode")
         assertTrue(save.top >= 0.dp && save.bottom <= FrameHeight - TabBarInset, "Save Episode is at $save")
@@ -76,7 +76,7 @@ class EpisodeFormLayoutTest {
 
     @Test
     fun theLastCardScrollsClearOfSave() = runComposeUiTest {
-        show { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}) }
+        show { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}, onEnded = {}) }
         onNodeWithText(LastCard).performScrollTo()
         waitForIdle()
 
@@ -102,7 +102,7 @@ class EpisodeFormLayoutTest {
     @Test
     fun inAWidePageSaveStandsUnderTheDetails() = runComposeUiTest {
         // The inner display of iPhone Duo in landscape.
-        show(width = 951.dp, window = HostWindow(regularWidth = true)) { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}) }
+        show(width = 951.dp, window = HostWindow(regularWidth = true)) { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}, onEnded = {}) }
 
         val save = bounds("Save Episode")
         val details = bounds(LastCard)

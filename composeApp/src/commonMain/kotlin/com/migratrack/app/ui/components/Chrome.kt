@@ -53,9 +53,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -67,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_back
 import com.migratrack.app.generated.resources.common_settings
+import com.migratrack.app.generated.resources.common_undo
 import com.migratrack.app.generated.resources.tab_export
 import com.migratrack.app.generated.resources.tab_insights
 import com.migratrack.app.generated.resources.tab_log
@@ -328,9 +331,9 @@ private fun TabItem(tab: Tab, active: Boolean, onSelect: (Tab) -> Unit, modifier
     }
 }
 
-/** Short confirmation that slides in under the status bar, like the design's "Logger ready" toast. */
+/** Short confirmation that slides in under the status bar, like the design's "Logger ready" toast. VoiceOver reads it when it appears. */
 @Composable
-fun Banner(text: String, icon: ImageVector, tint: Color, modifier: Modifier = Modifier) {
+fun Banner(text: String, icon: ImageVector, tint: Color, modifier: Modifier = Modifier, onUndo: (() -> Unit)? = null) {
     Row(
         modifier = modifier
             .contentColumn()
@@ -338,11 +341,12 @@ fun Banner(text: String, icon: ImageVector, tint: Color, modifier: Modifier = Mo
             .clip(RoundedCornerShape(14.dp))
             .background(MtColors.ControlHigh)
             .border(1.dp, MtColors.BorderSubtle, RoundedCornerShape(14.dp))
-            .padding(horizontal = MtSpacing.md, vertical = 12.dp),
+            .padding(horizontal = MtSpacing.md, vertical = if (onUndo == null) 12.dp else MtSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, tint = tint, size = 20.dp)
         Spacer(Modifier.width(MtSpacing.sm))
-        MtText(text, MtTheme.type.subhead, color = MtColors.TextBody)
+        MtText(text, MtTheme.type.subhead, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, color = MtColors.TextBody)
+        if (onUndo != null) TextAction(stringResource(Res.string.common_undo), tint, onUndo)
     }
 }

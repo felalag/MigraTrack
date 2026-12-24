@@ -11,6 +11,7 @@
     <string name="common_back">Назад</string>
     <string name="common_settings">Настройки</string>
     <string name="common_cancel">Отменить</string>
+    <string name="common_undo">Отменить</string>
     <string name="common_ok">ОК</string>
     <string name="common_save">Сохранить</string>
     <string name="common_add">Добавить</string>
@@ -92,6 +93,9 @@
     <string name="episode_update">Обновить приступ</string>
     <string name="episode_updated_banner">Приступ обновлён.</string>
     <string name="episode_deleted_banner">Приступ удалён.</string>
+    <string name="episode_discard_title">Сбросить изменения?</string>
+    <string name="episode_discard_confirm">Сбросить изменения</string>
+    <string name="episode_ended_banner">Приступ завершён.</string>
     <string name="episode_saved_banner">Приступ сохранён. Отдохните и побудьте в приглушённом свете.</string>
     <string name="episode_pain_intensity_index">Интенсивность боли</string>
     <string name="episode_cranial_epicenter">Локализация боли</string>
@@ -150,6 +154,7 @@
     </plurals>
     <string name="insights_trend_fewer">Приступов на %1$s процентов меньше, чем в прошлом периоде</string>
     <string name="insights_trend_more">Приступов на %1$s процентов больше, чем в прошлом периоде</string>
+    <string name="insights_trend_same">Без изменений по сравнению с прошлым периодом</string>
     <string name="insights_legend_migraine_day">День с мигренью</string>
     <string name="insights_legend_pain_free_day">День без боли</string>
     <string name="insights_legend_not_tracked">Без наблюдения</string>

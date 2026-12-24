@@ -14,6 +14,7 @@
     <string name="common_back">뒤로</string>
     <string name="common_settings">설정</string>
     <string name="common_cancel">취소</string>
+    <string name="common_undo">실행 취소</string>
     <string name="common_ok">확인</string>
     <string name="common_save">저장</string>
     <string name="common_add">추가</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">발작 업데이트</string>
     <string name="episode_updated_banner">발작을 업데이트했습니다.</string>
     <string name="episode_deleted_banner">발작을 삭제했습니다.</string>
+    <string name="episode_discard_title">변경 사항을 폐기하겠습니까?</string>
+    <string name="episode_discard_confirm">변경 사항 폐기</string>
+    <string name="episode_ended_banner">발작을 종료했습니다.</string>
     <string name="episode_saved_banner">발작을 저장했습니다. 무리하지 말고 어두운 곳에서 쉬십시오.</string>
     <string name="episode_pain_intensity_index">통증 강도 지수</string>
     <string name="episode_cranial_epicenter">통증 부위</string>
@@ -132,6 +136,7 @@
     </plurals>
     <string name="insights_trend_fewer">발작이 이전 기간보다 %1$s퍼센트 줄었습니다</string>
     <string name="insights_trend_more">발작이 이전 기간보다 %1$s퍼센트 늘었습니다</string>
+    <string name="insights_trend_same">이전 기간과 변화가 없습니다</string>
     <string name="insights_legend_migraine_day">편두통일</string>
     <string name="insights_legend_pain_free_day">통증 없는 날</string>
     <string name="insights_legend_not_tracked">기록 안 함</string>

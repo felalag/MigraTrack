@@ -14,6 +14,7 @@
     <string name="common_back">பின்செல்</string>
     <string name="common_settings">அமைப்புகள்</string>
     <string name="common_cancel">ரத்துசெய்</string>
+    <string name="common_undo">செயல்தவிர்</string>
     <string name="common_ok">சரி</string>
     <string name="common_save">சேமி</string>
     <string name="common_add">சேர்</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">தாக்குதலைப் புதுப்பி</string>
     <string name="episode_updated_banner">தாக்குதல் புதுப்பிக்கப்பட்டது.</string>
     <string name="episode_deleted_banner">தாக்குதல் நீக்கப்பட்டது.</string>
+    <string name="episode_discard_title">மாற்றங்களைக் கைவிடவா?</string>
+    <string name="episode_discard_confirm">மாற்றங்களைக் கைவிடு</string>
+    <string name="episode_ended_banner">தாக்குதல் முடிந்தது.</string>
     <string name="episode_saved_banner">தாக்குதல் சேமிக்கப்பட்டது. ஓய்வெடுங்கள், மங்கலான வெளிச்சத்தில் இருங்கள்.</string>
     <string name="episode_pain_intensity_index">வலியின் தீவிரம்</string>
     <string name="episode_cranial_epicenter">தலையில் வலி உள்ள இடம்</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">முந்தைய காலத்தைவிட %1$s சதவீதம் குறைவான தாக்குதல்கள்</string>
     <string name="insights_trend_more">முந்தைய காலத்தைவிட %1$s சதவீதம் அதிகமான தாக்குதல்கள்</string>
+    <string name="insights_trend_same">முந்தைய காலத்திலிருந்து மாற்றம் இல்லை</string>
     <string name="insights_legend_migraine_day">தாக்குதல் நாள்</string>
     <string name="insights_legend_pain_free_day">வலியற்ற நாள்</string>
     <string name="insights_legend_not_tracked">கண்காணிப்பில்லை</string>

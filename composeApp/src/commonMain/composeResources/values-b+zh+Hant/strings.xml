@@ -14,6 +14,7 @@
     <string name="common_back">返回</string>
     <string name="common_settings">設定</string>
     <string name="common_cancel">取消</string>
+    <string name="common_undo">還原</string>
     <string name="common_ok">好</string>
     <string name="common_save">儲存</string>
     <string name="common_add">新增</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">更新發作</string>
     <string name="episode_updated_banner">發作已更新。</string>
     <string name="episode_deleted_banner">發作已刪除。</string>
+    <string name="episode_discard_title">要捨棄變更嗎？</string>
+    <string name="episode_discard_confirm">捨棄變更</string>
+    <string name="episode_ended_banner">發作已結束。</string>
     <string name="episode_saved_banner">發作已儲存。請好好休息，待在光線柔和的地方。</string>
     <string name="episode_pain_intensity_index">疼痛強度指數</string>
     <string name="episode_cranial_epicenter">疼痛部位</string>
@@ -132,6 +136,7 @@
     </plurals>
     <string name="insights_trend_fewer">發作比上一期間減少百分之 %1$s</string>
     <string name="insights_trend_more">發作比上一期間增加百分之 %1$s</string>
+    <string name="insights_trend_same">與上一期間相比沒有變化</string>
     <string name="insights_legend_migraine_day">偏頭痛日</string>
     <string name="insights_legend_pain_free_day">無痛日</string>
     <string name="insights_legend_not_tracked">未記錄</string>

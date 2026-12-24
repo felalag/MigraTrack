@@ -14,6 +14,7 @@
     <string name="common_back">ਪਿੱਛੇ</string>
     <string name="common_settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="common_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="common_undo">ਪਹਿਲਾਂ ਵਾਂਗ ਕਰੋ</string>
     <string name="common_ok">ਠੀਕ ਹੈ</string>
     <string name="common_save">ਸੰਭਾਲੋ</string>
     <string name="common_add">ਸ਼ਾਮਲ ਕਰੋ</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">ਦੌਰਾ ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="episode_updated_banner">ਦੌਰਾ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।</string>
     <string name="episode_deleted_banner">ਦੌਰਾ ਡਿਲੀਟ ਹੋ ਗਿਆ।</string>
+    <string name="episode_discard_title">ਬਦਲਾਅ ਹਟਾਉਣੇ ਹਨ?</string>
+    <string name="episode_discard_confirm">ਬਦਲਾਅ ਹਟਾਓ</string>
+    <string name="episode_ended_banner">ਦੌਰਾ ਖ਼ਤਮ ਹੋਇਆ।</string>
     <string name="episode_saved_banner">ਦੌਰਾ ਸੰਭਾਲਿਆ ਗਿਆ। ਆਰਾਮ ਕਰੋ ਅਤੇ ਘੱਟ ਰੋਸ਼ਨੀ ਵਿੱਚ ਰਹੋ।</string>
     <string name="episode_pain_intensity_index">ਦਰਦ ਦੀ ਤੀਬਰਤਾ</string>
     <string name="episode_cranial_epicenter">ਸਿਰ ਵਿੱਚ ਦਰਦ ਦੀ ਥਾਂ</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">ਪਿਛਲੀ ਮਿਆਦ ਨਾਲੋਂ %1$s ਫ਼ੀਸਦੀ ਘੱਟ ਦੌਰੇ</string>
     <string name="insights_trend_more">ਪਿਛਲੀ ਮਿਆਦ ਨਾਲੋਂ %1$s ਫ਼ੀਸਦੀ ਵੱਧ ਦੌਰੇ</string>
+    <string name="insights_trend_same">ਪਿਛਲੀ ਮਿਆਦ ਨਾਲੋਂ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ</string>
     <string name="insights_legend_migraine_day">ਮਾਈਗ੍ਰੇਨ ਦਾ ਦਿਨ</string>
     <string name="insights_legend_pain_free_day">ਦਰਦ-ਮੁਕਤ ਦਿਨ</string>
     <string name="insights_legend_not_tracked">ਟ੍ਰੈਕ ਨਹੀਂ ਹੋਇਆ</string>

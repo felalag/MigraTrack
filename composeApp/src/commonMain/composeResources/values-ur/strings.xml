@@ -13,6 +13,7 @@
     <string name="common_back">واپس</string>
     <string name="common_settings">سیٹنگز</string>
     <string name="common_cancel">منسوخ کریں</string>
+    <string name="common_undo">واپس کریں</string>
     <string name="common_ok">ٹھیک ہے</string>
     <string name="common_save">محفوظ کریں</string>
     <string name="common_add">شامل کریں</string>
@@ -90,6 +91,9 @@
     <string name="episode_update">دورہ اپ ڈیٹ کریں</string>
     <string name="episode_updated_banner">دورہ اپ ڈیٹ ہو گیا۔</string>
     <string name="episode_deleted_banner">دورہ حذف ہو گیا۔</string>
+    <string name="episode_discard_title">تبدیلیاں ترک کریں؟</string>
+    <string name="episode_discard_confirm">تبدیلیاں ترک کریں</string>
+    <string name="episode_ended_banner">دورہ ختم ہو گیا۔</string>
     <string name="episode_saved_banner">دورہ محفوظ ہو گیا۔ آرام کریں اور مدھم روشنی میں رہیں۔</string>
     <string name="episode_pain_intensity_index">درد کی شدت کا اشاریہ</string>
     <string name="episode_cranial_epicenter">سر میں درد کی جگہ</string>
@@ -138,6 +142,7 @@
     </plurals>
     <string name="insights_trend_fewer">پچھلی مدت سے %1$s فیصد کم دورے</string>
     <string name="insights_trend_more">پچھلی مدت سے %1$s فیصد زیادہ دورے</string>
+    <string name="insights_trend_same">پچھلی مدت سے کوئی تبدیلی نہیں</string>
     <string name="insights_legend_migraine_day">مائیگرین کا دن</string>
     <string name="insights_legend_pain_free_day">بغیر درد کا دن</string>
     <string name="insights_legend_not_tracked">ٹریکنگ سے پہلے</string>

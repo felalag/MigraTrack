@@ -72,7 +72,9 @@ class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
         refreshSleep()
     }
 
-    fun endEpisode(id: EpisodeId) = viewModelScope.launch { graph.endEpisode(id) }
+    fun endEpisode(id: EpisodeId, onEnded: (Episode) -> Unit) = viewModelScope.launch {
+        graph.endEpisode(id)?.let(onEnded)
+    }
 
     /** Offers to edit or delete the last episode. */
     fun manageEpisode(episode: Episode, onEdit: (EpisodeId) -> Unit) = viewModelScope.launch {

@@ -14,6 +14,7 @@
     <string name="common_back">ಹಿಂದೆ</string>
     <string name="common_settings">ಸೆಟ್ಟಿಂಗ್ಸ್</string>
     <string name="common_cancel">ರದ್ದು</string>
+    <string name="common_undo">ಹಿಂದಿನಂತೆ ಮಾಡಿ</string>
     <string name="common_ok">ಸರಿ</string>
     <string name="common_save">ಸೇವ್</string>
     <string name="common_add">ಸೇರಿಸಿ</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">ಅಟ್ಯಾಕ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
     <string name="episode_updated_banner">ಅಟ್ಯಾಕ್ ಅಪ್‌ಡೇಟ್ ಆಯಿತು.</string>
     <string name="episode_deleted_banner">ಅಟ್ಯಾಕ್ ಡಿಲೀಟ್ ಆಯಿತು.</string>
+    <string name="episode_discard_title">ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಬೇಕೆ?</string>
+    <string name="episode_discard_confirm">ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಿ</string>
+    <string name="episode_ended_banner">ಅಟ್ಯಾಕ್ ಮುಗಿದಿದೆ.</string>
     <string name="episode_saved_banner">ಅಟ್ಯಾಕ್ ಸೇವ್ ಆಯಿತು. ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಮಂದ ಬೆಳಕಿನಲ್ಲಿರಿ.</string>
     <string name="episode_pain_intensity_index">ನೋವಿನ ತೀವ್ರತೆ</string>
     <string name="episode_cranial_epicenter">ತಲೆಯಲ್ಲಿ ನೋವಿನ ಸ್ಥಳ</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">ಹಿಂದಿನ ಅವಧಿಗಿಂತ %1$s ಶೇಕಡಾ ಕಡಿಮೆ ಅಟ್ಯಾಕ್‌ಗಳು</string>
     <string name="insights_trend_more">ಹಿಂದಿನ ಅವಧಿಗಿಂತ %1$s ಶೇಕಡಾ ಹೆಚ್ಚು ಅಟ್ಯಾಕ್‌ಗಳು</string>
+    <string name="insights_trend_same">ಹಿಂದಿನ ಅವಧಿಗಿಂತ ಯಾವುದೇ ಬದಲಾವಣೆ ಇಲ್ಲ</string>
     <string name="insights_legend_migraine_day">ಮೈಗ್ರೇನ್ ದಿನ</string>
     <string name="insights_legend_pain_free_day">ನೋವಿಲ್ಲದ ದಿನ</string>
     <string name="insights_legend_not_tracked">ಟ್ರ್ಯಾಕ್ ಆಗಿಲ್ಲ</string>

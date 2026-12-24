@@ -18,6 +18,8 @@
     <string name="common_settings">Settings</string>
     <!-- Cancel button of the system alerts and action sheets. -->
     <string name="common_cancel">Cancel</string>
+    <!-- Button in the banner after End Episode: the episode goes on again. Max 20 characters. -->
+    <string name="common_undo">Undo</string>
     <!-- Only button of an alert that reports something, for example a failed export. -->
     <string name="common_ok">OK</string>
     <!-- Default confirm button of a text prompt, for example the name prompt in Settings. -->
@@ -154,6 +156,12 @@
     <string name="episode_updated_banner">Episode updated.</string>
     <!-- Banner at the top after a delete. -->
     <string name="episode_deleted_banner">Episode deleted.</string>
+    <!-- Question when the user leaves Edit Episode or Log Episode with changes that are not saved. -->
+    <string name="episode_discard_title">Discard changes?</string>
+    <!-- Button under the question "Discard changes?", next to Cancel. It closes the form without a save. -->
+    <string name="episode_discard_confirm">Discard Changes</string>
+    <!-- Banner at the top after End Episode, next to the Undo button. -->
+    <string name="episode_ended_banner">Episode ended.</string>
     <!-- Banner at the top after a new episode. The second sentence is a kind tip for a person with a migraine. -->
     <string name="episode_saved_banner">Episode saved. Take it easy and stay in low light.</string>
     <!-- Caption of the pain scale card. The app shows it in upper case. -->
@@ -232,6 +240,8 @@
     <string name="insights_trend_fewer">%1$s percent fewer episodes than the previous period</string>
     <!-- VoiceOver text of the trend badge when the number went up. %1$s = percent. -->
     <string name="insights_trend_more">%1$s percent more episodes than the previous period</string>
+    <!-- VoiceOver text of the trend badge when the number stayed the same. -->
+    <string name="insights_trend_same">No change from the previous period</string>
     <!-- Legend of the chart: a day with an episode. Max 16 characters. -->
     <string name="insights_legend_migraine_day">Migraine Day</string>
     <!-- Legend of the chart: a tracked day without an episode. Max 16 characters. -->

@@ -12,6 +12,7 @@
     <string name="common_back">Enrere</string>
     <string name="common_settings">Configuració</string>
     <string name="common_cancel">Cancel·la</string>
+    <string name="common_undo">Desfés</string>
     <string name="common_ok">D’acord</string>
     <string name="common_save">Desa</string>
     <string name="common_add">Afegeix</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">Actualitza la crisi</string>
     <string name="episode_updated_banner">S’ha actualitzat la crisi.</string>
     <string name="episode_deleted_banner">S’ha eliminat la crisi.</string>
+    <string name="episode_discard_title">Vols descartar els canvis?</string>
+    <string name="episode_discard_confirm">Descarta els canvis</string>
+    <string name="episode_ended_banner">Crisi finalitzada.</string>
     <string name="episode_saved_banner">S’ha desat la crisi. Descanseu i quedeu-vos amb poca llum.</string>
     <string name="episode_pain_intensity_index">Intensitat del dolor</string>
     <string name="episode_cranial_epicenter">Localització del dolor</string>
@@ -144,6 +148,7 @@
     </plurals>
     <string name="insights_trend_fewer">Un %1$s per cent menys de crisis que el període anterior</string>
     <string name="insights_trend_more">Un %1$s per cent més de crisis que el període anterior</string>
+    <string name="insights_trend_same">Sense canvis respecte del període anterior</string>
     <string name="insights_legend_migraine_day">Dia amb migranya</string>
     <string name="insights_legend_pain_free_day">Dia sense dolor</string>
     <string name="insights_legend_not_tracked">Sense seguiment</string>

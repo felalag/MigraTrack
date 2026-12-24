@@ -14,6 +14,7 @@
     <string name="common_back">Geri</string>
     <string name="common_settings">Ayarlar</string>
     <string name="common_cancel">Vazgeç</string>
+    <string name="common_undo">Geri al</string>
     <string name="common_ok">Tamam</string>
     <string name="common_save">Kaydet</string>
     <string name="common_add">Ekle</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">Atağı güncelle</string>
     <string name="episode_updated_banner">Atak güncellendi.</string>
     <string name="episode_deleted_banner">Atak silindi.</string>
+    <string name="episode_discard_title">Değişiklikler silinsin mi?</string>
+    <string name="episode_discard_confirm">Değişiklikleri sil</string>
+    <string name="episode_ended_banner">Atak bitti.</string>
     <string name="episode_saved_banner">Atak kaydedildi. Dinlenin ve loş ışıkta kalın.</string>
     <string name="episode_pain_intensity_index">Ağrı şiddeti indeksi</string>
     <string name="episode_cranial_epicenter">Ağrının yeri</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">Önceki döneme göre yüzde %1$s daha az atak</string>
     <string name="insights_trend_more">Önceki döneme göre yüzde %1$s daha fazla atak</string>
+    <string name="insights_trend_same">Önceki döneme göre değişiklik yok</string>
     <string name="insights_legend_migraine_day">Migren günü</string>
     <string name="insights_legend_pain_free_day">Ağrısız gün</string>
     <string name="insights_legend_not_tracked">Takip edilmedi</string>

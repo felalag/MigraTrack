@@ -11,6 +11,7 @@
     <string name="common_back">Πίσω</string>
     <string name="common_settings">Ρυθμίσεις</string>
     <string name="common_cancel">Ακύρωση</string>
+    <string name="common_undo">Αναίρεση</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Αποθήκευση</string>
     <string name="common_add">Προσθήκη</string>
@@ -88,6 +89,9 @@
     <string name="episode_update">Ενημέρωση κρίσης</string>
     <string name="episode_updated_banner">Η κρίση ενημερώθηκε.</string>
     <string name="episode_deleted_banner">Η κρίση διαγράφηκε.</string>
+    <string name="episode_discard_title">Απόρριψη αλλαγών;</string>
+    <string name="episode_discard_confirm">Απόρριψη αλλαγών</string>
+    <string name="episode_ended_banner">Η κρίση έληξε.</string>
     <string name="episode_saved_banner">Η κρίση αποθηκεύτηκε. Ξεκουραστείτε και μείνετε σε χαμηλό φως.</string>
     <string name="episode_pain_intensity_index">Ένταση πόνου</string>
     <string name="episode_cranial_epicenter">Εντόπιση πόνου</string>
@@ -136,6 +140,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s τοις εκατό λιγότερες κρίσεις από την προηγούμενη περίοδο</string>
     <string name="insights_trend_more">%1$s τοις εκατό περισσότερες κρίσεις από την προηγούμενη περίοδο</string>
+    <string name="insights_trend_same">Καμία αλλαγή από την προηγούμενη περίοδο</string>
     <string name="insights_legend_migraine_day">Ημέρα ημικρανίας</string>
     <string name="insights_legend_pain_free_day">Ημέρα χωρίς πόνο</string>
     <string name="insights_legend_not_tracked">Χωρίς δεδομένα</string>

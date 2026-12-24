@@ -14,6 +14,7 @@
     <string name="common_back">戻る</string>
     <string name="common_settings">設定</string>
     <string name="common_cancel">キャンセル</string>
+    <string name="common_undo">取り消す</string>
     <string name="common_ok">OK</string>
     <string name="common_save">保存</string>
     <string name="common_add">追加</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">発作を更新</string>
     <string name="episode_updated_banner">発作を更新しました。</string>
     <string name="episode_deleted_banner">発作を削除しました。</string>
+    <string name="episode_discard_title">変更内容を破棄しますか？</string>
+    <string name="episode_discard_confirm">変更内容を破棄</string>
+    <string name="episode_ended_banner">発作を終了しました。</string>
     <string name="episode_saved_banner">発作を保存しました。無理をせず、暗めの場所で休んでください。</string>
     <string name="episode_pain_intensity_index">痛みの強さ</string>
     <string name="episode_cranial_epicenter">痛みの部位</string>
@@ -132,6 +136,7 @@
     </plurals>
     <string name="insights_trend_fewer">発作は前の期間より%1$sパーセント減りました</string>
     <string name="insights_trend_more">発作は前の期間より%1$sパーセント増えました</string>
+    <string name="insights_trend_same">前の期間から変化はありません</string>
     <string name="insights_legend_migraine_day">片頭痛日</string>
     <string name="insights_legend_pain_free_day">痛みのない日</string>
     <string name="insights_legend_not_tracked">記録なし</string>

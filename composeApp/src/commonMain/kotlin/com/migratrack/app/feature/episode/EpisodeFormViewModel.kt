@@ -14,6 +14,10 @@ import com.migratrack.app.generated.resources.common_medication_placeholder
 import com.migratrack.app.generated.resources.episode_add_medication_message
 import com.migratrack.app.generated.resources.episode_add_trigger_message
 import com.migratrack.app.generated.resources.episode_delete_message
+import com.migratrack.app.generated.resources.episode_discard_confirm
+import com.migratrack.app.generated.resources.episode_discard_title
+import com.migratrack.app.generated.resources.episode_end
+import com.migratrack.app.generated.resources.episode_in_progress_message
 import com.migratrack.app.generated.resources.episode_missing_message
 import com.migratrack.app.generated.resources.episode_missing_title
 import com.migratrack.app.generated.resources.episode_other_medication_action
@@ -22,8 +26,6 @@ import com.migratrack.app.generated.resources.episode_other_trigger_action
 import com.migratrack.app.generated.resources.episode_other_trigger_message
 import com.migratrack.app.generated.resources.episode_other_trigger_placeholder
 import com.migratrack.app.generated.resources.episode_other_trigger_title
-import com.migratrack.app.generated.resources.episode_end
-import com.migratrack.app.generated.resources.episode_in_progress_message
 import com.migratrack.app.generated.resources.episode_start
 import com.migratrack.app.generated.resources.summary_episode_in_progress
 import com.migratrack.app.platform.DatePickerMode
@@ -73,6 +75,7 @@ sealed interface EpisodeTarget {
 
 data class EpisodeFormState(
     val draft: EpisodeDraft? = null,
+    val opened: EpisodeDraft? = draft,
     /** The known triggers of the baseline profile. The form offers them but does not select them. */
     val baselineTriggers: List<Trigger> = emptyList(),
     /** The stored episode when the form edits one. */
@@ -80,7 +83,9 @@ data class EpisodeFormState(
     val saving: Boolean = false,
     /** The stored episode no longer exists, so the screen closes. */
     val missing: Boolean = false,
-)
+) {
+    val hasUnsavedChanges: Boolean get() = draft != opened && !saving && !missing
+}
 
 /** The form starts from the logging preset, so a typical attack needs only "Save". */
 class EpisodeFormViewModel(private val graph: AppGraph, private val target: EpisodeTarget) : ViewModel() {
@@ -254,6 +259,14 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
         if (target == EpisodeTarget.LogTab) _state.value = EpisodeFormState(draft = graph.loggingPreset())
         onSaved()
     }
+
+    /** Asks before the user leaves the form with changes. Returns true when the form can close. */
+    suspend fun confirmLeave(): Boolean = !state.value.hasUnsavedChanges || graph.services.dialogs.confirm(
+        title = getString(Res.string.episode_discard_title),
+        message = null,
+        confirmTitle = getString(Res.string.episode_discard_confirm),
+        destructive = true,
+    )
 
     fun delete(onDeleted: () -> Unit) = viewModelScope.launch {
         val original = _state.value.original ?: return@launch

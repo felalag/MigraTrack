@@ -16,6 +16,7 @@ import com.migratrack.domain.usecase.GetLoggingPreset
 import com.migratrack.domain.usecase.LoadSampleData
 import com.migratrack.domain.usecase.LogEpisode
 import com.migratrack.domain.usecase.QuickLogEpisode
+import com.migratrack.domain.usecase.ReopenEpisode
 import com.migratrack.domain.usecase.UpdateEpisode
 import com.migratrack.export.ExportReport
 import com.migratrack.sync.PhoneSync
@@ -38,6 +39,7 @@ class AppGraph(
     val logEpisode = LogEpisode(episodes, clock)
     val updateEpisode = UpdateEpisode(episodes, clock)
     val endEpisode = EndEpisode(episodes, clock)
+    val reopenEpisode = ReopenEpisode(episodes, clock)
     val loggingPreset = GetLoggingPreset(profiles, catalog)
     val quickLog = QuickLogEpisode(profiles, loggingPreset, logEpisode)
     val completeOnboarding = CompleteOnboarding(profiles, clock, timeZone)
