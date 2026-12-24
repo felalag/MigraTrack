@@ -22,18 +22,25 @@ struct SummaryView: View {
                 // A new episode cannot start while one goes on, so ending it takes the place of Log Migraine.
                 // One button that changes, not two, so the view under the closing logger keeps its identity.
                 let isOngoing = model.status?.ongoingEpisodeId != nil
-                Button(isOngoing ? LocalizedStringKey("End Episode") : LocalizedStringKey("Log Migraine")) {
+                Button {
                     if isOngoing {
                         Task { await model.endEpisode() }
                     } else {
                         model.showLogger()
                     }
+                } label: {
+                    HStack(spacing: 6) {
+                        if isOngoing, !dynamicTypeSize.isAccessibilitySize { Image(systemName: "stop.fill").accessibilityHidden(true) }
+                        Text(isOngoing ? "End Episode" : "Log Migraine")
+                    }
+                    .foregroundStyle(isOngoing ? Color.migraPink : .white)
                 }
                 .handGestureShortcut(.primaryAction)
                 // Without it, the 40 mm watch cuts "Новый приступ" to "Новый при…" at the largest text size; with it, the label wraps.
                 .minimumScaleFactor(0.8)
                 .buttonStyle(.borderedProminent)
-                .tint(isOngoing ? .migraGreen : .migraPink)
+                // The colors of the stop button in the Live Activity.
+                .tint(isOngoing ? .migraPink.opacity(0.28) : .migraPink)
                 .disabled(!isOngoing && model.status?.isLinked == false)
             }
             .opacity(model.isSummaryHidden ? 0 : 1)
@@ -133,7 +140,18 @@ struct PainFreeDays: View {
 extension View {
     /// Puts the main action of a screen at the bottom of the safe area, so that the whole button stays clear of the
     /// round corners. The system bottom bar puts it 3 pt from the bottom edge of the 40mm SE display.
+    /// At large text sizes the content scrolls under the action, so it fades out there.
     func bottomAction(@ViewBuilder _ action: () -> some View) -> some View {
-        safeAreaInset(edge: .bottom, spacing: 4, content: action)
+        safeAreaInset(edge: .bottom, spacing: 4) {
+            action()
+                .background {
+                    LinearGradient(
+                        stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.1)],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                    .padding(.top, -4)
+                    .ignoresSafeArea()
+                }
+        }
     }
 }

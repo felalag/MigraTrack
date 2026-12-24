@@ -9,11 +9,13 @@ import com.migratrack.domain.repository.EpisodeRepository
 import com.migratrack.domain.repository.SyncOutbox
 import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.PresetProvider
+import com.migratrack.domain.usecase.ReopenEpisode
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
+import kotlin.time.Clock
 import kotlin.time.Instant
 
 /**
@@ -31,11 +33,16 @@ class WatchSync(
 
     /**
      * The preset with the intensity the user chose on the watch, kept within 1–10.
+     * The logger leaves [withMedications] off: the user marks what they took, so the report lists no dose they did not take.
      * @throws IllegalStateException before the watch [isLinked], so that nothing is logged ahead of onboarding on the phone.
      */
-    suspend fun draft(intensity: Int): EpisodeDraft {
+    suspend fun draft(intensity: Int, withMedications: Boolean): EpisodeDraft {
         check(isLinked()) { "Finish setup in MigraTrack on iPhone first." }
-        return preset().copy(intensity = PainIntensity(intensity.coerceIn(PainIntensity.RANGE)))
+        val preset = preset()
+        return preset.copy(
+            intensity = PainIntensity(intensity.coerceIn(PainIntensity.RANGE)),
+            medications = if (withMedications) preset.medications else emptyList(),
+        )
     }
 
     /** The first tracked day on the phone, or null before a context with it arrives. */
@@ -101,6 +108,13 @@ class WatchSync(
         episodes.add(episode)
         if (episode.id !in outbox.pending()) outbox.enqueue(episode.id)
         writeEdited(readEdited() + (episode.id.value to at.toEpochMilliseconds()))
+    }
+
+    /** Takes back the end of [ended] under the rules of [ReopenEpisode], and queues the change for the phone. */
+    suspend fun reopen(ended: Episode, clock: Clock) {
+        ReopenEpisode(episodes, clock)(ended)
+        val stored = episodes.find(ended.id) ?: return
+        if (stored.endedAt == null) edit(stored, clock.now())
     }
 
     /** JSON for WatchConnectivity, or null when nothing waits. */

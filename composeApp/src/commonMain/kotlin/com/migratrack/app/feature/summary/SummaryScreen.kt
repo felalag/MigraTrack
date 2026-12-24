@@ -162,7 +162,7 @@ internal fun OngoingEpisodeCard(episode: Episode, timeZone: TimeZone, onEnd: () 
             MtText(note, MtTheme.type.body, color = MtColors.TextSecondary)
         }
         Spacer(Modifier.height(MtSpacing.md))
-        SecondaryButton(stringResource(Res.string.common_end_episode), onClick = onEnd, icon = Symbols.CheckCircle, iconTint = MtColors.Green)
+        SecondaryButton(stringResource(Res.string.common_end_episode), onClick = onEnd, icon = Symbols.StopFilled, iconTint = MtColors.Pink)
     }
 }
 

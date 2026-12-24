@@ -8,13 +8,16 @@ struct StatusEntry: TimelineEntry {
     let painFreeDays: Int?
     let trackedDays: Int
     let isLinked: Bool
+    /// When the episode in progress started; nil when none goes on.
+    var ongoingSince: Date?
 
     /// Sample data for the widget gallery only. A real watch face must not show days that the user never logged.
     static let placeholder = StatusEntry(date: .now, painFreeDays: 26, trackedDays: 30, isLinked: true)
     static let unavailable = StatusEntry(date: .now, painFreeDays: nil, trackedDays: 30, isLinked: true)
 }
 
-/// Reads the shared database through MigraCore. Pain-free days change at midnight, so the timeline ends there.
+/// Reads the shared database through MigraCore. Pain-free days change at midnight, so the timeline ends there,
+/// or earlier when an episode reaches 24 hours and stops counting as ongoing.
 struct StatusProvider: TimelineProvider {
     func placeholder(in context: Context) -> StatusEntry { .placeholder }
 
@@ -28,7 +31,8 @@ struct StatusProvider: TimelineProvider {
             let entry = await Self.load()
             let tomorrow = Calendar.current.startOfDay(for: .now).addingTimeInterval(24 * 60 * 60 + 60)
             let retry = Date.now.addingTimeInterval(15 * 60)
-            let next = entry.painFreeDays == nil ? retry : tomorrow
+            let ongoingEnd = entry.ongoingSince?.addingTimeInterval(24 * 60 * 60 + 1) ?? .distantFuture
+            let next = entry.painFreeDays == nil ? retry : min(tomorrow, ongoingEnd)
             completion(Timeline(entries: [entry], policy: .after(next)))
         }
     }
@@ -40,15 +44,17 @@ struct StatusProvider: TimelineProvider {
             date: .now,
             painFreeDays: Int(status.painFreeDays),
             trackedDays: Int(status.trackedDays),
-            isLinked: status.isLinked
+            isLinked: status.isLinked,
+            ongoingSince: status.ongoingSince
         )
     }
 }
 
 // MARK: - Log Migraine
 
-/// A tap opens the logger, on the watch face and in the Smart Stack alike. While an episode goes on, the app shows
-/// its summary with End Episode instead; the iPhone Live Activity shows that episode in the Smart Stack.
+/// A tap opens the logger, on the watch face and in the Smart Stack alike. While an episode goes on, the complication
+/// shows its time, and a tap opens the summary with End Episode. The Live Activity does not cover this: the iPhone
+/// cannot start one in the background for an episode logged on the watch.
 /// The watch face cannot run a button's intent, and a log through the app reaches the iPhone at once.
 struct LogMigraineComplication: Widget {
     var body: some WidgetConfiguration {
@@ -68,6 +74,15 @@ private struct LogMigraineView: View {
     let entry: StatusEntry
 
     var body: some View {
+        if let since = entry.ongoingSince {
+            OngoingEpisodeView(since: since)
+        } else {
+            logMigraine
+        }
+    }
+
+    @ViewBuilder
+    private var logMigraine: some View {
         switch family {
         case .accessoryCircular:
             ZStack {
@@ -125,6 +140,58 @@ private struct LogMigraineView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// WidgetKit redacts the time and the words on a lowered wrist and a locked face.
+private struct OngoingEpisodeView: View {
+    @Environment(\.widgetFamily) private var family
+    let since: Date
+
+    var body: some View {
+        switch family {
+        case .accessoryCircular:
+            ZStack {
+                AccessoryWidgetBackground()
+                VStack(spacing: 0) {
+                    Image(systemName: "stop.fill").font(.title3)
+                    timer.font(.caption2).padding(.horizontal, 4)
+                }
+                .foregroundStyle(Color.migraPink)
+                .widgetAccentable()
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Episode in progress")
+        case .accessoryCorner:
+            Image(systemName: "stop.circle.fill")
+                .font(.title.weight(.semibold))
+                .foregroundStyle(Color.migraPink)
+                .widgetAccentable()
+                .widgetLabel { timer }
+                .accessibilityLabel("Episode in progress")
+        case .accessoryRectangular:
+            VStack(alignment: .leading, spacing: 2) {
+                Label {
+                    Text("Episode in progress").lineLimit(1).minimumScaleFactor(0.7).privacySensitive()
+                } icon: {
+                    Image(systemName: "stop.circle.fill").foregroundStyle(Color.migraPink)
+                }
+                .font(.headline)
+                .widgetAccentable()
+                timer.font(.title3)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        default:
+            Label("Episode in progress", systemImage: "stop.circle").privacySensitive()
+        }
+    }
+
+    private var timer: some View {
+        Text(since, style: .timer)
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .privacySensitive()
     }
 }
 
