@@ -73,7 +73,6 @@ import com.migratrack.app.ui.components.SectionCaption
 import com.migratrack.app.ui.components.SelectionCard
 import com.migratrack.app.ui.components.SelectionStyle
 import com.migratrack.app.ui.components.contentColumn
-import com.migratrack.app.ui.components.glow
 import com.migratrack.app.ui.components.pageScroll
 import com.migratrack.app.ui.components.pressable
 import com.migratrack.app.ui.descriptionText
@@ -348,7 +347,6 @@ private fun StepProgress(step: Int) {
                 Modifier
                     .weight(1f)
                     .height(6.dp)
-                    .then(if (done) Modifier.glow(MtColors.Pink, 10.dp, alpha = 0.6f) else Modifier)
                     .background(if (done) MtColors.Pink else MtColors.Control, CircleShape),
             )
         }

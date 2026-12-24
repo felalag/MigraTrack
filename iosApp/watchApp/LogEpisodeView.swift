@@ -26,6 +26,8 @@ struct LoggerSheet: View {
             }
         }
         .animation(.smooth, value: model.logger)
+        // The default backdrop lets the summary show through the sheet.
+        .presentationBackground(.black)
     }
 }
 
@@ -74,7 +76,6 @@ struct LogEpisodeView: View {
             .tint(.migraPink)
             .disabled(model.isSaving)
         }
-        .presentationBackground { Glow(color: .severity(level)) }
         .animation(.smooth, value: level)
         .onAppear {
             isGaugeFocused = true
@@ -88,16 +89,6 @@ struct LogEpisodeView: View {
         guard !hasPreset, let status = model.status else { return }
         crown = Double(status.presetIntensity)
         hasPreset = true
-    }
-}
-
-/// The dark backdrop of the logger with a soft glow in the middle. An opaque backdrop keeps the summary from
-/// showing through the sheet.
-struct Glow: View {
-    let color: Color
-
-    var body: some View {
-        RadialGradient(colors: [color.opacity(0.28), .black], center: .center, startRadius: 0, endRadius: 130)
     }
 }
 
@@ -117,7 +108,6 @@ private struct IntensityGauge: View {
                 Circle()
                     .trim(from: 0, to: 0.75 * Double(level) / 10)
                     .stroke(color, style: StrokeStyle(lineWidth: line, lineCap: .round))
-                    .shadow(color: color.opacity(0.5), radius: line)
             }
             .rotationEffect(.degrees(135))
             .overlay {

@@ -71,7 +71,6 @@ fun PrimaryButton(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = height)
-            .then(if (enabled) Modifier.glow(MtColors.Pink, radius = 24.dp, alpha = 0.4f) else Modifier)
             .clip(CircleShape)
             .background(background)
             .pressable(enabled = enabled, pressedScale = 0.98f, onClick = onClick),
@@ -297,7 +296,6 @@ fun <T> ChoiceChips(
                         }
                     }
                     .heightIn(min = ChipHeight)
-                    .then(if (isSelected) Modifier.glow(MtColors.Pink, radius = 12.dp, cornerRadius = MtRadius.md, alpha = 0.5f) else Modifier)
                     .clip(RoundedCornerShape(if (grouped) MtRadius.sm else MtRadius.md))
                     .background(background)
                     .semantics { this.selected = isSelected }

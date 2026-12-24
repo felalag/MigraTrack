@@ -88,7 +88,6 @@ import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.Page
 import com.migratrack.app.ui.components.Panes
 import com.migratrack.app.ui.components.SegmentedControl
-import com.migratrack.app.ui.components.glow
 import com.migratrack.app.ui.components.pressFeedback
 import com.migratrack.app.ui.components.touchArea
 import com.migratrack.app.ui.icons.Icon
@@ -174,7 +173,7 @@ fun InsightsScreen(
 private fun TriggerCard(frequency: TriggerFrequency, catalog: Map<String, Trigger>) {
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Symbols.Bolt, tint = MtColors.Purple, size = 20.dp, modifier = Modifier.glow(MtColors.Purple, 8.dp, alpha = 0.5f))
+            Icon(Symbols.Bolt, tint = MtColors.Purple, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
             MtText(stringResource(Res.string.common_possible_triggers), MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.semantics { heading() })
         }
@@ -429,5 +428,5 @@ internal fun pinkWeight(share: Float): Float = if (share >= 1f) 1f else share.co
 
 @Composable
 private fun GreenPill(modifier: Modifier) {
-    Box(modifier.fillMaxWidth().glow(MtColors.Green, 10.dp, alpha = 0.35f).background(MtColors.Green, CircleShape))
+    Box(modifier.fillMaxWidth().background(MtColors.Green, CircleShape))
 }

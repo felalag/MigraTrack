@@ -10,7 +10,6 @@ struct EpisodeLoggedView: View {
                 .font(.headline)
                 .multilineTextAlignment(.center)
         }
-        .presentationBackground { Glow(color: .migraPink) }
     }
 }
 
@@ -24,7 +23,6 @@ struct EpisodeEndedView: View {
                 .font(.headline)
                 .multilineTextAlignment(.center)
         }
-        .presentationBackground { Glow(color: .migraGreen) }
     }
 }
 
@@ -42,7 +40,6 @@ private struct Checkmark: View {
                 .fontWeight(.semibold)
                 .symbolRenderingMode(.palette)
                 .foregroundStyle(.black, Color.migraGreen)
-                .shadow(color: .migraGreen.opacity(0.45), radius: DialMetrics.line(side: side) * 0.6)
                 .symbolEffect(.bounce, value: hasAppeared)
                 .frame(width: side, height: side)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

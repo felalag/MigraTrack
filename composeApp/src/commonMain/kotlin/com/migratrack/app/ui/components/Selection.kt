@@ -84,7 +84,6 @@ fun SelectionCard(
             SelectionStyle.Diagnosis -> Box(
                 Modifier
                     .size(32.dp)
-                    .then(if (selected) Modifier.glow(accent, 10.dp, alpha = 0.5f) else Modifier)
                     .background(if (selected) accent else MtColors.ControlHigh, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -137,7 +136,6 @@ fun RegionOption(title: String, selected: Boolean, onClick: () -> Unit, modifier
     Row(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .then(if (selected) Modifier.glow(MtColors.Amber, 12.dp, cornerRadius = MtRadius.md, alpha = 0.35f) else Modifier)
             .clip(shape)
             .background(background)
             .then(if (selected) Modifier.border(1.dp, MtColors.Amber, shape) else Modifier)
@@ -185,7 +183,6 @@ fun SelectableCapsule(
                 onClick()
             }
             .heightIn(min = CapsuleHeight)
-            .then(if (selected) Modifier.glow(accent, 10.dp, alpha = 0.3f) else Modifier)
             .clip(CircleShape)
             .background(background)
             .then(if (selected) Modifier.border(1.dp, accent.copy(alpha = 0.4f), CircleShape) else Modifier)
@@ -220,7 +217,6 @@ fun MedicationCard(name: String, detail: String, onRemove: () -> Unit, modifier:
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .glow(MtColors.Green, 12.dp, cornerRadius = MtRadius.md, alpha = 0.2f)
             .clip(shape)
             .background(Color(0xFF1A2E1F))
             .border(1.dp, MtColors.Green.copy(alpha = 0.35f), shape)

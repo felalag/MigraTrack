@@ -51,7 +51,6 @@ import com.migratrack.app.ui.components.PrimaryButton
 import com.migratrack.app.ui.components.RegionOption
 import com.migratrack.app.ui.components.SelectableCapsule
 import com.migratrack.app.ui.components.TextAction
-import com.migratrack.app.ui.components.glow
 import com.migratrack.app.ui.components.pressable
 import com.migratrack.app.ui.icon
 import com.migratrack.app.ui.icons.Icon
@@ -201,7 +200,7 @@ private fun FormSection(
 ) {
     Card(contentPadding = PaddingValues(MtSpacing.screen)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, tint = accent, size = 20.dp, modifier = Modifier.glow(accent, 8.dp, alpha = 0.5f))
+            Icon(icon, tint = accent, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
             MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f).semantics { heading() })
             TextAction(stringResource(Res.string.common_clear), accent, onClear)
@@ -222,7 +221,7 @@ private fun TimeRow(title: String, value: String, onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = MtSpacing.screen, vertical = MtSpacing.md),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Symbols.Schedule, tint = MtColors.Purple, size = 20.dp, modifier = Modifier.glow(MtColors.Purple, 8.dp, alpha = 0.5f))
+            Icon(Symbols.Schedule, tint = MtColors.Purple, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
             MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
             MtText(value, MtTheme.type.subhead, color = MtColors.TextSecondary, maxLines = 1)
