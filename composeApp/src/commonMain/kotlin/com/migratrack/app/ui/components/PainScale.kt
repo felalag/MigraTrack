@@ -141,7 +141,6 @@ private fun Segment(level: Int, selected: Int, modifier: Modifier) {
     Box(
         modifier = modifier
             .height(height)
-            .then(if (isSelected) Modifier.glow(zoneBright, radius = 12.dp, cornerRadius = 6.dp, alpha = 0.5f) else Modifier)
             .clip(shape)
             .background(color, shape),
         contentAlignment = Alignment.Center,

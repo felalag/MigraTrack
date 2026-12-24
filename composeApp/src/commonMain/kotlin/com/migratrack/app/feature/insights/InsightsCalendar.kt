@@ -83,7 +83,6 @@ import com.migratrack.app.ui.components.Card
 import com.migratrack.app.ui.components.DestructiveButton
 import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.PrimaryButton
-import com.migratrack.app.ui.components.glow
 import com.migratrack.app.ui.components.pressFeedback
 import com.migratrack.app.ui.components.touchArea
 import com.migratrack.app.ui.icons.Icon
@@ -301,7 +300,6 @@ private fun DayCell(day: CalendarDay, selected: Boolean, onSelect: (LocalDate) -
                 },
             )
             .then(if (selected) Modifier.ring(ring) else Modifier)
-            .then(if (selected && attack) Modifier.glow(MtColors.Pink, 12.dp, cornerRadius = MtRadius.sm, alpha = 0.7f) else Modifier)
             .clip(shape)
             .background(fill)
             .then(if (attack && !selected) Modifier.border(1.dp, MtColors.Pink.copy(alpha = 0.4f), shape) else Modifier),
@@ -318,7 +316,6 @@ private fun DayCell(day: CalendarDay, selected: Boolean, onSelect: (LocalDate) -
                     .align(Alignment.TopEnd)
                     .padding(4.dp)
                     .size(6.dp)
-                    .then(if (selected) Modifier else Modifier.glow(MtColors.Pink, 4.dp, alpha = 0.8f))
                     .background(if (selected) Color.White else MtColors.Pink, CircleShape),
             )
         }

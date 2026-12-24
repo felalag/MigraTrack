@@ -105,7 +105,7 @@ The fourth Stitch export redraws the Apple Watch app in three screens: `apple_wa
 - **The logger and the confirmation are a sheet.** watchOS draws the close button and the time, as the screens show them.
 - **The intensity gauge is a 270° arc that is open at the bottom.** watchOS draws its own circular gauges this way. The HTML has the gap at the upper left.
 - **The watch uses the system fonts of watchOS.** The app uses SF Compact in the system text styles; the numbers in the summary and the gauge are Large Title in its bold weight. WidgetKit sets SF Compact Rounded in the complications. The HTML loads Plus Jakarta Sans.
-- **The backgrounds are dark, with a soft glow of the severity color.** The sheet does not show the summary through it.
+- **The backgrounds are black.** The HTML has a glow of the severity color. The sheet does not show the summary through it.
 - **Log Migraine, Save Episode and Done are at the bottom of the safe area.** The whole button stays clear of the round corners. The system bottom bar puts it 3 pt from the edge of the 40mm SE display. Each screen fits without scrolling, from the 40mm watch up.
 - **Each screen shows only its main parts.** Log Migraine has no plus icon. VoiceOver reads the summary as "Pain-free days, 25 of 30".
 - **"Pain Intensity" is a gray footnote under the gauge, in place of the "Turn Digital Crown" hint.** The HTML has a caption above the gauge and the hint below it.

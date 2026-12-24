@@ -322,7 +322,6 @@ private fun TabItem(tab: Tab, active: Boolean, onSelect: (Tab) -> Unit, modifier
             tab.icon,
             tint = color,
             size = 24.dp,
-            modifier = if (active) Modifier.glow(MtColors.Pink, radius = 10.dp, alpha = 0.35f) else Modifier,
         )
         Spacer(Modifier.height(4.dp))
         WithoutFontScaling { MtText(stringResource(tab.title), MtTheme.type.tabLabel, color = color) }

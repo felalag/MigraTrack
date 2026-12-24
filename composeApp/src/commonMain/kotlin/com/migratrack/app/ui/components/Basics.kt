@@ -25,10 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
@@ -125,10 +123,6 @@ fun Modifier.touchArea(
     }
     .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = role, onClick = onClick)
     .padding(horizontal, vertical)
-
-/** A colored blur behind a shape, the "luminescent halo" of the specification. */
-fun Modifier.glow(color: Color, radius: Dp = 16.dp, cornerRadius: Dp = 999.dp, alpha: Float = 0.45f): Modifier =
-    dropShadow(RoundedCornerShape(cornerRadius), Shadow(radius = radius, color = color.copy(alpha = alpha)))
 
 @Composable
 fun Card(
