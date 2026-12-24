@@ -166,10 +166,6 @@
     <string name="calendar_previous_month">Vorige maand</string>
     <string name="calendar_next_month">Volgende maand</string>
     <string name="calendar_choose_month_a11y">%1$s, andere maand kiezen</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s migrainedag</item>
-        <item quantity="other">%1$s migrainedagen</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Vandaag, %1$s, %2$s</string>
     <string name="calendar_day_not_available">niet beschikbaar</string>

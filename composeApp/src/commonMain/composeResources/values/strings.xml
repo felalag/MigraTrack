@@ -280,11 +280,6 @@
     <string name="calendar_next_month">Next Month</string>
     <!-- VoiceOver label of the month title in the calendar. %1$s = month and year. -->
     <string name="calendar_choose_month_a11y">%1$s, choose another month</string>
-    <!-- Pill in the calendar header. %1$s = days with an episode in the month. Max 18 characters. -->
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s Migraine Day</item>
-        <item quantity="other">%1$s Migraine Days</item>
-    </plurals>
     <!-- VoiceOver text of a calendar day. %1$s = weekday and date. %2$s = its state, one of the calendar_day_* texts. -->
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <!-- VoiceOver text of today in the calendar. %1$s = weekday and date. %2$s = its state. -->

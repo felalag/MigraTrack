@@ -73,7 +73,6 @@ Languages: German, French, French (Canada), Spanish, Spanish (Spain), Portuguese
 | de, fr, it | `report_column_pain` | "Int." | Pain | 5 characters in the PDF column |
 | de, fr, es, pt, it, nl, ca | `settings_member` | "With us since", "Tracked since", "Diary since", "Active since" | Member | No account exists; the value is the first tracked month (as in batch 2) |
 | fr | `diagnosis_cluster` | "Vascular pain of the face" | Cluster Headache | "Algie vasculaire de la face" is the name of 3.1 in the French ICHD-3 (FR1, p. 87) |
-| fr | `calendar_migraine_days` | "3 d of migraine" | 3 Migraine Days | 18 characters; "j" is the French symbol for day |
 | fr | `export_range_*` | "Over 30 days" | Last 30 Days | 16 characters; same period |
 | es, es-ES, pt-PT, nl, ca | `strip_legend_not_tracked` | "No data" | Not tracked | 14 characters. The longer legends of Insights keep "not tracked". |
 | es, pt | `settings_episodes_logged` | "35 in total" | 35 Logged | 14 characters; the caption above says "episodes" |
@@ -84,7 +83,6 @@ Languages: German, French, French (Canada), Spanish, Spanish (Spain), Portuguese
 | pt | `medication_ubrogepant_100` | "Ubrogepanto" | Ubrogepant | No registration in Brazil; the INN with the Brazilian ending of the DCB |
 | pt | `report_intakes` | "8 uses" | 8 intakes | Brazilian usage; pt-PT says "tomas" |
 | it | `insights_legend_migraine_day` | "With migraine" | Migraine Day | 16 characters |
-| it | `calendar_migraine_days` | "Migraine: 3 dd" | 3 Migraine Days | 18 characters; "gg" is the Italian abbreviation of days |
 | nl | `pain_scale_high` | "10 Paralysing" | 10 Disabling | 14 characters; "verlammend" is the common Dutch word for a disabling headache |
 | nl | `export_range_*` | "30 days" | Last 30 Days | 16 characters: "Laatste 6 maanden" has 17. The report header shows the dates. |
 | ca | `calendar_edit_episode_details` | "Edit the details" | Edit Episode Details | 28 characters; the button is in the card of one episode |
@@ -132,7 +130,6 @@ Languages: Polish, Czech, Slovak, Croatian, Slovenian, Romanian, Hungarian, Lith
 | fi | `medication_acetaminophen_1000_class`, `medication_metoclopramide_10_class` | "Pain medicine", "Nausea medicine" | Analgesic, Antiemetic | The words of Finnish patient texts and of the 2024 Käypä hoito presentation ("Pahoinvointilääke: Metoklopramidi") |
 | pl, cs, sk, hr, sl, ro, lt, da, nb, sv, fi, hu, tr | `settings_member` | "Diary since", "Tracked since", "First month", "Since", "Start" | Member | No account exists; the value is the first tracked month (as in batches 2 and 3) |
 | cs, sk, hr, sl, ro, lt, sv | `settings_episodes_logged` | "35 in total" | 35 Logged | 14 characters or the plural forms; the caption above says "episodes" |
-| sl, ro, lt | `calendar_migraine_days` | "Migraine: 3 days", "With migraine: 3", "Migraine: 3 d." | 3 Migraine Days | 18 characters with the plural forms: "2 dneva z migreno", "21 de zile cu migrenă", "1 diena su migrena" are longer |
 | cs, sk, ro, lt | `export_range_*` | "Over 30 days", "30 days" | Last 30 Days | 16 characters; the report header shows the dates |
 | pl | `export_range_last_12_months` | "Last year" | Last 12 Months | 16 characters; same period |
 | sl, hu, lt, fi | `report_stat_pain_free_days`, watch "Pain-free days" | "Pain-free" | Pain-free days | 16 characters on the 40 mm watch; the term pair makes the report tile equal (as German, French, Italian in batch 3) |
@@ -189,7 +186,6 @@ Languages: Ukrainian, Bulgarian, Kazakh and Greek. Scope: the keys of the checkl
 | uk | `duration_*` | "2–4 h" with "г" | 2–4h | 7 characters: "год" does not fit. "г" is the narrow unit of CLDR for Ukrainian (the iOS formatter writes "12 г"). |
 | kk | `duration_*`, `onboarding_episode_duration`, `report_baseline_duration`, `report_profile_duration` | "4–12" in the chip; "Typical duration of the episode, h" in the caption | 4–12h | 7 characters: "сағ" with a range has 8 or 9. Kazakh has no shorter unit, so the unit moves to the caption and the report label. |
 | kk | `summary_of_tracked_days`, `insights_trigger_row_count`, `insights_without_triggers`, `report_share_of_episodes` | "26 / 30 tracked days", "of 11 episodes 3" | 26 of 30 tracked days | No case suffix after a placeholder; the slash or the genitive of the whole carries the meaning |
-| el | `calendar_migraine_days` | "3 d. of migraine" ("ημ.") | 3 Migraine Days | 18 characters: "ημέρες ημικρανίας" with a number has 20 |
 | el | `export_range_*` | "Last 30 days" with "Τελ." | Last 30 Days | 16 characters: "Τελευταίες 30 ημέρες" has 20 |
 | kk, el | Watch "Pain-free days", `report_stat_pain_free_days` | "Pain-free" | Pain-free days | 40 mm watch at the largest text size; the term pair makes the report tile equal, as de, fr, fi, lt in batches 3 and 4 |
 | uk, bg, kk, el | `strip_legend_not_tracked`, `insights_legend_not_tracked`, `report_legend_not_tracked`, `report_day_not_tracked` | "No data" | Not tracked | 14 characters for the strip ("без спостереження" has 17); the same words in every legend. The calendar and VoiceOver keep "not tracked". |
@@ -346,7 +342,7 @@ Languages: Arabic, Hebrew and Urdu. Scope: the keys of the checklist, section 3,
 - `insights_triggers_hint`, for example Arabic: "The number of times that you noted each trigger with an episode. This does not indicate a cause."
 - `report_triggers_note`, for example Urdu: "The count shows how many times the patient noted a trigger with an episode. It does not show a cause."
 - `report_disclaimer`, for example Arabic: "Data that the patient recorded himself in MigraTrack. This report supports the clinical assessment and does not replace it."
-- The plural forms: Arabic zero, one, two, few, many and other; Hebrew one, two and other; Urdu one and other. For example Arabic `calendar_migraine_days` for 2: "two migraine days" ("يوما صداع نصفي").
+- The plural forms: Arabic zero, one, two, few, many and other; Hebrew one, two and other; Urdu one and other. For example Arabic `insights_bar_migraine_days` for 2: "two migraine days" ("يوما صداع نصفي").
 - The other `report_*` keys, the Siri dialogs ("intensity 6 out of 10"), and the watch strings.
 - Privacy Policy, all three texts: no account, no server, no analytics; sleep read only; WatchConnectivity; backups; sharing; Delete All Data; contact; changes.
 - Terms of Service, all three texts: not a medical device ("جهازًا طبيًا", "אביזר רפואי", "طبی آلہ"), talk to your clinician, the emergency sentence, backups, personal non-commercial use, "as is", the limitation of liability.
@@ -377,7 +373,7 @@ Languages: the ten languages of India. Scope: the keys of the checklist, section
 | bn, or, kn, ml, te | The word for episode | "Attack" as an English loanword | Episode | The owner approved it. IN4 writes "আক্রমণ", "ದಾಳಿ", "ആക്രമണം", "దాడి" (assault), but IN4 is a machine translation |
 | ml, ta | Watch and complication "Log Migraine" | "Record" | Log Migraine | 14 characters; "new attack" does not fit |
 | ml, te | Complication "LOG" | "Log" (loanword) | LOG | 4 characters; "new" has 5 |
-| ta | `insights_legend_migraine_day`, `calendar_migraine_days`, `report_stat_migraine_days` | "Attack day" | Migraine day | The Tamil word for migraine has 14 characters. The meaning of the glossary term: a day with one or more episodes |
+| ta | `insights_legend_migraine_day`, `report_stat_migraine_days` | "Attack day" | Migraine day | The Tamil word for migraine has 14 characters. The meaning of the glossary term: a day with one or more episodes |
 | te | Watch "Pain-free days", `report_stat_pain_free_days`, `insights_legend_pain_free_day` | "Pain-free day" in the singular | Pain-free days | The plural has 17 characters; the limit is 16 |
 | kn, ml, te | `tab_export` | "Report", "Share", "Export" (native word) | Export | The loanword has more than 10 characters |
 | ml | `report_stat_episodes` | "Total attacks" | Episodes recorded | 22 characters |

@@ -169,10 +169,6 @@
     <string name="calendar_previous_month">మునుపటి నెల</string>
     <string name="calendar_next_month">తదుపరి నెల</string>
     <string name="calendar_choose_month_a11y">%1$s, వేరే నెలను ఎంచుకోండి</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s మైగ్రేన్ రోజు</item>
-        <item quantity="other">%1$s మైగ్రేన్ రోజులు</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">ఈరోజు, %1$s, %2$s</string>
     <string name="calendar_day_not_available">అందుబాటులో లేదు</string>

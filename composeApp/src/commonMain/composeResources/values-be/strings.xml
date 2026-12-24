@@ -188,12 +188,6 @@
     <string name="calendar_next_month">Наступны месяц</string>
     <string name="calendar_choose_month_a11y">%1$s, выбраць іншы месяц</string>
     <!-- "дзень мігрэні": "21 дзень з мігрэнню" is longer than the 18 characters of the pill. -->
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s дзень мігрэні</item>
-        <item quantity="few">%1$s дні мігрэні</item>
-        <item quantity="many">%1$s дзён мігрэні</item>
-        <item quantity="other">%1$s дня мігрэні</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Сёння, %1$s, %2$s</string>
     <string name="calendar_day_not_available">недаступна</string>

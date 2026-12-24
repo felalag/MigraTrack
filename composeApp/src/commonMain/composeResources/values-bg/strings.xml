@@ -166,10 +166,6 @@
     <string name="calendar_previous_month">Предишен месец</string>
     <string name="calendar_next_month">Следващ месец</string>
     <string name="calendar_choose_month_a11y">%1$s, изберете друг месец</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s ден с мигрена</item>
-        <item quantity="other">%1$s дни с мигрена</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Днес, %1$s, %2$s</string>
     <string name="calendar_day_not_available">недостъпен</string>

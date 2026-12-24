@@ -159,9 +159,6 @@
     <string name="calendar_previous_month">이전 달</string>
     <string name="calendar_next_month">다음 달</string>
     <string name="calendar_choose_month_a11y">%1$s, 다른 달 선택</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="other">편두통일 %1$s일</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">오늘, %1$s, %2$s</string>
     <string name="calendar_day_not_available">해당 없음</string>

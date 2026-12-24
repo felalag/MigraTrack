@@ -169,10 +169,6 @@
     <string name="calendar_previous_month">ಹಿಂದಿನ ತಿಂಗಳು</string>
     <string name="calendar_next_month">ಮುಂದಿನ ತಿಂಗಳು</string>
     <string name="calendar_choose_month_a11y">%1$s, ಬೇರೆ ತಿಂಗಳು ಆಯ್ಕೆಮಾಡಿ</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s ಮೈಗ್ರೇನ್ ದಿನ</item>
-        <item quantity="other">%1$s ಮೈಗ್ರೇನ್ ದಿನಗಳು</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">ಇಂದು, %1$s, %2$s</string>
     <string name="calendar_day_not_available">ಲಭ್ಯವಿಲ್ಲ</string>
