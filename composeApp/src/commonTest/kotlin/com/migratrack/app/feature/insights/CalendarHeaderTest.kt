@@ -9,15 +9,13 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.migratrack.app.ui.theme.MigraTrackTheme
 import com.migratrack.domain.analytics.CalendarBuilder
@@ -32,26 +30,18 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class CalendarHeaderTest {
     @Test
-    fun theCountStaysOnTheLineOfTheMonth() = runComposeUiTest {
-        showNovember(fontScale = 1f)
+    fun theHeaderShowsNoCountOfMigraineDays() = runComposeUiTest {
+        showMonth(Month.NOVEMBER, fontScale = 1f)
 
-        onNodeWithText("3 Migraine Days", useUnmergedTree = true).assertExists()
-        assertOneLine()
+        onNodeWithText("November 2026", useUnmergedTree = true).assertExists()
+        val count = hasText("Migraine Day", substring = true) or hasContentDescription("Migraine Day", substring = true)
+        onAllNodes(count, useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test
-    fun theMonthAndTheCountFitOneLineOnTheOuterDisplayOfIPhoneDuo() = runComposeUiTest {
-        // The cut showed at the largest text scale that the theme allows.
-        showNovember(fontScale = 1.35f)
-
-        assertTitleFits("November 2026")
-        assertOneLine()
-    }
-
-    @Test
-    fun aLongMonthShrinksInsteadOfACut() = runComposeUiTest {
-        // The content column of iPhone 18 Pro, at the default text size.
-        showMonth(Month.SEPTEMBER, fontScale = 1f, width = 362.dp)
+    fun theLongestMonthFitsTheOuterDisplayOfIPhoneDuo() = runComposeUiTest {
+        // The largest text scale that the theme allows.
+        showMonth(Month.SEPTEMBER, fontScale = 1.35f)
 
         assertTitleFits("September 2026")
     }
@@ -66,9 +56,7 @@ class CalendarHeaderTest {
         assertTrue(needed <= layout.size.width + 1, "The month title needs $needed px and got ${layout.size.width} px")
     }
 
-    private fun ComposeUiTest.showNovember(fontScale: Float) = showMonth(Month.NOVEMBER, fontScale, width = 342.dp)
-
-    private fun ComposeUiTest.showMonth(month: Month, fontScale: Float, width: Dp) {
+    private fun ComposeUiTest.showMonth(month: Month, fontScale: Float) {
         val empty = CalendarBuilder.month(
             episodes = emptyList(),
             month = YearMonth(2026, month),
@@ -84,7 +72,7 @@ class CalendarHeaderTest {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
                 MigraTrackTheme {
                     // On the outer display of iPhone Duo the content column is 382 pt and the screen margins are 20 pt.
-                    Box(Modifier.requiredWidth(width)) {
+                    Box(Modifier.requiredWidth(342.dp)) {
                         CalendarCard(
                             calendar = calendar,
                             selected = null,
@@ -102,11 +90,5 @@ class CalendarHeaderTest {
                 }
             }
         }
-    }
-
-    private fun ComposeUiTest.assertOneLine() {
-        val month = onNodeWithText("November 2026", useUnmergedTree = true).getBoundsInRoot()
-        val count = onAllNodes(hasContentDescription("3 Migraine Days") or hasText("3 Migraine Days"), useUnmergedTree = true).onFirst().getBoundsInRoot()
-        assertTrue(count.top < month.bottom, "The count is under the month: count top ${count.top}, month bottom ${month.bottom}")
     }
 }

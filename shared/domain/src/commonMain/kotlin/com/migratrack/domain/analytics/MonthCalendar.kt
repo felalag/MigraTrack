@@ -34,9 +34,7 @@ data class MonthCalendar(
     val days: List<CalendarDay>,
     /** The column order of the grid. */
     val weekdays: List<DayOfWeek>,
-) {
-    val attackDays: Int get() = days.count { it.inMonth && it.isMigraineDay }
-}
+)
 
 /** The episodes of one day, oldest first, for the preview under the calendar. */
 data class DayEpisodes(val date: LocalDate, val episodes: List<Episode>) {

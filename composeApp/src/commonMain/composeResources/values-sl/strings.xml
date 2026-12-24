@@ -191,12 +191,6 @@
     <string name="calendar_next_month">Naslednji mesec</string>
     <string name="calendar_choose_month_a11y">%1$s, izberite drug mesec</string>
     <!-- "Migraine: 3 days": "2 dneva z migreno" does not fit 18 characters. -->
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">Migrena: %1$s dan</item>
-        <item quantity="two">Migrena: %1$s dneva</item>
-        <item quantity="few">Migrena: %1$s dnevi</item>
-        <item quantity="other">Migrena: %1$s dni</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Danes, %1$s, %2$s</string>
     <string name="calendar_day_not_available">ni na voljo</string>

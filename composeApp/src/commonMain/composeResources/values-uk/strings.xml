@@ -186,12 +186,6 @@
     <string name="calendar_previous_month">Попередній місяць</string>
     <string name="calendar_next_month">Наступний місяць</string>
     <string name="calendar_choose_month_a11y">%1$s, вибрати інший місяць</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s день з мігренню</item>
-        <item quantity="few">%1$s дні з мігренню</item>
-        <item quantity="many">%1$s днів з мігренню</item>
-        <item quantity="other">%1$s дня з мігренню</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Сьогодні, %1$s, %2$s</string>
     <string name="calendar_day_not_available">недоступно</string>

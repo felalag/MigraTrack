@@ -159,9 +159,6 @@
     <string name="calendar_previous_month">上个月</string>
     <string name="calendar_next_month">下个月</string>
     <string name="calendar_choose_month_a11y">%1$s，选择其他月份</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="other">%1$s 个偏头痛日</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s，%2$s</string>
     <string name="calendar_day_today_a11y">今天，%1$s，%2$s</string>
     <string name="calendar_day_not_available">不可用</string>

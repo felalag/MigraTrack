@@ -189,12 +189,6 @@
     <string name="calendar_previous_month">Predchádzajúci mesiac</string>
     <string name="calendar_next_month">Nasledujúci mesiac</string>
     <string name="calendar_choose_month_a11y">%1$s, vybrať iný mesiac</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s deň s migrénou</item>
-        <item quantity="few">%1$s dni s migrénou</item>
-        <item quantity="many">%1$s dňa s migrénou</item>
-        <item quantity="other">%1$s dní s migrénou</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Dnes, %1$s, %2$s</string>
     <string name="calendar_day_not_available">nedostupné</string>

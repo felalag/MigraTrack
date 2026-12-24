@@ -179,11 +179,6 @@
     <string name="calendar_next_month">Luna următoare</string>
     <string name="calendar_choose_month_a11y">%1$s, alegeți altă lună</string>
     <!-- "With migraine: 21": "21 de zile cu migrenă" does not fit 18 characters. -->
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">Cu migrenă: %1$s</item>
-        <item quantity="few">Cu migrenă: %1$s</item>
-        <item quantity="other">Cu migrenă: %1$s</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Azi, %1$s, %2$s</string>
     <string name="calendar_day_not_available">indisponibil</string>

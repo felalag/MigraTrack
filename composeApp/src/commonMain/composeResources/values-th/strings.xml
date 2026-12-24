@@ -159,9 +159,6 @@
     <string name="calendar_previous_month">เดือนก่อน</string>
     <string name="calendar_next_month">เดือนถัดไป</string>
     <string name="calendar_choose_month_a11y">%1$s เลือกเดือนอื่น</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="other">ไมเกรน %1$s วัน</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">วันนี้ %1$s, %2$s</string>
     <string name="calendar_day_not_available">ไม่พร้อมใช้งาน</string>

@@ -177,11 +177,6 @@
     <string name="calendar_previous_month">Mes anterior</string>
     <string name="calendar_next_month">Mes següent</string>
     <string name="calendar_choose_month_a11y">%1$s, tria un altre mes</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">Migranya: %1$s dia</item>
-        <item quantity="many">Migranya: %1$s dies</item>
-        <item quantity="other">Migranya: %1$s dies</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Avui, %1$s, %2$s</string>
     <string name="calendar_day_not_available">no disponible</string>

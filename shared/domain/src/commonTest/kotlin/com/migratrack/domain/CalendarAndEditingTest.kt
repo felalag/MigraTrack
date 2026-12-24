@@ -57,7 +57,7 @@ class CalendarAndEditingTest {
     }
 
     @Test
-    fun calendarCountsAttackDaysOfTheMonthOnly() {
+    fun calendarMarksTheAttackDays() {
         val episodes = listOf(
             episodeOn(LocalDate(2026, 9, 29), intensity = 4),
             episodeOn(LocalDate(2026, 10, 4), intensity = 6),
@@ -66,11 +66,14 @@ class CalendarAndEditingTest {
         )
         val calendar = CalendarBuilder.month(episodes, YearMonth(2026, 10), today, UTC, LONG_AGO, MONDAY)
 
-        assertEquals(2, calendar.attackDays)
+        assertEquals(
+            listOf(LocalDate(2026, 10, 4), LocalDate(2026, 10, 18)),
+            calendar.days.filter { it.inMonth && it.isMigraineDay }.map { it.date },
+        )
         val eighteenth = calendar.days.single { it.date == LocalDate(2026, 10, 18) }
         assertEquals(2, eighteenth.attacks)
         assertEquals(PainIntensity(8), eighteenth.peak)
-        // A leading day keeps its data, but the month count ignores it.
+        // A leading day keeps its data.
         assertTrue(calendar.days.first { it.date == LocalDate(2026, 9, 29) }.isMigraineDay)
     }
 
