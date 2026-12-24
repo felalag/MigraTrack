@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -32,10 +34,10 @@ import com.migratrack.app.generated.resources.episode_acute_therapy
 import com.migratrack.app.generated.resources.episode_add_medication_row
 import com.migratrack.app.generated.resources.episode_aura_symptoms
 import com.migratrack.app.generated.resources.episode_cranial_epicenter
-import com.migratrack.app.generated.resources.episode_pain_intensity_index
 import com.migratrack.app.generated.resources.episode_end
 import com.migratrack.app.generated.resources.episode_end_not_recorded
 import com.migratrack.app.generated.resources.episode_end_ongoing
+import com.migratrack.app.generated.resources.episode_pain_intensity_index
 import com.migratrack.app.generated.resources.episode_start
 import com.migratrack.app.generated.resources.episode_start_now
 import com.migratrack.app.ui.Dates
@@ -61,16 +63,17 @@ import com.migratrack.app.ui.stringResource
 import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.isLargeText
 import com.migratrack.app.ui.title
 import com.migratrack.app.ui.uppercaseInAppLanguage
 import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.model.Trigger
 import com.migratrack.domain.usecase.EpisodeDraft
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Instant
 
 /**
  * The cards of the Log Episode and Edit Episode screens, then the screen's [actions].
@@ -131,8 +134,8 @@ private fun PainFields(draft: EpisodeDraft, viewModel: EpisodeFormViewModel) {
         PainScale(draft.intensity, viewModel::setIntensity)
     }
 
-    FormSection(stringResource(Res.string.episode_cranial_epicenter), Symbols.CenterFocusStrong, MtColors.Amber, onClear = viewModel::clearRegion) {
-        CranialRegion.entries.chunked(2).forEach { pair ->
+    FormSection(stringResource(Res.string.episode_cranial_epicenter), Symbols.CenterFocusStrong, MtColors.Amber, canClear = draft.region != null, onClear = viewModel::clearRegion) {
+        CranialRegion.entries.chunked(if (isLargeText) 1 else 2).forEach { pair ->
             // Large text wraps a title to two lines; both tiles of a pair keep the same height.
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
                 pair.forEach { region ->
@@ -154,7 +157,7 @@ private fun ColumnScope.DetailFields(
     now: Instant,
     timeZone: TimeZone,
 ) {
-    FormSection(stringResource(Res.string.episode_aura_symptoms), Symbols.Sensors, MtColors.Cyan, onClear = viewModel::clearSymptoms) {
+    FormSection(stringResource(Res.string.episode_aura_symptoms), Symbols.Sensors, MtColors.Cyan, canClear = draft.symptoms.isNotEmpty(), onClear = viewModel::clearSymptoms) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(MtSpacing.sm), verticalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
             Symptom.entries.forEach { symptom ->
                 SelectableCapsule(stringResource(symptom.title), symptom.icon, symptom in draft.symptoms, { viewModel.toggleSymptom(symptom) })
@@ -163,7 +166,7 @@ private fun ColumnScope.DetailFields(
     }
 
     // Violet is the specification's accent for trigger categorization; a chosen capsule takes its category color.
-    FormSection(stringResource(Res.string.common_possible_triggers), Symbols.Bolt, MtColors.Purple, onClear = viewModel::clearTriggers) {
+    FormSection(stringResource(Res.string.common_possible_triggers), Symbols.Bolt, MtColors.Purple, canClear = draft.triggers.isNotEmpty(), onClear = viewModel::clearTriggers) {
         val noted = draft.triggers.map { it.id }.toSet()
         val shown = baselineTriggers + draft.triggers.filterNot { trigger -> baselineTriggers.any { it.id == trigger.id } }
         if (shown.isNotEmpty()) {
@@ -176,7 +179,7 @@ private fun ColumnScope.DetailFields(
         AddRow(stringResource(Res.string.common_add_trigger), MtColors.Purple, onClick = viewModel::addTrigger)
     }
 
-    FormSection(stringResource(Res.string.episode_acute_therapy), Symbols.Pill, MtColors.Green, onClear = viewModel::clearMedications) {
+    FormSection(stringResource(Res.string.episode_acute_therapy), Symbols.Pill, MtColors.Green, canClear = draft.medications.isNotEmpty(), onClear = viewModel::clearMedications) {
         draft.medications.forEach { medication ->
             MedicationCard(medication.nameText.resolve(), medication.classText.resolve(), onRemove = { viewModel.removeMedication(medication) })
         }
@@ -195,6 +198,7 @@ private fun FormSection(
     title: String,
     icon: ImageVector,
     accent: Color,
+    canClear: Boolean,
     onClear: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -203,10 +207,18 @@ private fun FormSection(
             Icon(icon, tint = accent, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
             MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f).semantics { heading() })
-            TextAction(stringResource(Res.string.common_clear), accent, onClear)
+            if (!isLargeText) {
+                // The hidden button keeps its space, so the title does not wrap differently after the first choice.
+                val shown = if (canClear) Modifier else Modifier.alpha(0f).clearAndSetSemantics {}
+                TextAction(stringResource(Res.string.common_clear), accent, onClear, shown, enabled = canClear)
+            }
         }
         Spacer(Modifier.height(MtSpacing.sm))
         Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.sm), content = content)
+        // Large text needs the full width for the title. At the end of the card, the button does not move the choices.
+        if (isLargeText && canClear) {
+            TextAction(stringResource(Res.string.common_clear), accent, onClear, Modifier.align(Alignment.End))
+        }
     }
 }
 
@@ -223,8 +235,17 @@ private fun TimeRow(title: String, value: String, onClick: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Symbols.Schedule, tint = MtColors.Purple, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
-            MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
-            MtText(value, MtTheme.type.subhead, color = MtColors.TextSecondary, maxLines = 1)
+            val name = @Composable { modifier: Modifier -> MtText(title, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), modifier = modifier) }
+            val time = @Composable { MtText(value, MtTheme.type.subhead, color = MtColors.TextSecondary, maxLines = if (isLargeText) 2 else 1) }
+            if (isLargeText) {
+                Column(Modifier.weight(1f)) {
+                    name(Modifier)
+                    time()
+                }
+            } else {
+                name(Modifier.weight(1f))
+                time()
+            }
             Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary.copy(alpha = 0.6f), size = 22.dp)
         }
     }

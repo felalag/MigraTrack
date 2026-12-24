@@ -80,19 +80,39 @@ fun MigraTrackTheme(content: @Composable () -> Unit) {
     )
     val systemFont = stringResource(Res.string.font_family) == "system"
     val typography = remember(family, systemFont) { MtTypography(family, systemFont) }
+    val system = LocalDensity.current
     CompositionLocalProvider(
-        LocalDensity provides LocalDensity.current.withFontScaleAtMost(MaxFontScale),
+        LocalSystemDensity provides system,
+        LocalDensity provides system.withFontScaleAtMost(MaxFontScale),
         LocalTypography provides typography,
         LocalTextSelectionColors provides TextSelectionColors(MtColors.Pink, MtColors.Pink.copy(alpha = 0.3f)),
         content = content,
     )
 }
 
+private val LocalSystemDensity = staticCompositionLocalOf<Density> { error("MigraTrackTheme is missing") }
+
 /**
  * The layouts hold up to the largest standard Dynamic Type size, XXXL. The accessibility sizes above it
  * overflow the fixed chips, bars, and day strips, so text stops growing there.
  */
 private const val MaxFontScale = 1.35f
+
+/** For the screens of an attack, whose layouts change at [isLargeText]: text grows to 200%. */
+@Composable
+fun WithLargeText(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalDensity provides LocalSystemDensity.current.withFontScaleAtMost(2f), content = content)
+}
+
+/** For a fixed-size part of a [WithLargeText] screen. */
+@Composable
+fun WithoutLargeText(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalDensity provides LocalDensity.current.withFontScaleAtMost(MaxFontScale), content = content)
+}
+
+/** True where rows of text need to become columns. */
+val isLargeText: Boolean
+    @Composable get() = LocalDensity.current.fontScale > MaxFontScale
 
 /** Keeps text at its design size inside fixed-height bars, as UIKit does in navigation and tab bars. */
 @Composable

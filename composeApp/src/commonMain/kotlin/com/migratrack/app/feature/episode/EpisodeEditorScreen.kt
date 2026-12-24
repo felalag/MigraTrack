@@ -80,6 +80,7 @@ fun EpisodeEditorScreen(
         title = stringResource(if (editing) Res.string.common_edit_episode else Res.string.episode_log_title),
         onBack = leave,
         panes = true,
+        largeText = true,
         bottomBar = saveButton,
     ) {
         if (draft == null) return@Page

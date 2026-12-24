@@ -167,11 +167,11 @@
     <!-- Caption of the pain scale card. The app shows it in upper case. -->
     <string name="episode_pain_intensity_index">Pain Intensity Index</string>
     <!-- Card title: where the pain is in the head. -->
-    <string name="episode_cranial_epicenter">Cranial Epicenter</string>
+    <string name="episode_cranial_epicenter">Pain Location</string>
     <!-- Card title: aura and other sensory symptoms. -->
-    <string name="episode_aura_symptoms">Aura &amp; Sensory Phenotypes</string>
+    <string name="episode_aura_symptoms">Aura &amp; Sensory Symptoms</string>
     <!-- Card title: acute medications taken for this episode. -->
-    <string name="episode_acute_therapy">Acute Abortive Therapy</string>
+    <string name="episode_acute_therapy">Medications</string>
     <!-- Row under the medications of the episode form. -->
     <string name="episode_add_medication_row">Add Medication / Hydration Electrolytes</string>
     <!-- Row title and date picker title: when the episode started. -->
@@ -860,7 +860,7 @@
     <!-- Column header of the episode table, shown in upper case: intensity, for example "6/10". The column is narrow: one line, max 5 characters. -->
     <string name="report_column_pain">Pain</string>
     <!-- Column header of the episode table, shown in upper case: where the pain is in the head. One line, max 15 characters. -->
-    <string name="report_column_epicenter">Epicenter</string>
+    <string name="report_column_epicenter">Location</string>
     <!-- Column header of the episode table, shown in upper case. One line, max 15 characters. -->
     <string name="report_column_symptoms">Symptoms</string>
     <!-- Column header of the episode table, shown in upper case. One line, max 15 characters. -->
@@ -898,7 +898,7 @@
     <!-- Column header: intensity of the episode. -->
     <string name="report_header_pain_intensity">Pain Intensity (1–10)</string>
     <!-- Column header: where the pain is in the head. -->
-    <string name="report_header_epicenter">Cranial Epicenter</string>
+    <string name="report_header_epicenter">Pain Location</string>
     <!-- Column header. -->
     <string name="report_header_symptoms">Aura &amp; Sensory Symptoms</string>
     <!-- Column header in the Episodes sheet. -->

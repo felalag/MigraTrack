@@ -74,11 +74,12 @@ class CalendarHeaderTest {
                     // On the outer display of iPhone Duo the content column is 382 pt and the screen margins are 20 pt.
                     Box(Modifier.requiredWidth(342.dp)) {
                         CalendarCard(
-                            calendar = calendar,
+                            month = calendar.month,
+                            lastMonth = calendar.month,
+                            calendarOf = { calendar },
                             selected = null,
                             day = null,
                             timeZone = TimeZone.UTC,
-                            canShowNextMonth = false,
                             onShowMonth = {},
                             onPickMonth = {},
                             onSelect = {},

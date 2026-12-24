@@ -118,7 +118,7 @@ fun MainScaffold() {
 
     LaunchedEffect(banner) {
         banner?.let {
-            delay(if (it.onUndo == null) 2_500 else 6_000)
+            delay(if (it.onUndo == null) 4_000 else 6_000)
             banner = null
         }
     }

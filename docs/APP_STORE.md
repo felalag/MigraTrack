@@ -241,7 +241,7 @@ These items do not block the submission, but App Review or a user can ask about 
 ## Checks on the simulator
 
 - **iPad.** The app is for iPhone only (`TARGETED_DEVICE_FAMILY = 1`), so App Review can run it on an iPad in compatibility mode. On iPad Pro 13-inch (iPadOS 27) it opens in a window with the iPhone shape. The window controls stay in the status bar area and cover no content.
-- **Dynamic Type.** Text follows the iOS text size up to the largest standard size (XXXL). The accessibility sizes above it show the XXXL size, because larger text overflows the fixed chips, bars, and day strips. The page header and the tab bar keep their design size, as UIKit bars do. Titles of rows and chips wrap to two lines instead of being cut.
+- **Dynamic Type.** In Summary, Log Episode and Edit Episode, text grows to 200%. On the other screens, text follows the iOS text size up to the largest standard size (XXXL). The accessibility sizes above it show the XXXL size there, because larger text overflows the fixed chips and bars. The page header and the tab bar keep their design size, as UIKit bars do. Titles of rows and chips wrap to two lines instead of being cut.
 - **Empty state.** With zero episodes, the Summary, Insights, Export, and the PDF report show zero values and "None yet" or "No episodes recorded" messages. Nothing breaks.
 
 ## Release checklist

@@ -3,6 +3,7 @@ package com.migratrack.app.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -41,12 +42,17 @@ import com.migratrack.app.ui.Numbers
 import com.migratrack.app.ui.stringResource
 import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.WithoutLargeText
+import com.migratrack.app.ui.theme.isLargeText
 import com.migratrack.domain.model.PainIntensity
 import kotlin.math.roundToInt
 
-private val DimGreen = Color(0xFF3C5222)
-private val DimSlate = Color(0xFF34464A)
+private val DimGreen = Color(0xFF4F7A2A)
+private val DimSlate = Color(0xFF4C6E75)
 private val EmptySegment = Color(0xFF24272C)
+
+/** 3:1 on a card, the least that WCAG asks of a control. */
+internal val EmptySegmentEdge = Color(0xFF737378)
 
 /**
  * The ten-segment pain selector of the Log Episode and onboarding screens.
@@ -93,17 +99,21 @@ fun PainScale(value: PainIntensity, onValueChange: (PainIntensity) -> Unit, modi
             verticalAlignment = Alignment.CenterVertically,
         ) {
             for (level in PainIntensity.RANGE) {
-                Segment(level, value.value, Modifier.weight(1f))
+                val segment = Modifier.weight(1f)
+                WithoutLargeText { Segment(level, value.value, segment) }
             }
         }
-        // Each label gets at most a third of the row, so a long translation wraps and does not squeeze the last one.
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            listOf(
-                stringResource(Res.string.pain_scale_low, Numbers.integer(1)),
-                stringResource(Res.string.pain_scale_middle, Numbers.integer(5)),
-                stringResource(Res.string.pain_scale_high, Numbers.integer(10)),
-            ).forEach {
-                MtText(it, MtTheme.type.subhead, Modifier.weight(1f, fill = false), color = MtColors.TextSecondary)
+        val labels = listOf(
+            stringResource(Res.string.pain_scale_low, Numbers.integer(1)),
+            stringResource(Res.string.pain_scale_middle, Numbers.integer(5)),
+            stringResource(Res.string.pain_scale_high, Numbers.integer(10)),
+        )
+        if (isLargeText) {
+            Column { labels.forEach { MtText(it, MtTheme.type.subhead, color = MtColors.TextSecondary) } }
+        } else {
+            // Each label gets at most a third of the row, so a long translation wraps and does not squeeze the last one.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                labels.forEach { MtText(it, MtTheme.type.subhead, Modifier.weight(1f, fill = false), color = MtColors.TextSecondary) }
             }
         }
     }
@@ -142,15 +152,22 @@ private fun Segment(level: Int, selected: Int, modifier: Modifier) {
         modifier = modifier
             .height(height)
             .clip(shape)
-            .background(color, shape),
+            .background(color, shape)
+            .then(if (level > selected) Modifier.border(1.dp, EmptySegmentEdge, shape) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        if (isSelected) {
-            MtText(
-                Numbers.integer(level),
-                MtTheme.type.number.copy(fontWeight = FontWeight.Bold, fontSize = MtTheme.type.body.fontSize),
-                color = if (level <= 5) MtColors.CanvasDeep else MtColors.TextPrimary,
-            )
-        }
+        MtText(
+            Numbers.integer(level),
+            MtTheme.type.number.copy(
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                fontSize = if (isSelected) MtTheme.type.body.fontSize else MtTheme.type.subhead.fontSize,
+            ),
+            color = when {
+                level > selected -> MtColors.Caption
+                isSelected && level <= 5 -> MtColors.CanvasDeep
+                else -> MtColors.TextPrimary
+            },
+            maxLines = 1,
+        )
     }
 }

@@ -100,7 +100,7 @@
     <string name="episode_pain_intensity_index">Інтенсивність болю</string>
     <string name="episode_cranial_epicenter">Локалізація болю</string>
     <string name="episode_aura_symptoms">Аура і сенсорні симптоми</string>
-    <string name="episode_acute_therapy">Купірування нападу</string>
+    <string name="episode_acute_therapy">Ліки</string>
     <string name="episode_add_medication_row">Додати ліки або електроліти</string>
     <string name="episode_start">Початок нападу</string>
     <string name="episode_start_now">Зараз</string>

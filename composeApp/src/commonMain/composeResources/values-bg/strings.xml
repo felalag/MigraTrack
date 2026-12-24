@@ -96,7 +96,7 @@
     <string name="episode_pain_intensity_index">Интензитет на болката</string>
     <string name="episode_cranial_epicenter">Локализация на болката</string>
     <string name="episode_aura_symptoms">Аура и сензорни симптоми</string>
-    <string name="episode_acute_therapy">Овладяване на пристъпа</string>
+    <string name="episode_acute_therapy">Лекарства</string>
     <string name="episode_add_medication_row">Добави лекарство или електролити</string>
     <string name="episode_start">Начало на пристъпа</string>
     <string name="episode_start_now">Сега</string>

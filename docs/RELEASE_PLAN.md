@@ -256,7 +256,7 @@ Do the steps in this order. A step can start when the steps in its "Needs" colum
 
 - **The journeys J2–J11.** PR #66 closed J1. Start with J2 (medication times), then J3 and J6 (month table for the doctor). J6 keeps only the monthly migraine days, because PR #77 added the end and the duration of each episode. They change the database and the report.
 - **Apple Watch proposals W7–W12** of PR #62.
-- **Larger Text (D1) and VoiceOver (D2).** Let lists and forms grow to 200%. On a 40 mm watch at the largest text size, the title "Edit Episode" is cut. Test VoiceOver on a device. Then declare both labels.
+- **Larger Text (D1) and VoiceOver (D2).** Summary, Log Episode and Edit Episode grow to 200%. Let the other screens grow too. On a 40 mm watch at the largest text size, the title "Edit Episode" is cut. Test VoiceOver on a device. Then declare both labels.
 - **iPhone Duo screenshots.** Necessary for the first update after April 2027.
 - **Localized screenshots.** `scripts/l10n-screenshots.sh` makes them. They are optional on the store.
 - **A native reader for each language.** Correct the translations from the feedback of users.

@@ -54,6 +54,7 @@ import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtRadius
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.isLargeText
 
 /** Full-width pink pill: "Log Migraine Episode", "Save Episode", "Export PDF Report". */
 @Composable
@@ -73,7 +74,8 @@ fun PrimaryButton(
             .heightIn(min = height)
             .clip(CircleShape)
             .background(background)
-            .pressable(enabled = enabled, pressedScale = 0.98f, onClick = onClick),
+            .pressable(enabled = enabled, pressedScale = 0.98f, onClick = onClick)
+            .padding(horizontal = MtSpacing.md, vertical = MtSpacing.sm),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -82,7 +84,7 @@ fun PrimaryButton(
             Icon(icon, tint = content, size = 24.dp)
             Spacer(Modifier.width(MtSpacing.sm))
         }
-        MtText(text, MtTheme.type.headline.copy(fontWeight = FontWeight.Bold), color = content, maxLines = 1)
+        MtText(text, MtTheme.type.headline.copy(fontWeight = FontWeight.Bold), color = content, textAlign = TextAlign.Center, maxLines = if (isLargeText) 2 else 1, modifier = Modifier.weight(1f, fill = false))
         if (trailingIcon != null) {
             Spacer(Modifier.width(MtSpacing.sm))
             Icon(trailingIcon, tint = content, size = 22.dp)
@@ -108,7 +110,8 @@ fun SecondaryButton(
             .clip(CircleShape)
             .background(if (outlined) MtColors.Control.copy(alpha = 0.6f) else MtColors.Control)
             .then(if (outlined) Modifier.border(1.dp, MtColors.BorderSubtle.copy(alpha = 0.12f), CircleShape) else Modifier)
-            .pressable(enabled = enabled, pressedScale = 0.98f, onClick = onClick),
+            .pressable(enabled = enabled, pressedScale = 0.98f, onClick = onClick)
+            .padding(horizontal = MtSpacing.md, vertical = MtSpacing.sm),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -116,7 +119,7 @@ fun SecondaryButton(
             Icon(icon, tint = iconTint, size = 20.dp)
             Spacer(Modifier.width(MtSpacing.sm))
         }
-        MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.TextPrimary, maxLines = 1)
+        MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.TextPrimary, textAlign = TextAlign.Center, maxLines = if (isLargeText) 2 else 1, modifier = Modifier.weight(1f, fill = false))
     }
 }
 
@@ -139,11 +142,11 @@ fun DestructiveButton(text: String, onClick: () -> Unit, modifier: Modifier = Mo
 
 /** Small accent text button, as the "Clear" links of the Log Episode cards. */
 @Composable
-fun TextAction(text: String, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun TextAction(text: String, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     Box(
         modifier = modifier
             .sizeIn(minWidth = 56.dp, minHeight = MtSpacing.minTouch)
-            .pressable(onClick = onClick),
+            .pressable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.CenterEnd,
     ) {
         MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = color)
@@ -279,7 +282,7 @@ fun <T> ChoiceChips(
             val isSelected = option == selected
             val background by animateColorAsState(
                 when {
-                    isSelected -> MtColors.Pink
+                    isSelected -> ChosenChip
                     grouped -> Color.Transparent
                     else -> MtColors.CardRaised
                 },
@@ -315,3 +318,6 @@ fun <T> ChoiceChips(
 }
 
 private val ChipHeight = 42.dp
+
+/** Darker than the brand pink, which gives small white text only 3.65:1. */
+internal val ChosenChip = Color(0xFFDB1F47)

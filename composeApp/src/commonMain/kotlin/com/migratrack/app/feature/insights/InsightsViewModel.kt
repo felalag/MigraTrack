@@ -46,15 +46,13 @@ data class InsightsUiState(
     val period: InsightsPeriod,
     val insights: Insights,
     val calendarOpen: Boolean,
-    val calendar: MonthCalendar,
+    val calendarOf: (YearMonth) -> MonthCalendar,
     /** The picked day of the shown month, or null. */
     val selected: LocalDate?,
     val day: DayEpisodes?,
     /** The trigger catalog by id, for the icons and colors of the Possible Triggers card. */
     val triggerCatalog: Map<String, Trigger>,
-) {
-    val canShowNextMonth: Boolean get() = calendar.month < insights.today.yearMonth
-}
+)
 
 /** The browsed month drives the chart, the month pill and the calendar together. */
 class InsightsViewModel(private val graph: AppGraph) : ViewModel() {
@@ -79,7 +77,7 @@ class InsightsViewModel(private val graph: AppGraph) : ViewModel() {
                 period = period,
                 insights = insights,
                 calendarOpen = open,
-                calendar = CalendarBuilder.month(episodes, insights.month, today, zone, trackedSince, Dates.firstDayOfWeek),
+                calendarOf = { CalendarBuilder.month(episodes, it, today, zone, trackedSince, Dates.firstDayOfWeek) },
                 selected = shownDay,
                 day = shownDay?.let { CalendarBuilder.day(episodes, it, zone) },
                 triggerCatalog = triggerCatalog,

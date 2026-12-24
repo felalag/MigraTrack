@@ -133,7 +133,7 @@ interface ReportStrings {
     /** "Pain" */
     val columnPain: String
 
-    /** "Epicenter" */
+    /** "Location" */
     val columnEpicenter: String
 
     /** "Symptoms" */
@@ -193,7 +193,7 @@ interface ReportStrings {
     /** "Pain Intensity (1–10)" */
     val headerPainIntensity: String
 
-    /** "Cranial Epicenter" */
+    /** "Pain Location" */
     val headerEpicenter: String
 
     /** "Aura & Sensory Symptoms" */

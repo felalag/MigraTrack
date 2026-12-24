@@ -21,7 +21,7 @@ struct EpisodeDetailsView: View {
                         }
                     }
                 }
-                Section("Cranial Epicenter") {
+                Section("Pain Location") {
                     ForEach(WatchCore.shared.regions, id: \.self) { region in
                         let isSelected = details.region == region
                         Button {

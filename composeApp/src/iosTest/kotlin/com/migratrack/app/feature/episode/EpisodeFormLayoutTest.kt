@@ -5,14 +5,17 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
@@ -110,19 +113,48 @@ class EpisodeFormLayoutTest {
         assertEquals(details.left to details.right, save.left to save.right)
     }
 
-    private fun ComposeUiTest.show(width: Dp = 393.dp, window: HostWindow = HostWindow(), screen: @Composable () -> Unit) {
+    @Test
+    fun clearShowsOnlyWhenThereIsSomethingToClear() = runComposeUiTest {
+        show { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}, onEnded = {}) }
+        val before = onAllNodesWithText("Clear").fetchSemanticsNodes().size
+
+        onNodeWithText("Nausea").performScrollTo().performClick()
+        waitForIdle()
+
+        assertEquals(0, before)
+        assertEquals(1, onAllNodesWithText("Clear").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun largeTextGrowsPastTheStandardSizesAndPutsTheRegionsInOneColumn() = runComposeUiTest {
+        show(fontScale = 3f) { LogEpisodeScreen(onOpenSettings = {}, onSaved = {}, onEnded = {}) }
+
+        val left = bounds("Left Temple")
+        val right = bounds("Right Temple")
+        assertEquals(left.left, right.left)
+        assertTrue(right.top >= left.bottom, "Left Temple is at $left, Right Temple at $right")
+    }
+
+    private fun ComposeUiTest.show(
+        width: Dp = 393.dp,
+        window: HostWindow = HostWindow(),
+        fontScale: Float = 1f,
+        screen: @Composable () -> Unit,
+    ) {
         val viewModels = object : ViewModelStoreOwner {
             override val viewModelStore = ViewModelStore()
         }
         setContent {
-            MigraTrackTheme {
-                CompositionLocalProvider(
-                    LocalAppGraph provides graph,
-                    LocalViewModelStoreOwner provides viewModels,
-                    LocalBottomBarInset provides TabBarInset,
-                    LocalHostWindow provides window,
-                ) {
-                    Box(Modifier.requiredSize(width, FrameHeight).testTag(FRAME)) { screen() }
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
+                MigraTrackTheme {
+                    CompositionLocalProvider(
+                        LocalAppGraph provides graph,
+                        LocalViewModelStoreOwner provides viewModels,
+                        LocalBottomBarInset provides TabBarInset,
+                        LocalHostWindow provides window,
+                    ) {
+                        Box(Modifier.requiredSize(width, FrameHeight).testTag(FRAME)) { screen() }
+                    }
                 }
             }
         }
