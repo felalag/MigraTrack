@@ -18,7 +18,12 @@ final class WatchModel {
     /** The episode the logger just saved, for Episode logged and Edit Episode. */
     private(set) var logged: WatchEpisode?
     /// The logger sheet over the summary; nil when it is closed.
-    var logger: LoggerStep?
+    var logger: LoggerStep? {
+        didSet { if logger == nil { isSummaryHidden = false } }
+    }
+    /// Keeps the summary from a flash before Pain Intensity. A complication tap hides it until its logger closes.
+    /// A cold launch hides it until the first refresh, because the URL of the tap can arrive after the app is active.
+    private(set) var isSummaryHidden = true
     private(set) var isSaving = false
     /// A complication tap that found an episode in progress. The iPhone can end that episode while the app is
     /// suspended; its context then arrives a moment after the tap, and the logger opens if that is within 10 s.
@@ -43,6 +48,7 @@ final class WatchModel {
                 showLogger()
             }
         }
+        if logger == nil { isSummaryHidden = false }
     }
 
     /// An episode stops counting as ongoing 24 hours after its start, also while the app stays on screen.
@@ -77,9 +83,10 @@ final class WatchModel {
     }
 
     /// A tap on the complication can launch the app before the first refresh, so the status loads first.
-    func showLoggerIfNoEpisodeGoesOn() async {
+    func showLoggerIfNoEpisodeGoesOn() {
         loggerRequestedAt = .now
-        await refresh()
+        isSummaryHidden = true
+        Task { await refresh() }
     }
 
     /// The next visit starts on the summary, as Apple's own watch apps do.

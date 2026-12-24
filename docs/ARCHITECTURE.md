@@ -102,6 +102,7 @@ The watch app follows the three watch screens of the fourth Stitch export.
 - `SummaryView`: the pain-free days of the last 30 days as a number and a linear gauge, the last attack date, and the **Log Migraine** button. During an episode, "Episode in progress" takes the place of the date, and **End Episode** takes the place of the button. `EpisodeEndedView` then confirms the end in the logger sheet.
 - `LoggerSheet`: a sheet with two steps. `LogEpisodeView` takes the intensity from the Digital Crown. After **Save Episode**, `EpisodeLoggedView` replaces it in the same sheet.
 - `WatchModel.logger` holds the step. It is nil while the summary shows, and the app clears it when it goes to the background.
+- `WatchModel.isSummaryHidden` keeps the summary from a flash before the logger. A tap on the complication hides the summary until the status loads and the logger closes; the screen stays black meanwhile. A cold launch hides it until the first status.
 
 ### Complications and the episode in progress
 

@@ -36,6 +36,7 @@ struct SummaryView: View {
                 .tint(isOngoing ? .migraGreen : .migraPink)
                 .disabled(!isOngoing && model.status?.isLinked == false)
             }
+            .opacity(model.isSummaryHidden ? 0 : 1)
             .sheet(isPresented: $model.isLoggerShown) {
                 LoggerSheet()
             }
