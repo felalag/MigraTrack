@@ -14,6 +14,7 @@
     <string name="common_back">ย้อนกลับ</string>
     <string name="common_settings">การ&#8288;ตั้ง&#8288;ค่า</string>
     <string name="common_cancel">ยกเลิก</string>
+    <string name="common_undo">เลิกทำ</string>
     <string name="common_ok">ตกลง</string>
     <string name="common_save">บันทึก</string>
     <string name="common_add">เพิ่ม</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">อัปเดตอาการปวด</string>
     <string name="episode_updated_banner">อัปเดตอาการปวดแล้ว</string>
     <string name="episode_deleted_banner">ลบอาการปวดแล้ว</string>
+    <string name="episode_discard_title">ทิ้งการแก้ไขใช่ไหม</string>
+    <string name="episode_discard_confirm">ทิ้งการแก้ไข</string>
+    <string name="episode_ended_banner">สิ้นสุดอาการปวดแล้ว</string>
     <string name="episode_saved_banner">บันทึกอาการปวดแล้ว พักผ่อนและอยู่ในที่แสงสลัว</string>
     <string name="episode_pain_intensity_index">ดัชนีความรุนแรงของอาการปวด</string>
     <string name="episode_cranial_epicenter">ตำแหน่งที่ปวด</string>
@@ -132,6 +136,7 @@
     </plurals>
     <string name="insights_trend_fewer">อาการปวดน้อยกว่าช่วงก่อนหน้า %1$s เปอร์เซ็นต์</string>
     <string name="insights_trend_more">อาการปวดมากกว่าช่วงก่อนหน้า %1$s เปอร์เซ็นต์</string>
+    <string name="insights_trend_same">ไม่เปลี่ยนแปลงจากช่วงก่อนหน้า</string>
     <string name="insights_legend_migraine_day">วันที่มีไมเกรน</string>
     <string name="insights_legend_pain_free_day">วันที่ไม่ปวด</string>
     <string name="insights_legend_not_tracked">ไม่ได้ติดตาม</string>

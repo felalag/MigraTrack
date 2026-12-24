@@ -13,6 +13,7 @@
     <string name="common_back">Quay lại</string>
     <string name="common_settings">Cài đặt</string>
     <string name="common_cancel">Hủy</string>
+    <string name="common_undo">Hoàn tác</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Lưu</string>
     <string name="common_add">Thêm</string>
@@ -88,6 +89,9 @@
     <string name="episode_update">Cập nhật cơn migraine</string>
     <string name="episode_updated_banner">Đã cập nhật cơn migraine.</string>
     <string name="episode_deleted_banner">Đã xóa cơn migraine.</string>
+    <string name="episode_discard_title">Loại bỏ thay đổi?</string>
+    <string name="episode_discard_confirm">Loại bỏ thay đổi</string>
+    <string name="episode_ended_banner">Đã kết thúc cơn.</string>
     <string name="episode_saved_banner">Đã lưu cơn migraine. Hãy nghỉ ngơi và ở nơi ánh sáng dịu.</string>
     <string name="episode_pain_intensity_index">Chỉ số cường độ đau</string>
     <string name="episode_cranial_epicenter">Vị trí đau</string>
@@ -131,6 +135,7 @@
     </plurals>
     <string name="insights_trend_fewer">Ít hơn %1$s phần trăm số cơn so với kỳ trước</string>
     <string name="insights_trend_more">Nhiều hơn %1$s phần trăm số cơn so với kỳ trước</string>
+    <string name="insights_trend_same">Không thay đổi so với kỳ trước</string>
     <string name="insights_legend_migraine_day">Ngày migraine</string>
     <string name="insights_legend_pain_free_day">Ngày không đau</string>
     <string name="insights_legend_not_tracked">Chưa theo dõi</string>

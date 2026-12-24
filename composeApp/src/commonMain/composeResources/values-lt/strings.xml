@@ -12,6 +12,7 @@
     <string name="common_back">Atgal</string>
     <string name="common_settings">Nustatymai</string>
     <string name="common_cancel">Atšaukti</string>
+    <string name="common_undo">Anuliuoti</string>
     <string name="common_ok">Gerai</string>
     <string name="common_save">Išsaugoti</string>
     <string name="common_add">Pridėti</string>
@@ -94,6 +95,9 @@
     <string name="episode_update">Atnaujinti priepuolį</string>
     <string name="episode_updated_banner">Priepuolis atnaujintas.</string>
     <string name="episode_deleted_banner">Priepuolis ištrintas.</string>
+    <string name="episode_discard_title">Atmesti pakeitimus?</string>
+    <string name="episode_discard_confirm">Atmesti pakeitimus</string>
+    <string name="episode_ended_banner">Priepuolis baigtas.</string>
     <string name="episode_saved_banner">Priepuolis išsaugotas. Pailsėkite ir pabūkite prieblandoje.</string>
     <string name="episode_pain_intensity_index">Skausmo intensyvumo indeksas</string>
     <string name="episode_cranial_epicenter">Skausmo vieta</string>
@@ -152,6 +156,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s proc. mažiau priepuolių nei ankstesniu laikotarpiu</string>
     <string name="insights_trend_more">%1$s proc. daugiau priepuolių nei ankstesniu laikotarpiu</string>
+    <string name="insights_trend_same">Pokyčių, palyginti su ankstesniu laikotarpiu, nėra</string>
     <string name="insights_legend_migraine_day">Diena su migrena</string>
     <string name="insights_legend_pain_free_day">Diena be skausmo</string>
     <string name="insights_legend_not_tracked">Nestebėta</string>

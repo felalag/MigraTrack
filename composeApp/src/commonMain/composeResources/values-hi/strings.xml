@@ -14,6 +14,7 @@
     <string name="common_back">वापस</string>
     <string name="common_settings">सेटिंग</string>
     <string name="common_cancel">रद्द करें</string>
+    <string name="common_undo">पहले जैसा करें</string>
     <string name="common_ok">ठीक</string>
     <string name="common_save">सहेजें</string>
     <string name="common_add">जोड़ें</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">दौरा अपडेट करें</string>
     <string name="episode_updated_banner">दौरा अपडेट हो गया।</string>
     <string name="episode_deleted_banner">दौरा डिलीट हो गया।</string>
+    <string name="episode_discard_title">बदलाव ख़ारिज करें?</string>
+    <string name="episode_discard_confirm">बदलाव ख़ारिज करें</string>
+    <string name="episode_ended_banner">दौरा समाप्त हुआ।</string>
     <string name="episode_saved_banner">दौरा सहेजा गया। आराम करें और कम रोशनी में रहें।</string>
     <string name="episode_pain_intensity_index">दर्द की तीव्रता</string>
     <string name="episode_cranial_epicenter">सिर में दर्द की जगह</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">पिछली अवधि से %1$s प्रतिशत कम दौरे</string>
     <string name="insights_trend_more">पिछली अवधि से %1$s प्रतिशत ज़्यादा दौरे</string>
+    <string name="insights_trend_same">पिछली अवधि से कोई बदलाव नहीं</string>
     <string name="insights_legend_migraine_day">माइग्रेन का दिन</string>
     <string name="insights_legend_pain_free_day">दर्द-मुक्त दिन</string>
     <string name="insights_legend_not_tracked">ट्रैक नहीं हुआ</string>

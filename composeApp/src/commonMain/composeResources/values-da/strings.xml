@@ -12,6 +12,7 @@
     <string name="common_back">Tilbage</string>
     <string name="common_settings">Indstillinger</string>
     <string name="common_cancel">Annuller</string>
+    <string name="common_undo">Fortryd</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Gem</string>
     <string name="common_add">Tilføj</string>
@@ -89,6 +90,9 @@
     <string name="episode_update">Opdater anfald</string>
     <string name="episode_updated_banner">Anfaldet er opdateret.</string>
     <string name="episode_deleted_banner">Anfaldet er slettet.</string>
+    <string name="episode_discard_title">Vil du kassere ændringerne?</string>
+    <string name="episode_discard_confirm">Kassér ændringer</string>
+    <string name="episode_ended_banner">Anfald afsluttet.</string>
     <string name="episode_saved_banner">Anfaldet er gemt. Tag det roligt, og hold dig i dæmpet lys.</string>
     <string name="episode_pain_intensity_index">Smerteintensitetsindeks</string>
     <string name="episode_cranial_epicenter">Smertens placering</string>
@@ -137,6 +141,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s procent færre anfald end i forrige periode</string>
     <string name="insights_trend_more">%1$s procent flere anfald end i forrige periode</string>
+    <string name="insights_trend_same">Ingen ændring i forhold til forrige periode</string>
     <string name="insights_legend_migraine_day">Migrænedag</string>
     <string name="insights_legend_pain_free_day">Smertefri dag</string>
     <string name="insights_legend_not_tracked">Ikke registreret</string>

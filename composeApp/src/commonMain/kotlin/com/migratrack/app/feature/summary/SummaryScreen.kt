@@ -87,7 +87,12 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
 @Composable
-fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEpisode: (EpisodeId) -> Unit) {
+fun SummaryScreen(
+    onOpenSettings: () -> Unit,
+    onLogEpisode: () -> Unit,
+    onEditEpisode: (EpisodeId) -> Unit,
+    onEpisodeEnded: (Episode) -> Unit,
+) {
     val graph = LocalAppGraph.current
     val viewModel = viewModel { SummaryViewModel(graph) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -105,7 +110,7 @@ fun SummaryScreen(onOpenSettings: () -> Unit, onLogEpisode: () -> Unit, onEditEp
             start = {
                 SectionCaption(stringResource(Res.string.summary_today_date, Dates.monthDay(snapshot.today)))
                 current.ongoing?.let { episode ->
-                    OngoingEpisodeCard(episode, graph.timeZone(), onEnd = { viewModel.endEpisode(episode.id) })
+                    OngoingEpisodeCard(episode, graph.timeZone(), onEnd = { viewModel.endEpisode(episode.id, onEpisodeEnded) })
                 }
                 LastThirtyDaysCard(snapshot, current.sleep)
                 Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {

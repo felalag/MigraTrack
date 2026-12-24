@@ -14,6 +14,7 @@
     <string name="common_back">തിരികെ</string>
     <string name="common_settings">ക്രമീകരണം</string>
     <string name="common_cancel">റദ്ദാക്കൂ</string>
+    <string name="common_undo">പഴയപടിയാക്കൂ</string>
     <string name="common_ok">ശരി</string>
     <string name="common_save">സേവ് ചെയ്യൂ</string>
     <string name="common_add">ചേർക്കൂ</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">അറ്റാക്ക് അപ്ഡേറ്റ് ചെയ്യൂ</string>
     <string name="episode_updated_banner">അറ്റാക്ക് അപ്ഡേറ്റ് ചെയ്തു.</string>
     <string name="episode_deleted_banner">അറ്റാക്ക് ഡിലീറ്റ് ചെയ്തു.</string>
+    <string name="episode_discard_title">മാറ്റങ്ങൾ ഉപേക്ഷിക്കണോ?</string>
+    <string name="episode_discard_confirm">മാറ്റങ്ങൾ ഉപേക്ഷിക്കൂ</string>
+    <string name="episode_ended_banner">അറ്റാക്ക് അവസാനിച്ചു.</string>
     <string name="episode_saved_banner">അറ്റാക്ക് സേവ് ചെയ്തു. വിശ്രമിക്കൂ, മങ്ങിയ വെളിച്ചത്തിൽ ഇരിക്കൂ.</string>
     <string name="episode_pain_intensity_index">വേദനയുടെ തീവ്രത</string>
     <string name="episode_cranial_epicenter">തലയിൽ വേദനയുള്ള ഭാഗം</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">മുൻ കാലയളവിനേക്കാൾ %1$s ശതമാനം കുറവ് അറ്റാക്കുകൾ</string>
     <string name="insights_trend_more">മുൻ കാലയളവിനേക്കാൾ %1$s ശതമാനം കൂടുതൽ അറ്റാക്കുകൾ</string>
+    <string name="insights_trend_same">മുൻ കാലയളവിൽ നിന്ന് മാറ്റമില്ല</string>
     <string name="insights_legend_migraine_day">മൈഗ്രേൻ ദിവസം</string>
     <string name="insights_legend_pain_free_day">വേദനരഹിത ദിനം</string>
     <string name="insights_legend_not_tracked">ട്രാക്ക് ഇല്ല</string>

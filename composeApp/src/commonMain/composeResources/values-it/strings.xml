@@ -11,6 +11,7 @@
     <string name="common_back">Indietro</string>
     <string name="common_settings">Impostazioni</string>
     <string name="common_cancel">Annulla</string>
+    <string name="common_undo">Annulla</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Salva</string>
     <string name="common_add">Aggiungi</string>
@@ -90,6 +91,9 @@
     <string name="episode_update">Aggiorna attacco</string>
     <string name="episode_updated_banner">Attacco aggiornato.</string>
     <string name="episode_deleted_banner">Attacco eliminato.</string>
+    <string name="episode_discard_title">Vuoi eliminare le modifiche?</string>
+    <string name="episode_discard_confirm">Elimina le modifiche</string>
+    <string name="episode_ended_banner">Attacco terminato.</string>
     <string name="episode_saved_banner">Attacco salvato. Si riposi e resti in un ambiente poco illuminato.</string>
     <string name="episode_pain_intensity_index">Intensità del dolore</string>
     <string name="episode_cranial_epicenter">Sede del dolore</string>
@@ -143,6 +147,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s per cento di attacchi in meno rispetto al periodo precedente</string>
     <string name="insights_trend_more">%1$s per cento di attacchi in più rispetto al periodo precedente</string>
+    <string name="insights_trend_same">Nessuna variazione rispetto al periodo precedente</string>
     <string name="insights_legend_migraine_day">Con emicrania</string>
     <string name="insights_legend_pain_free_day">Senza dolore</string>
     <string name="insights_legend_not_tracked">Non monitorato</string>

@@ -12,6 +12,7 @@
     <string name="common_back">Wstecz</string>
     <string name="common_settings">Ustawienia</string>
     <string name="common_cancel">Anuluj</string>
+    <string name="common_undo">Cofnij</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Zapisz</string>
     <string name="common_add">Dodaj</string>
@@ -94,6 +95,9 @@
     <string name="episode_update">Aktualizuj napad</string>
     <string name="episode_updated_banner">Napad zaktualizowany.</string>
     <string name="episode_deleted_banner">Napad usunięty.</string>
+    <string name="episode_discard_title">Odrzucić zmiany?</string>
+    <string name="episode_discard_confirm">Odrzuć zmiany</string>
+    <string name="episode_ended_banner">Napad zakończony.</string>
     <string name="episode_saved_banner">Napad zapisany. Warto odpocząć w przyciemnionym miejscu.</string>
     <string name="episode_pain_intensity_index">Wskaźnik natężenia bólu</string>
     <string name="episode_cranial_epicenter">Lokalizacja bólu</string>
@@ -152,6 +156,7 @@
     </plurals>
     <string name="insights_trend_fewer">O %1$s procent mniej napadów niż w poprzednim okresie</string>
     <string name="insights_trend_more">O %1$s procent więcej napadów niż w poprzednim okresie</string>
+    <string name="insights_trend_same">Bez zmian w porównaniu z poprzednim okresem</string>
     <string name="insights_legend_migraine_day">Dzień z migreną</string>
     <string name="insights_legend_pain_free_day">Dzień bez bólu</string>
     <string name="insights_legend_not_tracked">Bez obserwacji</string>

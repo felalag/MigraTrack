@@ -14,6 +14,7 @@
     <string name="common_back">मागे</string>
     <string name="common_settings">सेटिंग</string>
     <string name="common_cancel">रद्द करा</string>
+    <string name="common_undo">पूर्ववत करा</string>
     <string name="common_ok">ओके</string>
     <string name="common_save">जतन करा</string>
     <string name="common_add">जोडा</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">झटका अपडेट करा</string>
     <string name="episode_updated_banner">झटका अपडेट झाला.</string>
     <string name="episode_deleted_banner">झटका हटवला.</string>
+    <string name="episode_discard_title">बदल काढून टाकायचे?</string>
+    <string name="episode_discard_confirm">बदल काढून टाका</string>
+    <string name="episode_ended_banner">झटका संपला.</string>
     <string name="episode_saved_banner">झटका जतन झाला. आराम करा आणि मंद प्रकाशात राहा.</string>
     <string name="episode_pain_intensity_index">वेदनेची तीव्रता</string>
     <string name="episode_cranial_epicenter">डोक्यात वेदनेची जागा</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">मागील कालावधीपेक्षा %1$s टक्के कमी झटके</string>
     <string name="insights_trend_more">मागील कालावधीपेक्षा %1$s टक्के जास्त झटके</string>
+    <string name="insights_trend_same">मागील कालावधीपेक्षा काहीही बदल नाही</string>
     <string name="insights_legend_migraine_day">मायग्रेनचा दिवस</string>
     <string name="insights_legend_pain_free_day">वेदनामुक्त दिवस</string>
     <string name="insights_legend_not_tracked">नोंद नाही</string>

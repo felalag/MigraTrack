@@ -12,6 +12,7 @@
     <string name="common_back">Takaisin</string>
     <string name="common_settings">Asetukset</string>
     <string name="common_cancel">Kumoa</string>
+    <string name="common_undo">Peru</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Tallenna</string>
     <string name="common_add">Lisää</string>
@@ -90,6 +91,9 @@
     <string name="episode_update">Päivitä kohtaus</string>
     <string name="episode_updated_banner">Kohtaus päivitetty.</string>
     <string name="episode_deleted_banner">Kohtaus poistettu.</string>
+    <string name="episode_discard_title">Hylätäänkö muutokset?</string>
+    <string name="episode_discard_confirm">Hylkää muutokset</string>
+    <string name="episode_ended_banner">Kohtaus päättyi.</string>
     <string name="episode_saved_banner">Kohtaus tallennettu. Lepää ja pysy hämärässä.</string>
     <string name="episode_pain_intensity_index">Kivun voimakkuusindeksi</string>
     <string name="episode_cranial_epicenter">Kivun sijainti</string>
@@ -138,6 +142,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s prosenttia vähemmän kohtauksia kuin edellisellä jaksolla</string>
     <string name="insights_trend_more">%1$s prosenttia enemmän kohtauksia kuin edellisellä jaksolla</string>
+    <string name="insights_trend_same">Ei muutosta edelliseen jaksoon</string>
     <string name="insights_legend_migraine_day">Migreenipäivä</string>
     <string name="insights_legend_pain_free_day">Kivuton päivä</string>
     <string name="insights_legend_not_tracked">Ei seurattu</string>

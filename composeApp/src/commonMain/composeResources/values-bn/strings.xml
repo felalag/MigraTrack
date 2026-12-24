@@ -14,6 +14,7 @@
     <string name="common_back">ফিরে যান</string>
     <string name="common_settings">সেটিংস</string>
     <string name="common_cancel">বাতিল</string>
+    <string name="common_undo">আগের মতো করুন</string>
     <string name="common_ok">ঠিক আছে</string>
     <string name="common_save">সেভ করুন</string>
     <string name="common_add">যোগ করুন</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">অ্যাটাক আপডেট করুন</string>
     <string name="episode_updated_banner">অ্যাটাক আপডেট হয়েছে।</string>
     <string name="episode_deleted_banner">অ্যাটাক ডিলিট হয়েছে।</string>
+    <string name="episode_discard_title">পরিবর্তন মুছবেন?</string>
+    <string name="episode_discard_confirm">পরিবর্তন মুছুন</string>
+    <string name="episode_ended_banner">অ্যাটাক শেষ হয়েছে।</string>
     <string name="episode_saved_banner">অ্যাটাক সেভ হয়েছে। বিশ্রাম নিন এবং কম আলোতে থাকুন।</string>
     <string name="episode_pain_intensity_index">ব্যথার তীব্রতা</string>
     <string name="episode_cranial_epicenter">মাথায় ব্যথার জায়গা</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">আগের সময়ের চেয়ে %1$s শতাংশ কম অ্যাটাক</string>
     <string name="insights_trend_more">আগের সময়ের চেয়ে %1$s শতাংশ বেশি অ্যাটাক</string>
+    <string name="insights_trend_same">আগের সময়ের তুলনায় কোনো পরিবর্তন নেই</string>
     <string name="insights_legend_migraine_day">মাইগ্রেনের দিন</string>
     <string name="insights_legend_pain_free_day">ব্যথামুক্ত দিন</string>
     <string name="insights_legend_not_tracked">ট্র্যাক হয়নি</string>

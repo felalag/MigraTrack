@@ -12,6 +12,7 @@
     <string name="common_back">Zpět</string>
     <string name="common_settings">Nastavení</string>
     <string name="common_cancel">Zrušit</string>
+    <string name="common_undo">Odvolat akci</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Uložit</string>
     <string name="common_add">Přidat</string>
@@ -94,6 +95,9 @@
     <string name="episode_update">Aktualizovat záchvat</string>
     <string name="episode_updated_banner">Záchvat aktualizován.</string>
     <string name="episode_deleted_banner">Záchvat smazán.</string>
+    <string name="episode_discard_title">Zahodit změny?</string>
+    <string name="episode_discard_confirm">Zahodit změny</string>
+    <string name="episode_ended_banner">Záchvat ukončen.</string>
     <string name="episode_saved_banner">Záchvat uložen. Odpočívejte a zůstaňte v tlumeném světle.</string>
     <string name="episode_pain_intensity_index">Index intenzity bolesti</string>
     <string name="episode_cranial_epicenter">Místo bolesti</string>
@@ -152,6 +156,7 @@
     </plurals>
     <string name="insights_trend_fewer">O %1$s procent méně záchvatů než v předchozím období</string>
     <string name="insights_trend_more">O %1$s procent více záchvatů než v předchozím období</string>
+    <string name="insights_trend_same">Beze změny oproti předchozímu období</string>
     <string name="insights_legend_migraine_day">Den s migrénou</string>
     <string name="insights_legend_pain_free_day">Den bez bolesti</string>
     <string name="insights_legend_not_tracked">Nesledováno</string>

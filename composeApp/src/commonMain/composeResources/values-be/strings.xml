@@ -12,6 +12,7 @@
     <string name="common_back">Назад</string>
     <string name="common_settings">Налады</string>
     <string name="common_cancel">Скасаваць</string>
+    <string name="common_undo">Адмяніць</string>
     <string name="common_ok">ОК</string>
     <string name="common_save">Захаваць</string>
     <string name="common_add">Дадаць</string>
@@ -93,6 +94,9 @@
     <string name="episode_update">Абнавіць прыступ</string>
     <string name="episode_updated_banner">Прыступ абноўлены.</string>
     <string name="episode_deleted_banner">Прыступ выдалены.</string>
+    <string name="episode_discard_title">Скінуць змены?</string>
+    <string name="episode_discard_confirm">Скінуць змены</string>
+    <string name="episode_ended_banner">Прыступ завершаны.</string>
     <string name="episode_saved_banner">Прыступ захаваны. Адпачніце і пабудзьце ў прыцемненым святле.</string>
     <string name="episode_pain_intensity_index">Інтэнсіўнасць болю</string>
     <string name="episode_cranial_epicenter">Лакалізацыя болю</string>
@@ -151,6 +155,7 @@
     </plurals>
     <string name="insights_trend_fewer">Прыступаў на %1$s працэнтаў менш, чым у мінулым перыядзе</string>
     <string name="insights_trend_more">Прыступаў на %1$s працэнтаў больш, чым у мінулым перыядзе</string>
+    <string name="insights_trend_same">Без змен у параўнанні з мінулым перыядам</string>
     <string name="insights_legend_migraine_day">Дзень з мігрэнню</string>
     <string name="insights_legend_pain_free_day">Дзень без болю</string>
     <string name="insights_legend_not_tracked">Без назірання</string>

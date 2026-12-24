@@ -11,6 +11,7 @@
     <string name="common_back">Назад</string>
     <string name="common_settings">Настройки</string>
     <string name="common_cancel">Отказ</string>
+    <string name="common_undo">Отмени</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Запази</string>
     <string name="common_add">Добави</string>
@@ -88,6 +89,9 @@
     <string name="episode_update">Обнови пристъпа</string>
     <string name="episode_updated_banner">Пристъпът е обновен.</string>
     <string name="episode_deleted_banner">Пристъпът е изтрит.</string>
+    <string name="episode_discard_title">Да се отхвърлят ли промените?</string>
+    <string name="episode_discard_confirm">Отхвърли промените</string>
+    <string name="episode_ended_banner">Пристъпът приключи.</string>
     <string name="episode_saved_banner">Пристъпът е запазен. Починете си и стойте на приглушена светлина.</string>
     <string name="episode_pain_intensity_index">Интензитет на болката</string>
     <string name="episode_cranial_epicenter">Локализация на болката</string>
@@ -136,6 +140,7 @@
     </plurals>
     <string name="insights_trend_fewer">С %1$s процента по-малко пристъпи от предишния период</string>
     <string name="insights_trend_more">С %1$s процента повече пристъпи от предишния период</string>
+    <string name="insights_trend_same">Без промяна спрямо предишния период</string>
     <string name="insights_legend_migraine_day">Ден с мигрена</string>
     <string name="insights_legend_pain_free_day">Ден без болка</string>
     <string name="insights_legend_not_tracked">Няма данни</string>

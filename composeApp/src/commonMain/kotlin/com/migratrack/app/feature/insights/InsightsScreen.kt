@@ -73,6 +73,7 @@ import com.migratrack.app.generated.resources.insights_period_week
 import com.migratrack.app.generated.resources.insights_period_year
 import com.migratrack.app.generated.resources.insights_trend_fewer
 import com.migratrack.app.generated.resources.insights_trend_more
+import com.migratrack.app.generated.resources.insights_trend_same
 import com.migratrack.app.generated.resources.insights_trigger_row_a11y
 import com.migratrack.app.generated.resources.insights_trigger_row_count
 import com.migratrack.app.generated.resources.insights_triggers_empty
@@ -348,10 +349,17 @@ private fun LegendItem(text: String, day: StripDay) {
 }
 
 @Composable
-private fun TrendBadge(percent: Int) {
-    val fewer = percent <= 0
-    val color = if (fewer) MtColors.Green else MtColors.Pink
-    val description = stringResource(if (fewer) Res.string.insights_trend_fewer else Res.string.insights_trend_more, Numbers.integer(abs(percent)))
+internal fun TrendBadge(percent: Int) {
+    val color = when {
+        percent < 0 -> MtColors.Green
+        percent > 0 -> MtColors.Pink
+        else -> MtColors.TextBody
+    }
+    val description = when {
+        percent < 0 -> stringResource(Res.string.insights_trend_fewer, Numbers.integer(-percent))
+        percent > 0 -> stringResource(Res.string.insights_trend_more, Numbers.integer(percent))
+        else -> stringResource(Res.string.insights_trend_same)
+    }
     Row(
         Modifier
             .clip(CircleShape)
@@ -362,8 +370,10 @@ private fun TrendBadge(percent: Int) {
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (fewer) Symbols.TrendingDown else Symbols.TrendingUp, tint = color, size = 16.dp)
-        Spacer(Modifier.width(4.dp))
+        if (percent != 0) {
+            Icon(if (percent < 0) Symbols.TrendingDown else Symbols.TrendingUp, tint = color, size = 16.dp)
+            Spacer(Modifier.width(4.dp))
+        }
         MtText(Numbers.percent(abs(percent)), MtTheme.type.subhead.copy(fontWeight = FontWeight.Bold), color = color)
     }
 }

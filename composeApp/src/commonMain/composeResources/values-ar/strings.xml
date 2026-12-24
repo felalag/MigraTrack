@@ -14,6 +14,7 @@
     <string name="common_back">رجوع</string>
     <string name="common_settings">الإعدادات</string>
     <string name="common_cancel">إلغاء</string>
+    <string name="common_undo">تراجع</string>
     <string name="common_ok">حسنًا</string>
     <string name="common_save">حفظ</string>
     <string name="common_add">إضافة</string>
@@ -99,6 +100,9 @@
     <string name="episode_update">تحديث النوبة</string>
     <string name="episode_updated_banner">تم تحديث النوبة.</string>
     <string name="episode_deleted_banner">تم حذف النوبة.</string>
+    <string name="episode_discard_title">هل تريد تجاهل التغييرات؟</string>
+    <string name="episode_discard_confirm">تجاهل التغييرات</string>
+    <string name="episode_ended_banner">انتهت النوبة.</string>
     <string name="episode_saved_banner">تم حفظ النوبة. خذ قسطًا من الراحة وابقَ في ضوء خافت.</string>
     <string name="episode_pain_intensity_index">مؤشر شدة الألم</string>
     <string name="episode_cranial_epicenter">موضع الألم في الرأس</string>
@@ -167,6 +171,7 @@
     </plurals>
     <string name="insights_trend_fewer">نوبات أقل بنسبة %1$s بالمئة من الفترة السابقة</string>
     <string name="insights_trend_more">نوبات أكثر بنسبة %1$s بالمئة من الفترة السابقة</string>
+    <string name="insights_trend_same">لا تغيير عن الفترة السابقة</string>
     <string name="insights_legend_migraine_day">يوم صداع نصفي</string>
     <string name="insights_legend_pain_free_day">يوم دون ألم</string>
     <string name="insights_legend_not_tracked">قبل المتابعة</string>

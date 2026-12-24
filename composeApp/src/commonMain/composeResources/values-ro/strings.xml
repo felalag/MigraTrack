@@ -13,6 +13,7 @@
     <string name="common_back">Înapoi</string>
     <string name="common_settings">Configurări</string>
     <string name="common_cancel">Anulează</string>
+    <string name="common_undo">Anulează acțiunea</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Salvează</string>
     <string name="common_add">Adaugă</string>
@@ -92,6 +93,9 @@
     <string name="episode_update">Actualizează atacul</string>
     <string name="episode_updated_banner">Atac actualizat.</string>
     <string name="episode_deleted_banner">Atac șters.</string>
+    <string name="episode_discard_title">Renunțați la modificări?</string>
+    <string name="episode_discard_confirm">Renunță la modificări</string>
+    <string name="episode_ended_banner">Atac încheiat.</string>
     <string name="episode_saved_banner">Atac salvat. Odihniți-vă și stați într-o lumină slabă.</string>
     <string name="episode_pain_intensity_index">Indicele intensității durerii</string>
     <string name="episode_cranial_epicenter">Locul durerii</string>
@@ -145,6 +149,7 @@
     </plurals>
     <string name="insights_trend_fewer">Cu %1$s la sută mai puține atacuri decât în perioada anterioară</string>
     <string name="insights_trend_more">Cu %1$s la sută mai multe atacuri decât în perioada anterioară</string>
+    <string name="insights_trend_same">Nicio schimbare față de perioada anterioară</string>
     <string name="insights_legend_migraine_day">Zi cu migrenă</string>
     <string name="insights_legend_pain_free_day">Zi fără durere</string>
     <string name="insights_legend_not_tracked">Nemonitorizat</string>

@@ -13,6 +13,7 @@
     <string name="common_back">Vissza</string>
     <string name="common_settings">Beállítások</string>
     <string name="common_cancel">Mégsem</string>
+    <string name="common_undo">Visszavonás</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Mentés</string>
     <string name="common_add">Hozzáadás</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">Roham frissítése</string>
     <string name="episode_updated_banner">Roham frissítve.</string>
     <string name="episode_deleted_banner">Roham törölve.</string>
+    <string name="episode_discard_title">Elveti a módosításokat?</string>
+    <string name="episode_discard_confirm">Módosítások elvetése</string>
+    <string name="episode_ended_banner">Roham befejezve.</string>
     <string name="episode_saved_banner">Roham mentve. Pihenjen, és maradjon tompított fényben.</string>
     <string name="episode_pain_intensity_index">Fájdalomerősség-index</string>
     <string name="episode_cranial_epicenter">Fájdalom helye</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s százalékkal kevesebb roham, mint az előző időszakban</string>
     <string name="insights_trend_more">%1$s százalékkal több roham, mint az előző időszakban</string>
+    <string name="insights_trend_same">Nincs változás az előző időszakhoz képest</string>
     <string name="insights_legend_migraine_day">Migrénes nap</string>
     <string name="insights_legend_pain_free_day">Fájdalommentes</string>
     <string name="insights_legend_not_tracked">Nem követett</string>

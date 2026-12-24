@@ -14,6 +14,7 @@
     <string name="common_back">ପଛକୁ</string>
     <string name="common_settings">ସେଟିଂସ୍</string>
     <string name="common_cancel">ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="common_undo">ପୂର୍ବବତ୍ କରନ୍ତୁ</string>
     <string name="common_ok">ଠିକ୍ ଅଛି</string>
     <string name="common_save">ସେଭ୍ କରନ୍ତୁ</string>
     <string name="common_add">ଯୋଡ଼ନ୍ତୁ</string>
@@ -91,6 +92,9 @@
     <string name="episode_update">ଆଟାକ୍ ଅପଡେଟ୍ କରନ୍ତୁ</string>
     <string name="episode_updated_banner">ଆଟାକ୍ ଅପଡେଟ୍ ହେଲା।</string>
     <string name="episode_deleted_banner">ଆଟାକ୍ ଡିଲୀଟ୍ ହେଲା।</string>
+    <string name="episode_discard_title">ପରିବର୍ତ୍ତନ ହଟାଇବେ?</string>
+    <string name="episode_discard_confirm">ପରିବର୍ତ୍ତନ ହଟାନ୍ତୁ</string>
+    <string name="episode_ended_banner">ଆଟାକ୍ ଶେଷ ହେଲା।</string>
     <string name="episode_saved_banner">ଆଟାକ୍ ସେଭ୍ ହେଲା। ବିଶ୍ରାମ ନିଅନ୍ତୁ ଏବଂ କମ୍ ଆଲୋକରେ ରୁହନ୍ତୁ।</string>
     <string name="episode_pain_intensity_index">ପୀଡ଼ାର ତୀବ୍ରତା</string>
     <string name="episode_cranial_epicenter">ମୁଣ୍ଡରେ ପୀଡ଼ାର ସ୍ଥାନ</string>
@@ -139,6 +143,7 @@
     </plurals>
     <string name="insights_trend_fewer">ପୂର୍ବ ଅବଧି ଅପେକ୍ଷା %1$s ପ୍ରତିଶତ କମ୍ ଆଟାକ୍</string>
     <string name="insights_trend_more">ପୂର୍ବ ଅବଧି ଅପେକ୍ଷା %1$s ପ୍ରତିଶତ ଅଧିକ ଆଟାକ୍</string>
+    <string name="insights_trend_same">ପୂର୍ବ ଅବଧି ଅପେକ୍ଷା କୌଣସି ପରିବର୍ତ୍ତନ ନାହିଁ</string>
     <string name="insights_legend_migraine_day">ମାଇଗ୍ରେନ ଦିନ</string>
     <string name="insights_legend_pain_free_day">ପୀଡ଼ାମୁକ୍ତ ଦିନ</string>
     <string name="insights_legend_not_tracked">ଟ୍ରାକ୍ ହୋଇନାହିଁ</string>

@@ -19,10 +19,11 @@ import com.migratrack.app.generated.resources.episode_log_title
 import com.migratrack.app.feature.summary.OngoingEpisodeCard
 import com.migratrack.app.ui.components.Page
 import com.migratrack.app.ui.stringResource
+import com.migratrack.domain.model.Episode
 import kotlinx.coroutines.launch
 
 @Composable
-fun LogEpisodeScreen(onOpenSettings: () -> Unit, onSaved: () -> Unit) {
+fun LogEpisodeScreen(onOpenSettings: () -> Unit, onSaved: () -> Unit, onEnded: (Episode) -> Unit) {
     val graph = LocalAppGraph.current
     val viewModel = viewModel(key = "log-tab") { EpisodeFormViewModel(graph, EpisodeTarget.LogTab) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -41,7 +42,7 @@ fun LogEpisodeScreen(onOpenSettings: () -> Unit, onSaved: () -> Unit) {
             OngoingEpisodeCard(
                 ongoing,
                 graph.timeZone(),
-                onEnd = { scope.launch { graph.endEpisode(ongoing.id) } },
+                onEnd = { scope.launch { graph.endEpisode(ongoing.id)?.let(onEnded) } },
                 note = stringResource(Res.string.episode_in_progress_message),
             )
         } else if (draft != null) {

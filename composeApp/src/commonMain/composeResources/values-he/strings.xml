@@ -13,6 +13,7 @@
     <string name="common_back">חזרה</string>
     <string name="common_settings">הגדרות</string>
     <string name="common_cancel">ביטול</string>
+    <string name="common_undo">ביטול הפעולה</string>
     <string name="common_ok">אישור</string>
     <string name="common_save">שמירה</string>
     <string name="common_add">הוספה</string>
@@ -92,6 +93,9 @@
     <string name="episode_update">עדכון ההתקף</string>
     <string name="episode_updated_banner">ההתקף עודכן.</string>
     <string name="episode_deleted_banner">ההתקף נמחק.</string>
+    <string name="episode_discard_title">למחוק את השינויים?</string>
+    <string name="episode_discard_confirm">מחיקת השינויים</string>
+    <string name="episode_ended_banner">ההתקף הסתיים.</string>
     <string name="episode_saved_banner">ההתקף נשמר. כדאי לנוח ולהישאר באור עמום.</string>
     <string name="episode_pain_intensity_index">מדד עוצמת הכאב</string>
     <string name="episode_cranial_epicenter">מיקום הכאב בראש</string>
@@ -145,6 +149,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s אחוז פחות התקפים מהתקופה הקודמת</string>
     <string name="insights_trend_more">%1$s אחוז יותר התקפים מהתקופה הקודמת</string>
+    <string name="insights_trend_same">ללא שינוי לעומת התקופה הקודמת</string>
     <string name="insights_legend_migraine_day">יום מיגרנה</string>
     <string name="insights_legend_pain_free_day">יום ללא כאב</string>
     <string name="insights_legend_not_tracked">לפני המעקב</string>

@@ -11,6 +11,7 @@
     <string name="common_back">Terug</string>
     <string name="common_settings">Instellingen</string>
     <string name="common_cancel">Annuleren</string>
+    <string name="common_undo">Herstel</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Opslaan</string>
     <string name="common_add">Toevoegen</string>
@@ -88,6 +89,9 @@
     <string name="episode_update">Aanval bijwerken</string>
     <string name="episode_updated_banner">Aanval bijgewerkt.</string>
     <string name="episode_deleted_banner">Aanval verwijderd.</string>
+    <string name="episode_discard_title">Wijzigingen verwijderen?</string>
+    <string name="episode_discard_confirm">Verwijder wijzigingen</string>
+    <string name="episode_ended_banner">Aanval beëindigd.</string>
     <string name="episode_saved_banner">Aanval opgeslagen. Doe rustig aan en blijf in gedempt licht.</string>
     <string name="episode_pain_intensity_index">Pijnintensiteit</string>
     <string name="episode_cranial_epicenter">Plaats van de pijn</string>
@@ -136,6 +140,7 @@
     </plurals>
     <string name="insights_trend_fewer">%1$s procent minder aanvallen dan in de vorige periode</string>
     <string name="insights_trend_more">%1$s procent meer aanvallen dan in de vorige periode</string>
+    <string name="insights_trend_same">Geen verandering ten opzichte van de vorige periode</string>
     <string name="insights_legend_migraine_day">Migrainedag</string>
     <string name="insights_legend_pain_free_day">Pijnvrije dag</string>
     <string name="insights_legend_not_tracked">Niet bijgehouden</string>
