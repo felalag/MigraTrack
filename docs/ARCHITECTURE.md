@@ -101,8 +101,8 @@ The Log Episode form starts from it, and quick logging saves it unchanged. The w
 
 The watch app follows the three watch screens of the fourth Stitch export.
 
-- `SummaryView`: the pain-free days of the last 30 days as a number and a linear gauge, the last attack date, and the **Log Migraine** button. During an episode, "Episode in progress" takes the place of the date, and **End Episode** takes the place of the button. `EpisodeEndedView` then confirms the end in the logger sheet.
-- `LoggerSheet`: a sheet with two steps. `LogEpisodeView` takes the intensity from the Digital Crown. After **Save Episode**, `EpisodeLoggedView` replaces it in the same sheet.
+- `SummaryView`: the pain-free days of the last 30 days as a number and a linear gauge, the last attack date, and the **Log Migraine** button. During an episode, "Episode in progress" takes the place of the date, and **End Episode** takes the place of the button. `EpisodeEndedView` then confirms the end in the logger sheet, and its **Undo** lets the episode go on (`WatchSync.reopen`).
+- `LoggerSheet`: a sheet with two steps. `LogEpisodeView` takes the intensity from the Digital Crown. After **Save Episode**, `EpisodeLoggedView` replaces it in the same sheet. **Add Details** there opens `EpisodeDetailsView` with the medications, the pain location, the symptoms and the triggers. The logger saves no medication: the user marks what they took. Siri has no such list, so its log keeps the preset medications and names them in the answer.
 - `WatchModel.logger` holds the step. It is nil while the summary shows, and the app clears it when it goes to the background.
 - `WatchModel.isSummaryHidden` keeps the summary from a flash before the logger. A tap on the complication hides the summary until the status loads and the logger closes; the screen stays black meanwhile. A cold launch hides it until the first status.
 
@@ -112,17 +112,17 @@ Watch complications are WidgetKit accessory widgets in four families: circular, 
 
 | Surface | Implementation |
 |---|---|
-| Watch face and Smart Stack | `widgetURL(migratrack://log)`. The system opens the app with the URL, and `onOpenURL` shows the logger. During an episode, the app shows the summary instead. |
+| Watch face and Smart Stack | `widgetURL(migratrack://log)`. The system opens the app with the URL, and `onOpenURL` shows the logger. During an episode, the complication shows its time, and a tap shows the summary with **End Episode**. |
 
 Why no button logs in place:
 
 - On the watch face a button intent does not run; the system only opens the app.
 - An intent that runs in the WidgetKit extension cannot use WatchConnectivity. Its episode would reach the phone only at the next app run. A log in the app goes to the phone at once.
-- An accidental tap saves nothing, so the watch needs no Undo.
+- An accidental tap saves nothing.
 
-Outside the app, the watch has one display and one stop for an episode: the iPhone Live Activity (`iosApp/widgets/MigraineLiveActivity.swift`). watchOS shows it in the Smart Stack, and its **End Episode** button runs on the iPhone. Code cannot hide it from the watch, so the watch adds no surface of its own:
+Outside the app, the watch has one stop for an episode: the iPhone Live Activity (`iosApp/widgets/MigraineLiveActivity.swift`). watchOS shows it in the Smart Stack, and its **End Episode** button runs on the iPhone. Code cannot hide it from the watch, so the watch adds no second stop:
 
-- The complication has no "Episode in progress" state.
+- The complication only shows the episode. The iPhone cannot start a Live Activity in the background, so an episode logged on the watch has none until the iPhone app opens.
 - The watch has no control in Control Center or the Smart Stack. A Log Migraine control repeated the complication, and an End Episode control repeated the Live Activity.
 - **End Episode** on the summary is the fallback when the iPhone is away or shows no Live Activity.
 

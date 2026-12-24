@@ -175,7 +175,7 @@ HEALTHKIT
 On the Summary, tap Connect Apple Health and allow Sleep. The app only reads sleep analysis. It writes nothing to HealthKit. The sleep card shows last night's sleep. In the simulator, add a sleep sample in the Health app first.
 
 APPLE WATCH
-Install the app on a paired watch. Open the iPhone app once so that it sends the logging preset. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. The episode shows on the iPhone.
+Install the app on a paired watch. Open the iPhone app once so that it sends the logging preset. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. Add Details adds medications and symptoms. The episode shows on the iPhone.
 
 COMPLICATION
 Touch and hold the watch face, tap Edit, and add MigraTrack > Log Migraine to a complication slot. A tap opens the watch app on the intensity screen. During an episode, a tap opens the watch app on its first screen, where End Episode ends the episode.
@@ -223,7 +223,7 @@ Do not take a screenshot of Settings from a Debug build. A Debug build shows the
 |---|---|---|
 | 1 | Summary | The pain-free days, the bar, and the Log Migraine button |
 | 2 | Pain Intensity | The Digital Crown value and Save Episode |
-| 3 | Episode logged | The checkmark |
+| 3 | Episode logged | The checkmark and Add Details |
 
 To take a screenshot from the simulator:
 

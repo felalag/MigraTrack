@@ -9,13 +9,12 @@ import WidgetKit
 final class WatchModel {
     enum LoggerStep {
         case intensity
-        case details
         case logged
         case ended
     }
 
     var status: WatchStatus?
-    /** The episode the logger just saved, for Episode logged and Edit Episode. */
+    /** The episode the logger just saved, for Episode logged and Details. */
     private(set) var logged: WatchEpisode?
     /// The logger sheet over the summary; nil when it is closed.
     var logger: LoggerStep? {
@@ -77,6 +76,18 @@ final class WatchModel {
         }
     }
 
+    func undoEnd() async {
+        do {
+            try await WatchCore.shared.undoEnd()
+            logger = nil
+            await refresh()
+            WidgetCenter.shared.reloadAllTimelines()
+            PhoneConnection.shared.flush()
+        } catch {
+            WKInterfaceDevice.current().play(.failure)
+        }
+    }
+
     func showLogger() {
         loggerRequestedAt = nil
         logger = .intensity
@@ -100,8 +111,8 @@ final class WatchModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            logged = try await WatchCore.shared.log(intensity: Int32(intensity))
-            logger = .details
+            logged = try await WatchCore.shared.log(intensity: Int32(intensity), withMedications: false)
+            logger = .logged
             WKInterfaceDevice.current().play(.success)
             await refresh()
             WidgetCenter.shared.reloadAllTimelines()

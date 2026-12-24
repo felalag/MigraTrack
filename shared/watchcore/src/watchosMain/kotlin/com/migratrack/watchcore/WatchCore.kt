@@ -35,11 +35,11 @@ data class WatchStatus(
     val ongoingSince: NSDate? = null,
 )
 
-/** An episode the watch just saved, for the Episode logged screen. */
+/** An episode the watch just saved, for the Episode logged screen and the Siri answer. */
 data class WatchEpisode(
     val id: String,
     val intensity: Int,
-    /** The acute medications from the phone's preset, for example "Ibuprofen 400mg, Sumatriptan 50mg"; empty when none. */
+    /** The medications saved with it, for example "Ibuprofen 400mg, Sumatriptan 50mg"; empty when none. */
     val medications: String,
 )
 
@@ -71,6 +71,7 @@ object WatchCore {
     }
     private val sync by lazy { WatchSync(store.episodes, store.outbox, store.documents) }
     private val logEpisode by lazy { LogEpisode(store.episodes, clock) }
+    private var lastEnded: Episode? = null
 
     @Throws(Exception::class)
     suspend fun status(): WatchStatus {
@@ -92,12 +93,22 @@ object WatchCore {
 
     /** Ends the episode now, as End Episode on the iPhone does, and queues the end for the phone. */
     @Throws(Exception::class)
-    suspend fun endEpisode(id: String) = edit(id) { it.ended(clock.now()) }
+    suspend fun endEpisode(id: String) {
+        edit(id) { it.ended(clock.now()) }
+        lastEnded = store.episodes.find(EpisodeId(id))
+    }
 
-    /** Saves the phone's preset with the intensity the user chose on the Digital Crown, and queues it for the phone. */
+    /** Undo for the last [endEpisode] of this app run. */
     @Throws(Exception::class)
-    suspend fun log(intensity: Int): WatchEpisode {
-        val episode = logEpisode(sync.draft(intensity), LogSource.App)
+    suspend fun undoEnd() {
+        lastEnded?.let { sync.reopen(it, clock) }
+        lastEnded = null
+    }
+
+    /** Saves an episode with [intensity] and queues it for the phone. [withMedications] adds the phone's preset medications. */
+    @Throws(Exception::class)
+    suspend fun log(intensity: Int, withMedications: Boolean): WatchEpisode {
+        val episode = logEpisode(sync.draft(intensity, withMedications), LogSource.App)
         sync.queue(episode)
         return episode.toWatch()
     }

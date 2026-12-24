@@ -1,19 +1,19 @@
 import MigraCore
 import SwiftUI
 
-/// The sheet behind Log Migraine: Pain Intensity, then Edit Episode, then Episode logged. watchOS draws the close button.
+/// The sheet behind Log Migraine: Pain Intensity, then Episode logged with its Details. watchOS draws the close button.
 struct LoggerSheet: View {
     @Environment(WatchModel.self) private var model
+    /// The step is nil while the sheet slides away; the sheet then keeps its last screen.
+    @State private var lastStep = WatchModel.LoggerStep.intensity
 
     var body: some View {
+        let step = model.logger ?? lastStep
         NavigationStack {
-            if model.logger == .details, let id = model.logged?.id {
-                EpisodeDetailsView(episodeID: id) { model.logger = .logged }
+            if step == .logged, let id = model.logged?.id {
+                EpisodeLoggedView(episodeID: id)
                     .transition(.blurReplace)
-            } else if model.logger == .logged {
-                EpisodeLoggedView()
-                    .transition(.blurReplace)
-            } else if model.logger == .ended {
+            } else if step == .ended {
                 EpisodeEndedView()
                     .transition(.blurReplace)
             } else if model.status?.isLinked == false {
@@ -25,7 +25,10 @@ struct LoggerSheet: View {
                     .transition(.blurReplace)
             }
         }
-        .animation(.smooth, value: model.logger)
+        .animation(.smooth, value: step)
+        .onChange(of: model.logger, initial: true) { _, logger in
+            if let logger { lastStep = logger }
+        }
         // The default backdrop lets the summary show through the sheet.
         .presentationBackground(.black)
     }

@@ -97,17 +97,17 @@ class SyncTest {
     }
 
     @Test
-    fun watchDraftKeepsThePresetMedicationsAndTheScale() = runTest {
+    fun siriDraftKeepsThePresetMedicationsAndTheScale() = runTest {
         phone.profiles.saveBaseline(
             BaselineProfile.Initial.copy(typicalIntensity = PainIntensity(6), medicationIds = setOf("ibuprofen-400")),
         )
         watchSync.applyContext(phoneSync.context())
 
-        val draft = watchSync.draft(intensity = 9)
+        val draft = watchSync.draft(intensity = 9, withMedications = true)
         assertEquals(PainIntensity(9), draft.intensity)
         assertEquals(listOf("Ibuprofen 400mg"), draft.medications.map { it.displayName })
-        assertEquals(PainIntensity(10), watchSync.draft(intensity = 12).intensity)
-        assertEquals(PainIntensity(1), watchSync.draft(intensity = 0).intensity)
+        assertEquals(PainIntensity(10), watchSync.draft(intensity = 12, withMedications = true).intensity)
+        assertEquals(PainIntensity(1), watchSync.draft(intensity = 0, withMedications = true).intensity)
     }
 
     @Test
@@ -297,10 +297,55 @@ class SyncTest {
     }
 
     @Test
+    fun undoOfAnEndOnTheWatchReachesThePhone() = runTest {
+        val logged = watchLog()
+        val ended = watchEdit(logged) { it.copy(endedAt = now) }
+        phoneSync.receive(assertNotNullBatch())
+        watchSync.applyContext(phoneSync.context())
+
+        now += 1.minutes
+        watchSync.reopen(ended, clock)
+        phoneSync.receive(assertNotNullBatch())
+
+        assertNull(watch.episodes.find(logged.id)!!.endedAt)
+        assertNull(phone.episodes.find(logged.id)!!.endedAt)
+        watchSync.applyContext(phoneSync.context())
+        assertNull(watchSync.pendingBatch())
+    }
+
+    @Test
+    fun undoOnTheWatchKeepsAnEndThatThePhoneChangedSince() = runTest {
+        val logged = watchLog()
+        val ended = watchEdit(logged) { it.copy(endedAt = now) }
+        phoneSync.receive(assertNotNullBatch())
+        now += 1.minutes
+        phone.episodes.add(phone.episodes.find(logged.id)!!.copy(endedAt = now))
+        watchSync.applyContext(phoneSync.context())
+        watch.outbox.remove(watch.outbox.pending())
+        watchSync.applyContext(phoneSync.context())
+
+        watchSync.reopen(ended, clock)
+
+        assertEquals(now, watch.episodes.find(logged.id)!!.endedAt)
+        assertNull(watchSync.pendingBatch())
+    }
+
+    @Test
+    fun watchLoggerSavesNoMedicationButOffersThePresetOnes() = runTest {
+        phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
+        watchSync.applyContext(phoneSync.context())
+
+        val logged = watchLog()
+
+        assertEquals(emptyList(), logged.medications)
+        assertEquals(setOf("ibuprofen-400", "sumatriptan-50"), watchSync.medicationChoices(logged).map { it.first }.toSet())
+    }
+
+    @Test
     fun aMedicationKeepsItsRowWhenTheUserUnchecksItOnTheWatch() = runTest {
         phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
         watchSync.applyContext(phoneSync.context())
-        val logged = watchLog()
+        val logged = watchLog(withMedications = true)
         val rows = watchSync.medicationChoices(logged)
 
         val unchecked = watchEdit(logged) { episode -> episode.copy(medications = episode.medications.drop(1)) }
@@ -374,7 +419,7 @@ class SyncTest {
         watchSync.applyContext(phoneSync.context())
 
         assertFalse(watchSync.isLinked())
-        assertFailsWith<IllegalStateException> { watchSync.draft(intensity = 7) }
+        assertFailsWith<IllegalStateException> { watchSync.draft(intensity = 7, withMedications = true) }
 
         onboardPhone()
         watchSync.applyContext(phoneSync.context())
@@ -406,8 +451,8 @@ class SyncTest {
     private suspend fun assertNotNullBatch(): String = requireNotNull(watchSync.pendingBatch()) { "expected a batch" }
 
     /** What WatchCore.log does when the user saves on the watch. */
-    private suspend fun watchLog(intensity: Int = 7): Episode =
-        LogEpisode(watch.episodes, clock)(watchSync.draft(intensity), LogSource.App).also { watchSync.queue(it) }
+    private suspend fun watchLog(intensity: Int = 7, withMedications: Boolean = false): Episode =
+        LogEpisode(watch.episodes, clock)(watchSync.draft(intensity, withMedications), LogSource.App).also { watchSync.queue(it) }
 
     /** What WatchCore does when the user changes the episode on the watch. */
     private suspend fun watchEdit(episode: Episode, change: (Episode) -> Episode): Episode {

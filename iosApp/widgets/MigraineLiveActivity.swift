@@ -43,7 +43,7 @@ private struct EpisodeActivityView: View {
         case .small:
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    EpisodeIcon()
+                    AppIcon(size: 22)
                     ElapsedTime(since: attributes.startedAt)
                         .font(.headline)
                 }
@@ -110,14 +110,6 @@ private extension Color {
     static let painFree = Color(red: 1, green: 128 / 255, blue: 147 / 255)
 }
 
-private struct EpisodeIcon: View {
-    var body: some View {
-        Image(systemName: "brain.head.profile")
-            .foregroundStyle(Color.attack)
-            .accessibilityHidden(true)
-    }
-}
-
 /// Counts up from the start; the system updates it without new content from the app.
 private struct ElapsedTime: View {
     let since: Date
@@ -168,10 +160,10 @@ private struct EndEpisodeButton: View {
 
     var body: some View {
         Button(intent: EndEpisodeIntent(episodeID: episodeID)) {
-            Label("End Episode", systemImage: "checkmark.circle.fill")
+            Label("End Episode", systemImage: "stop.fill")
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
-        .tint(Color(red: 48 / 255, green: 209 / 255, blue: 88 / 255))
+        .tint(Color.attack)
     }
 }

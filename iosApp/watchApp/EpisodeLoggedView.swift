@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// The last screen of the logger, after Edit Episode. Only the close button leaves it, so the app does not offer
-/// End Episode right after the log; watchOS returns to the watch face after the Return to Clock time.
+/// The last screen of the logger. The episode is saved, so the details are optional. Only the close button leaves it,
+/// so the app does not offer End Episode right after the log; watchOS returns to the watch face after the
+/// Return to Clock time.
 struct EpisodeLoggedView: View {
+    let episodeID: String
+
     var body: some View {
         VStack(spacing: 4) {
             Checkmark()
@@ -10,18 +13,26 @@ struct EpisodeLoggedView: View {
                 .font(.headline)
                 .multilineTextAlignment(.center)
         }
+        .bottomAction {
+            NavigationLink("Add Details") { EpisodeDetailsView(episodeID: episodeID) }
+        }
     }
 }
 
 /// The last screen after End Episode. Only the close button leaves it, so the app does not offer Log Migraine
 /// right after the end; watchOS returns to the watch face after the Return to Clock time.
 struct EpisodeEndedView: View {
+    @Environment(WatchModel.self) private var model
+
     var body: some View {
         VStack(spacing: 4) {
             Checkmark()
             Text("Episode ended")
                 .font(.headline)
                 .multilineTextAlignment(.center)
+        }
+        .bottomAction {
+            Button("Undo") { Task { await model.undoEnd() } }
         }
     }
 }
