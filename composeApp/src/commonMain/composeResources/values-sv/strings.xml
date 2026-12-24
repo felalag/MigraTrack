@@ -167,10 +167,6 @@
     <string name="calendar_previous_month">Föregående månad</string>
     <string name="calendar_next_month">Nästa månad</string>
     <string name="calendar_choose_month_a11y">%1$s, välj en annan månad</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s migrändag</item>
-        <item quantity="other">%1$s migrändagar</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">I dag, %1$s, %2$s</string>
     <string name="calendar_day_not_available">inte tillgänglig</string>

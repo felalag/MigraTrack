@@ -17,7 +17,7 @@ struct MigraTrackWatchApp: App {
                 .environment(model)
                 .onOpenURL { url in
                     if url.host == URL.logger.host {
-                        Task { await model.showLoggerIfNoEpisodeGoesOn() }
+                        model.showLoggerIfNoEpisodeGoesOn()
                     }
                 }
                 .task {

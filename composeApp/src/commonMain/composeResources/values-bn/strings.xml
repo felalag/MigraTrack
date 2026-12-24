@@ -169,10 +169,6 @@
     <string name="calendar_previous_month">আগের মাস</string>
     <string name="calendar_next_month">পরের মাস</string>
     <string name="calendar_choose_month_a11y">%1$s, অন্য মাস বেছে নিন</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">মাইগ্রেনের %1$s দিন</item>
-        <item quantity="other">মাইগ্রেনের %1$s দিন</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">আজ, %1$s, %2$s</string>
     <string name="calendar_day_not_available">উপলব্ধ নয়</string>

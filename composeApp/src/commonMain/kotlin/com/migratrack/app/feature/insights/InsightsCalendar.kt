@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -43,20 +42,16 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -74,7 +69,6 @@ import com.migratrack.app.generated.resources.calendar_day_not_tracked
 import com.migratrack.app.generated.resources.calendar_day_today_a11y
 import com.migratrack.app.generated.resources.calendar_edit_episode_details
 import com.migratrack.app.generated.resources.calendar_medication
-import com.migratrack.app.generated.resources.calendar_migraine_days
 import com.migratrack.app.generated.resources.calendar_next_month
 import com.migratrack.app.generated.resources.calendar_out_of_ten
 import com.migratrack.app.generated.resources.calendar_peak_intensity
@@ -87,7 +81,6 @@ import com.migratrack.app.ui.ListSeparator
 import com.migratrack.app.ui.Numbers
 import com.migratrack.app.ui.components.Card
 import com.migratrack.app.ui.components.DestructiveButton
-import com.migratrack.app.ui.components.Dot
 import com.migratrack.app.ui.components.MtText
 import com.migratrack.app.ui.components.PrimaryButton
 import com.migratrack.app.ui.components.pressFeedback
@@ -204,61 +197,36 @@ fun CalendarCard(
     }
 }
 
-/**
- * The count stays at the top right, and a long month shrinks to [MinTitleSize].
- * Where both still do not fit, as on the outer display of iPhone Duo at the largest text, the count shows only the number.
- */
 @Composable
 private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
     val month = Dates.monthYear(calendar.month)
-    val count = pluralStringResource(Res.plurals.calendar_migraine_days, calendar.attackDays, Numbers.integer(calendar.attackDays))
     val description = stringResource(Res.string.calendar_choose_month_a11y, month)
     val title = MtTheme.type.title2.copy(fontWeight = FontWeight.Bold)
-    val pillText = MtTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = MtTheme.type.subhead.letterSpacing)
-    val measurer = rememberTextMeasurer()
     val press = remember { MutableInteractionSource() }
     Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.xs)) {
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val fixed = with(LocalDensity.current) { (MonthIcons + MtSpacing.sm + PillChrome).roundToPx() }
-            val compact = measurer.measure(month, title.copy(fontSize = MinTitleSize), maxLines = 1).size.width +
-                measurer.measure(count, pillText, maxLines = 1).size.width + fixed > constraints.maxWidth
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(
-                    Modifier
-                        .weight(1f, fill = false)
-                        .touchArea(press, vertical = (MtSpacing.minTouch - TitleLine) / 2, onClick = onPickMonth)
-                        .heightIn(min = TitleLine)
-                        .semantics(mergeDescendants = true) {
-                            contentDescription = description
-                            role = Role.Button
-                        }
-                        .pressFeedback(press),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Symbols.CalendarMonth, tint = MtColors.PinkSoft, size = 20.dp)
-                    Spacer(Modifier.width(MtSpacing.sm))
-                    MtText(
-                        month,
-                        title,
-                        maxLines = 1,
-                        // With an ellipsis, Compose on iOS reports no overflow, and the auto size then keeps the largest font.
-                        overflow = TextOverflow.Clip,
-                        autoSize = TextAutoSize.StepBased(minFontSize = MinTitleSize, maxFontSize = title.fontSize),
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
+        Row(
+            Modifier
+                .touchArea(press, vertical = (MtSpacing.minTouch - TitleLine) / 2, onClick = onPickMonth)
+                .heightIn(min = TitleLine)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = description
+                    role = Role.Button
                 }
-                AttackDaysPill(
-                    text = if (compact) Numbers.integer(calendar.attackDays) else count,
-                    description = count,
-                    style = pillText,
-                    modifier = Modifier.padding(start = MtSpacing.sm),
-                )
-            }
+                .pressFeedback(press),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Symbols.CalendarMonth, tint = MtColors.PinkSoft, size = 20.dp)
+            Spacer(Modifier.width(MtSpacing.sm))
+            MtText(
+                month,
+                title,
+                maxLines = 1,
+                // With an ellipsis, Compose on iOS reports no overflow, and the auto size then keeps the largest font.
+                overflow = TextOverflow.Clip,
+                autoSize = TextAutoSize.StepBased(minFontSize = MinTitleSize, maxFontSize = title.fontSize),
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
         }
         Box(Modifier.fillMaxWidth().height(0.5.dp).background(Color.White.copy(alpha = 0.05f)))
     }
@@ -268,29 +236,6 @@ private val MinTitleSize = 15.sp
 
 /** The line height of the month title at the default text size. Smaller text does not shrink the touch area. */
 private val TitleLine = 24.dp
-
-/** The calendar icon, its gap and the chevron around the month. */
-private val MonthIcons = 20.dp + MtSpacing.sm + 18.dp
-
-/** The padding, the dot and its gap around the text of the count. */
-private val PillChrome = 10.dp * 2 + 8.dp + 6.dp
-
-@Composable
-private fun AttackDaysPill(text: String, description: String, style: TextStyle, modifier: Modifier) {
-    Row(
-        modifier
-            .clearAndSetSemantics { contentDescription = description }
-            .clip(CircleShape)
-            .background(MtColors.CardRaised)
-            .border(1.dp, Color.White.copy(alpha = 0.05f), CircleShape)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Dot(MtColors.Pink, size = 8.dp)
-        Spacer(Modifier.width(6.dp))
-        MtText(text, style, color = MtColors.TextPrimary, maxLines = 1)
-    }
-}
 
 @Composable
 private fun DayGrid(calendar: MonthCalendar, selected: LocalDate?, onSelect: (LocalDate) -> Unit) {

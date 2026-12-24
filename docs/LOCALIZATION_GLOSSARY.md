@@ -51,7 +51,7 @@ Russian (`ru`) and Belarusian (`be`, the official orthography of 2008). The addr
 | intensity | интенсивность (боли) | інтэнсіўнасць (болю) | With a score: "Боль 6/10" / "Боль 6/10" (max 16 characters) |
 | scale 1–10 | 1–10 | 1–10 | |
 | peak intensity | максимальная интенсивность; "Макс. интенсивность" in the day card | максімальная інтэнсіўнасць; "Макс. інтэнсіўнасць" | |
-| migraine day | день с мигренью | дзень з мігрэнню | The calendar pill in Belarusian: "дзень мігрэні", because "21 дзень з мігрэнню" is longer than 18 characters. |
+| migraine day | день с мигренью | дзень з мігрэнню | |
 | tracked day | день наблюдения | дзень назірання | |
 | pain-free day | день без боли | дзень без болю | |
 | not tracked | без наблюдения | без назірання | |

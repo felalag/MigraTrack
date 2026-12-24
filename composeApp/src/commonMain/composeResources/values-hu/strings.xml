@@ -169,10 +169,6 @@
     <string name="calendar_previous_month">Előző hónap</string>
     <string name="calendar_next_month">Következő hónap</string>
     <string name="calendar_choose_month_a11y">%1$s, másik hónap választása</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s migrénes nap</item>
-        <item quantity="other">%1$s migrénes nap</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Ma, %1$s, %2$s</string>
     <string name="calendar_day_not_available">nem érhető el</string>

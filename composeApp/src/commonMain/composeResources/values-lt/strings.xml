@@ -190,12 +190,6 @@
     <string name="calendar_next_month">Kitas mėnuo</string>
     <string name="calendar_choose_month_a11y">%1$s, pasirinkti kitą mėnesį</string>
     <!-- "Migraine: 3 d.": "1 diena su migrena" does not fit 18 characters; "d." stands for every form of "diena". -->
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">Migrena: %1$s d.</item>
-        <item quantity="few">Migrena: %1$s d.</item>
-        <item quantity="many">Migrena: %1$s d.</item>
-        <item quantity="other">Migrena: %1$s d.</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Šiandien, %1$s, %2$s</string>
     <string name="calendar_day_not_available">nepasiekiama</string>

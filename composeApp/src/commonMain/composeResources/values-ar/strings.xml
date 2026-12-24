@@ -209,14 +209,6 @@
     <string name="calendar_previous_month">الشهر السابق</string>
     <string name="calendar_next_month">الشهر التالي</string>
     <string name="calendar_choose_month_a11y">%1$s، اختر شهرًا آخر</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="zero">%1$s يوم صداع نصفي</item>
-        <item quantity="one">يوم صداع نصفي واحد</item>
-        <item quantity="two">يوما صداع نصفي</item>
-        <item quantity="few">%1$s أيام صداع نصفي</item>
-        <item quantity="many">%1$s يومَ صداع نصفي</item>
-        <item quantity="other">%1$s يوم صداع نصفي</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s، %2$s</string>
     <string name="calendar_day_today_a11y">اليوم، %1$s، %2$s</string>
     <string name="calendar_day_not_available">غير متاح</string>

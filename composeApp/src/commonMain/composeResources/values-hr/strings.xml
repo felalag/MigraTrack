@@ -178,11 +178,6 @@
     <string name="calendar_previous_month">Prethodni mjesec</string>
     <string name="calendar_next_month">Sljedeći mjesec</string>
     <string name="calendar_choose_month_a11y">%1$s, odaberite drugi mjesec</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">%1$s dan s migrenom</item>
-        <item quantity="few">%1$s dana s migrenom</item>
-        <item quantity="other">%1$s dana s migrenom</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Danas, %1$s, %2$s</string>
     <string name="calendar_day_not_available">nije dostupno</string>

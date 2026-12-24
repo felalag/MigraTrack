@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -154,13 +153,4 @@ fun IconTile(icon: ImageVector, tint: Color, modifier: Modifier = Modifier, size
     ) {
         Icon(icon, tint = tint, size = size * 0.56f)
     }
-}
-
-@Composable
-fun Dot(color: Color, size: Dp = 10.dp) {
-    Box(
-        Modifier
-            .size(size)
-            .background(color, CircleShape),
-    )
 }

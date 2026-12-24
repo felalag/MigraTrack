@@ -176,11 +176,6 @@
     <string name="calendar_previous_month">Mese precedente</string>
     <string name="calendar_next_month">Mese successivo</string>
     <string name="calendar_choose_month_a11y">%1$s, scegli un altro mese</string>
-    <plurals name="calendar_migraine_days">
-        <item quantity="one">Emicrania: %1$s g</item>
-        <item quantity="many">Emicrania: %1$s gg</item>
-        <item quantity="other">Emicrania: %1$s gg</item>
-    </plurals>
     <string name="calendar_day_a11y">%1$s, %2$s</string>
     <string name="calendar_day_today_a11y">Oggi, %1$s, %2$s</string>
     <string name="calendar_day_not_available">non disponibile</string>
