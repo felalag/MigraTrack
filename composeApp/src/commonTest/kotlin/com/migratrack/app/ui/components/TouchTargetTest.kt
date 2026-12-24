@@ -163,11 +163,12 @@ class TouchTargetTest {
             firstDayOfWeek = DayOfWeek.SUNDAY,
         )
         CalendarCard(
-            calendar = calendar,
+            month = calendar.month,
+            lastMonth = calendar.month,
+            calendarOf = { calendar },
             selected = LocalDate(2026, 11, 10),
             day = null,
             timeZone = TimeZone.UTC,
-            canShowNextMonth = false,
             onShowMonth = {},
             onPickMonth = {},
             onSelect = onSelect,

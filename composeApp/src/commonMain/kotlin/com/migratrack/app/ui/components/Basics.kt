@@ -93,7 +93,7 @@ fun Modifier.pressFeedback(interaction: InteractionSource, pressedScale: Float =
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh),
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessHigh),
     )
     graphicsLayer {
         scaleX = scale

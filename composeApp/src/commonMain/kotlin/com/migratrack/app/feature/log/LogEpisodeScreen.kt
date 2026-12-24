@@ -37,7 +37,7 @@ fun LogEpisodeScreen(onOpenSettings: () -> Unit, onSaved: () -> Unit, onEnded: (
         { SaveEpisodeButton(stringResource(Res.string.common_save_episode), enabled = !state.saving, onSave = { viewModel.save(onSaved) }) }
     }
 
-    Page(title = stringResource(Res.string.episode_log_title), onSettings = onOpenSettings, panes = true, bottomBar = saveButton) {
+    Page(title = stringResource(Res.string.episode_log_title), onSettings = onOpenSettings, panes = true, largeText = true, bottomBar = saveButton) {
         if (ongoing != null) {
             OngoingEpisodeCard(
                 ongoing,

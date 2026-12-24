@@ -43,6 +43,7 @@ import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtRadius
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.isLargeText
 
 enum class SelectionStyle {
     /** Step 1: round icon that fills with the accent, small check on the right. */
@@ -127,7 +128,7 @@ fun SelectionCard(
     }
 }
 
-/** Radio tile of the Cranial Epicenter card, orange when chosen. */
+/** Radio tile of the Pain Location card, orange when chosen. */
 @Composable
 fun RegionOption(title: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val haptics = LocalHapticFeedback.current
@@ -157,7 +158,7 @@ fun RegionOption(title: String, selected: Boolean, onClick: () -> Unit, modifier
             title,
             MtTheme.type.subhead.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, fontSize = MtTheme.type.body.fontSize),
             color = if (selected) MtColors.Amber else MtColors.Caption,
-            maxLines = 2,
+            maxLines = if (isLargeText) 4 else 2,
         )
     }
 }
@@ -196,12 +197,12 @@ fun SelectableCapsule(
         val style = MtTheme.type.subhead.copy(fontSize = MtTheme.type.body.fontSize)
         Box(contentAlignment = Alignment.Center) {
             // The bold copy holds the width, so a selected capsule does not reflow the FlowRow it sits in.
-            MtText(title, style.copy(fontWeight = FontWeight.Bold), Modifier.clearAndSetSemantics {}, color = Color.Transparent, maxLines = 2)
+            MtText(title, style.copy(fontWeight = FontWeight.Bold), Modifier.clearAndSetSemantics {}, color = Color.Transparent, maxLines = if (isLargeText) 4 else 2)
             MtText(
                 title,
                 style.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
                 color = if (selected) accent else MtColors.Caption,
-                maxLines = 2,
+                maxLines = if (isLargeText) 4 else 2,
             )
         }
     }
@@ -209,7 +210,7 @@ fun SelectableCapsule(
 
 private val CapsuleHeight = 40.dp
 
-/** A medication taken during the episode, green as in the Acute Abortive Therapy card. */
+/** A medication taken during the episode, green as in the Medications card. */
 @Composable
 fun MedicationCard(name: String, detail: String, onRemove: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(MtRadius.md)
@@ -228,8 +229,8 @@ fun MedicationCard(name: String, detail: String, onRemove: () -> Unit, modifier:
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            MtText(name, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), color = MtColors.Green, maxLines = 1)
-            MtText(detail, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, maxLines = 1)
+            MtText(name, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), color = MtColors.Green, maxLines = if (isLargeText) 4 else 2)
+            MtText(detail, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, maxLines = if (isLargeText) 4 else 2)
         }
         Box(
             Modifier.size(MtSpacing.minTouch).semantics { contentDescription = removeLabel }.pressable(onClick = onRemove),
@@ -256,6 +257,6 @@ fun AddRow(text: String, accent: Color, onClick: () -> Unit, modifier: Modifier 
     ) {
         Icon(Symbols.AddCircle, tint = accent, size = 20.dp)
         Spacer(Modifier.width(MtSpacing.sm))
-        MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.TextPrimary, maxLines = 2)
+        MtText(text, MtTheme.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = MtColors.TextPrimary, maxLines = if (isLargeText) 4 else 2)
     }
 }

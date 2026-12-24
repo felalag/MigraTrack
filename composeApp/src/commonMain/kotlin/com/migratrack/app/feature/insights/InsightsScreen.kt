@@ -113,6 +113,7 @@ import com.migratrack.domain.model.TriggerCategory
 import kotlin.math.abs
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
+import kotlinx.datetime.yearMonth
 import org.jetbrains.compose.resources.StringResource
 
 @Composable
@@ -150,11 +151,12 @@ fun InsightsScreen(
                     exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
                 ) {
                     CalendarCard(
-                        calendar = current.calendar,
+                        month = current.insights.month,
+                        lastMonth = current.insights.today.yearMonth,
+                        calendarOf = current.calendarOf,
                         selected = current.selected,
                         day = current.day,
                         timeZone = graph.timeZone(),
-                        canShowNextMonth = current.canShowNextMonth,
                         onShowMonth = viewModel::showMonth,
                         onPickMonth = viewModel::pickMonth,
                         onSelect = viewModel::selectDay,

@@ -34,9 +34,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.migratrack.app.di.LocalAppGraph
 import com.migratrack.app.generated.resources.Res
+import com.migratrack.app.generated.resources.common_end_episode
 import com.migratrack.app.generated.resources.common_intensity_of_ten
 import com.migratrack.app.generated.resources.common_last_30_days
-import com.migratrack.app.generated.resources.common_end_episode
 import com.migratrack.app.generated.resources.common_log_migraine_episode
 import com.migratrack.app.generated.resources.common_medical_disclaimer
 import com.migratrack.app.generated.resources.common_today
@@ -78,6 +78,7 @@ import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtRadius
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.isLargeText
 import com.migratrack.domain.analytics.SummaryCalculator
 import com.migratrack.domain.analytics.SummarySnapshot
 import com.migratrack.domain.model.Episode
@@ -103,7 +104,7 @@ fun SummaryScreen(
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.refreshSleep() }
     }
 
-    Page(title = stringResource(Res.string.tab_summary), onSettings = onOpenSettings, panes = true) {
+    Page(title = stringResource(Res.string.tab_summary), onSettings = onOpenSettings, panes = true, largeText = true) {
         val current = state ?: return@Page
         val snapshot = current.snapshot
         Panes(
@@ -177,14 +178,15 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
         Column(Modifier.clearAndSetSemantics { contentDescription = summary }) {
             SectionCaption(stringResource(Res.string.common_last_30_days), inset = 0.dp)
             Spacer(Modifier.height(MtSpacing.xs))
-            Row(verticalAlignment = Alignment.Bottom) {
+            val tracked = pluralStringResource(Res.plurals.summary_of_tracked_days, snapshot.trackedDays, Numbers.integer(snapshot.trackedDays))
+            if (isLargeText) {
                 MtText(Numbers.integer(snapshot.painFreeDays), MtTheme.type.hero, color = MtColors.TextPrimary)
-                MtText(
-                    " " + pluralStringResource(Res.plurals.summary_of_tracked_days, snapshot.trackedDays, Numbers.integer(snapshot.trackedDays)),
-                    MtTheme.type.headline,
-                    color = MtColors.TextBody,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
+                MtText(tracked, MtTheme.type.headline, color = MtColors.TextBody)
+            } else {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    MtText(Numbers.integer(snapshot.painFreeDays), MtTheme.type.hero, color = MtColors.TextPrimary)
+                    MtText(" $tracked", MtTheme.type.headline, color = MtColors.TextBody, modifier = Modifier.padding(bottom = 8.dp))
+                }
             }
             MtText(stringResource(Res.string.summary_without_logged_episode), MtTheme.type.subhead, color = MtColors.TextSecondary)
             Spacer(Modifier.height(MtSpacing.md))

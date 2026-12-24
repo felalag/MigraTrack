@@ -1,28 +1,19 @@
 package com.migratrack.app.ui.components
 
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.absolutePadding
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.AbsoluteAlignment
-import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,7 +34,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,6 +50,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -81,6 +81,7 @@ import com.migratrack.app.ui.stringResource
 import com.migratrack.app.ui.theme.MtColors
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
+import com.migratrack.app.ui.theme.WithLargeText
 import com.migratrack.app.ui.theme.WithoutFontScaling
 import org.jetbrains.compose.resources.StringResource
 
@@ -175,6 +176,7 @@ fun BrandHeader(
  * A scrolling page under a fixed header, padded for the status bar and the tab bar.
  * Content scrolls beneath the header as it does under a UINavigationBar.
  * With [panes], a wide page of regular width grows to [MaxTwoPaneWidth] and shows the content's [Panes] side by side.
+ * With [largeText], the content and the bottom bar grow with [WithLargeText].
  * [bottomBar] stays above the tab bar, in the column of the content, and the content scrolls above it.
  */
 @Composable
@@ -186,6 +188,7 @@ fun Page(
     scrollState: ScrollState = rememberScrollState(),
     spacing: Dp = MtSpacing.lg,
     panes: Boolean = false,
+    largeText: Boolean = false,
     bottomBar: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -201,7 +204,7 @@ fun Page(
         val twoPanes = panes && window.regularWidth && maxWidth >= TwoPaneMinWidth
         val columnWidth = if (twoPanes) MaxTwoPaneWidth else MaxContentWidth
         val side = if (twoPanes) Modifier else Modifier.besideFold(fold, pageLeft, maxWidth)
-        CompositionLocalProvider(LocalTwoPanes provides twoPanes) {
+        val body = @Composable {
             Column(Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier
@@ -228,11 +231,14 @@ fun Page(
                 }
             }
         }
+        CompositionLocalProvider(LocalTwoPanes provides twoPanes) {
+            if (largeText) WithLargeText(body) else body()
+        }
         BrandHeader(
             title = title,
             onBack = onBack,
             onSettings = onSettings,
-            modifier = Modifier.background(MtColors.Canvas).padding(top = top).then(side).contentColumn(columnWidth),
+            modifier = Modifier.fadeBelow(MtSpacing.md) { scrollState.value }.background(MtColors.Canvas).padding(top = top).then(side).contentColumn(columnWidth),
         )
     }
 }
@@ -245,6 +251,18 @@ private fun Modifier.fadeAbove(height: Dp): Modifier = drawBehind {
         topLeft = Offset(0f, -fade),
         size = Size(size.width, fade),
     )
+}
+
+/** The same fade under the header. It grows with [scrolled], so the first card is clear at the top of the page. */
+private fun Modifier.fadeBelow(height: Dp, scrolled: () -> Int): Modifier = drawBehind {
+    val fade = minOf(height.toPx(), scrolled().toFloat())
+    if (fade > 0f) {
+        drawRect(
+            brush = Brush.verticalGradient(listOf(MtColors.Canvas, Color.Transparent), startY = size.height, endY = size.height + fade),
+            topLeft = Offset(0f, size.height),
+            size = Size(size.width, fade),
+        )
+    }
 }
 
 /** Moves a single column to the wider side of the fold, so that no control lies across it. */

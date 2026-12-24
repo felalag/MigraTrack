@@ -101,7 +101,7 @@
     <string name="episode_pain_intensity_index">Інтэнсіўнасць болю</string>
     <string name="episode_cranial_epicenter">Лакалізацыя болю</string>
     <string name="episode_aura_symptoms">Аўра і сэнсарныя сімптомы</string>
-    <string name="episode_acute_therapy">Купіраванне прыступу</string>
+    <string name="episode_acute_therapy">Лякарствы</string>
     <string name="episode_add_medication_row">Дадаць лякарства або электраліты</string>
     <string name="episode_start">Пачатак прыступу</string>
     <string name="episode_start_now">Цяпер</string>

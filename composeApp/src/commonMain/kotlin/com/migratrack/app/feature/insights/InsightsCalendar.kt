@@ -1,15 +1,15 @@
 package com.migratrack.app.feature.insights
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,13 +23,23 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,11 +49,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -54,8 +67,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.calendar_choose_month_a11y
@@ -99,12 +114,18 @@ import com.migratrack.app.ui.uppercaseInAppLanguage
 import com.migratrack.domain.analytics.CalendarDay
 import com.migratrack.domain.analytics.DayEpisodes
 import com.migratrack.domain.analytics.MonthCalendar
+import kotlin.math.abs
+import kotlin.math.sign
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.YearMonth
-import kotlinx.datetime.minusMonth
-import kotlinx.datetime.plusMonth
+import kotlinx.datetime.minus
+import kotlinx.datetime.monthsUntil
 import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.yearMonth
 
 private val CellGap = 6.dp
 
@@ -112,16 +133,17 @@ private val CellGap = 6.dp
 private val CellHeight = MtSpacing.minTouch - CellGap
 
 /**
- * The month calendar under the Insights chart. A horizontal swipe on the grid moves by a month,
+ * The month calendar under the Insights chart. The grid follows a horizontal swipe to the next or the previous month,
  * as in the system calendars; a tap on the title opens month and year wheels.
  */
 @Composable
 fun CalendarCard(
-    calendar: MonthCalendar,
+    month: YearMonth,
+    lastMonth: YearMonth,
+    calendarOf: (YearMonth) -> MonthCalendar,
     selected: LocalDate?,
     day: DayEpisodes?,
     timeZone: TimeZone,
-    canShowNextMonth: Boolean,
     onShowMonth: (YearMonth) -> Unit,
     onPickMonth: () -> Unit,
     onSelect: (LocalDate) -> Unit,
@@ -129,77 +151,138 @@ fun CalendarCard(
     onDelete: (DayEpisodes) -> Unit,
     onLog: (LocalDate) -> Unit,
 ) {
-    val previousMonth = stringResource(Res.string.calendar_previous_month)
-    val nextMonth = stringResource(Res.string.calendar_next_month)
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val shown by rememberUpdatedState(calendar.month)
-    val nextAllowed by rememberUpdatedState(canShowNextMonth)
+    // The pages count back from the last month, so a new last month needs a new pager.
+    val pager = key(lastMonth) { rememberPagerState(initialPage = month.page(lastMonth)) { MONTH_PAGES } }
+    val shown by rememberUpdatedState(month)
     val showMonth by rememberUpdatedState(onShowMonth)
+    LaunchedEffect(pager, month) {
+        if (pager.settledPage != month.page(lastMonth)) pager.scrollToPage(month.page(lastMonth))
+    }
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.settledPage }.drop(1).collect { page ->
+            val settled = monthAt(page, lastMonth)
+            if (settled != shown) showMonth(settled)
+        }
+    }
     Card(bordered = true, contentPadding = PaddingValues(MtSpacing.md)) {
-        Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.md)) {
-            CalendarHeader(calendar, onPickMonth)
-            Column(
-                Modifier
-                    .semantics {
-                        customActions = buildList {
-                            add(CustomAccessibilityAction(previousMonth) { onShowMonth(calendar.month.minusMonth()); true })
-                            if (canShowNextMonth) add(CustomAccessibilityAction(nextMonth) { onShowMonth(calendar.month.plusMonth()); true })
-                        }
-                    }
-                    // Keyed on the direction only: a key that changes restarts the detector, and a month that loads
-                    // during the next swipe would then leave that swipe to the tab pager.
-                    .pointerInput(rtl) {
-                        // Travel toward the reading start shows the next month: to the left in English, to the right in Arabic.
-                        var travel = 0f
-                        detectHorizontalDragGestures(
-                            onDragStart = { travel = 0f },
-                            onDragEnd = {
-                                val threshold = 48.dp.toPx()
-                                when {
-                                    travel < -threshold && nextAllowed -> showMonth(shown.plusMonth())
-                                    travel > threshold -> showMonth(shown.minusMonth())
-                                }
-                            },
-                        ) { change, amount ->
-                            travel += if (rtl) -amount else amount
-                            change.consume()
-                        }
-                    },
-                verticalArrangement = Arrangement.spacedBy(MtSpacing.xs),
-            ) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CellGap)) {
-                    calendar.weekdays.forEach { weekday ->
-                        MtText(
-                            Dates.narrowWeekday(weekday),
-                            MtTheme.type.caption,
-                            color = MtColors.TextSecondary,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(1f).padding(vertical = MtSpacing.xs),
-                        )
-                    }
-                }
-                AnimatedContent(
-                    targetState = calendar,
-                    contentKey = { it.month },
-                    transitionSpec = {
-                        // The slide offsets are screen x values, so the mirrored grid needs the opposite sign.
-                        val forward = (targetState.month > initialState.month) != rtl
-                        (slideInHorizontally { width -> if (forward) width else -width } + fadeIn()) togetherWith
-                            (slideOutHorizontally { width -> if (forward) -width else width } + fadeOut()) using
-                            SizeTransform(clip = false)
-                    },
-                ) { shown ->
-                    DayGrid(shown, selected, onSelect)
-                }
-            }
-            if (day != null) DayPreview(day, timeZone, onEdit, onDelete, onLog)
+        CalendarHeader(monthAt(pager.currentPage, lastMonth), onPickMonth)
+        Spacer(Modifier.height(MtSpacing.md))
+        MonthPager(pager, lastMonth, calendarOf, selected, onSelect)
+        DayPreviewSlot(day) { shownDay ->
+            DayPreview(shownDay, timeZone, onEdit, onDelete, onLog)
         }
     }
 }
 
+/** A century back from the last month. */
+private const val MONTH_PAGES = 1200
+
+private fun monthAt(page: Int, lastMonth: YearMonth): YearMonth = lastMonth.minus(MONTH_PAGES - 1 - page, DateTimeUnit.MONTH)
+
+private fun YearMonth.page(lastMonth: YearMonth): Int = (MONTH_PAGES - 1 - monthsUntil(lastMonth)).coerceIn(0, MONTH_PAGES - 1)
+
 @Composable
-private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
-    val month = Dates.monthYear(calendar.month)
+private fun MonthPager(
+    pager: PagerState,
+    lastMonth: YearMonth,
+    calendarOf: (YearMonth) -> MonthCalendar,
+    selected: LocalDate?,
+    onSelect: (LocalDate) -> Unit,
+) {
+    val previousMonth = stringResource(Res.string.calendar_previous_month)
+    val nextMonth = stringResource(Res.string.calendar_next_month)
+    val scope = rememberCoroutineScope()
+    val edge = remember { EdgeStretch() }
+    fun turn(pages: Int): Boolean {
+        scope.launch { pager.animateScrollToPage(pager.currentPage + pages) }
+        return true
+    }
+    Column(
+        Modifier.semantics {
+            customActions = buildList {
+                if (pager.canScrollBackward) add(CustomAccessibilityAction(previousMonth) { turn(-1) })
+                if (pager.canScrollForward) add(CustomAccessibilityAction(nextMonth) { turn(1) })
+            }
+        },
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CellGap)) {
+            remember(calendarOf, lastMonth) { calendarOf(lastMonth).weekdays }.forEach { weekday ->
+                MtText(
+                    Dates.narrowWeekday(weekday),
+                    MtTheme.type.caption,
+                    color = MtColors.TextSecondary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f).padding(vertical = MtSpacing.xs),
+                )
+            }
+        }
+        HorizontalPager(
+            state = pager,
+            // The pager clips its pages, so it leaves room for the ring of a picked day and for the touch areas of the cells.
+            modifier = Modifier
+                .outset(MtSpacing.md)
+                .nestedScroll(edge)
+                .graphicsLayer { translationX = edge.offset },
+            key = { it },
+        ) { page ->
+            val month = monthAt(page, lastMonth)
+            val calendar = remember(calendarOf, month) { calendarOf(month) }
+            Box(Modifier.padding(horizontal = MtSpacing.md, vertical = MtSpacing.xs)) {
+                DayGrid(calendar, selected?.takeIf { it.yearMonth == month }, onSelect)
+            }
+        }
+    }
+}
+
+private fun Modifier.outset(horizontal: Dp): Modifier = layout { measurable, constraints ->
+    val extra = horizontal.roundToPx()
+    val placeable = measurable.measure(constraints.offset(horizontal = 2 * extra))
+    layout(placeable.width - 2 * extra, placeable.height) { placeable.place(-extra, 0) }
+}
+
+/** Lets the grid give a little past the last month. It also keeps that drag from the tab pager around the calendar. */
+private class EdgeStretch : NestedScrollConnection {
+    var offset by mutableFloatStateOf(0f)
+        private set
+
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+        if (offset == 0f || sign(available.x) == sign(offset)) return Offset.Zero
+        val back = if (abs(available.x) < abs(offset)) available.x else -offset
+        offset += back
+        return Offset(back, 0f)
+    }
+
+    override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+        if (source == NestedScrollSource.UserInput) offset += available.x / (3f + abs(offset) / 20f)
+        return Offset(available.x, 0f)
+    }
+
+    override suspend fun onPreFling(available: Velocity): Velocity {
+        if (offset == 0f) return Velocity.Zero
+        animate(offset, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { value, _ -> offset = value }
+        return Velocity(available.x, 0f)
+    }
+
+    override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity = Velocity(available.x, 0f)
+}
+
+/** Opens and closes the preview smoothly. The last day stays while the slot closes. */
+@Composable
+private fun DayPreviewSlot(day: DayEpisodes?, content: @Composable (DayEpisodes) -> Unit) {
+    var last by remember { mutableStateOf(day) }
+    if (day != null) last = day
+    AnimatedVisibility(
+        visible = day != null,
+        enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+    ) {
+        Box(Modifier.padding(top = MtSpacing.md)) { last?.let { content(it) } }
+    }
+}
+
+@Composable
+private fun CalendarHeader(shown: YearMonth, onPickMonth: () -> Unit) {
+    val month = Dates.monthYear(shown)
     val description = stringResource(Res.string.calendar_choose_month_a11y, month)
     val title = MtTheme.type.title2.copy(fontWeight = FontWeight.Bold)
     val press = remember { MutableInteractionSource() }
@@ -226,7 +309,7 @@ private fun CalendarHeader(calendar: MonthCalendar, onPickMonth: () -> Unit) {
                 autoSize = TextAutoSize.StepBased(minFontSize = MinTitleSize, maxFontSize = title.fontSize),
                 modifier = Modifier.weight(1f, fill = false),
             )
-            Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary, size = 18.dp)
+            Icon(Symbols.ExpandMore, tint = MtColors.TextSecondary, size = 18.dp)
         }
         Box(Modifier.fillMaxWidth().height(0.5.dp).background(Color.White.copy(alpha = 0.05f)))
     }
@@ -240,12 +323,15 @@ private val TitleLine = 24.dp
 @Composable
 private fun DayGrid(calendar: MonthCalendar, selected: LocalDate?, onSelect: (LocalDate) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(CellGap)) {
-        calendar.days.chunked(7).forEach { week ->
+        val weeks = calendar.days.chunked(7)
+        weeks.forEach { week ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CellGap)) {
                 week.forEach { day -> DayCell(day, day.date == selected, onSelect, Modifier.weight(1f)) }
                 repeat(7 - week.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+        // Every month takes six rows, so the page under the calendar keeps its place.
+        repeat(6 - weeks.size) { Spacer(Modifier.height(CellHeight)) }
     }
 }
 

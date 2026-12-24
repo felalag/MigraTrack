@@ -204,7 +204,7 @@ The journeys come from two roles: a patient with migraine, and a doctor who read
 | Public URLs | `curl` on `/`, `/privacy/`, `/support/`, `/terms/` | HTTP 200 |
 | Clean install | iPhone 18 Pro, Release | Welcome → setup → Summary work |
 | Data device | iPhone 18 Pro Max, Release over the existing v3 database (68 episodes) | The data opens. Log form checked. |
-| Largest text size | iPhone 18 Pro Max, `accessibility-extra-extra-extra-large` | No overlap. Text stops at 135%. |
+| Largest text size | iPhone 18 Pro Max, `accessibility-extra-extra-extra-large` | No overlap. Text stops at 135%. Since December 24, 2026, Summary, Log Episode and Edit Episode grow to 200%. |
 | iPad compatibility | iPad Pro 11-inch (M5), iPadOS 27 | Opens in an iPhone-shaped window |
 | Apple Watch | Series 12 (46 mm), Release | Summary shows the synced value |
 | VoiceOver | — | Not tested on a device. The simulator gives no VoiceOver, and the Accessibility Inspector was not available to this session. |

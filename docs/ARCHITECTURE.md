@@ -66,7 +66,7 @@ The Log Episode form starts from it, and quick logging saves it unchanged. The w
 - **Edit.** `UpdateEpisode` keeps the id and the source. `EpisodeRepository.add` replaces the stored episode with the same id, and the phone context carries the new version to the watch.
 - **End and undo.** After End Episode, a banner offers Undo for 6 seconds. `ReopenEpisode` removes the end, unless the end changed since or another episode goes on.
 - **Unsaved edits.** Back, the edge swipe and a tab ask before they close an episode form with changes (`EpisodeFormViewModel.confirmLeave`).
-- **Insights.** `InsightsCalculator` takes the browsed month. `CalendarBuilder` builds the month grid, which starts on Monday, and the preview of one day.
+- **Insights.** `InsightsCalculator` takes the browsed month. `CalendarBuilder` builds the month grid, which starts on Monday, and the preview of one day. The grid is a pager that counts months back from the current one. `EdgeStretch` keeps a swipe past the last month from the tab pager.
 
 ## Native feel
 

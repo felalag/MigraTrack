@@ -56,7 +56,7 @@ object EnglishReportStrings : ReportStrings {
 
     override val columnDateTime = "Date & Time"
     override val columnPain = "Pain"
-    override val columnEpicenter = "Epicenter"
+    override val columnEpicenter = "Location"
     override val columnSymptoms = "Symptoms"
     override val columnMedications = "Medications"
     override val columnTriggers = "Triggers"
@@ -76,7 +76,7 @@ object EnglishReportStrings : ReportStrings {
     override val headerEnded = "Ended"
     override val headerDuration = "Duration (min)"
     override val headerPainIntensity = "Pain Intensity (1–10)"
-    override val headerEpicenter = "Cranial Epicenter"
+    override val headerEpicenter = "Pain Location"
     override val headerSymptoms = "Aura & Sensory Symptoms"
     override val headerMedications = "Medications"
     override val headerTriggers = "Possible Triggers"

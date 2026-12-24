@@ -98,7 +98,7 @@
     <string name="episode_pain_intensity_index">Ауырсыну қарқындылығы</string>
     <string name="episode_cranial_epicenter">Ауырсыну орны</string>
     <string name="episode_aura_symptoms">Аура және сенсорлық белгілер</string>
-    <string name="episode_acute_therapy">Ұстаманы басу</string>
+    <string name="episode_acute_therapy">Дәрілер</string>
     <string name="episode_add_medication_row">Дәрі немесе электролит қосу</string>
     <string name="episode_start">Ұстаманың басталуы</string>
     <string name="episode_start_now">Қазір</string>
