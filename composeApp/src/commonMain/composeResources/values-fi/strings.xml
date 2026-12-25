@@ -71,7 +71,6 @@
         <item quantity="one">%1$s / %2$s seuratusta päivästä ilman kirjattua kohtausta viimeisten 30 päivän aikana</item>
         <item quantity="other">%1$s / %2$s seuratusta päivästä ilman kirjattua kohtausta viimeisten 30 päivän aikana</item>
     </plurals>
-    <string name="summary_tracking_start_note">Lasketaan päivästä, jona aloitit seurannan. Sitä edeltäviä päiviä ei ole seurattu.</string>
     <string name="strip_legend_migraine">Migreeni</string>
     <string name="strip_legend_pain_free">Kivuton</string>
     <string name="strip_legend_not_tracked">Ei seurattu</string>

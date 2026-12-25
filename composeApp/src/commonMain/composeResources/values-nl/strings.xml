@@ -69,7 +69,6 @@
         <item quantity="one">%1$s van %2$s bijgehouden dag zonder genoteerde aanval in de laatste 30 dagen</item>
         <item quantity="other">%1$s van %2$s bijgehouden dagen zonder genoteerde aanval in de laatste 30 dagen</item>
     </plurals>
-    <string name="summary_tracking_start_note">Geteld vanaf de dag waarop u begon met bijhouden. Eerdere dagen zijn niet bijgehouden.</string>
     <string name="strip_legend_migraine">Migraine</string>
     <string name="strip_legend_pain_free">Pijnvrij</string>
     <string name="strip_legend_not_tracked">Geen gegevens</string>

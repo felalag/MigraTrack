@@ -70,7 +70,6 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">過去30日間の記録した%2$s日のうち、%1$s日は発作の記録がありません</item>
     </plurals>
-    <string name="summary_tracking_start_note">記録を始めた日から数えます。それより前の日は記録の対象外です。</string>
     <string name="strip_legend_migraine">片頭痛</string>
     <string name="strip_legend_pain_free">痛みなし</string>
     <string name="strip_legend_not_tracked">記録なし</string>

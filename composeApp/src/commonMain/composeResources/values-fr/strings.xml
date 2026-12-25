@@ -72,7 +72,6 @@
         <item quantity="many">%1$s sur %2$s jours suivis sans crise notée au cours des 30 derniers jours</item>
         <item quantity="other">%1$s sur %2$s jours suivis sans crise notée au cours des 30 derniers jours</item>
     </plurals>
-    <string name="summary_tracking_start_note">Compté à partir du jour où vous avez commencé le suivi. Les jours précédents ne sont pas suivis.</string>
     <string name="strip_legend_migraine">Migraine</string>
     <string name="strip_legend_pain_free">Sans douleur</string>
     <string name="strip_legend_not_tracked">Non suivi</string>

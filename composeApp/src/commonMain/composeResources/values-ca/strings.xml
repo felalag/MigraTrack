@@ -72,7 +72,6 @@
         <item quantity="many">%1$s de %2$s dies amb seguiment sense cap crisi anotada en els últims 30 dies</item>
         <item quantity="other">%1$s de %2$s dies amb seguiment sense cap crisi anotada en els últims 30 dies</item>
     </plurals>
-    <string name="summary_tracking_start_note">Es compta des del dia que vau començar el seguiment. Els dies anteriors no tenen seguiment.</string>
     <string name="strip_legend_migraine">Migranya</string>
     <string name="strip_legend_pain_free">Sense dolor</string>
     <string name="strip_legend_not_tracked">Sense dades</string>

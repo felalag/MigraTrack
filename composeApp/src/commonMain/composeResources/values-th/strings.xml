@@ -70,7 +70,6 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">%1$s จาก %2$s วันที่ติดตามไม่มีอาการปวดที่บันทึกไว้ใน 30 วันที่ผ่านมา</item>
     </plurals>
-    <string name="summary_tracking_start_note">นับตั้งแต่วันที่คุณเริ่มติดตาม วันก่อนหน้านั้นไม่ได้ติดตาม</string>
     <string name="strip_legend_migraine">ไมเกรน</string>
     <string name="strip_legend_pain_free">ไม่ปวด</string>
     <string name="strip_legend_not_tracked">ไม่ได้ติดตาม</string>

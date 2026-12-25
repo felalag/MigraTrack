@@ -72,7 +72,6 @@
         <item quantity="one">ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ %2$s ದಿನದಲ್ಲಿ %1$s ದಿನ ಯಾವುದೇ ಅಟ್ಯಾಕ್ ದಾಖಲಾಗಿಲ್ಲ</item>
         <item quantity="other">ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ %2$s ದಿನಗಳಲ್ಲಿ %1$s ದಿನ ಯಾವುದೇ ಅಟ್ಯಾಕ್ ದಾಖಲಾಗಿಲ್ಲ</item>
     </plurals>
-    <string name="summary_tracking_start_note">ನೀವು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಆರಂಭಿಸಿದ ದಿನದಿಂದ ಎಣಿಸಲಾಗಿದೆ. ಅದಕ್ಕಿಂತ ಹಿಂದಿನ ದಿನಗಳು ಟ್ರ್ಯಾಕ್ ಆಗಿಲ್ಲ.</string>
     <string name="strip_legend_migraine">ಮೈಗ್ರೇನ್</string>
     <string name="strip_legend_pain_free">ನೋವಿಲ್ಲ</string>
     <string name="strip_legend_not_tracked">ಟ್ರ್ಯಾಕ್ ಇಲ್ಲ</string>

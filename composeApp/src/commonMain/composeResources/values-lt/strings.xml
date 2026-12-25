@@ -75,7 +75,6 @@
         <item quantity="many">%1$s iš %2$s stebėtos dienos be įrašyto priepuolio per pastarąsias 30 dienų</item>
         <item quantity="other">%1$s iš %2$s stebėtų dienų be įrašyto priepuolio per pastarąsias 30 dienų</item>
     </plurals>
-    <string name="summary_tracking_start_note">Skaičiuojama nuo dienos, kai pradėjote stebėti. Ankstesnės dienos nestebėtos.</string>
     <string name="strip_legend_migraine">Migrena</string>
     <string name="strip_legend_pain_free">Be skausmo</string>
     <string name="strip_legend_not_tracked">Nestebėta</string>

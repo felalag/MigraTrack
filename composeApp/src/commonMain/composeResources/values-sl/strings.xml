@@ -76,7 +76,6 @@
         <item quantity="few">%1$s od %2$s spremljanih dni brez zabeleženega napada v zadnjih 30 dneh</item>
         <item quantity="other">%1$s od %2$s spremljanih dni brez zabeleženega napada v zadnjih 30 dneh</item>
     </plurals>
-    <string name="summary_tracking_start_note">Šteje se od dneva, ko ste začeli spremljati. Dnevi pred tem niso spremljani.</string>
     <string name="strip_legend_migraine">Migrena</string>
     <string name="strip_legend_pain_free">Brez bolečin</string>
     <string name="strip_legend_not_tracked">Ni spremljano</string>

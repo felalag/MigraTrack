@@ -72,7 +72,6 @@
         <item quantity="one">গত 30 দিনে ট্র্যাক করা %2$s দিনের মধ্যে %1$s দিন কোনো অ্যাটাক রেকর্ড হয়নি</item>
         <item quantity="other">গত 30 দিনে ট্র্যাক করা %2$s দিনের মধ্যে %1$s দিন কোনো অ্যাটাক রেকর্ড হয়নি</item>
     </plurals>
-    <string name="summary_tracking_start_note">যেদিন আপনি ট্র্যাক করা শুরু করেছেন, সেদিন থেকে গোনা হয়েছে। তার আগের দিনগুলো ট্র্যাক করা হয়নি।</string>
     <string name="strip_legend_migraine">মাইগ্রেন</string>
     <string name="strip_legend_pain_free">ব্যথামুক্ত</string>
     <string name="strip_legend_not_tracked">ট্র্যাক হয়নি</string>

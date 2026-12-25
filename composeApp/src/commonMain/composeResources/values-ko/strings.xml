@@ -70,7 +70,6 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">지난 30일 중 기록한 %2$s일 가운데 %1$s일은 발작 기록이 없습니다</item>
     </plurals>
-    <string name="summary_tracking_start_note">기록을 시작한 날부터 셉니다. 그 이전의 날은 기록 대상이 아닙니다.</string>
     <string name="strip_legend_migraine">편두통</string>
     <string name="strip_legend_pain_free">통증 없음</string>
     <string name="strip_legend_not_tracked">기록 안 함</string>

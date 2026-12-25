@@ -72,7 +72,6 @@
         <item quantity="one">Az utolsó 30 napban %2$s követett napból %1$s telt rögzített roham nélkül</item>
         <item quantity="other">Az utolsó 30 napban %2$s követett napból %1$s telt rögzített roham nélkül</item>
     </plurals>
-    <string name="summary_tracking_start_note">A követés kezdőnapjától számolva. A korábbi napok nem követettek.</string>
     <string name="strip_legend_migraine">Migrén</string>
     <string name="strip_legend_pain_free">Fájdalommentes</string>
     <string name="strip_legend_not_tracked">Nem követett</string>

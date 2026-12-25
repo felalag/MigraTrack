@@ -72,7 +72,6 @@
         <item quantity="many">%1$s de %2$s dias monitorados sem crise registrada nos últimos 30 dias</item>
         <item quantity="other">%1$s de %2$s dias monitorados sem crise registrada nos últimos 30 dias</item>
     </plurals>
-    <string name="summary_tracking_start_note">A contagem começa no dia em que você começou o monitoramento. Os dias anteriores não são monitorados.</string>
     <string name="strip_legend_migraine">Enxaqueca</string>
     <string name="strip_legend_pain_free">Sem dor</string>
     <string name="strip_legend_not_tracked">Não monitorado</string>

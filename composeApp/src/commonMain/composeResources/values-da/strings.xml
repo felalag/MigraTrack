@@ -70,7 +70,6 @@
         <item quantity="one">%1$s af %2$s registreret dag uden et registreret anfald de seneste 30 dage</item>
         <item quantity="other">%1$s af %2$s registrerede dage uden et registreret anfald de seneste 30 dage</item>
     </plurals>
-    <string name="summary_tracking_start_note">Tælles fra den dag, du begyndte at registrere. Dage før det er ikke registreret.</string>
     <string name="strip_legend_migraine">Migræne</string>
     <string name="strip_legend_pain_free">Smertefri</string>
     <string name="strip_legend_not_tracked">Ingen data</string>

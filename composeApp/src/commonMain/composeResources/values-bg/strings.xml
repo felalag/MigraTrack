@@ -69,7 +69,6 @@
         <item quantity="one">%1$s от %2$s ден на проследяване без записан пристъп през последните 30 дни</item>
         <item quantity="other">%1$s от %2$s дни на проследяване без записан пристъп през последните 30 дни</item>
     </plurals>
-    <string name="summary_tracking_start_note">Броят се от деня, в който започнахте проследяването. По-ранните дни не се проследяват.</string>
     <string name="strip_legend_migraine">Мигрена</string>
     <string name="strip_legend_pain_free">Без болка</string>
     <string name="strip_legend_not_tracked">Няма данни</string>

@@ -70,7 +70,6 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">最近 30 天的 %2$s 個記錄日中，有 %1$s 天無發作紀錄</item>
     </plurals>
-    <string name="summary_tracking_start_note">從您開始記錄的那天算起。之前的日子不列入計算。</string>
     <string name="strip_legend_migraine">偏頭痛</string>
     <string name="strip_legend_pain_free">無痛</string>
     <string name="strip_legend_not_tracked">未記錄</string>

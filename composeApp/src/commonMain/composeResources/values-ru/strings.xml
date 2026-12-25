@@ -73,7 +73,6 @@
         <item quantity="many">%1$s из %2$s дней наблюдения без записанного приступа за последние 30 дней</item>
         <item quantity="other">%1$s из %2$s дня наблюдения без записанного приступа за последние 30 дней</item>
     </plurals>
-    <string name="summary_tracking_start_note">Отсчёт идёт с первого дня наблюдения. Более ранние дни не учитываются.</string>
     <string name="strip_legend_migraine">Мигрень</string>
     <string name="strip_legend_pain_free">Без боли</string>
     <string name="strip_legend_not_tracked">Без наблюдения</string>

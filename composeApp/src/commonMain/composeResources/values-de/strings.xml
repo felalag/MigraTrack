@@ -69,7 +69,6 @@
         <item quantity="one">%1$s von %2$s erfassten Tag ohne eingetragene Attacke in den letzten 30 Tagen</item>
         <item quantity="other">%1$s von %2$s erfassten Tagen ohne eingetragene Attacke in den letzten 30 Tagen</item>
     </plurals>
-    <string name="summary_tracking_start_note">Gezählt ab dem Tag, an dem Sie mit der Erfassung begonnen haben. Frühere Tage sind nicht erfasst.</string>
     <string name="strip_legend_migraine">Migräne</string>
     <string name="strip_legend_pain_free">Schmerzfrei</string>
     <string name="strip_legend_not_tracked">Nicht erfasst</string>

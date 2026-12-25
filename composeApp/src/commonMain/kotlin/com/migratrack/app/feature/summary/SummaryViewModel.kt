@@ -21,6 +21,7 @@ import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.SleepSummary
 import com.migratrack.domain.model.trackedSince
 import com.migratrack.domain.platform.SleepAccess
+import com.migratrack.domain.platform.SleepDataSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,7 +36,15 @@ sealed interface SleepCard {
     /** No health store on this device: the card is hidden. */
     data object Hidden : SleepCard
     data object NeedsAccess : SleepCard
-    data class Loaded(val sleep: SleepSummary?) : SleepCard
+
+    /** [showsHint] is true when the app can read no sleep at all: the access is off, or Health has no sleep. */
+    data class Loaded(val sleep: SleepSummary?, val showsHint: Boolean) : SleepCard
+}
+
+internal suspend fun SleepDataSource.card(): SleepCard = when (access()) {
+    SleepAccess.Unavailable -> SleepCard.Hidden
+    SleepAccess.NotRequested -> SleepCard.NeedsAccess
+    SleepAccess.Requested -> lastNight().let { SleepCard.Loaded(it, showsHint = it == null && !hasAnySleep()) }
 }
 
 /** [ongoing] is the newest episode that has not ended yet, if it started within the last 24 hours. */
@@ -59,12 +68,7 @@ class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
     }
 
     fun refreshSleep() = viewModelScope.launch {
-        val source = graph.services.sleep
-        sleepCard.value = when (source.access()) {
-            SleepAccess.Unavailable -> SleepCard.Hidden
-            SleepAccess.NotRequested -> SleepCard.NeedsAccess
-            SleepAccess.Requested -> SleepCard.Loaded(source.lastNight())
-        }
+        sleepCard.value = graph.services.sleep.card()
     }
 
     fun connectHealth() = viewModelScope.launch {

@@ -74,7 +74,6 @@
         <item quantity="many">%1$s з %2$s дзён назірання без запісанага прыступу за апошнія 30 дзён</item>
         <item quantity="other">%1$s з %2$s дня назірання без запісанага прыступу за апошнія 30 дзён</item>
     </plurals>
-    <string name="summary_tracking_start_note">Адлік ідзе з першага дня назірання. Больш раннія дні не ўлічваюцца.</string>
     <string name="strip_legend_migraine">Мігрэнь</string>
     <string name="strip_legend_pain_free">Без болю</string>
     <string name="strip_legend_not_tracked">Без назірання</string>

@@ -72,7 +72,6 @@
         <item quantity="one">ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਟ੍ਰੈਕ ਕੀਤੇ %2$s ਦਿਨ ਵਿੱਚੋਂ %1$s ਦਿਨ ਬਿਨਾਂ ਕਿਸੇ ਦਰਜ ਦੌਰੇ ਦੇ</item>
         <item quantity="other">ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਟ੍ਰੈਕ ਕੀਤੇ %2$s ਦਿਨਾਂ ਵਿੱਚੋਂ %1$s ਦਿਨ ਬਿਨਾਂ ਕਿਸੇ ਦਰਜ ਦੌਰੇ ਦੇ</item>
     </plurals>
-    <string name="summary_tracking_start_note">ਗਿਣਤੀ ਉਸ ਦਿਨ ਤੋਂ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਟ੍ਰੈਕ ਕਰਨਾ ਸ਼ੁਰੂ ਕੀਤਾ। ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਦਿਨ ਟ੍ਰੈਕ ਨਹੀਂ ਹੋਏ।</string>
     <string name="strip_legend_migraine">ਮਾਈਗ੍ਰੇਨ</string>
     <string name="strip_legend_pain_free">ਦਰਦ-ਮੁਕਤ</string>
     <string name="strip_legend_not_tracked">ਟ੍ਰੈਕ ਨਹੀਂ</string>

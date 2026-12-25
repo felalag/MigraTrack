@@ -73,7 +73,6 @@
         <item quantity="two">%1$s מתוך יומיים של מעקב ללא התקף מתועד ב־30 הימים האחרונים</item>
         <item quantity="other">%1$s מתוך %2$s ימי מעקב ללא התקף מתועד ב־30 הימים האחרונים</item>
     </plurals>
-    <string name="summary_tracking_start_note">הספירה מתחילה ביום שבו התחיל המעקב. הימים שלפניו אינם במעקב.</string>
     <string name="strip_legend_migraine">מיגרנה</string>
     <string name="strip_legend_pain_free">ללא כאב</string>
     <string name="strip_legend_not_tracked">לפני המעקב</string>

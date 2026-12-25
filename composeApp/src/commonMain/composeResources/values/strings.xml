@@ -120,7 +120,6 @@
         <item quantity="other">%1$s of %2$s tracked days without a logged episode in the last 30 days</item>
     </plurals>
     <!-- Note under the 30-day strip while the user has tracked for fewer than 30 days. -->
-    <string name="summary_tracking_start_note">Counted from the day you started tracking. Days before it are not tracked.</string>
     <!-- Legend of the 30-day strip: a day with one or more episodes. Max 14 characters. -->
     <string name="strip_legend_migraine">Migraine</string>
     <!-- Legend of the 30-day strip: a tracked day without an episode. Max 14 characters. -->

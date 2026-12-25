@@ -75,7 +75,6 @@
         <item quantity="many">%1$s z %2$s sledovaného dne bez zaznamenaného záchvatu za posledních 30 dní</item>
         <item quantity="other">%1$s z %2$s sledovaných dnů bez zaznamenaného záchvatu za posledních 30 dní</item>
     </plurals>
-    <string name="summary_tracking_start_note">Počítáno ode dne, kdy jste začali sledovat. Dny před ním nejsou sledované.</string>
     <string name="strip_legend_migraine">Migréna</string>
     <string name="strip_legend_pain_free">Bez bolesti</string>
     <string name="strip_legend_not_tracked">Nesledováno</string>

@@ -69,7 +69,6 @@
         <item quantity="one">%1$s από %2$s ημέρα παρακολούθησης χωρίς καταγεγραμμένη κρίση τις τελευταίες 30 ημέρες</item>
         <item quantity="other">%1$s από %2$s ημέρες παρακολούθησης χωρίς καταγεγραμμένη κρίση τις τελευταίες 30 ημέρες</item>
     </plurals>
-    <string name="summary_tracking_start_note">Η μέτρηση ξεκινά από την ημέρα που αρχίσατε την παρακολούθηση. Οι προηγούμενες ημέρες δεν παρακολουθούνται.</string>
     <string name="strip_legend_migraine">Ημικρανία</string>
     <string name="strip_legend_pain_free">Χωρίς πόνο</string>
     <string name="strip_legend_not_tracked">Χωρίς δεδομένα</string>

@@ -72,7 +72,6 @@
         <item quantity="one">Son 30 günde %2$s takip edilen günün %1$s gününde kayıtlı atak yok</item>
         <item quantity="other">Son 30 günde %2$s takip edilen günün %1$s gününde kayıtlı atak yok</item>
     </plurals>
-    <string name="summary_tracking_start_note">Takibe başladığınız günden itibaren sayılır. Önceki günler takip edilmedi.</string>
     <string name="strip_legend_migraine">Migren</string>
     <string name="strip_legend_pain_free">Ağrısız</string>
     <string name="strip_legend_not_tracked">Takip yok</string>

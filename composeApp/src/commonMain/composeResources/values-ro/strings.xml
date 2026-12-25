@@ -73,7 +73,6 @@
         <item quantity="few">%1$s din %2$s zile monitorizate fără atac înregistrat în ultimele 30 de zile</item>
         <item quantity="other">%1$s din %2$s de zile monitorizate fără atac înregistrat în ultimele 30 de zile</item>
     </plurals>
-    <string name="summary_tracking_start_note">Calculat din ziua în care ați început monitorizarea. Zilele dinainte nu sunt monitorizate.</string>
     <string name="strip_legend_migraine">Migrenă</string>
     <string name="strip_legend_pain_free">Fără durere</string>
     <string name="strip_legend_not_tracked">Nemonitorizat</string>

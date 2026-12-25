@@ -71,7 +71,6 @@
         <item quantity="one">Соңғы 30 күнде ұстама тіркелмеген күн: %1$s, бақыланған күн: %2$s</item>
         <item quantity="other">Соңғы 30 күнде ұстама тіркелмеген күн: %1$s, бақыланған күн: %2$s</item>
     </plurals>
-    <string name="summary_tracking_start_note">Есеп бақылауды бастаған күннен жүреді. Одан бұрынғы күндер бақыланбайды.</string>
     <string name="strip_legend_migraine">Мигрень</string>
     <string name="strip_legend_pain_free">Ауырсынусыз</string>
     <string name="strip_legend_not_tracked">Деректер жоқ</string>

@@ -69,7 +69,6 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">%1$s daripada %2$s hari dipantau tanpa serangan yang dicatat dalam 30 hari lepas</item>
     </plurals>
-    <string name="summary_tracking_start_note">Dikira dari hari anda mula memantau. Hari sebelumnya tidak dipantau.</string>
     <string name="strip_legend_migraine">Migrain</string>
     <string name="strip_legend_pain_free">Tanpa sakit</string>
     <string name="strip_legend_not_tracked">Tidak dipantau</string>

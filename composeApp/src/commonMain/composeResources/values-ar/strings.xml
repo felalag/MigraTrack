@@ -80,7 +80,6 @@
         <item quantity="many">%1$s من أصل %2$s يومَ متابعة دون نوبة مسجلة في آخر 30 يومًا</item>
         <item quantity="other">%1$s من أصل %2$s يوم متابعة دون نوبة مسجلة في آخر 30 يومًا</item>
     </plurals>
-    <string name="summary_tracking_start_note">يبدأ العدّ من يوم بدء المتابعة. الأيام التي قبله خارج المتابعة.</string>
     <string name="strip_legend_migraine">صداع نصفي</string>
     <string name="strip_legend_pain_free">دون ألم</string>
     <string name="strip_legend_not_tracked">قبل المتابعة</string>

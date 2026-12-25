@@ -71,7 +71,6 @@
         <item quantity="many">%1$s su %2$s giorni monitorati senza attacchi annotati negli ultimi 30 giorni</item>
         <item quantity="other">%1$s su %2$s giorni monitorati senza attacchi annotati negli ultimi 30 giorni</item>
     </plurals>
-    <string name="summary_tracking_start_note">Il conteggio parte dal giorno in cui ha iniziato il monitoraggio. I giorni precedenti non sono monitorati.</string>
     <string name="strip_legend_migraine">Emicrania</string>
     <string name="strip_legend_pain_free">Senza dolore</string>
     <string name="strip_legend_not_tracked">Non monitorato</string>

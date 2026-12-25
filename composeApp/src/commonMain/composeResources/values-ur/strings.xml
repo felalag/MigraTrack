@@ -71,7 +71,6 @@
         <item quantity="one">پچھلے 30 دنوں میں %2$s ٹریک کیے گئے دن میں سے %1$s دن کسی درج شدہ دورے کے بغیر</item>
         <item quantity="other">پچھلے 30 دنوں میں %2$s ٹریک کیے گئے دنوں میں سے %1$s دن کسی درج شدہ دورے کے بغیر</item>
     </plurals>
-    <string name="summary_tracking_start_note">گنتی اس دن سے ہے جب آپ نے ٹریکنگ شروع کی۔ اس سے پہلے کے دن ٹریک نہیں ہوئے۔</string>
     <string name="strip_legend_migraine">مائیگرین</string>
     <string name="strip_legend_pain_free">بغیر درد</string>
     <string name="strip_legend_not_tracked">ٹریکنگ سے پہلے</string>

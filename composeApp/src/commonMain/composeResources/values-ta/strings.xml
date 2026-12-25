@@ -72,7 +72,6 @@
         <item quantity="one">கடந்த 30 நாட்களில் கண்காணித்த %2$s நாளில் %1$s நாட்கள் எந்தத் தாக்குதலும் பதிவாகவில்லை</item>
         <item quantity="other">கடந்த 30 நாட்களில் கண்காணித்த %2$s நாட்களில் %1$s நாட்கள் எந்தத் தாக்குதலும் பதிவாகவில்லை</item>
     </plurals>
-    <string name="summary_tracking_start_note">நீங்கள் கண்காணிக்கத் தொடங்கிய நாளிலிருந்து எண்ணப்பட்டது. அதற்கு முந்தைய நாட்கள் கண்காணிக்கப்படவில்லை.</string>
     <string name="strip_legend_migraine">ஒற்றைத் தலைவலி</string>
     <string name="strip_legend_pain_free">வலியற்றது</string>
     <string name="strip_legend_not_tracked">கண்காணிக்காதது</string>
