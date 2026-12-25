@@ -1,6 +1,6 @@
 # App Store metadata: Hungarian
 
-App Store Connect localization "Hungarian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "roham" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Hungarian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "roham" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Hungarian". The English source and the field lim
 
 ### Promotional text
 
-114 characters of 170.
+152 characters of 170.
 
 ```text
-Rögzítse migrénrohamait iPhone-on vagy Apple Watchon, ismerje meg mintázatait, és ossza meg a jelentést orvosával.
+Rögzítsen egy migrént másodpercek alatt iPhone-on vagy Apple Watchon. Nincs fiók. Nincs szerver. Nincs analitika. PDF- vagy Excel-jelentés az orvosának.
 ```
 
 ### Description
 
-1719 characters of 4000.
+2075 characters of 4000.
 
 ```text
-A MigraTrack a migrénrohamai naplója. Rögzítsen egy rohamot másodpercek alatt, kövesse mintázatait az idő során, és vigyen áttekinthető jelentést a következő vizsgálatra.
+Rögzítsen egy migrént másodpercek alatt iPhone-on vagy Apple Watchon.
+Nincs fiók. Nincs szerver. Nincs analitika. Az adatai Önnél maradnak.
 
-ROHAM RÖGZÍTÉSE
-- Kezdés, fájdalomerősség 1-től 10-ig, aura, tünetek, kiváltó tényezők és gyógyszerek.
-- Szokásos erőssége és szokásos akut gyógyszerei minden új rohamnál előre ki vannak töltve, így gyakran egy koppintás elég.
+A MigraTrack migrén- és fejfájásnapló arra a pillanatra, amikor a roham kezdődik. Erős fájdalomnál kevesebb lépésre van szükség. Mentse a rohamot most, a részleteket pedig adja hozzá később.
+
+GYORS RÖGZÍTÉS
+- iPhone: szokásos erőssége és szokásos akut gyógyszerei minden új rohamnál előre ki vannak töltve, így gyakran egy koppintás elég.
+- Apple Watch: koppintson a számlapon az „Új roham” komplikációra, a Digital Crown elforgatásával állítsa be az erősséget, majd mentse.
+- Az „Új roham” művelet a Parancsok appban vagy a Spotlightban rögzít egy rohamot a szokásos erősséggel.
+- Zárolási képernyő: megnézheti, mióta tart a roham, és ott rögtön be is fejezheti.
+
+TELJES NAPLÓ
+- Kezdés, fájdalomerősség 1-től 10-ig, a fájdalom helye, aura, tünetek, kiváltó tényezők és gyógyszerek.
 - Korábbi napra a naptárból rögzíthet rohamot, és bármelyik rohamot később szerkesztheti.
+- Az Ön engedélyével a MigraTrack beolvassa az alvását az Egészség appból, és az Összegzésben megmutatja a tegnap éjjeli alvást. A MigraTrack semmit sem ír az Egészség appba.
 
 AZ ÖN MINTÁZATAI
-- Az Összegzés a fájdalommentes napokat és a legutóbbi rohamokat mutatja.
+- Az Összegzés az utolsó 30 napot és az utolsó rohamot mutatja.
 - Az Elemzés a rohamokat hetente, havonta, féléves és éves bontásban mutatja, havi naptárral.
-
-EGÉSZSÉG APP
-- Az Ön engedélyével a MigraTrack beolvassa az alvását az Egészség appból, és az Összegzésben megmutatja a tegnap éjjeli alvást.
-- A MigraTrack semmit sem ír az Egészség appba.
-
-APPLE WATCH
-- Fájdalommentes napok a csuklóján.
-- A Digital Crown elforgatásával beállíthatja az erősséget és rögzítheti a rohamot. A roham megjelenik az iPhone-on.
-- Tegye a számlapra az „Új roham” komplikációt.
-
-PARANCSOK
-- Az „Új roham” művelet a Parancsok appban vagy a Spotlightban rögzít egy rohamot a szokásos erősséggel.
 
 JELENTÉSEK ORVOSÁNAK
 - Exportáljon PDF-jelentést vagy Excel-fájlt a választott időszakra.
-- Válassza ki, mit tartalmazzon a jelentés: gyógyszerek, aura és figyelmeztető tünetek, fájdalomdiagramok.
+- Válassza ki, mit tartalmazzon a jelentés: gyógyszerek, aura és figyelmeztető tünetek, kiváltó tényezők, fájdalomdiagramok.
+- Ön dönti el, mikor és kivel oszt meg jelentést.
 
 ADATVÉDELEM AZ ALAPOKTÓL
 - Nincs fiók, nincs szerver, nincs analitika, nincs hirdetés.
-- Az adatai az iPhone-ján és az Apple Watchán maradnak.
+- Az adatai az iPhone-ján és az Apple Watchán maradnak. Ha biztonsági mentést készít az iPhone-járól, a napló is része a mentésnek.
 - A Beállítások › Minden adat törlése bármikor mindent töröl.
 
-A MigraTrack nem orvostechnikai eszköz, és nem ad orvosi tanácsot. Mielőtt változtat a kezelésén, beszéljen orvosával.
+A MigraTrack nem orvostechnikai eszköz, és nem ad orvosi tanácsot. Az app nem állapítja meg a fejfájása okát. Mielőtt változtat a kezelésén, beszéljen orvosával.
 ```
 
 ### Keywords
 
-82 bytes in UTF-8 (73 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrén", "napló" or "jelentések".
+94 bytes in UTF-8 (83 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrén", "napló" or "jelentések".
 
 ```text
-fejfájás,roham,aura,fájdalom,kiváltó,alvás,gyógyszer,orvos,naptár,pdf,óra
+fejfájás,roham,aura,fájdalom,kiváltó,gyógyszer,orvos,naptár,óra,tenziós,menstruáció
 ```
 
 ### What's New

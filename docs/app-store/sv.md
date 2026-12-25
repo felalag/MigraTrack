@@ -1,6 +1,6 @@
 # App Store metadata: Swedish
 
-App Store Connect localization "Swedish". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "anfall" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Swedish". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "anfall" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Swedish". The English source and the field limit
 
 ### Promotional text
 
-104 characters of 170.
+150 characters of 170.
 
 ```text
-Registrera migränanfall på iPhone eller Apple Watch, se dina mönster och dela en rapport med din läkare.
+Registrera en migrän på några sekunder på iPhone eller Apple Watch. Inget konto. Ingen server. Ingen analys. PDF- eller Excel-rapport till din läkare.
 ```
 
 ### Description
 
-1657 characters of 4000.
+2003 characters of 4000.
 
 ```text
-MigraTrack är en dagbok för dina migränanfall. Registrera ett anfall på några sekunder, se dina mönster över tid och ta med en tydlig rapport till nästa besök.
+Registrera en migrän på några sekunder på iPhone eller Apple Watch.
+Inget konto. Ingen server. Ingen analys. Dina data stannar hos dig.
 
-REGISTRERA ETT ANFALL
-- Starttid, smärtintensitet från 1 till 10, aura, symtom, triggrar och läkemedel.
-- Din typiska intensitet och dina vanliga anfallsläkemedel fylls i automatiskt i varje nytt anfall, så ett tryck räcker ofta.
+MigraTrack är en dagbok för migrän och huvudvärk, gjord för stunden då ett anfall börjar. När smärtan är stark behövs färre steg. Spara anfallet nu och lägg till detaljerna senare.
+
+SNABB REGISTRERING
+- iPhone: Din typiska intensitet och dina vanliga anfallsläkemedel fylls i automatiskt i varje nytt anfall, så ett tryck räcker ofta.
+- Apple Watch: Tryck på komplikationen ”Nytt anfall” på urtavlan, vrid på Digital Crown för att ställa in intensiteten och spara.
+- Siri: Säg ”Registrera migrän i MigraTrack” för att registrera ett anfall med din typiska intensitet.
+- Låsskärmen: Se hur länge anfallet har pågått och avsluta det direkt där.
+
+EN KOMPLETT DAGBOK
+- Starttid, smärtintensitet från 1 till 10, smärtans placering, aura, symtom, triggrar och läkemedel.
 - Registrera ett anfall på en tidigare dag från kalendern eller redigera det senare.
+- Med ditt tillstånd läser MigraTrack din sömn från appen Hälsa och visar nattens sömn i Översikt. MigraTrack skriver ingenting till appen Hälsa.
 
 SE DINA MÖNSTER
-- Översikt visar dina smärtfria dagar och dina senaste anfall.
+- Översikt visar dina senaste 30 dagar och ditt senaste anfall.
 - Insikter visar anfall per vecka, månad, sex månader och år, med en månadskalender.
-
-APPEN HÄLSA
-- Med ditt tillstånd läser MigraTrack din sömn från appen Hälsa och visar nattens sömn i Översikt.
-- MigraTrack skriver ingenting till appen Hälsa.
-
-APPLE WATCH
-- Se dina smärtfria dagar på handleden.
-- Vrid på Digital Crown för att ställa in intensiteten och registrera anfallet. Anfallet visas på din iPhone.
-- Lägg till komplikationen ”Nytt anfall” på urtavlan.
-
-SIRI OCH GENVÄGAR
-- Säg ”Registrera migrän i MigraTrack” för att registrera ett anfall med din typiska intensitet.
 
 RAPPORTER TILL DIN LÄKARE
 - Exportera en PDF-rapport eller en Excel-fil för den period som du väljer.
-- Välj vad rapporten innehåller: läkemedel, aura och varningssymtom samt smärtdiagram.
+- Välj vad rapporten innehåller: läkemedel, aura och varningssymtom, triggrar samt smärtdiagram.
+- Du bestämmer när du delar en rapport och med vem.
 
 INTEGRITET FRÅN BÖRJAN
 - Inget konto, ingen server, ingen analys, ingen reklam.
-- Dina data stannar på din iPhone och din Apple Watch.
+- Dina data stannar på din iPhone och din Apple Watch. Om du säkerhetskopierar din iPhone ingår dagboken i säkerhetskopian.
 - Inställningar › Radera alla data raderar allt när som helst.
 
-MigraTrack är inte en medicinteknisk produkt och ger inte medicinsk rådgivning. Prata med din läkare innan du ändrar din behandling.
+MigraTrack är inte en medicinteknisk produkt och ger inte medicinsk rådgivning. Appen fastställer inte orsaken till din huvudvärk. Prata med din läkare innan du ändrar din behandling.
 ```
 
 ### Keywords
 
-91 bytes in UTF-8 (86 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrän", "dagbok" or "rapporter".
+96 bytes in UTF-8 (91 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrän", "dagbok" or "rapporter".
 
 ```text
-huvudvärk,anfall,aura,smärta,trigger,sömn,läkemedel,läkare,kalender,pdf,klocka,triptan
+huvudvärk,anfall,aura,smärta,trigger,läkemedel,läkare,kalender,klocka,triptan,spänning,mens
 ```
 
 ### What's New

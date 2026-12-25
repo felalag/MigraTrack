@@ -1,6 +1,6 @@
 # App Store metadata: Slovak
 
-App Store Connect localization "Slovak". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "záchvat" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Slovak". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "záchvat" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Slovak". The English source and the field limits
 
 ### Promotional text
 
-113 characters of 170.
+145 characters of 170.
 
 ```text
-Zaznamenávajte záchvaty migrény v iPhone alebo v Apple Watch, sledujte svoje vzorce a zdieľajte správu s lekárom.
+Zaznamenajte migrénu za pár sekúnd v iPhone alebo v Apple Watch. Žiadny účet. Žiadny server. Žiadna analytika. Správa PDF alebo Excel pre lekára.
 ```
 
 ### Description
 
-1616 characters of 4000.
+1944 characters of 4000.
 
 ```text
-MigraTrack je denník vašich záchvatov migrény. Zaznamenajte záchvat za pár sekúnd, sledujte svoje vzorce v čase a prineste na ďalšiu návštevu prehľadnú správu.
+Zaznamenajte migrénu za pár sekúnd v iPhone alebo v Apple Watch.
+Žiadny účet. Žiadny server. Žiadna analytika. Vaše údaje zostávajú u vás.
 
-ZÁZNAM ZÁCHVATU
-- Začiatok, intenzita bolesti od 1 do 10, aura, príznaky, spúšťače a lieky.
-- Vaša obvyklá intenzita a obvyklé akútne lieky sa predvyplnia pri každom novom záchvate, často stačí jedno ťuknutie.
+MigraTrack je denník migrény a bolestí hlavy pre chvíľu, keď sa záchvat začína. Pri silnej bolesti potrebujete menej krokov. Uložte záchvat hneď a podrobnosti doplňte neskôr.
+
+RÝCHLY ZÁZNAM
+- iPhone: vaša obvyklá intenzita a obvyklé akútne lieky sa predvyplnia pri každom novom záchvate, často stačí jedno ťuknutie.
+- Apple Watch: ťuknite na ciferníku na komplikáciu „Nový záchvat“, otáčaním korunky Digital Crown nastavte intenzitu a uložte.
+- Akcia „Nový záchvat“ v aplikácii Skratky alebo v Spotlighte zapíše záchvat s vašou obvyklou intenzitou.
+- Zamknutá obrazovka: uvidíte, ako dlho záchvat trvá, a môžete ho tam hneď ukončiť.
+
+ÚPLNÝ DENNÍK
+- Začiatok, intenzita bolesti od 1 do 10, miesto bolesti, aura, príznaky, spúšťače a lieky.
 - Záchvat z predchádzajúceho dňa zapíšete z kalendára a každý záchvat môžete neskôr upraviť.
+- S vaším súhlasom MigraTrack číta spánok z aplikácie Zdravie a v Prehľade ukazuje spánok z minulej noci. MigraTrack do aplikácie Zdravie nič nezapisuje.
 
 VAŠE VZORCE
-- Prehľad ukazuje dni bez bolesti a posledné záchvaty.
+- Prehľad ukazuje posledných 30 dní a posledný záchvat.
 - Analýza ukazuje záchvaty za týždeň, mesiac, šesť mesiacov a rok spolu s mesačným kalendárom.
-
-APLIKÁCIA ZDRAVIE
-- S vaším súhlasom MigraTrack číta spánok z aplikácie Zdravie a v Prehľade ukazuje spánok z minulej noci.
-- MigraTrack do aplikácie Zdravie nič nezapisuje.
-
-APPLE WATCH
-- Dni bez bolesti na zápästí.
-- Otáčaním korunky Digital Crown nastavíte intenzitu a záchvat zapíšete. Záchvat sa zobrazí vo vašom iPhone.
-- Pridajte si na ciferník komplikáciu „Nový záchvat“.
-
-SKRATKY
-- Akcia „Nový záchvat“ v aplikácii Skratky alebo v Spotlighte zapíše záchvat s vašou obvyklou intenzitou.
 
 SPRÁVY PRE LEKÁRA
 - Exportujte správu PDF alebo súbor Excel za obdobie, ktoré si vyberiete.
-- Vyberte, čo správa obsahuje: lieky, auru a varovné príznaky a grafy bolesti.
+- Vyberte, čo správa obsahuje: lieky, auru a varovné príznaky, spúšťače a grafy bolesti.
+- Sami rozhodujete, kedy a s kým správu zdieľate.
 
 SÚKROMIE OD ZAČIATKU
 - Žiadny účet, žiadny server, žiadna analytika, žiadne reklamy.
-- Vaše údaje zostávajú vo vašom iPhone a v Apple Watch.
+- Vaše údaje zostávajú vo vašom iPhone a v Apple Watch. Ak si iPhone zálohujete, denník je súčasťou zálohy.
 - Nastavenia › Vymazať všetky údaje kedykoľvek vymaže všetko.
 
-MigraTrack nie je zdravotnícka pomôcka a neposkytuje lekárske rady. Pred zmenou liečby sa poraďte so svojím lekárom.
+MigraTrack nie je zdravotnícka pomôcka a neposkytuje lekárske rady. Aplikácia neurčuje príčinu vašich bolestí hlavy. Pred zmenou liečby sa poraďte so svojím lekárom.
 ```
 
 ### Keywords
 
-90 bytes in UTF-8 (80 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrény", "denník" or "správy".
+92 bytes in UTF-8 (81 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrény", "denník" or "správy".
 
 ```text
-bolesť hlavy,záchvat,aura,bolesť,spúšťač,spánok,lieky,lekár,kalendár,pdf,hodinky
+bolesť hlavy,záchvat,aura,spúšťač,lieky,lekár,kalendár,hodinky,tenzná,menštruácia
 ```
 
 ### What's New

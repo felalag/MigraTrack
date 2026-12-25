@@ -1,6 +1,6 @@
 # App Store metadata: Malay
 
-App Store Connect localization "Malay". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "serangan" for attack and episode, as Malaysian patient texts and the Cochrane summaries in Malay say it. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 19, 2026.
+App Store Connect localization "Malay". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "serangan" for attack and episode, as Malaysian patient texts and the Cochrane summaries in Malay say it. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Malay". The English source and the field limits 
 
 ### Promotional text
 
-108 characters of 170.
+149 characters of 170.
 
 ```text
-Catat serangan migrain pada iPhone atau Apple Watch, lihat corak anda dan kongsi laporan dengan doktor anda.
+Catat migrain dalam beberapa saat pada iPhone atau Apple Watch. Tiada akaun. Tiada pelayan. Tiada analitik. Laporan PDF atau Excel untuk doktor anda.
 ```
 
 ### Description
 
-1754 characters of 4000.
+2118 characters of 4000.
 
 ```text
-MigraTrack ialah diari untuk serangan migrain anda. Catat serangan dalam beberapa saat, ikuti corak anda dari semasa ke semasa dan bawa laporan yang jelas ke temu janji seterusnya.
+Catat migrain dalam beberapa saat pada iPhone atau Apple Watch.
+Tiada akaun. Tiada pelayan. Tiada analitik. Data anda kekal bersama anda.
 
-MENCATAT SERANGAN
-- Masa mula, keamatan sakit 1 hingga 10, aura, simptom, pencetus dan ubat.
-- Keamatan biasa dan ubat semasa serangan yang biasa anda ambil diisi terlebih dahulu dalam setiap serangan baharu, jadi selalunya cukup satu ketikan.
+MigraTrack ialah diari migrain dan sakit kepala yang dibuat untuk saat serangan bermula. Apabila sakit teruk, anda memerlukan langkah yang lebih sedikit. Simpan serangan sekarang dan tambah butirannya kemudian.
+
+CATATAN PANTAS
+- iPhone: keamatan biasa dan ubat semasa serangan yang biasa anda ambil diisi terlebih dahulu dalam setiap serangan baharu, jadi selalunya cukup satu ketikan.
+- Apple Watch: ketik komplikasi "Serangan baru" pada muka jam, putar Digital Crown untuk menetapkan keamatan, kemudian simpan.
+- Siri: sebut "Catat migrain dalam MigraTrack" untuk mencatat serangan dengan keamatan biasa anda.
+- Skrin Kunci: lihat berapa lama serangan berlangsung dan tamatkannya terus dari situ.
+
+DIARI YANG LENGKAP
+- Masa mula, keamatan sakit 1 hingga 10, lokasi sakit, aura, simptom, pencetus dan ubat.
 - Tambah serangan untuk hari yang telah berlalu daripada kalendar, atau edit serangan kemudian.
+- Dengan kebenaran anda, MigraTrack membaca tidur anda daripada app Kesihatan dan menunjukkan tidur malam tadi dalam Ringkasan. MigraTrack tidak menulis apa-apa ke dalam app Kesihatan.
 
 CORAK ANDA
-- Ringkasan menunjukkan hari tanpa sakit dan serangan terakhir anda.
+- Ringkasan menunjukkan 30 hari lepas dan serangan terakhir anda.
 - Analisis menunjukkan serangan mengikut minggu, bulan, enam bulan dan tahun, bersama kalendar bulanan.
-
-APP KESIHATAN
-- Dengan kebenaran anda, MigraTrack membaca tidur anda daripada app Kesihatan dan menunjukkan tidur malam tadi dalam Ringkasan.
-- MigraTrack tidak menulis apa-apa ke dalam app Kesihatan.
-
-APPLE WATCH
-- Hari tanpa sakit anda terus di pergelangan tangan.
-- Putar Digital Crown untuk menetapkan keamatan dan catat serangan. Serangan dipaparkan pada iPhone anda.
-- Tambah komplikasi "Serangan baru" pada muka jam.
-
-SIRI DAN PINTASAN
-- Sebut "Catat migrain dalam MigraTrack" untuk mencatat serangan dengan keamatan biasa anda.
 
 LAPORAN UNTUK DOKTOR ANDA
 - Eksport laporan PDF atau fail Excel untuk tempoh yang anda pilih.
-- Pilih kandungan laporan: ubat, aura dan simptom amaran, carta keamatan sakit.
+- Pilih kandungan laporan: ubat, aura dan simptom amaran, pencetus, carta keamatan sakit.
+- Anda yang menentukan bila dan dengan siapa laporan dikongsi.
 
 PRIVASI SEJAK AWAL
 - Tiada akaun, tiada pelayan, tiada analitik, tiada iklan.
-- Data anda kekal dalam iPhone dan Apple Watch anda.
+- Data anda kekal dalam iPhone dan Apple Watch anda. Jika anda menyandarkan iPhone, diari anda termasuk dalam sandaran itu.
 - Seting › Padam semua data memadam segala-galanya pada bila-bila masa.
 
-MigraTrack bukan peranti perubatan dan tidak memberikan nasihat perubatan. Berbincang dengan doktor anda sebelum mengubah rawatan.
+MigraTrack bukan peranti perubatan dan tidak memberikan nasihat perubatan. App ini tidak mengenal pasti punca sakit kepala anda. Berbincang dengan doktor anda sebelum mengubah rawatan.
 ```
 
 ### Keywords
 
-91 bytes in UTF-8 (91 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrain", "diari" or "laporan".
+95 bytes in UTF-8 (95 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrain", "diari" or "laporan".
 
 ```text
-sakit kepala,sakit kepala sebelah,serangan,aura,pencetus,tidur,ubat,doktor,kalendar,pdf,jam
+sakit kepala,sakit kepala sebelah,serangan,aura,pencetus,ubat,doktor,kalendar,jam,haid,penjejak
 ```
 
 ### What's New

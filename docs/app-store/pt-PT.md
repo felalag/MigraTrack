@@ -1,6 +1,6 @@
 # App Store metadata: Portuguese (Portugal)
 
-App Store Connect localization "Portuguese (Portugal)". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "crise" for attack and episode, "enxaqueca" for migraine. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Portuguese (Portugal)". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "crise" for attack and episode, "enxaqueca" for migraine. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 European Portuguese text: "registe", "partilhe", "ficheiro", "Definições", "desencadeante".
 
@@ -16,58 +16,56 @@ European Portuguese text: "registe", "partilhe", "ficheiro", "Definições", "de
 
 ### Promotional text
 
-127 characters of 170.
+151 characters of 170.
 
 ```text
-Registe as suas crises de enxaqueca no iPhone ou no Apple Watch, veja os seus padrões e partilhe um relatório com o seu médico.
+Registe uma enxaqueca em segundos no iPhone ou no Apple Watch. Sem conta. Sem servidor. Sem análise de dados. Relatório PDF ou Excel para o seu médico.
 ```
 
 ### Description
 
-1692 characters of 4000.
+2121 characters of 4000.
 
 ```text
-O MigraTrack é um diário das suas crises de enxaqueca. Registe uma crise em segundos, veja os seus padrões e leve um relatório claro à próxima consulta.
+Registe uma enxaqueca em segundos no iPhone ou no Apple Watch.
+Sem conta. Sem servidor. Sem análise de dados. Os seus dados ficam consigo.
 
-REGISTE UMA CRISE
-- Hora de início, intensidade da dor de 1 a 10, aura, sintomas, desencadeantes e medicamentos.
-- A sua intensidade habitual e os seus medicamentos habituais para a crise já vêm preenchidos em cada nova crise, por isso muitas vezes basta um toque.
+O MigraTrack é um diário de enxaqueca e dor de cabeça feito para o momento em que uma crise começa. Quando a dor é forte, são precisos menos passos. Guarde a crise agora e adicione os detalhes mais tarde.
+
+REGISTO RÁPIDO
+- iPhone: a sua intensidade habitual e os seus medicamentos habituais para a crise já vêm preenchidos em cada nova crise, por isso muitas vezes basta um toque.
+- Apple Watch: toque na complicação "Nova crise" no mostrador, rode a Digital Crown para ajustar a intensidade e guarde.
+- Siri: diga "Registar uma enxaqueca no MigraTrack" para registar uma crise com a sua intensidade habitual.
+- Ecrã bloqueado: veja há quanto tempo dura a crise e termine-a aí mesmo.
+
+UM DIÁRIO COMPLETO
+- Hora de início, intensidade da dor de 1 a 10, localização da dor, aura, sintomas, desencadeantes e medicamentos.
 - Registe uma crise de um dia anterior no calendário ou edite-a depois.
+- Com a sua autorização, o MigraTrack lê o seu sono na app Saúde e mostra o sono da última noite no resumo. O MigraTrack não escreve nada na app Saúde.
 
 VEJA OS SEUS PADRÕES
-- O resumo mostra os seus dias sem dor e as suas últimas crises.
+- O resumo mostra os seus últimos 30 dias e a sua última crise.
 - As análises mostram as crises por semana, mês, seis meses e ano, com um calendário do mês.
-
-APP SAÚDE
-- Com a sua autorização, o MigraTrack lê o seu sono na app Saúde e mostra o sono da última noite no resumo.
-- O MigraTrack não escreve nada na app Saúde.
-
-APPLE WATCH
-- Os seus dias sem dor no pulso.
-- Rode a Digital Crown para ajustar a intensidade e registe a crise. Ela aparece no seu iPhone.
-- Adicione a complicação "Nova crise" ao mostrador.
-
-SIRI E ATALHOS
-- Diga "Registar uma enxaqueca no MigraTrack" para registe uma crise com a sua intensidade habitual.
 
 RELATÓRIOS PARA O SEU MÉDICO
 - Exporte um relatório PDF ou um ficheiro do Excel do período que escolher.
-- Escolha o que o relatório inclui: medicamentos, aura e sintomas de alerta, e gráficos da dor.
+- Escolha o que o relatório inclui: medicamentos, aura e sintomas de alerta, desencadeantes e gráficos da dor.
+- O utilizador decide quando partilhar um relatório e com quem.
 
 PRIVACIDADE DESDE O INÍCIO
 - Sem conta, sem servidor, sem análises e sem publicidade.
-- Os seus dados ficam no seu iPhone e no seu Apple Watch.
+- Os seus dados ficam no seu iPhone e no seu Apple Watch. Se fizer uma cópia de segurança do iPhone, o seu diário fará parte dessa cópia.
 - Definições › Apagar todos os dados apaga tudo a qualquer momento.
 
-O MigraTrack não é um dispositivo médico e não dá aconselhamento médico. Fale com o seu médico antes de alterar o seu tratamento.
+O MigraTrack não é um dispositivo médico e não dá aconselhamento médico. A app não identifica a causa das suas dores de cabeça. Fale com o seu médico antes de alterar o seu tratamento.
 ```
 
 ### Keywords
 
-78 bytes in UTF-8 (75 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "enxaqueca", "diário" or "relatórios".
+99 bytes in UTF-8 (95 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "enxaqueca", "diário" or "relatórios".
 
 ```text
-dor de cabeça,cefaleia,crise,aura,dor,desencadeante,sono,médico,pdf,relógio
+dor de cabeça,cefaleia,crise,aura,desencadeante,médico,relógio,registo,tensão,menstrual,sintoma
 ```
 
 ### What's New

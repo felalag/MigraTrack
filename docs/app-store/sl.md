@@ -1,6 +1,6 @@
 # App Store metadata: Slovenian
 
-App Store Connect localization "Slovenian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "napad" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Slovenian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "napad" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Slovenian". The English source and the field lim
 
 ### Promotional text
 
-109 characters of 170.
+147 characters of 170.
 
 ```text
-Beležite napade migrene v iPhonu ali uri Apple Watch, spoznajte svoje vzorce in poročilo delite z zdravnikom.
+Zabeležite migreno v nekaj sekundah v iPhonu ali uri Apple Watch. Brez računa. Brez strežnika. Brez analitike. Poročilo PDF ali Excel za zdravnika.
 ```
 
 ### Description
 
-1643 characters of 4000.
+1980 characters of 4000.
 
 ```text
-MigraTrack je dnevnik vaših napadov migrene. Napad zabeležite v nekaj sekundah, spremljajte svoje vzorce skozi čas in na naslednji pregled prinesite jasno poročilo.
+Zabeležite migreno v nekaj sekundah v iPhonu ali uri Apple Watch.
+Brez računa. Brez strežnika. Brez analitike. Vaši podatki ostanejo pri vas.
 
-BELEŽENJE NAPADA
-- Začetek, jakost bolečine od 1 do 10, avra, simptomi, sprožilci in zdravila.
-- Vaša običajna jakost in običajna zdravila za akutno zdravljenje so vnaprej vnesena v vsak nov napad, zato pogosto zadošča en dotik.
+MigraTrack je dnevnik migrene in glavobolov za trenutek, ko se napad začne. Pri močni bolečini potrebujete manj korakov. Shranite napad zdaj, podrobnosti pa dodajte pozneje.
+
+HITRO BELEŽENJE
+- iPhone: vaša običajna jakost in običajna zdravila za akutno zdravljenje so vnaprej vnesena v vsak nov napad, zato pogosto zadošča en dotik.
+- Apple Watch: na številčnici se dotaknite zapleta »Nov napad«, z vrtenjem krone Digital Crown nastavite jakost in shranite.
+- Dejanje »Nov napad« v aplikaciji Bližnjice ali v Spotlightu zabeleži napad z vašo običajno jakostjo.
+- Zaklenjen zaslon: poglejte, kako dolgo napad traja, in ga končajte kar tam.
+
+POPOLN DNEVNIK
+- Začetek, jakost bolečine od 1 do 10, mesto bolečine, avra, simptomi, sprožilci in zdravila.
 - Napad iz prejšnjega dne zabeležite iz koledarja, vsak napad pa lahko pozneje uredite.
+- Z vašim dovoljenjem MigraTrack prebere spanec iz aplikacije Zdravje in v Povzetku prikaže sinočnji spanec. MigraTrack v aplikacijo Zdravje ne zapiše ničesar.
 
 VAŠI VZORCI
-- Povzetek prikazuje dneve brez bolečin in zadnje napade.
+- Povzetek prikazuje zadnjih 30 dni in zadnji napad.
 - Analiza prikazuje napade po tednih, mesecih, polletjih in letih ter mesečni koledar.
-
-APLIKACIJA ZDRAVJE
-- Z vašim dovoljenjem MigraTrack prebere spanec iz aplikacije Zdravje in v Povzetku prikaže sinočnji spanec.
-- MigraTrack v aplikacijo Zdravje ne zapiše ničesar.
-
-APPLE WATCH
-- Dnevi brez bolečin na zapestju.
-- Z vrtenjem krone Digital Crown nastavite jakost in zabeležite napad. Napad se prikaže v iPhonu.
-- Na številčnico dodajte zaplet »Nov napad«.
-
-BLIŽNJICE
-- Dejanje »Nov napad« v aplikaciji Bližnjice ali v Spotlightu zabeleži napad z vašo običajno jakostjo.
 
 POROČILA ZA ZDRAVNIKA
 - Izvozite poročilo PDF ali datoteko Excel za obdobje, ki ga izberete.
-- Izberite, kaj poročilo vsebuje: zdravila, avro in opozorilne simptome ter grafe bolečine.
+- Izberite, kaj poročilo vsebuje: zdravila, avro in opozorilne simptome, sprožilce ter grafe bolečine.
+- Sami odločate, kdaj in s kom delite poročilo.
 
 ZASEBNOST OD ZAČETKA
 - Brez računa, brez strežnika, brez analitike, brez oglasov.
-- Vaši podatki ostanejo v iPhonu in uri Apple Watch.
+- Vaši podatki ostanejo v iPhonu in uri Apple Watch. Če varnostno kopirate iPhone, je dnevnik del varnostne kopije.
 - Nastavitve › Izbriši vse podatke kadar koli izbriše vse.
 
-MigraTrack ni medicinski pripomoček in ne daje zdravniških nasvetov. Preden spremenite zdravljenje, se posvetujte s svojim zdravnikom.
+MigraTrack ni medicinski pripomoček in ne daje zdravniških nasvetov. Aplikacija ne ugotavlja vzroka vaših glavobolov. Preden spremenite zdravljenje, se posvetujte s svojim zdravnikom.
 ```
 
 ### Keywords
 
-81 bytes in UTF-8 (79 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrene", "dnevnik" or "poročila".
+93 bytes in UTF-8 (91 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrene", "dnevnik" or "poročila".
 
 ```text
-glavobol,napad,avra,bolečina,sprožilec,spanec,zdravila,zdravnik,koledar,pdf,ura
+glavobol,napad,avra,bolečina,sprožilec,zdravila,zdravnik,koledar,ura,tenzijski,menstruacija
 ```
 
 ### What's New

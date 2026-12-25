@@ -1,6 +1,6 @@
 # App Store metadata: Japanese
 
-App Store Connect localization "Japanese". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "発作" for attack and episode, as the Japanese ICHD-3 writes it ("片頭痛発作"), and "誘因" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 20, 2026.
+App Store Connect localization "Japanese". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "発作" for attack and episode, as the Japanese ICHD-3 writes it ("片頭痛発作"), and "誘因" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Japanese". The English source and the field limi
 
 ### Promotional text
 
-54 characters of 170.
+69 characters of 170.
 
 ```text
-iPhoneやApple Watchで片頭痛発作を記録。自分のパターンを知り、レポートを医師と共有できます。
+iPhoneやApple Watchで片頭痛を数秒で記録。アカウントなし。サーバーなし。分析なし。医師に渡せるPDF・Excelレポート。
 ```
 
 ### Description
 
-797 characters of 4000.
+952 characters of 4000.
 
 ```text
-MigraTrackは片頭痛の日記です。発作を数秒で記録し、パターンを長期的に把握して、次の受診にわかりやすいレポートを持って行けます。
+iPhoneやApple Watchで片頭痛を数秒で記録。
+アカウントなし。サーバーなし。分析なし。データはあなたの手元に。
 
-発作の記録
-- 開始時刻、1～10の痛みの強さ、前兆、症状、誘因、薬。
-- 通常の痛みの強さとよく使う急性期治療薬が新しい記録に自動で入力されるので、ほとんどの場合タップ1回で済みます。
+MigraTrackは、発作が始まったその瞬間のための片頭痛・頭痛日記です。痛みが強いときこそ、手順は少ないほうが楽です。まず発作を保存し、詳細はあとから追加できます。
+
+すばやく記録
+- iPhone：通常の痛みの強さとよく使う急性期治療薬が新しい記録に自動で入力されるので、ほとんどの場合タップ1回で済みます。
+- Apple Watch：文字盤の「片頭痛を記録」のコンプリケーションをタップし、Digital Crownを回して強さを設定し、保存します。
+- Siri：「MigraTrackで片頭痛を記録」と話しかけると、通常の強さで発作を記録します。
+- ロック画面：発作の経過時間を確認し、その場で発作を終了できます。
+
+充実した日記
+- 開始時刻、1～10の痛みの強さ、痛みの部位、前兆、症状、誘因、薬。
 - カレンダーから過去の日の発作を追加したり、あとで編集したりできます。
+- 許可すると、MigraTrackはヘルスケアから睡眠を読み取り、昨夜の睡眠を概要に表示します。MigraTrackはヘルスケアに何も書き込みません。
 
 あなたのパターン
-- 概要には痛みのない日と前回の発作が表示されます。
+- 概要には過去30日間と前回の発作が表示されます。
 - 分析では、週、月、6か月、年ごとの発作を月間カレンダーとともに表示します。
-
-ヘルスケア
-- 許可すると、MigraTrackはヘルスケアから睡眠を読み取り、昨夜の睡眠を概要に表示します。
-- MigraTrackはヘルスケアに何も書き込みません。
-
-APPLE WATCH
-- 痛みのない日を手首で確認できます。
-- Digital Crownを回して強さを設定し、発作を記録できます。記録はiPhoneに表示されます。
-- 文字盤に「片頭痛を記録」のコンプリケーションを追加できます。
-
-SIRIとショートカット
-- 「MigraTrackで片頭痛を記録」と話しかけると、通常の強さで発作を記録します。
 
 医師のためのレポート
 - 選択した期間のPDFレポートまたはExcelファイルを書き出せます。
-- 内容を選べます：薬、前兆と予兆症状、痛みの強さのグラフ。
+- 内容を選べます：薬、前兆と予兆症状、誘因、痛みの強さのグラフ。
+- レポートをいつ、誰と共有するかはあなたが決めます。
 
 プライバシーを最優先に
 - アカウントなし、サーバーなし、分析なし、広告なし。
-- データはあなたのiPhoneとApple Watchの中だけに保存されます。
+- データはあなたのiPhoneとApple Watchの中に保存されます。iPhoneをバックアップすると、日記もそのバックアップに含まれます。
 - 「設定」›「すべてのデータを削除」で、いつでもすべてを削除できます。
 
-MigraTrackは医療機器ではなく、医学的な助言も行いません。治療を変更する前に医師にご相談ください。
+MigraTrackは医療機器ではなく、医学的な助言も行いません。頭痛の原因を特定するものでもありません。治療を変更する前に医師にご相談ください。
 ```
 
 ### Keywords
 
-56 bytes in UTF-8 (26 characters) of 100 bytes. A Chinese, Japanese or Korean character takes 3 bytes in UTF-8, so the list is short. The name and the subtitle are searchable already, so the list does not repeat the words of the subtitle.
+83 bytes in UTF-8 (35 characters) of 100 bytes. A Chinese, Japanese or Korean character takes 3 bytes in UTF-8, so the list is short. The name and the subtitle are searchable already, so the list does not repeat the words of the subtitle.
 
 ```text
-頭痛,前兆,誘因,発作,薬,医師,睡眠,日記,pdf
+頭痛,前兆,誘因,発作,薬,医師,日記,緊張型,生理,月経,痛み,服薬
 ```
 
 ### What's New

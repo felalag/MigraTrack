@@ -1,6 +1,6 @@
 # App Store metadata: Romanian
 
-App Store Connect localization "Romanian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "atac" for attack and episode, as in the Romanian ICHD-3. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Romanian". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "atac" for attack and episode, as in the Romanian ICHD-3. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Romanian". The English source and the field limi
 
 ### Promotional text
 
-113 characters of 170.
+145 characters of 170.
 
 ```text
-Înregistrați atacurile de migrenă pe iPhone sau Apple Watch, vedeți-vă tiparele și trimiteți un raport medicului.
+Notați o migrenă în câteva secunde pe iPhone sau Apple Watch. Fără cont. Fără server. Fără analize statistice. Raport PDF sau Excel pentru medic.
 ```
 
 ### Description
 
-1730 characters of 4000.
+2113 characters of 4000.
 
 ```text
-MigraTrack este un jurnal pentru atacurile dvs. de migrenă. Notați un atac în câteva secunde, urmăriți-vă tiparele în timp și duceți un raport clar la următoarea consultație.
+Notați o migrenă în câteva secunde pe iPhone sau Apple Watch.
+Fără cont. Fără server. Fără analize statistice. Datele dvs. rămân la dvs.
 
-NOTAREA UNUI ATAC
-- Ora de început, intensitatea durerii de la 1 la 10, aura, simptomele, factorii declanșatori și medicamentele.
-- Intensitatea obișnuită și medicamentele obișnuite pentru tratamentul acut se completează la fiecare atac nou, așa că deseori ajunge o singură atingere.
+MigraTrack este un jurnal pentru migrenă și dureri de cap, făcut pentru momentul în care începe un atac. Când durerea e puternică, aveți nevoie de mai puțini pași. Salvați atacul acum și adăugați detaliile mai târziu.
+
+NOTARE RAPIDĂ
+- iPhone: intensitatea obișnuită și medicamentele obișnuite pentru tratamentul acut se completează la fiecare atac nou, așa că deseori ajunge o singură atingere.
+- Apple Watch: atingeți complicația „Atac nou” de pe cadran, rotiți Digital Crown pentru a seta intensitatea și salvați.
+- Acțiunea „Atac nou” din aplicația Scurtături sau din Spotlight notează un atac cu intensitatea dvs. obișnuită.
+- Ecranul de blocare: vedeți de cât timp durează atacul și încheiați-l direct de acolo.
+
+UN JURNAL COMPLET
+- Ora de început, intensitatea durerii de la 1 la 10, locul durerii, aura, simptomele, factorii declanșatori și medicamentele.
 - Notați un atac dintr-o zi anterioară din calendar sau editați-l mai târziu.
+- Cu permisiunea dvs., MigraTrack citește somnul din aplicația Sănătate și arată în Rezumat somnul de azi-noapte. MigraTrack nu scrie nimic în aplicația Sănătate.
 
 TIPARELE DVS.
-- Rezumatul arată zilele fără durere și ultimele atacuri.
+- Rezumatul arată ultimele 30 de zile și ultimul atac.
 - Analiza arată atacurile pe săptămână, lună, șase luni și an, cu un calendar lunar.
-
-APLICAȚIA SĂNĂTATE
-- Cu permisiunea dvs., MigraTrack citește somnul din aplicația Sănătate și arată în Rezumat somnul de azi-noapte.
-- MigraTrack nu scrie nimic în aplicația Sănătate.
-
-APPLE WATCH
-- Zilele fără durere la încheietură.
-- Rotiți Digital Crown pentru a seta intensitatea și notați atacul. Atacul apare pe iPhone.
-- Adăugați complicația „Atac nou” pe cadranul ceasului.
-
-SCURTĂTURI
-- Acțiunea „Atac nou” din aplicația Scurtături sau din Spotlight notează un atac cu intensitatea dvs. obișnuită.
 
 RAPOARTE PENTRU MEDIC
 - Exportați un raport PDF sau un fișier Excel pentru perioada aleasă.
-- Alegeți ce conține raportul: medicamente, aură și simptome de avertizare și grafice ale durerii.
+- Alegeți ce conține raportul: medicamente, aură și simptome de avertizare, factori declanșatori și grafice ale durerii.
+- Dvs. decideți când și cui trimiteți un raport.
 
 CONFIDENȚIALITATE DIN PRINCIPIU
 - Fără cont, fără server, fără analize statistice, fără reclame.
-- Datele dvs. rămân pe iPhone și pe Apple Watch.
+- Datele dvs. rămân pe iPhone și pe Apple Watch. Dacă faceți backup pentru iPhone, jurnalul face parte din acel backup.
 - Configurări › Șterge toate datele șterge totul oricând.
 
-MigraTrack nu este un dispozitiv medical și nu oferă sfaturi medicale. Discutați cu medicul înainte de a vă schimba tratamentul.
+MigraTrack nu este un dispozitiv medical și nu oferă sfaturi medicale. Aplicația nu identifică cauza durerilor de cap. Discutați cu medicul înainte de a vă schimba tratamentul.
 ```
 
 ### Keywords
 
-87 bytes in UTF-8 (85 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrenă", "jurnal" or "rapoarte".
+98 bytes in UTF-8 (95 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migrenă", "jurnal" or "rapoarte".
 
 ```text
-durere de cap,cefalee,atac,aură,durere,declanșator,somn,medicament,medic,calendar,pdf
+durere de cap,cefalee,atac,aură,declanșator,medicament,medic,calendar,tensiune,menstruație,ceas
 ```
 
 ### What's New
