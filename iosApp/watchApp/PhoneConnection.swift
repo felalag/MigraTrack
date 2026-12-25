@@ -1,4 +1,5 @@
 import MigraCore
+import os
 import WatchConnectivity
 import WatchKit
 import WidgetKit
@@ -10,6 +11,7 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
 
     /// Called on the main thread after a context from the phone was applied.
     var onContextApplied: (() -> Void)?
+    private let runningApplies = OSAllocatedUnfairLock(initialState: 0)
 
     func start() {
         guard WCSession.isSupported() else { return }
@@ -64,6 +66,20 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
         if let context = applicationContext["context"] as? String { apply(context: context) }
     }
 
+    /// The channel that wakes this app to update the complication.
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        if let context = userInfo["context"] as? String { apply(context: context) }
+    }
+
+    /// Returns when everything the phone sent is stored. watchOS suspends the app when its background task ends.
+    @MainActor
+    func receivePending() async {
+        let session = WCSession.default
+        for _ in 0..<100 where session.activationState != .activated || session.hasContentPending || runningApplies.withLock({ $0 }) > 0 {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+    }
+
     func sessionReachabilityDidChange(_ session: WCSession) {
         if session.isReachable { flush() }
     }
@@ -74,7 +90,9 @@ final class PhoneConnection: NSObject, WCSessionDelegate {
     }
 
     private func apply(context: String) {
+        runningApplies.withLock { $0 += 1 }
         Task { @MainActor in
+            defer { runningApplies.withLock { $0 -= 1 } }
             try? await WatchCore.shared.applyPhoneContext(json: context)
             WidgetCenter.shared.reloadAllTimelines()
             self.onContextApplied?()

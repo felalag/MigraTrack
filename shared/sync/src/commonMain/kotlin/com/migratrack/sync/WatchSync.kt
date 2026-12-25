@@ -11,6 +11,8 @@ import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.PresetProvider
 import com.migratrack.domain.usecase.ReopenEpisode
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
@@ -27,6 +29,7 @@ class WatchSync(
     private val outbox: SyncOutbox,
     private val documents: DocumentStore,
 ) : PresetProvider {
+    private val contextLock = Mutex()
 
     override suspend fun preset(): EpisodeDraft =
         storedContext()?.preset?.toDraft() ?: EpisodeDraft(PainIntensity.Default)
@@ -68,9 +71,12 @@ class WatchSync(
      * Mirrors the phone. An episode in the context, or its id in the received list, confirms that the phone
      * took it in, so it leaves the outbox. Episodes the context does not list go away, unless they still wait in the outbox.
      * Delete All Data on the phone also takes out the waiting episodes that started before it.
+     * A context older than the last one changes nothing: the two channels can deliver out of order.
      */
-    suspend fun applyContext(json: String) {
+    suspend fun applyContext(json: String) = contextLock.withLock {
         val context = SyncJson.decodeFromString(PhoneContext.serializer(), json)
+        val lastSentAt = storedContext()?.sentAt
+        if (context.sentAt != null && lastSentAt != null && context.sentAt < lastSentAt) return@withLock
         documents.write(CONTEXT, json)
         val incoming = context.episodes.mapNotNull { it.toDomain() }
         val incomingById = incoming.associateBy { it.id }

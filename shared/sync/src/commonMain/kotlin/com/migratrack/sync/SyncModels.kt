@@ -50,6 +50,7 @@ data class SyncPreset(val intensity: Int, val medications: List<SyncMedication> 
  * [receivedIds] lists the newest ids the phone took in from the watch; it confirms an episode the user deleted on the phone.
  * [isSetUp] is false while the phone shows onboarding. [erasedAt] is when the user last deleted all data, in epoch milliseconds.
  * [trackedSince] is the first tracked day as an ISO date, for example 2026-10-14.
+ * [sentAt] orders the contexts, because two channels carry them. It is null from a phone build without it.
  */
 @Serializable
 data class PhoneContext(
@@ -61,6 +62,7 @@ data class PhoneContext(
     val trackedSince: String? = null,
     /** The possible triggers of the baseline, which the watch offers when the user edits an episode. */
     val triggers: List<SyncTrigger> = emptyList(),
+    val sentAt: Long? = null,
 )
 
 /** What the watch sends to the phone: new episodes, and delete requests from earlier builds that had Undo. */

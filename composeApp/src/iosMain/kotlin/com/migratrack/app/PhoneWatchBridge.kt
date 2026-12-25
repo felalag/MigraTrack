@@ -13,6 +13,9 @@ object PhoneWatchBridge {
         scope.launch { appGraph.phoneSync.contexts().collect { onContext(it) } }
     }
 
+    @Throws(IllegalStateException::class, CancellationException::class)
+    suspend fun context(): String = appGraph.phoneSync.context()
+
     /** Applies a batch from the watch and returns the context that confirms it. */
     @Throws(IllegalArgumentException::class, CancellationException::class)
     suspend fun receive(batch: String): String {

@@ -10,7 +10,10 @@ final class LiveActivityCoordinator {
     private var ongoing: OngoingEpisode?
 
     func start() {
-        EpisodeEnder.end = { id in try? await LiveActivityBridge.shared.end(id: id) }
+        EpisodeEnder.end = { id in
+            try? await LiveActivityBridge.shared.end(id: id)
+            await WatchSyncCoordinator.shared.pushNow()
+        }
         LiveActivityBridge.shared.observeOngoing { [weak self] episode in
             self?.ongoing = episode
             Task { await self?.update() }
