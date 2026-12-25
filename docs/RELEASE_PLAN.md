@@ -32,7 +32,7 @@ The work that remains:
 
 1. **Test build 15 on devices (B1, step 9).** Build 15 is uploaded and contains all pull requests up to #111 (N23). No device test is on record.
 2. **Upload the store screenshots (B2, step 13).** The set of December 24, 2026 is ready, with a new Summary of December 25, 2026 (N20). The owner uploads it.
-3. **The App Store Connect forms are not complete (B3).** The two age rating questions of November 16, 2026 need an answer by January 12, 2027 (step 14).
+3. **The App Store Connect forms are not complete (B3).** The state of the version fields, the localizations and the App Review information is not known (steps 11, 12 and 19).
 
 ## 2. Current state
 
@@ -84,13 +84,13 @@ On December 12, 2026, `origin/main` contains all pull requests from #1 to #96, e
 
 ### 2.3 Status of each finding
 
-The section "Remaining before release" of October 16, 2026 was never committed. This table replaces it. A row without a date has the state of December 6, 2026. The rows B4, J5 and N22 have the state of December 11, 2026. The row N18 has the state of December 12, 2026. The row N10 has the state of December 24, 2026. The rows B1, B2, N19, N20, N21 and N23 have the state of December 25, 2026.
+The section "Remaining before release" of October 16, 2026 was never committed. This table replaces it. A row without a date has the state of December 6, 2026. The rows B4, J5 and N22 have the state of December 11, 2026. The row N18 has the state of December 12, 2026. The row N10 has the state of December 24, 2026. The rows B1, B2, B3, N8, N15, N19, N20, N21 and N23 have the state of December 25, 2026.
 
 | ID | Status | Evidence |
 |---|---|---|
 | B1 | Open: device test of build 15 | [Config.xcconfig:3](../iosApp/Configuration/Config.xcconfig#L3) has `TEAM_ID = V3D2X838L7` (PR #49). [Config.xcconfig:14](../iosApp/Configuration/Config.xcconfig#L14) has build 15. The PRs that set each build number say that builds 1–8 are in App Store Connect, and the archives of builds 9 and 10 record their uploads. Build 11 has PRs #93–#95. On December 12, 2026, a Code session archived `5bde6fe`, signed it with team `V3D2X838L7` and uploaded it with `xcodebuild -exportArchive`. The result was "Upload succeeded", and the archive on the build Mac records the upload (section 6). The processing in App Store Connect was not complete when the session ended. The archives of builds 12 and 13 record their uploads on December 24, 2026. Build 13 has PRs #101–#103. The archive of build 14 records its upload on December 25, 2026, and build 14 has PRs #107–#109 (N21). The archive of build 15 records its upload on the same day, and build 15 has PR #111 (N23). Nobody reported the TestFlight state of builds 9–15 or a device test. |
 | B2 | Open: upload | The set of December 24, 2026 is ready, with a new Summary of December 25, 2026 (N20). The upload remains (step 13). |
-| B3 | Open | The forms are in App Store Connect (section 5, steps 11–19). |
+| B3 | Open | The forms are in App Store Connect (section 5, steps 11–19). The age rating is complete (step 14). |
 | B4 | Closed by PR #92 | The 46 localized descriptions in [app-store](app-store/) name only the complication (N22). |
 | R1 | Closed by PRs #13, #18 | The icon is a 5 × 5 day-dot grid. The Summary uses a day strip, and the watch uses a gauge. |
 | R2 | Closed by PR #15 | [Info.plist:31](../iosApp/iosApp/Info.plist#L31) promises only last night's sleep on the Summary. [Info.plist:33](../iosApp/iosApp/Info.plist#L33) says that the app saves nothing to Health (PR #54). |
@@ -125,14 +125,14 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | N5 | Closed | PR #17 tested iPhone Duo with the iOS 27.1 runtime. |
 | N6 | Closed by PR #48 | `/terms/` returns HTTP 200 on December 6, 2026. |
 | N7 | Closed | `xcrun simctl list runtimes` answers in 0.4 s on December 6, 2026. |
-| N8 | Open | Step 14 |
+| N8 | Closed on December 25, 2026 | Step 14 |
 | N9 | Closed | Step 2 |
 | N10 | Closed | The set of December 24, 2026 does not show the Settings screen. |
 | N11 | Accepted for 1.0 | Step 3 |
 | N12 | Closed by PR #48 | [MainViewController.kt:68](../composeApp/src/iosMain/kotlin/com/migratrack/app/MainViewController.kt#L68) reads the key only when `Platform.isDebugBinary` is true. Section 6 has the `nm` result. |
 | N13 | Closed by PR #50 | `RELEASE_PLAN.md` is in `main`. |
 | N14 | Changed by PR #66 | Section 2.5 |
-| N15 | Open | Step 14 |
+| N15 | Closed on December 25, 2026 | Step 14 |
 | N16 | Closed | The app record uses "MigraTrack: Migraine Diary" (step 10). |
 | N17 | Closed | The website is at `https://felalag.github.io/MigraTrack/`. |
 | N18 | Closed by PR #50 | PR #50 merged before build 1, so builds 1–11 contain the legal name "Iryna Babayed". |
@@ -156,7 +156,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 
 - **N13. Broken links on `main`.** [APP_STORE.md](APP_STORE.md) and [REVIEW_READINESS.md](REVIEW_READINESS.md) linked to `RELEASE_PLAN.md` before the file was in `main`. Closed by PR #50.
 - **N14. The iPhone app has no App Group.** Only the watch app and the complications share the database ([MigraTrackWatch.entitlements](../iosApp/watchApp/MigraTrackWatch.entitlements)). The iPhone App ID needs HealthKit, and no App Group. This is still true on December 6, 2026. The new widget extension (N19) has no entitlements file, so its App ID needs no capability.
-- **N15. The new age rating questions are not in App Store Connect before November 16, 2026.** If you answered the questionnaire before that date, open it again and answer the two new questions. The deadline is January 12, 2027.
+- **N15. The new age rating questions are not in App Store Connect before November 16, 2026.** The owner answered the questionnaire on November 14, 2026, before that date. On December 25, 2026, the owner opened it again, answered the two new questions and saved it. The rating is 4+.
 - **N16. The name "MigraTrack" is reserved.** On November 14, 2026, App Store Connect refused the name "MigraTrack", because another developer has an app record with it. No storefront of 24 that the iTunes Search API checked has a published app with this name. The owner created the record as "MigraTrack: Migraine Diary". [APP_STORE.md](APP_STORE.md#app-information) and the 46 files in [app-store](app-store/) use this name. The Home Screen still shows "MigraTrack".
 - **N17. The repository name had a typo.** The repository was `felalag/MirgaTrack`, so the website was `felalag.github.io/MirgaTrack/`. On November 14, 2026, the repository became `felalag/MigraTrack`. The website is now `https://felalag.github.io/MigraTrack/`, and the old address returns HTTP 404. The app binary contains no website address. Git and the GitHub API redirect the old repository name.
 - **N18. The developer name.** The legal name on the account is "Iryna Babayed". The Privacy Policy, its 47 translations and the copyright said "Ira Babayed". On November 15, 2026, all of them changed to "Iryna Babayed", so that they agree with the seller name on the product page.
@@ -228,11 +228,11 @@ Nobody read these pages again after November 8, 2026. Read the Apple Developer N
 |---|---|---|---|
 | B1 | A test of build 15 on an iPhone with a paired Apple Watch | Owner | 9 |
 | B2 | The upload of the new store screenshots (N20) | Owner | 13 |
-| B3 | App Store Connect forms, with the two age rating questions of November 16, 2026 | Owner | 11, 12, 14, 19 |
+| B3 | App Store Connect forms | Owner | 11, 12, 19 |
 
 ## 5. Step-by-step plan
 
-Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on December 12, 2026. Step 13 has the state of December 24, 2026. Steps 7, 8 and 9 have the state of December 25, 2026. "Not known" means that the owner did not report the state. A status of November 14, 2026 is the last state that the owner reported.
+Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on December 12, 2026. Step 13 has the state of December 24, 2026. Steps 7, 8, 9 and 14 have the state of December 25, 2026. "Not known" means that the owner did not report the state. A status of November 14, 2026 is the last state that the owner reported.
 
 | # | Step | Owner | Needs | Status | Done when |
 |---|---|---|---|---|---|
@@ -249,7 +249,7 @@ Do the steps in this order. A step can start when the steps in its "Needs" colum
 | 11 | **App information.** Subtitle "Headache Log & Doctor Reports", categories (Health & Fitness, Medical), Privacy Policy URL, Support URL, copyright, description, keywords, promotional text from [APP_STORE.md](APP_STORE.md). | Owner | 10 | App Information done on November 14, 2026. The fields of version 1.0: not known | The English (U.S.) page is complete. |
 | 12 | **Localizations.** Add the 46 localizations that have a file in [app-store](app-store/). Copy the fields from the file. The name is "MigraTrack: Migraine Diary" in each localization. | Owner | 11 | Not known | Each added localization has a name, subtitle, description and keywords. |
 | 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Open. Upload `app-store-screenshots/iphone-6.9`, `iphone-6.3` and `watch`. Do not upload the set of November 15, 2026. | The iPhone and watch sets show no warning. |
-| 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on November 14, 2026, without the two questions of November 16, 2026. They still need an answer, before January 12, 2027. The owner did not report an answer. | The two new questions have the answer "No", and the result is 4+. |
+| 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on December 25, 2026, with the two questions of November 16, 2026. The owner reported the result 4+. | The two new questions have the answer "No", and the result is 4+. |
 | 15 | **App Privacy.** Answer "No, we do not collect data from this app". | Owner | 10 | Done on November 14, 2026 | The page shows "Data Not Collected". |
 | 16 | **Regulated medical device.** Answer "No". | Owner | 10 | Done on November 14, 2026 | The declaration is saved. |
 | 17 | **App Accessibility.** Moved after step 21: App Store Connect publishes the labels only for an app with a version on the App Store. | Owner | 21 | Waits for the release | — |
