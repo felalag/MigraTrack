@@ -1,6 +1,6 @@
 # App Store metadata: Hebrew
 
-App Store Connect localization "Hebrew". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "התקף" for attack and episode, as Maccabi writes "התקף מיגרנה", and "גורם מעורר" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 23, 2026.
+App Store Connect localization "Hebrew". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "התקף" for attack and episode, as Maccabi writes "התקף מיגרנה", and "גורם מעורר" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Hebrew". The English source and the field limits
 
 ### Promotional text
 
-79 characters of 170.
+105 characters of 170.
 
 ```text
-תיעוד התקפי מיגרנה ב־iPhone או ב־Apple Watch, זיהוי דפוסים ושיתוף דוח עם הרופא.
+תיעוד מיגרנה בשניות ב־iPhone או ב־Apple Watch. בלי חשבון. בלי שרת. בלי כלי ניתוח. דוח PDF או Excel לרופא.
 ```
 
 ### Description
 
-1295 characters of 4000.
+1570 characters of 4000.
 
 ```text
-MigraTrack הוא יומן להתקפי מיגרנה. מתעדים התקף בשניות, רואים דפוסים לאורך זמן ומביאים דוח ברור לפגישה הבאה עם הרופא.
+תיעוד מיגרנה בשניות ב־iPhone או ב־Apple Watch.
+בלי חשבון. בלי שרת. בלי כלי ניתוח. הנתונים נשארים אצלך.
 
-תיעוד התקף
-- שעת ההתחלה, עוצמת הכאב מ־1 עד 10, אאורה, תסמינים, גורמים מעוררים ותרופות.
-- העוצמה הטיפוסית והתרופות הרגילות להתקף חד ממולאות מראש בכל תיעוד חדש, ולכן לרוב מספיקה הקשה אחת.
+MigraTrack הוא יומן מיגרנה וכאבי ראש שנוצר לרגע שבו מתחיל התקף. כשהכאב חזק, צריך פחות שלבים. אפשר לשמור את ההתקף עכשיו ולהוסיף את הפרטים אחר כך.
+
+תיעוד מהיר
+- iPhone: העוצמה הטיפוסית והתרופות הרגילות להתקף חד ממולאות מראש בכל תיעוד חדש, ולכן לרוב מספיקה הקשה אחת.
+- Apple Watch: מקישים על הסיבוך ״תיעוד מיגרנה״ בפני השעון, מסובבים את ה־Digital Crown כדי לקבוע את העוצמה ושומרים.
+- Siri: אפשר לומר ״תעד מיגרנה ב־MigraTrack״ כדי לתעד התקף בעוצמה הטיפוסית.
+- מסך הנעילה: אפשר לראות כמה זמן נמשך ההתקף ולסיים אותו ישירות משם.
+
+יומן מלא
+- שעת ההתחלה, עוצמת הכאב מ־1 עד 10, מיקום הכאב, אאורה, תסמינים, גורמים מעוררים ותרופות.
 - אפשר לתעד התקף ביום קודם מלוח השנה, או לערוך התקף מאוחר יותר.
+- בהרשאתך, MigraTrack קורא את השינה מהיישום ״בריאות״ ומציג בסיכום את השינה של הלילה האחרון. MigraTrack לא כותב דבר ליישום ״בריאות״.
 
 הדפוסים שלך
-- הסיכום מציג את הימים ללא כאב ואת ההתקפים האחרונים.
+- הסיכום מציג את 30 הימים האחרונים ואת ההתקף האחרון.
 - התובנות מציגות התקפים לפי שבוע, חודש, שישה חודשים ושנה, עם לוח שנה חודשי.
-
-״בריאות״ של Apple
-- בהרשאתך, MigraTrack קורא את השינה מהיישום ״בריאות״ ומציג בסיכום את השינה של הלילה האחרון.
-- MigraTrack לא כותב דבר ליישום ״בריאות״.
-
-APPLE WATCH
-- הימים ללא כאב על פרק היד.
-- סיבוב ה־Digital Crown קובע את העוצמה, ובהקשה ההתקף מתועד. ההתקף מגיע ל־iPhone.
-- אפשר להוסיף לפני השעון את הסיבוך ״תיעוד מיגרנה״.
-
-SIRI וקיצורים
-- אפשר לומר ״תעד מיגרנה ב־MigraTrack״ כדי לתעד התקף בעוצמה הטיפוסית.
 
 דוחות לרופא
 - ייצוא דוח PDF או קובץ Excel לתקופה שנבחרה.
-- בחירת תוכן הדוח: תרופות, אאורה ותסמינים מקדימים, תרשימי עוצמת כאב.
+- בחירת תוכן הדוח: תרופות, אאורה ותסמינים מקדימים, גורמים מעוררים, תרשימי עוצמת כאב.
+- ההחלטה מתי לשתף דוח ועם מי היא שלך.
 
 פרטיות מהיסוד
 - בלי חשבון, בלי שרת, בלי כלי ניתוח ובלי פרסומות.
-- הנתונים נשארים ב־iPhone וב־Apple Watch.
+- הנתונים נשארים ב־iPhone וב־Apple Watch. אם מגבים את ה־iPhone, היומן נכלל בגיבוי.
 - ״הגדרות״ › ״מחיקת כל הנתונים״ מוחק הכול בכל עת.
 
-MigraTrack אינו אביזר רפואי ואינו מספק ייעוץ רפואי. לפני שינוי הטיפול יש להתייעץ עם הרופא.
+MigraTrack אינו אביזר רפואי ואינו מספק ייעוץ רפואי. היישום אינו קובע את הסיבה לכאבי הראש. לפני שינוי הטיפול יש להתייעץ עם הרופא.
 ```
 
 ### Keywords
 
-93 bytes in UTF-8 (53 characters) of 100 bytes. An Arabic, Hebrew or Urdu letter takes 2 bytes in UTF-8. The name and the subtitle are searchable already, so the list does not repeat "מיגרנה", "יומן" or "דוחות". "טריגר" is the common word that Maccabi uses next to the glossary term "גורם מעורר".
+98 bytes in UTF-8 (54 characters) of 100 bytes. An Arabic, Hebrew or Urdu letter takes 2 bytes in UTF-8. The name and the subtitle are searchable already, so the list does not repeat "מיגרנה", "יומן" or "דוחות". "טריגר" is the common word that Maccabi uses next to the glossary term "גורם מעורר".
 
 ```text
-כאב ראש,אאורה,התקף,כאב,טריגר,שינה,תרופה,רופא,מעקב,pdf
+כאב ראש,אאורה,התקף,כאב,טריגר,תרופה,רופא,מעקב,מתח,מחזור
 ```
 
 ### What's New

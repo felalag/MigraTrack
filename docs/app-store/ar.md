@@ -1,6 +1,6 @@
 # App Store metadata: Arabic
 
-App Store Connect localization "Arabic". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "نوبة" for attack and episode, as Mayo Clinic in Arabic writes "نوبات الشقيقة", and "محفز" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 23, 2026.
+App Store Connect localization "Arabic". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "نوبة" for attack and episode, as Mayo Clinic in Arabic writes "نوبات الشقيقة", and "محفز" for trigger. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Arabic". The English source and the field limits
 
 ### Promotional text
 
-90 characters of 170.
+115 characters of 170.
 
 ```text
-سجّل نوبات الصداع النصفي على iPhone أو Apple Watch، واكتشف أنماطك، وشارك تقريرًا مع طبيبك.
+سجّل الصداع النصفي في ثوانٍ على iPhone أو Apple Watch. لا حساب. لا خادم. لا أدوات تحليل. تقرير PDF أو Excel لطبيبك.
 ```
 
 ### Description
 
-1282 characters of 4000.
+1563 characters of 4000.
 
 ```text
-MigraTrack مذكرات يومية لنوبات الصداع النصفي. سجّل النوبة في ثوانٍ، وتابع أنماطك مع الوقت، واحمل تقريرًا واضحًا إلى موعدك القادم.
+سجّل الصداع النصفي في ثوانٍ على iPhone أو Apple Watch.
+لا حساب. لا خادم. لا أدوات تحليل. بياناتك تبقى معك.
 
-تسجيل النوبة
-- سجّل وقت البداية، وشدة الألم من 1 إلى 10، والأورة، والأعراض، والمحفزات، والأدوية.
-- تُملأ شدتك المعتادة وأدوية النوبة الحادة المعتادة مسبقًا في كل تسجيل جديد، فتكفي لمسة واحدة غالبًا.
+MigraTrack مذكرات للصداع النصفي وآلام الرأس، صُممت للحظة التي تبدأ فيها النوبة. عندما يشتد الألم، تحتاج إلى خطوات أقل. احفظ النوبة الآن وأضف التفاصيل لاحقًا.
+
+تسجيل سريع
+- iPhone: تُملأ شدتك المعتادة وأدوية النوبة الحادة المعتادة مسبقًا في كل تسجيل جديد، فتكفي لمسة واحدة غالبًا.
+- Apple Watch: اضغط على الإضافة «تسجيل نوبة» على واجهة الساعة، وأدر Digital Crown لتحديد الشدة، ثم احفظ.
+- Siri: قل «سجّل صداعًا نصفيًا في MigraTrack» لتسجيل نوبة بشدتك المعتادة.
+- شاشة القفل: شاهد مدة استمرار النوبة وأنهِها من هناك مباشرة.
+
+مذكرات كاملة
+- سجّل وقت البداية، وشدة الألم من 1 إلى 10، وموضع الألم، والأورة، والأعراض، والمحفزات، والأدوية.
 - سجّل نوبة في يوم سابق من التقويم، أو عدّل النوبة لاحقًا.
+- بإذنك، يقرأ MigraTrack نومك من تطبيق صحتي ويعرض نوم الليلة الماضية في الملخص. لا يكتب MigraTrack أي شيء في تطبيق صحتي.
 
 اكتشف أنماطك
-- يعرض الملخص أيامك دون ألم وآخر نوباتك.
+- يعرض الملخص آخر 30 يومًا وآخر نوبة.
 - تعرض التحليلات النوبات لكل أسبوع وشهر وستة أشهر وسنة، مع تقويم شهري.
-
-تطبيق صحتي
-- بإذنك، يقرأ MigraTrack نومك من تطبيق صحتي ويعرض نوم الليلة الماضية في الملخص.
-- لا يكتب MigraTrack أي شيء في تطبيق صحتي.
-
-APPLE WATCH
-- شاهد أيامك دون ألم على معصمك.
-- أدر Digital Crown لتحديد الشدة وسجّل النوبة. تنتقل النوبة إلى iPhone.
-- أضف الإضافة «تسجيل نوبة» إلى واجهة الساعة.
-
-SIRI والاختصارات
-- قل «سجّل صداعًا نصفيًا في MigraTrack» لتسجيل نوبة بشدتك المعتادة.
 
 تقارير لطبيبك
 - صدّر تقرير PDF أو ملف Excel للفترة التي تختارها.
-- اختر محتوى التقرير: الأدوية، والأورة والأعراض التحذيرية، ورسوم شدة الألم.
+- اختر محتوى التقرير: الأدوية، والأورة والأعراض التحذيرية، والمحفزات، ورسوم شدة الألم.
+- أنت تقرر متى تشارك التقرير ومع من.
 
 الخصوصية أولًا
 - لا حساب، ولا خادم، ولا أدوات تحليل، ولا إعلانات.
-- تبقى بياناتك على iPhone وApple Watch.
+- تبقى بياناتك على iPhone وApple Watch. إذا أنشأت نسخة احتياطية من iPhone، فستكون مذكراتك جزءًا منها.
 - الإعدادات › حذف كل البيانات يحذف كل شيء في أي وقت.
 
-MigraTrack ليس جهازًا طبيًا ولا يقدّم نصيحة طبية. استشر طبيبك قبل أن تغيّر علاجك.
+MigraTrack ليس جهازًا طبيًا ولا يقدّم نصيحة طبية. ولا يحدد سبب الصداع لديك. استشر طبيبك قبل أن تغيّر علاجك.
 ```
 
 ### Keywords
 
-93 bytes in UTF-8 (53 characters) of 100 bytes. An Arabic, Hebrew or Urdu letter takes 2 bytes in UTF-8. The name and the subtitle are searchable already, so the list does not repeat "الصداع النصفي", "مذكرات" or "تقارير". "شقيقة" is the second word for migraine that Mayo Clinic in Arabic uses.
+100 bytes in UTF-8 (55 characters) of 100 bytes. An Arabic, Hebrew or Urdu letter takes 2 bytes in UTF-8. The name and the subtitle are searchable already, so the list does not repeat "الصداع النصفي", "مذكرات" or "تقارير". "شقيقة" is the second word for migraine that Mayo Clinic in Arabic uses.
 
 ```text
-صداع,شقيقة,أورة,نوبة,ألم,محفز,نوم,دواء,طبيب,تقويم,pdf
+صداع,شقيقة,أورة,نوبة,ألم,محفز,دواء,طبيب,تقويم,توتر,دورة
 ```
 
 ### What's New

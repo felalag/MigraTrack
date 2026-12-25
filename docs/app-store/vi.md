@@ -1,6 +1,6 @@
 # App Store metadata: Vietnamese
 
-App Store Connect localization "Vietnamese". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "cơn" and "cơn migraine" for attack and episode, as in the Vietnamese ICHD-3. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 19, 2026.
+App Store Connect localization "Vietnamese". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "cơn" and "cơn migraine" for attack and episode, as in the Vietnamese ICHD-3. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "Vietnamese". The English source and the field li
 
 ### Promotional text
 
-102 characters of 170.
+157 characters of 170.
 
 ```text
-Ghi lại cơn migraine trên iPhone hoặc Apple Watch, xem quy luật của bạn và chia sẻ báo cáo với bác sĩ.
+Ghi lại cơn migraine trong vài giây trên iPhone hoặc Apple Watch. Không tài khoản. Không máy chủ. Không công cụ phân tích. Báo cáo PDF hoặc Excel cho bác sĩ.
 ```
 
 ### Description
 
-1616 characters of 4000.
+1939 characters of 4000.
 
 ```text
-MigraTrack là nhật ký cho các cơn migraine của bạn. Ghi lại một cơn chỉ trong vài giây, theo dõi quy luật theo thời gian và mang một báo cáo rõ ràng đến buổi khám tiếp theo.
+Ghi lại cơn migraine trong vài giây trên iPhone hoặc Apple Watch.
+Không tài khoản. Không máy chủ. Không công cụ phân tích. Dữ liệu của bạn luôn ở bên bạn.
 
-GHI LẠI CƠN
-- Thời điểm bắt đầu, cường độ đau từ 1 đến 10, thoáng báo (aura), triệu chứng, yếu tố kích thích và thuốc.
-- Cường độ thường gặp và thuốc cắt cơn quen dùng được điền sẵn vào mỗi cơn mới, nên thường chỉ cần một lần chạm.
+MigraTrack là nhật ký migraine và đau đầu, được làm cho lúc cơn đau bắt đầu. Khi đau nặng, bạn cần ít bước hơn. Hãy lưu cơn ngay bây giờ và thêm chi tiết sau.
+
+GHI NHANH
+- iPhone: cường độ thường gặp và thuốc cắt cơn quen dùng được điền sẵn vào mỗi cơn mới, nên thường chỉ cần một lần chạm.
+- Apple Watch: chạm vào tiện ích "Ghi cơn mới" trên mặt đồng hồ, xoay Digital Crown để đặt cường độ rồi lưu.
+- Siri: nói "Ghi migraine trong MigraTrack" để ghi lại một cơn với cường độ thường gặp của bạn.
+- Màn hình khóa: xem cơn đã kéo dài bao lâu và kết thúc cơn ngay tại đó.
+
+NHẬT KÝ ĐẦY ĐỦ
+- Thời điểm bắt đầu, cường độ đau từ 1 đến 10, vị trí đau, thoáng báo (aura), triệu chứng, yếu tố kích thích và thuốc.
 - Thêm cơn cho một ngày đã qua từ lịch hoặc sửa cơn sau.
+- Khi bạn cho phép, MigraTrack đọc giấc ngủ từ ứng dụng Sức khỏe và hiển thị giấc ngủ đêm qua trong Tổng quan. MigraTrack không ghi gì vào ứng dụng Sức khỏe.
 
 QUY LUẬT CỦA BẠN
-- Tổng quan hiển thị những ngày không đau và cơn gần nhất.
+- Tổng quan hiển thị 30 ngày qua và cơn gần nhất.
 - Phân tích hiển thị các cơn theo tuần, tháng, sáu tháng và năm, cùng lịch tháng.
-
-ỨNG DỤNG SỨC KHỎE
-- Khi bạn cho phép, MigraTrack đọc giấc ngủ từ ứng dụng Sức khỏe và hiển thị giấc ngủ đêm qua trong Tổng quan.
-- MigraTrack không ghi gì vào ứng dụng Sức khỏe.
-
-APPLE WATCH
-- Những ngày không đau ngay trên cổ tay.
-- Xoay Digital Crown để đặt cường độ và ghi lại cơn. Cơn xuất hiện trên iPhone của bạn.
-- Thêm tiện ích "Ghi cơn mới" vào mặt đồng hồ.
-
-SIRI VÀ PHÍM TẮT
-- Nói "Ghi migraine trong MigraTrack" để ghi lại một cơn với cường độ thường gặp của bạn.
 
 BÁO CÁO CHO BÁC SĨ
 - Xuất báo cáo PDF hoặc tệp Excel cho khoảng thời gian bạn chọn.
-- Chọn nội dung báo cáo: thuốc, thoáng báo và triệu chứng báo trước, biểu đồ cường độ đau.
+- Chọn nội dung báo cáo: thuốc, thoáng báo và triệu chứng báo trước, yếu tố kích thích, biểu đồ cường độ đau.
+- Bạn quyết định khi nào chia sẻ báo cáo và chia sẻ với ai.
 
 QUYỀN RIÊNG TƯ LÀ MẶC ĐỊNH
 - Không tài khoản, không máy chủ, không công cụ phân tích, không quảng cáo.
-- Dữ liệu của bạn ở trên iPhone và Apple Watch của bạn.
+- Dữ liệu của bạn ở trên iPhone và Apple Watch của bạn. Nếu bạn sao lưu iPhone, nhật ký sẽ nằm trong bản sao lưu đó.
 - Cài đặt › Xóa toàn bộ dữ liệu xóa mọi thứ bất cứ lúc nào.
 
-MigraTrack không phải là thiết bị y tế và không đưa ra lời khuyên y tế. Hãy hỏi bác sĩ trước khi thay đổi việc điều trị.
+MigraTrack không phải là thiết bị y tế và không đưa ra lời khuyên y tế. Ứng dụng không xác định nguyên nhân gây đau đầu của bạn. Hãy hỏi bác sĩ trước khi thay đổi việc điều trị.
 ```
 
 ### Keywords
 
-92 bytes in UTF-8 (67 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migraine", "nhật ký" or "báo cáo". "đau nửa đầu" is the common word for migraine.
+99 bytes in UTF-8 (75 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migraine", "nhật ký" or "báo cáo". "đau nửa đầu" is the common word for migraine.
 
 ```text
-đau đầu,đau nửa đầu,nhức đầu,cơn đau,aura,ngủ,thuốc,bác sĩ,lịch,pdf
+đau đầu,đau nửa đầu,nhức đầu,cơn đau,aura,thuốc,bác sĩ,theo dõi,kinh nguyệt
 ```
 
 ### What's New

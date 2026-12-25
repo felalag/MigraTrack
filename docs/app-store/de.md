@@ -1,6 +1,6 @@
 # App Store metadata: German
 
-App Store Connect localization "German". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "Attacke" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "German". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "Attacke" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 ## App information
 
@@ -14,58 +14,56 @@ App Store Connect localization "German". The English source and the field limits
 
 ### Promotional text
 
-146 characters of 170.
+157 characters of 170.
 
 ```text
-Tragen Sie Migräneattacken auf dem iPhone oder der Apple Watch ein, erkennen Sie Muster und zeigen Sie Ihrer Ärztin oder Ihrem Arzt einen Bericht.
+Tragen Sie eine Migräne in Sekunden auf dem iPhone oder der Apple Watch ein. Kein Konto. Kein Server. Keine Analyse. PDF- oder Excel-Bericht für Ihre Praxis.
 ```
 
 ### Description
 
-1854 characters of 4000.
+2280 characters of 4000.
 
 ```text
-MigraTrack ist ein Tagebuch für Ihre Migräneattacken. Tragen Sie eine Attacke in Sekunden ein, erkennen Sie Muster und bringen Sie einen klaren Bericht zum nächsten Termin.
+Tragen Sie eine Migräne in Sekunden auf dem iPhone oder der Apple Watch ein.
+Kein Konto. Kein Server. Keine Analyse. Ihre Daten bleiben bei Ihnen.
 
-ATTACKE EINTRAGEN
-- Beginn, Schmerzintensität von 1 bis 10, Aura, Symptome, Auslöser und Medikamente.
-- Ihre typische Intensität und Ihre gewohnten Akutmedikamente sind bei jeder neuen Attacke schon ausgefüllt, oft genügt ein Tippen.
+MigraTrack ist ein Tagebuch für Migräne und Kopfschmerzen, gemacht für den Moment, in dem eine Attacke beginnt. Bei starken Schmerzen brauchen Sie weniger Schritte. Speichern Sie die Attacke sofort und ergänzen Sie die Details später.
+
+SCHNELL EINGETRAGEN
+- iPhone: Ihre typische Intensität und Ihre gewohnten Akutmedikamente sind bei jeder neuen Attacke schon ausgefüllt, oft genügt ein Tippen.
+- Apple Watch: Tippen Sie auf dem Zifferblatt auf die Komplikation „Neue Attacke“, stellen Sie die Intensität mit der Digital Crown ein und sichern Sie.
+- Siri: Sagen Sie „Migräne in MigraTrack eintragen“, um eine Attacke mit Ihrer typischen Intensität einzutragen.
+- Sperrbildschirm: Sehen Sie, wie lange die Attacke schon dauert, und beenden Sie sie direkt dort.
+
+EIN VOLLSTÄNDIGES TAGEBUCH
+- Beginn, Schmerzintensität von 1 bis 10, Schmerzlokalisation, Aura, Symptome, Auslöser und Medikamente.
 - Tragen Sie eine Attacke an einem früheren Tag im Kalender ein oder bearbeiten Sie sie später.
+- Mit Ihrer Erlaubnis liest MigraTrack Ihren Schlaf aus der Health-App und zeigt den Schlaf der letzten Nacht in der Übersicht. MigraTrack schreibt nichts in die Health-App.
 
 MUSTER ERKENNEN
-- Die Übersicht zeigt Ihre schmerzfreien Tage und Ihre letzten Attacken.
+- Die Übersicht zeigt Ihre letzten 30 Tage und Ihre letzte Attacke.
 - Die Analyse zeigt Attacken pro Woche, Monat, sechs Monate und Jahr, mit einem Monatskalender.
-
-APPLE HEALTH
-- Mit Ihrer Erlaubnis liest MigraTrack Ihren Schlaf aus der Health-App und zeigt den Schlaf der letzten Nacht in der Übersicht.
-- MigraTrack schreibt nichts in die Health-App.
-
-APPLE WATCH
-- Ihre schmerzfreien Tage am Handgelenk.
-- Drehen Sie die Digital Crown, um die Intensität einzustellen, und tragen Sie die Attacke ein. Sie erscheint auf Ihrem iPhone.
-- Fügen Sie die Komplikation „Neue Attacke“ zu Ihrem Zifferblatt hinzu.
-
-SIRI UND KURZBEFEHLE
-- Sagen Sie „Migräne in MigraTrack eintragen“, um eine Attacke mit Ihrer typischen Intensität einzutragen.
 
 BERICHTE FÜR IHRE ÄRZTIN ODER IHREN ARZT
 - Exportieren Sie einen PDF-Bericht oder eine Excel-Datei für den Zeitraum, den Sie wählen.
-- Wählen Sie, was der Bericht enthält: Medikamente, Aura und Warnsymptome, Schmerzdiagramme.
+- Wählen Sie, was der Bericht enthält: Medikamente, Aura und Warnsymptome, Auslöser, Schmerzdiagramme.
+- Sie entscheiden, wann und mit wem Sie einen Bericht teilen.
 
 DATENSCHUTZ VON ANFANG AN
 - Kein Konto, kein Server, keine Analyse, keine Werbung.
-- Ihre Daten bleiben auf Ihrem iPhone und Ihrer Apple Watch.
+- Ihre Daten bleiben auf Ihrem iPhone und Ihrer Apple Watch. Wenn Sie ein Backup Ihres iPhone erstellen, gehört Ihr Tagebuch dazu.
 - „Einstellungen“ › „Alle Daten löschen“ löscht jederzeit alles.
 
-MigraTrack ist kein Medizinprodukt und gibt keine medizinische Beratung. Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt, bevor Sie Ihre Behandlung ändern.
+MigraTrack ist kein Medizinprodukt und gibt keine medizinische Beratung. Es stellt nicht die Ursache Ihrer Kopfschmerzen fest. Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt, bevor Sie Ihre Behandlung ändern.
 ```
 
 ### Keywords
 
-80 bytes in UTF-8 (79 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "Migräne", "Tagebuch" or "Berichte".
+93 bytes in UTF-8 (92 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "Migräne", "Tagebuch" or "Berichte".
 
 ```text
-Kopfschmerz,Attacke,Anfall,Aura,Auslöser,Schlaf,Arzt,Kalender,pdf,Watch,Schmerz
+Kopfschmerz,Attacke,Anfall,Aura,Auslöser,Arzt,Kalender,Watch,Schmerz,Tracker,Spannung,Zyklus
 ```
 
 ### What's New

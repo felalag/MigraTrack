@@ -1,6 +1,6 @@
 # App Store metadata: Spanish (Spain)
 
-App Store Connect localization "Spanish (Spain)". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "crisis" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on October 18, 2026.
+App Store Connect localization "Spanish (Spain)". The English source and the field limits are in [APP_STORE.md](../APP_STORE.md). The terms follow [LOCALIZATION_GLOSSARY.md](../LOCALIZATION_GLOSSARY.md): "crisis" for attack and episode. The counts were made with Python `len()` and `len(text.encode("utf-8"))` on December 25, 2026.
 
 The Spanish text with the words of Spain: "Añada", "Ajustes", "gráficos".
 
@@ -16,58 +16,56 @@ The Spanish text with the words of Spain: "Añada", "Ajustes", "gráficos".
 
 ### Promotional text
 
-115 characters of 170.
+139 characters of 170.
 
 ```text
-Registre sus crisis de migraña en el iPhone o el Apple Watch, vea sus patrones y comparta un informe con su médico.
+Registre una migraña en segundos en el iPhone o el Apple Watch. Sin cuenta. Sin servidor. Sin análisis. Informe PDF o Excel para su médico.
 ```
 
 ### Description
 
-1648 characters of 4000.
+2075 characters of 4000.
 
 ```text
-MigraTrack es un diario de sus crisis de migraña. Registre una crisis en segundos, vea sus patrones y lleve un informe claro a su próxima consulta.
+Registre una migraña en segundos en el iPhone o el Apple Watch.
+Sin cuenta. Sin servidor. Sin análisis. Sus datos se quedan con usted.
 
-REGISTRAR UNA CRISIS
-- Hora de inicio, intensidad del dolor de 1 a 10, aura, síntomas, desencadenantes y medicamentos.
-- Su intensidad habitual y sus medicamentos habituales para la crisis ya aparecen en cada crisis nueva, así que a menudo basta un toque.
+MigraTrack es un diario de migraña y dolor de cabeza pensado para el momento en que empieza una crisis. Cuando el dolor es fuerte, hacen falta menos pasos. Guarde la crisis ahora y añada los detalles después.
+
+REGISTRO RÁPIDO
+- iPhone: su intensidad habitual y sus medicamentos habituales para la crisis ya aparecen en cada crisis nueva, así que a menudo basta un toque.
+- Apple Watch: toque la complicación «Nueva crisis» en la carátula, gire la Digital Crown para ajustar la intensidad y guarde.
+- Siri: diga «Registrar una migraña en MigraTrack» para registrar una crisis con su intensidad habitual.
+- Pantalla bloqueada: vea cuánto dura la crisis y finalícela ahí mismo.
+
+UN DIARIO COMPLETO
+- Hora de inicio, intensidad del dolor de 1 a 10, localización del dolor, aura, síntomas, desencadenantes y medicamentos.
 - Registre una crisis de un día anterior desde el calendario o edítela después.
+- Con su permiso, MigraTrack lee su sueño de la app Salud y muestra el sueño de anoche en el resumen. MigraTrack no escribe nada en la app Salud.
 
 VER SUS PATRONES
-- El resumen muestra sus días sin dolor y sus últimas crisis.
+- El resumen muestra sus últimos 30 días y su última crisis.
 - El análisis muestra las crisis por semana, mes, seis meses y año, con un calendario mensual.
-
-APP SALUD
-- Con su permiso, MigraTrack lee su sueño de la app Salud y muestra el sueño de anoche en el resumen.
-- MigraTrack no escribe nada en la app Salud.
-
-APPLE WATCH
-- Sus días sin dolor en la muñeca.
-- Gire la Digital Crown para ajustar la intensidad y registre la crisis. Aparece en su iPhone.
-- Añada la complicación «Nueva crisis» a la carátula.
-
-SIRI Y ATAJOS
-- Diga «Registrar una migraña en MigraTrack» para registrar una crisis con su intensidad habitual.
 
 INFORMES PARA SU MÉDICO
 - Exporte un informe PDF o un archivo de Excel del periodo que elija.
-- Elija qué incluye el informe: medicamentos, aura y síntomas de aviso, y gráficos del dolor.
+- Elija qué incluye el informe: medicamentos, aura y síntomas de aviso, desencadenantes y gráficos del dolor.
+- Usted decide cuándo compartir un informe y con quién.
 
 PRIVACIDAD DESDE EL DISEÑO
 - Sin cuenta, sin servidor, sin análisis y sin publicidad.
-- Sus datos se quedan en su iPhone y su Apple Watch.
+- Sus datos se quedan en su iPhone y su Apple Watch. Si hace una copia de seguridad de su iPhone, su diario forma parte de ella.
 - Ajustes › Eliminar todos los datos borra todo en cualquier momento.
 
-MigraTrack no es un dispositivo médico y no da consejos médicos. Consulte a su médico antes de cambiar su tratamiento.
+MigraTrack no es un dispositivo médico y no da consejos médicos. La app no identifica la causa de sus dolores de cabeza. Consulte a su médico antes de cambiar su tratamiento.
 ```
 
 ### Keywords
 
-88 bytes in UTF-8 (86 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migraña", "diario" or "informes".
+96 bytes in UTF-8 (95 characters) of 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migraña", "diario" or "informes".
 
 ```text
-dolor de cabeza,cefalea,crisis,ataque,aura,dolor,desencadenante,sueño,médico,pdf,reloj
+dolor de cabeza,cefalea,crisis,ataque,aura,desencadenante,médico,reloj,registro,tensional,regla
 ```
 
 ### What's New
