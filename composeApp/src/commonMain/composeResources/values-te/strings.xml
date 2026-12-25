@@ -72,13 +72,11 @@
         <item quantity="one">గత 30 రోజుల్లో ట్రాక్ చేసిన %2$s రోజులో %1$s రోజులు ఏ ఎటాక్ నమోదు కాలేదు</item>
         <item quantity="other">గత 30 రోజుల్లో ట్రాక్ చేసిన %2$s రోజుల్లో %1$s రోజులు ఏ ఎటాక్ నమోదు కాలేదు</item>
     </plurals>
-    <string name="summary_tracking_start_note">మీరు ట్రాక్ చేయడం మొదలుపెట్టిన రోజు నుండి లెక్కించబడింది. అంతకు ముందు రోజులు ట్రాక్ కాలేదు.</string>
     <string name="strip_legend_migraine">మైగ్రేన్</string>
     <string name="strip_legend_pain_free">నొప్పి లేదు</string>
     <string name="strip_legend_not_tracked">ట్రాక్ కాలేదు</string>
     <string name="summary_sleep_last_night">నిన్న రాత్రి నిద్ర</string>
     <string name="summary_sleep_not_recorded">నమోదు లేదు</string>
-    <string name="summary_sleep_hint">నిద్రపోయేటప్పుడు Apple Watch ధరించండి లేదా ఆరోగ్యం యాప్‌లో నిద్రను ట్రాక్ చేయండి. మీరు యాక్సెస్ ఆఫ్ చేసి ఉంటే, సెట్టింగ్స్ › ఆరోగ్యంలో దాన్ని ఆన్ చేయండి.</string>
     <string name="summary_sleep_caption">నిద్ర</string>
     <string name="summary_sleep_connect_title">సారాంశంలో నిన్న రాత్రి నిద్రను చూడండి</string>
     <string name="summary_sleep_connect_body">MigraTrack నిన్న రాత్రి నిద్రను Apple Health నుండి చదువుతుంది. డేటా ఈ iPhoneలోనే ఉంటుంది.</string>

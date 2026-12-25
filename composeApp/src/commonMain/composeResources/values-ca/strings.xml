@@ -72,13 +72,11 @@
         <item quantity="many">%1$s de %2$s dies amb seguiment sense cap crisi anotada en els últims 30 dies</item>
         <item quantity="other">%1$s de %2$s dies amb seguiment sense cap crisi anotada en els últims 30 dies</item>
     </plurals>
-    <string name="summary_tracking_start_note">Es compta des del dia que vau començar el seguiment. Els dies anteriors no tenen seguiment.</string>
     <string name="strip_legend_migraine">Migranya</string>
     <string name="strip_legend_pain_free">Sense dolor</string>
     <string name="strip_legend_not_tracked">Sense dades</string>
     <string name="summary_sleep_last_night">Son d’aquesta nit</string>
     <string name="summary_sleep_not_recorded">Sense registre</string>
-    <string name="summary_sleep_hint">Porteu l’Apple Watch mentre dormiu o registreu la son a l’app Salut. Si heu desactivat l’accés, activeu-lo a Configuració › Salut.</string>
     <string name="summary_sleep_caption">Son</string>
     <string name="summary_sleep_connect_title">Vegeu la son d’aquesta nit al resum</string>
     <string name="summary_sleep_connect_body">MigraTrack llegeix la son d’aquesta nit de l’app Salut. Les dades es queden en aquest iPhone.</string>

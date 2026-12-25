@@ -34,10 +34,8 @@
         <item quantity="many">%1$s de %2$s dias monitorizados sem crise registada nos últimos 30 dias</item>
         <item quantity="other">%1$s de %2$s dias monitorizados sem crise registada nos últimos 30 dias</item>
     </plurals>
-    <string name="summary_tracking_start_note">A contagem começa no dia em que iniciou a monitorização. Os dias anteriores não são monitorizados.</string>
     <string name="strip_legend_not_tracked">Sem dados</string>
     <string name="summary_sleep_not_recorded">Sem registo</string>
-    <string name="summary_sleep_hint">Use o Apple Watch para dormir ou registe o sono na app Saúde. Se desativou o acesso, ative-o em Definições › Saúde.</string>
     <string name="summary_sleep_connect_body">O MigraTrack lê o sono da última noite na app Saúde. Os dados ficam neste iPhone.</string>
     <string name="summary_sleep_connect_button">Ligar à app Saúde</string>
 

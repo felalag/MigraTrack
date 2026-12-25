@@ -72,13 +72,11 @@
         <item quantity="one">मागील 30 दिवसांत नोंद ठेवलेल्या %2$s दिवसापैकी %1$s दिवस एकही झटका नोंदवलेला नाही</item>
         <item quantity="other">मागील 30 दिवसांत नोंद ठेवलेल्या %2$s दिवसांपैकी %1$s दिवस एकही झटका नोंदवलेला नाही</item>
     </plurals>
-    <string name="summary_tracking_start_note">तुम्ही नोंद ठेवायला सुरुवात केली त्या दिवसापासून मोजले आहे. त्याआधीच्या दिवसांची नोंद नाही.</string>
     <string name="strip_legend_migraine">मायग्रेन</string>
     <string name="strip_legend_pain_free">वेदनामुक्त</string>
     <string name="strip_legend_not_tracked">नोंद नाही</string>
     <string name="summary_sleep_last_night">काल रात्रीची झोप</string>
     <string name="summary_sleep_not_recorded">नोंद नाही</string>
-    <string name="summary_sleep_hint">झोपताना Apple Watch घाला किंवा आरोग्य ॲपमध्ये झोपेची नोंद ठेवा. तुम्ही ॲक्सेस बंद केला असल्यास, तो सेटिंग › आरोग्य मध्ये सुरू करा.</string>
     <string name="summary_sleep_caption">झोप</string>
     <string name="summary_sleep_connect_title">सारांशात काल रात्रीची झोप पाहा</string>
     <string name="summary_sleep_connect_body">MigraTrack काल रात्रीची झोप Apple Health मधून वाचते. डेटा याच iPhone वर राहतो.</string>

@@ -72,13 +72,11 @@
         <item quantity="one">গত 30 দিনে ট্র্যাক করা %2$s দিনের মধ্যে %1$s দিন কোনো অ্যাটাক রেকর্ড হয়নি</item>
         <item quantity="other">গত 30 দিনে ট্র্যাক করা %2$s দিনের মধ্যে %1$s দিন কোনো অ্যাটাক রেকর্ড হয়নি</item>
     </plurals>
-    <string name="summary_tracking_start_note">যেদিন আপনি ট্র্যাক করা শুরু করেছেন, সেদিন থেকে গোনা হয়েছে। তার আগের দিনগুলো ট্র্যাক করা হয়নি।</string>
     <string name="strip_legend_migraine">মাইগ্রেন</string>
     <string name="strip_legend_pain_free">ব্যথামুক্ত</string>
     <string name="strip_legend_not_tracked">ট্র্যাক হয়নি</string>
     <string name="summary_sleep_last_night">গত রাতের ঘুম</string>
     <string name="summary_sleep_not_recorded">রেকর্ড নেই</string>
-    <string name="summary_sleep_hint">ঘুমানোর সময় Apple Watch পরুন বা স্বাস্থ্য অ্যাপে ঘুম ট্র্যাক করুন। অ্যাক্সেস বন্ধ করে থাকলে সেটিংস › স্বাস্থ্য-এ তা চালু করুন।</string>
     <string name="summary_sleep_caption">ঘুম</string>
     <string name="summary_sleep_connect_title">সারসংক্ষেপে গত রাতের ঘুম দেখুন</string>
     <string name="summary_sleep_connect_body">MigraTrack গত রাতের ঘুম Apple Health থেকে পড়ে। ডেটা এই iPhone-এই থাকে।</string>

@@ -71,13 +71,11 @@
         <item quantity="one">Соңғы 30 күнде ұстама тіркелмеген күн: %1$s, бақыланған күн: %2$s</item>
         <item quantity="other">Соңғы 30 күнде ұстама тіркелмеген күн: %1$s, бақыланған күн: %2$s</item>
     </plurals>
-    <string name="summary_tracking_start_note">Есеп бақылауды бастаған күннен жүреді. Одан бұрынғы күндер бақыланбайды.</string>
     <string name="strip_legend_migraine">Мигрень</string>
     <string name="strip_legend_pain_free">Ауырсынусыз</string>
     <string name="strip_legend_not_tracked">Деректер жоқ</string>
     <string name="summary_sleep_last_night">Кешегі түнгі ұйқы</string>
     <string name="summary_sleep_not_recorded">Тіркелмеген</string>
-    <string name="summary_sleep_hint">Түнде Apple Watch тағыңыз немесе ұйқыны «Денсаулық» қолданбасында бақылаңыз. Егер рұқсатты өшірген болсаңыз, оны «Параметрлер» › «Денсаулық» бөлімінде қосыңыз.</string>
     <string name="summary_sleep_caption">Ұйқы</string>
     <string name="summary_sleep_connect_title">Кешегі түнгі ұйқыны шолуда көріңіз</string>
     <string name="summary_sleep_connect_body">MigraTrack кешегі түнгі ұйқыны «Денсаулық» қолданбасынан оқиды. Деректер осы iPhone-да қалады.</string>

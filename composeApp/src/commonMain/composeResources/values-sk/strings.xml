@@ -75,13 +75,11 @@
         <item quantity="many">%1$s z %2$s sledovaného dňa bez zaznamenaného záchvatu za posledných 30 dní</item>
         <item quantity="other">%1$s z %2$s sledovaných dní bez zaznamenaného záchvatu za posledných 30 dní</item>
     </plurals>
-    <string name="summary_tracking_start_note">Počítané odo dňa, keď ste začali sledovať. Dni pred ním nie sú sledované.</string>
     <string name="strip_legend_migraine">Migréna</string>
     <string name="strip_legend_pain_free">Bez bolesti</string>
     <string name="strip_legend_not_tracked">Nesledované</string>
     <string name="summary_sleep_last_night">Spánok minulú noc</string>
     <string name="summary_sleep_not_recorded">Nezaznamenané</string>
-    <string name="summary_sleep_hint">Noste Apple Watch počas spánku alebo zaznamenávajte spánok v aplikácii Zdravie. Ak ste prístup vypli, zapnite ho v Nastavenia › Zdravie.</string>
     <string name="summary_sleep_caption">Spánok</string>
     <string name="summary_sleep_connect_title">Spánok z minulej noci v Prehľade</string>
     <string name="summary_sleep_connect_body">MigraTrack číta spánok z minulej noci z aplikácie Zdravie. Údaje zostávajú v tomto iPhone.</string>

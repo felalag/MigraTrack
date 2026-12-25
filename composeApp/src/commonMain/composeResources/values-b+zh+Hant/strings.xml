@@ -70,13 +70,11 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">最近 30 天的 %2$s 個記錄日中，有 %1$s 天無發作紀錄</item>
     </plurals>
-    <string name="summary_tracking_start_note">從您開始記錄的那天算起。之前的日子不列入計算。</string>
     <string name="strip_legend_migraine">偏頭痛</string>
     <string name="strip_legend_pain_free">無痛</string>
     <string name="strip_legend_not_tracked">未記錄</string>
     <string name="summary_sleep_last_night">昨晚睡眠</string>
     <string name="summary_sleep_not_recorded">無紀錄</string>
-    <string name="summary_sleep_hint">請戴著 Apple Watch 睡覺，或在「健康」App 中追蹤睡眠。如果您關閉了取用權限，請在「設定」›「健康」中開啟。</string>
     <string name="summary_sleep_caption">睡眠</string>
     <string name="summary_sleep_connect_title">在摘要中查看昨晚的睡眠</string>
     <string name="summary_sleep_connect_body">MigraTrack 會從 Apple 健康讀取昨晚的睡眠資料。資料只保留在這部 iPhone 上。</string>

@@ -80,13 +80,11 @@
         <item quantity="many">%1$s من أصل %2$s يومَ متابعة دون نوبة مسجلة في آخر 30 يومًا</item>
         <item quantity="other">%1$s من أصل %2$s يوم متابعة دون نوبة مسجلة في آخر 30 يومًا</item>
     </plurals>
-    <string name="summary_tracking_start_note">يبدأ العدّ من يوم بدء المتابعة. الأيام التي قبله خارج المتابعة.</string>
     <string name="strip_legend_migraine">صداع نصفي</string>
     <string name="strip_legend_pain_free">دون ألم</string>
     <string name="strip_legend_not_tracked">قبل المتابعة</string>
     <string name="summary_sleep_last_night">النوم الليلة الماضية</string>
     <string name="summary_sleep_not_recorded">غير مسجل</string>
-    <string name="summary_sleep_hint">ارتدِ Apple Watch أثناء النوم أو سجّل النوم في تطبيق «صحتي». إذا أوقفت الوصول، ففعّله في الإعدادات › صحتي.</string>
     <string name="summary_sleep_caption">النوم</string>
     <string name="summary_sleep_connect_title">اعرض نوم الليلة الماضية في الملخص</string>
     <string name="summary_sleep_connect_body">يقرأ MigraTrack نوم الليلة الماضية من Apple Health. تبقى البيانات على هذا iPhone.</string>

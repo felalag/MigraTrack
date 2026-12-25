@@ -69,13 +69,11 @@
         <item quantity="one">%1$s van %2$s bijgehouden dag zonder genoteerde aanval in de laatste 30 dagen</item>
         <item quantity="other">%1$s van %2$s bijgehouden dagen zonder genoteerde aanval in de laatste 30 dagen</item>
     </plurals>
-    <string name="summary_tracking_start_note">Geteld vanaf de dag waarop u begon met bijhouden. Eerdere dagen zijn niet bijgehouden.</string>
     <string name="strip_legend_migraine">Migraine</string>
     <string name="strip_legend_pain_free">Pijnvrij</string>
     <string name="strip_legend_not_tracked">Geen gegevens</string>
     <string name="summary_sleep_last_night">Slaap vannacht</string>
     <string name="summary_sleep_not_recorded">Niet geregistreerd</string>
-    <string name="summary_sleep_hint">Draag uw Apple Watch tijdens het slapen of houd uw slaap bij in de Gezondheid-app. Als u de toegang hebt uitgeschakeld, schakel die dan in via Instellingen › Gezondheid.</string>
     <string name="summary_sleep_caption">Slaap</string>
     <string name="summary_sleep_connect_title">Zie de slaap van vannacht in het overzicht</string>
     <string name="summary_sleep_connect_body">MigraTrack leest de slaap van vannacht uit de Gezondheid-app. De gegevens blijven op deze iPhone.</string>

@@ -73,13 +73,11 @@
         <item quantity="few">%1$s od %2$s praćena dana bez zabilježenog napadaja u zadnjih 30 dana</item>
         <item quantity="other">%1$s od %2$s praćenih dana bez zabilježenog napadaja u zadnjih 30 dana</item>
     </plurals>
-    <string name="summary_tracking_start_note">Računa se od dana kada ste počeli pratiti. Dani prije toga nisu praćeni.</string>
     <string name="strip_legend_migraine">Migrena</string>
     <string name="strip_legend_pain_free">Bez boli</string>
     <string name="strip_legend_not_tracked">Nije praćeno</string>
     <string name="summary_sleep_last_night">San prošle noći</string>
     <string name="summary_sleep_not_recorded">Nije zabilježeno</string>
-    <string name="summary_sleep_hint">Nosite Apple Watch dok spavate ili pratite san u aplikaciji Zdravlje. Ako ste isključili pristup, uključite ga u Postavke › Zdravlje.</string>
     <string name="summary_sleep_caption">San</string>
     <string name="summary_sleep_connect_title">San prošle noći na Pregledu</string>
     <string name="summary_sleep_connect_body">MigraTrack čita san prošle noći iz aplikacije Zdravlje. Podaci ostaju na ovom iPhoneu.</string>

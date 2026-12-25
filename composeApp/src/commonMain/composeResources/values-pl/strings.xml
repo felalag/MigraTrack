@@ -75,13 +75,11 @@
         <item quantity="many">%1$s z %2$s dni obserwacji bez zapisanego napadu w ostatnich 30 dniach</item>
         <item quantity="other">%1$s z %2$s dnia obserwacji bez zapisanego napadu w ostatnich 30 dniach</item>
     </plurals>
-    <string name="summary_tracking_start_note">Liczone od dnia rozpoczęcia obserwacji. Dni wcześniejsze nie są objęte obserwacją.</string>
     <string name="strip_legend_migraine">Migrena</string>
     <string name="strip_legend_pain_free">Bez bólu</string>
     <string name="strip_legend_not_tracked">Bez obserwacji</string>
     <string name="summary_sleep_last_night">Sen ostatniej nocy</string>
     <string name="summary_sleep_not_recorded">Brak zapisu</string>
-    <string name="summary_sleep_hint">Sen można rejestrować, nosząc Apple Watch w nocy, lub w aplikacji Zdrowie. Jeśli dostęp został wyłączony, można go włączyć w Ustawienia › Zdrowie.</string>
     <string name="summary_sleep_caption">Sen</string>
     <string name="summary_sleep_connect_title">Sen z ostatniej nocy w Przeglądzie</string>
     <string name="summary_sleep_connect_body">MigraTrack odczytuje sen z ostatniej nocy z aplikacji Zdrowie. Dane pozostają na tym iPhonie.</string>

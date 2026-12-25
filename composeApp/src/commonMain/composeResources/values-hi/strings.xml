@@ -72,13 +72,11 @@
         <item quantity="one">पिछले 30 दिनों में ट्रैक किए गए %2$s दिन में से %1$s दिन बिना किसी दर्ज दौरे के</item>
         <item quantity="other">पिछले 30 दिनों में ट्रैक किए गए %2$s दिनों में से %1$s दिन बिना किसी दर्ज दौरे के</item>
     </plurals>
-    <string name="summary_tracking_start_note">गिनती उस दिन से है जब आपने ट्रैक करना शुरू किया। उससे पहले के दिन ट्रैक नहीं हुए।</string>
     <string name="strip_legend_migraine">माइग्रेन</string>
     <string name="strip_legend_pain_free">दर्द-मुक्त</string>
     <string name="strip_legend_not_tracked">ट्रैक नहीं हुआ</string>
     <string name="summary_sleep_last_night">पिछली रात की नींद</string>
     <string name="summary_sleep_not_recorded">दर्ज नहीं</string>
-    <string name="summary_sleep_hint">सोते समय Apple Watch पहनें या सेहत ऐप में नींद ट्रैक करें। अगर आपने ऐक्सेस बंद किया है, तो उसे सेटिंग › सेहत में चालू करें।</string>
     <string name="summary_sleep_caption">नींद</string>
     <string name="summary_sleep_connect_title">सारांश में पिछली रात की नींद देखें</string>
     <string name="summary_sleep_connect_body">MigraTrack पिछली रात की नींद Apple Health से पढ़ता है। डेटा इसी iPhone पर रहता है।</string>

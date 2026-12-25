@@ -131,7 +131,7 @@ The first designs showed the pain-free days in rings like the Apple Activity rin
 - **The app icon is a diary of 25 day dots in a 5 × 5 grid.** One bright pink dot with a glow is an attack day. The iPhone, the watch and the website use the same icon.
 - **The Summary shows a "Last 30 days" card.** It shows the pain-free days as "6 of 13 tracked days" and a strip of 30 day dots, oldest first, with today at the end. Pink is an attack day and green is a pain-free day, as in Insights. Gray is a day before you started tracking. The card also shows last night's sleep.
 - **No combined score.** The "Biometric balance" score mixed the pain-free share with a sleep score that had no stated method, and showed 100 on the first day. The card now shows only counts.
-- **A doctor reminder under Log Migraine Episode and under the button of the last onboarding step**: "MigraTrack is a diary, not medical advice." It follows guideline 1.4.1. Onboarding also does not say "calibrate": step 2 is "Your Triggers".
+- **A doctor reminder at the end of the Summary and under the button of the last onboarding step**: "MigraTrack is a diary, not medical advice." It follows guideline 1.4.1. Onboarding also does not say "calibrate": step 2 is "Your Triggers".
 - **The Summary tab has a calendar icon.**
 
 The welcome screen comes from a design of the project owner. It follows `sign_in_registration` of the first Stitch export, but has one **Get Started** button in place of "Continue with Apple" and "Continue with Google". The app has no accounts for now; [the auth and sync proposal](https://github.com/felalag/MigraTrack/pull/5) gives the reasons.

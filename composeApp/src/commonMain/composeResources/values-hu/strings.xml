@@ -72,13 +72,11 @@
         <item quantity="one">Az utolsó 30 napban %2$s követett napból %1$s telt rögzített roham nélkül</item>
         <item quantity="other">Az utolsó 30 napban %2$s követett napból %1$s telt rögzített roham nélkül</item>
     </plurals>
-    <string name="summary_tracking_start_note">A követés kezdőnapjától számolva. A korábbi napok nem követettek.</string>
     <string name="strip_legend_migraine">Migrén</string>
     <string name="strip_legend_pain_free">Fájdalommentes</string>
     <string name="strip_legend_not_tracked">Nem követett</string>
     <string name="summary_sleep_last_night">Tegnap éjjeli alvás</string>
     <string name="summary_sleep_not_recorded">Nincs rögzítve</string>
-    <string name="summary_sleep_hint">Viselje alvás közben az Apple Watchot, vagy kövesse az alvását az Egészség appban. Ha kikapcsolta a hozzáférést, engedélyezze a Beállítások › Egészség menüben.</string>
     <string name="summary_sleep_caption">Alvás</string>
     <string name="summary_sleep_connect_title">A tegnap éjjeli alvás az Összegzésben</string>
     <string name="summary_sleep_connect_body">A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást. Az adatok ezen az iPhone-on maradnak.</string>

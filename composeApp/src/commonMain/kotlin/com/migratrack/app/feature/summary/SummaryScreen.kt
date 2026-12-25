@@ -50,11 +50,9 @@ import com.migratrack.app.generated.resources.summary_sleep_caption
 import com.migratrack.app.generated.resources.summary_sleep_connect_body
 import com.migratrack.app.generated.resources.summary_sleep_connect_button
 import com.migratrack.app.generated.resources.summary_sleep_connect_title
-import com.migratrack.app.generated.resources.summary_sleep_hint
 import com.migratrack.app.generated.resources.summary_sleep_last_night
 import com.migratrack.app.generated.resources.summary_sleep_not_recorded
 import com.migratrack.app.generated.resources.summary_today_date
-import com.migratrack.app.generated.resources.summary_tracking_start_note
 import com.migratrack.app.generated.resources.summary_without_logged_episode
 import com.migratrack.app.generated.resources.tab_summary
 import com.migratrack.app.ui.Dates
@@ -79,7 +77,6 @@ import com.migratrack.app.ui.theme.MtRadius
 import com.migratrack.app.ui.theme.MtSpacing
 import com.migratrack.app.ui.theme.MtTheme
 import com.migratrack.app.ui.theme.isLargeText
-import com.migratrack.domain.analytics.SummaryCalculator
 import com.migratrack.domain.analytics.SummarySnapshot
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
@@ -114,24 +111,22 @@ fun SummaryScreen(
                     OngoingEpisodeCard(episode, graph.timeZone(), onEnd = { viewModel.endEpisode(episode.id, onEpisodeEnded) })
                 }
                 LastThirtyDaysCard(snapshot, current.sleep)
-                Column(verticalArrangement = Arrangement.spacedBy(MtSpacing.sm)) {
-                    // A new episode cannot start while one goes on; the card above offers End Episode instead.
-                    if (current.ongoing == null) {
-                        PrimaryButton(stringResource(Res.string.common_log_migraine_episode), onClick = onLogEpisode, icon = Symbols.AddCircle)
-                    }
-                    MtText(
-                        stringResource(Res.string.common_medical_disclaimer),
-                        MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
-                        Modifier.fillMaxWidth().padding(horizontal = MtSpacing.sm),
-                        color = MtColors.TextSecondary,
-                        textAlign = TextAlign.Center,
-                    )
+                // A new episode cannot start while one goes on; the card above offers End Episode instead.
+                if (current.ongoing == null) {
+                    PrimaryButton(stringResource(Res.string.common_log_migraine_episode), onClick = onLogEpisode, icon = Symbols.AddCircle)
                 }
             },
             end = {
                 if (current.sleep == SleepCard.NeedsAccess) SleepConnectCard(onConnect = viewModel::connectHealth)
                 LastEventCard(snapshot.lastEpisode, graph.timeZone(), onClick = { viewModel.manageEpisode(it, onEditEpisode) })
             },
+        )
+        MtText(
+            stringResource(Res.string.common_medical_disclaimer),
+            MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
+            Modifier.fillMaxWidth().padding(horizontal = MtSpacing.sm),
+            color = MtColors.TextSecondary,
+            textAlign = TextAlign.Center,
         )
     }
 }
@@ -197,14 +192,6 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
             }
             Spacer(Modifier.height(MtSpacing.sm))
             DayStripLegend()
-            if (snapshot.trackedDays < SummaryCalculator.WINDOW_DAYS) {
-                Spacer(Modifier.height(MtSpacing.sm))
-                MtText(
-                    stringResource(Res.string.summary_tracking_start_note),
-                    MtTheme.type.subhead,
-                    color = MtColors.Caption,
-                )
-            }
         }
         if (sleep is SleepCard.Loaded) {
             Spacer(Modifier.height(MtSpacing.md))
@@ -218,22 +205,12 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
 @Composable
 private fun SleepRow(sleep: SleepSummary?) {
     val asleep = sleep?.asleep?.takeIf { it.inWholeMinutes > 0 }
-    Column(Modifier.semantics(mergeDescendants = true) {}) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Symbols.BedtimeFilled, tint = MtColors.Green, size = 18.dp)
-            Spacer(Modifier.width(MtSpacing.sm))
-            MtText(stringResource(Res.string.summary_sleep_last_night), MtTheme.type.body, color = MtColors.TextBody, modifier = Modifier.weight(1f))
-            Spacer(Modifier.width(MtSpacing.sm))
-            MtText(asleep?.let { formatHoursMinutes(it) } ?: stringResource(Res.string.summary_sleep_not_recorded), MtTheme.type.bodyStrong, color = MtColors.TextPrimary)
-        }
-        if (asleep == null) {
-            Spacer(Modifier.height(4.dp))
-            MtText(
-                stringResource(Res.string.summary_sleep_hint),
-                MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
-                color = MtColors.TextSecondary,
-            )
-        }
+    Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
+        Icon(Symbols.BedtimeFilled, tint = MtColors.Green, size = 18.dp)
+        Spacer(Modifier.width(MtSpacing.sm))
+        MtText(stringResource(Res.string.summary_sleep_last_night), MtTheme.type.body, color = MtColors.TextBody, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(MtSpacing.sm))
+        MtText(asleep?.let { formatHoursMinutes(it) } ?: stringResource(Res.string.summary_sleep_not_recorded), MtTheme.type.bodyStrong, color = MtColors.TextPrimary)
     }
 }
 

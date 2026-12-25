@@ -70,13 +70,11 @@
         <item quantity="one">%1$s av %2$s registrerad dag utan registrerat anfall de senaste 30 dagarna</item>
         <item quantity="other">%1$s av %2$s registrerade dagar utan registrerat anfall de senaste 30 dagarna</item>
     </plurals>
-    <string name="summary_tracking_start_note">Räknas från dagen då du började registrera. Dagar före den är inte registrerade.</string>
     <string name="strip_legend_migraine">Migrän</string>
     <string name="strip_legend_pain_free">Smärtfri</string>
     <string name="strip_legend_not_tracked">Inga data</string>
     <string name="summary_sleep_last_night">Sömn i natt</string>
     <string name="summary_sleep_not_recorded">Inte registrerad</string>
-    <string name="summary_sleep_hint">Använd Apple Watch när du sover eller registrera sömn i appen Hälsa. Om du har stängt av åtkomsten kan du slå på den i Inställningar › Hälsa.</string>
     <string name="summary_sleep_caption">Sömn</string>
     <string name="summary_sleep_connect_title">Se nattens sömn i Översikt</string>
     <string name="summary_sleep_connect_body">MigraTrack läser nattens sömn från appen Hälsa. Datan stannar på den här iPhonen.</string>

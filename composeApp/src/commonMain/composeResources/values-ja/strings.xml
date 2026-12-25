@@ -70,13 +70,11 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">過去30日間の記録した%2$s日のうち、%1$s日は発作の記録がありません</item>
     </plurals>
-    <string name="summary_tracking_start_note">記録を始めた日から数えます。それより前の日は記録の対象外です。</string>
     <string name="strip_legend_migraine">片頭痛</string>
     <string name="strip_legend_pain_free">痛みなし</string>
     <string name="strip_legend_not_tracked">記録なし</string>
     <string name="summary_sleep_last_night">昨夜の睡眠</string>
     <string name="summary_sleep_not_recorded">記録なし</string>
-    <string name="summary_sleep_hint">Apple Watchを着けて寝るか、ヘルスケアAppで睡眠を記録してください。アクセスをオフにした場合は、「設定」›「ヘルスケア」でオンにしてください。</string>
     <string name="summary_sleep_caption">睡眠</string>
     <string name="summary_sleep_connect_title">昨夜の睡眠を概要に表示</string>
     <string name="summary_sleep_connect_body">MigraTrackはAppleのヘルスケアから昨夜の睡眠を読み取ります。データはこのiPhoneの中だけに保存されます。</string>

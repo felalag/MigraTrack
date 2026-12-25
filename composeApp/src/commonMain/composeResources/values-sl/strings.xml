@@ -76,13 +76,11 @@
         <item quantity="few">%1$s od %2$s spremljanih dni brez zabeleženega napada v zadnjih 30 dneh</item>
         <item quantity="other">%1$s od %2$s spremljanih dni brez zabeleženega napada v zadnjih 30 dneh</item>
     </plurals>
-    <string name="summary_tracking_start_note">Šteje se od dneva, ko ste začeli spremljati. Dnevi pred tem niso spremljani.</string>
     <string name="strip_legend_migraine">Migrena</string>
     <string name="strip_legend_pain_free">Brez bolečin</string>
     <string name="strip_legend_not_tracked">Ni spremljano</string>
     <string name="summary_sleep_last_night">Spanec sinoči</string>
     <string name="summary_sleep_not_recorded">Ni zabeleženo</string>
-    <string name="summary_sleep_hint">Med spanjem nosite Apple Watch ali spremljajte spanec v aplikaciji Zdravje. Če ste dostop izklopili, ga vklopite v Nastavitve › Zdravje.</string>
     <string name="summary_sleep_caption">Spanec</string>
     <string name="summary_sleep_connect_title">Sinočnji spanec v Povzetku</string>
     <string name="summary_sleep_connect_body">MigraTrack prebere sinočnji spanec iz aplikacije Zdravje. Podatki ostanejo v tem iPhonu.</string>

@@ -69,13 +69,11 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">%1$s trên %2$s ngày theo dõi không ghi nhận cơn migraine trong 30 ngày qua</item>
     </plurals>
-    <string name="summary_tracking_start_note">Tính từ ngày bạn bắt đầu theo dõi. Những ngày trước đó không được theo dõi.</string>
     <string name="strip_legend_migraine">Migraine</string>
     <string name="strip_legend_pain_free">Không đau</string>
     <string name="strip_legend_not_tracked">Chưa theo dõi</string>
     <string name="summary_sleep_last_night">Giấc ngủ đêm qua</string>
     <string name="summary_sleep_not_recorded">Chưa ghi nhận</string>
-    <string name="summary_sleep_hint">Hãy đeo Apple Watch khi ngủ hoặc theo dõi giấc ngủ trong ứng dụng Sức khỏe. Nếu bạn đã tắt quyền truy cập, hãy bật lại trong Cài đặt › Sức khỏe.</string>
     <string name="summary_sleep_caption">Giấc ngủ</string>
     <string name="summary_sleep_connect_title">Xem giấc ngủ đêm qua trong Tổng quan</string>
     <string name="summary_sleep_connect_body">MigraTrack đọc giấc ngủ đêm qua từ Apple Health. Dữ liệu chỉ ở trên iPhone này.</string>

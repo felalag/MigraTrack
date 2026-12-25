@@ -70,13 +70,11 @@
     <plurals name="summary_pain_free_a11y">
         <item quantity="other">%1$s จาก %2$s วันที่ติดตามไม่มีอาการปวดที่บันทึกไว้ใน 30 วันที่ผ่านมา</item>
     </plurals>
-    <string name="summary_tracking_start_note">นับตั้งแต่วันที่คุณเริ่มติดตาม วันก่อนหน้านั้นไม่ได้ติดตาม</string>
     <string name="strip_legend_migraine">ไมเกรน</string>
     <string name="strip_legend_pain_free">ไม่ปวด</string>
     <string name="strip_legend_not_tracked">ไม่ได้ติดตาม</string>
     <string name="summary_sleep_last_night">การนอนเมื่อคืน</string>
     <string name="summary_sleep_not_recorded">ไม่มีข้อมูล</string>
-    <string name="summary_sleep_hint">สวม Apple Watch ขณะนอน หรือติดตามการนอนในแอปสุขภาพ หากคุณปิดการเข้าถึงไว้ ให้เปิดในการ&#8288;ตั้ง&#8288;ค่า › สุขภาพ</string>
     <string name="summary_sleep_caption">การนอน</string>
     <string name="summary_sleep_connect_title">ดูการนอนเมื่อคืนในหน้าสรุป</string>
     <string name="summary_sleep_connect_body">MigraTrack อ่านข้อมูลการนอนเมื่อคืนจาก Apple Health ข้อมูลจะอยู่ใน iPhone เครื่องนี้เท่านั้น</string>

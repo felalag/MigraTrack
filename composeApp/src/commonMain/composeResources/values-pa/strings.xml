@@ -72,13 +72,11 @@
         <item quantity="one">ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਟ੍ਰੈਕ ਕੀਤੇ %2$s ਦਿਨ ਵਿੱਚੋਂ %1$s ਦਿਨ ਬਿਨਾਂ ਕਿਸੇ ਦਰਜ ਦੌਰੇ ਦੇ</item>
         <item quantity="other">ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਟ੍ਰੈਕ ਕੀਤੇ %2$s ਦਿਨਾਂ ਵਿੱਚੋਂ %1$s ਦਿਨ ਬਿਨਾਂ ਕਿਸੇ ਦਰਜ ਦੌਰੇ ਦੇ</item>
     </plurals>
-    <string name="summary_tracking_start_note">ਗਿਣਤੀ ਉਸ ਦਿਨ ਤੋਂ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਟ੍ਰੈਕ ਕਰਨਾ ਸ਼ੁਰੂ ਕੀਤਾ। ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਦਿਨ ਟ੍ਰੈਕ ਨਹੀਂ ਹੋਏ।</string>
     <string name="strip_legend_migraine">ਮਾਈਗ੍ਰੇਨ</string>
     <string name="strip_legend_pain_free">ਦਰਦ-ਮੁਕਤ</string>
     <string name="strip_legend_not_tracked">ਟ੍ਰੈਕ ਨਹੀਂ</string>
     <string name="summary_sleep_last_night">ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ</string>
     <string name="summary_sleep_not_recorded">ਦਰਜ ਨਹੀਂ</string>
-    <string name="summary_sleep_hint">ਸੌਣ ਵੇਲੇ Apple Watch ਪਹਿਨੋ ਜਾਂ ਸਿਹਤ ਐਪ ਵਿੱਚ ਨੀਂਦ ਟ੍ਰੈਕ ਕਰੋ। ਜੇ ਤੁਸੀਂ ਪਹੁੰਚ ਬੰਦ ਕੀਤੀ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › ਸਿਹਤ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</string>
     <string name="summary_sleep_caption">ਨੀਂਦ</string>
     <string name="summary_sleep_connect_title">ਸਾਰਾਂਸ਼ ਵਿੱਚ ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ ਦੇਖੋ</string>
     <string name="summary_sleep_connect_body">MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ। ਡਾਟਾ ਇਸੇ iPhone 'ਤੇ ਰਹਿੰਦਾ ਹੈ।</string>

@@ -72,13 +72,11 @@
         <item quantity="many">%1$s de %2$s días con seguimiento sin crisis registradas en los últimos 30 días</item>
         <item quantity="other">%1$s de %2$s días con seguimiento sin crisis registradas en los últimos 30 días</item>
     </plurals>
-    <string name="summary_tracking_start_note">Se cuenta desde el día en que empezó el seguimiento. Los días anteriores no tienen seguimiento.</string>
     <string name="strip_legend_migraine">Migraña</string>
     <string name="strip_legend_pain_free">Sin dolor</string>
     <string name="strip_legend_not_tracked">Sin datos</string>
     <string name="summary_sleep_last_night">Sueño de anoche</string>
     <string name="summary_sleep_not_recorded">Sin registro</string>
-    <string name="summary_sleep_hint">Use el Apple Watch para dormir o registre el sueño en la app Salud. Si desactivó el acceso, actívelo en Configuración › Salud.</string>
     <string name="summary_sleep_caption">Sueño</string>
     <string name="summary_sleep_connect_title">Vea el sueño de anoche en el resumen</string>
     <string name="summary_sleep_connect_body">MigraTrack lee el sueño de anoche de la app Salud. Los datos se quedan en este iPhone.</string>

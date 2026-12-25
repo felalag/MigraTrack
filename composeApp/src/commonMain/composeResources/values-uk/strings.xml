@@ -73,13 +73,11 @@
         <item quantity="many">%1$s з %2$s днів спостереження без записаного нападу за останні 30 днів</item>
         <item quantity="other">%1$s з %2$s дня спостереження без записаного нападу за останні 30 днів</item>
     </plurals>
-    <string name="summary_tracking_start_note">Відлік іде з першого дня спостереження. Раніші дні не враховуються.</string>
     <string name="strip_legend_migraine">Мігрень</string>
     <string name="strip_legend_pain_free">Без болю</string>
     <string name="strip_legend_not_tracked">Немає даних</string>
     <string name="summary_sleep_last_night">Сон минулої ночі</string>
     <string name="summary_sleep_not_recorded">Немає даних</string>
-    <string name="summary_sleep_hint">Надягайте Apple Watch на ніч або відстежуйте сон у програмі «Здоровʼя». Якщо ви вимкнули доступ, увімкніть його в розділі «Параметри» › «Здоровʼя».</string>
     <string name="summary_sleep_caption">Сон</string>
     <string name="summary_sleep_connect_title">Сон минулої ночі у зведенні</string>
     <string name="summary_sleep_connect_body">MigraTrack зчитує сон минулої ночі з програми «Здоровʼя». Дані залишаються на цьому iPhone.</string>

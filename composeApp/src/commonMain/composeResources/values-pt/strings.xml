@@ -72,13 +72,11 @@
         <item quantity="many">%1$s de %2$s dias monitorados sem crise registrada nos últimos 30 dias</item>
         <item quantity="other">%1$s de %2$s dias monitorados sem crise registrada nos últimos 30 dias</item>
     </plurals>
-    <string name="summary_tracking_start_note">A contagem começa no dia em que você começou o monitoramento. Os dias anteriores não são monitorados.</string>
     <string name="strip_legend_migraine">Enxaqueca</string>
     <string name="strip_legend_pain_free">Sem dor</string>
     <string name="strip_legend_not_tracked">Não monitorado</string>
     <string name="summary_sleep_last_night">Sono da última noite</string>
     <string name="summary_sleep_not_recorded">Sem registro</string>
-    <string name="summary_sleep_hint">Use o Apple Watch para dormir ou registre o sono no app Saúde. Se você desativou o acesso, ative-o em Ajustes › Saúde.</string>
     <string name="summary_sleep_caption">Sono</string>
     <string name="summary_sleep_connect_title">Veja o sono da última noite no resumo</string>
     <string name="summary_sleep_connect_body">O MigraTrack lê o sono da última noite no app Saúde. Os dados ficam neste iPhone.</string>
