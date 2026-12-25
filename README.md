@@ -155,7 +155,7 @@ Additions that the screens imply but do not show:
   - The PDF has a **Possible Triggers Noted** section with the share of episodes and the same note. The episode log of the PDF and the Episodes sheet of the XLSX have a column for the triggers. The **Possible Triggers** toggle in Export controls all three.
   - The watch and the iPhone App Shortcut log with one tap during an attack, so their episodes have no triggers. You add them later in Edit Episode. Sync sends the triggers to the watch with the episode, and older builds ignore the field.
   - An episode keeps a copy of the trigger name, as it does for a medication name, so the history stays readable.
-- **Sleep from Apple Health.** The Last 30 days card shows how long you slept last night, from HealthKit. The app does not relate sleep to attacks, so the Health permission text, the Connect card and the App Store description promise only last night's sleep on the Summary. The simulator has no sleep data unless you add some in the Health app.
+- **Sleep from Apple Health.** The Last 30 days card shows how long you slept last night, from HealthKit. Until the sleep of the new night arrives, and at the latest until 14:00, it shows the night before with its date. The app does not relate sleep to attacks, so the Health permission text, the Connect card and the App Store description promise only last night's sleep on the Summary. The simulator has no sleep data unless you add some in the Health app.
 
 ## Known limits
 

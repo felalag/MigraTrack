@@ -81,7 +81,6 @@ import com.migratrack.app.ui.theme.isLargeText
 import com.migratrack.domain.analytics.SummarySnapshot
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
-import com.migratrack.domain.model.SleepSummary
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
@@ -198,7 +197,7 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
             Spacer(Modifier.height(MtSpacing.md))
             Box(Modifier.fillMaxWidth().height(0.5.dp).background(MtColors.BorderSubtle))
             Spacer(Modifier.height(12.dp))
-            SleepRow(sleep.sleep)
+            SleepRow(sleep)
             if (sleep.showsHint) {
                 Spacer(Modifier.height(4.dp))
                 MtText(
@@ -212,12 +211,14 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
 }
 
 @Composable
-private fun SleepRow(sleep: SleepSummary?) {
-    val asleep = sleep?.asleep?.takeIf { it.inWholeMinutes > 0 }
+private fun SleepRow(card: SleepCard.Loaded) {
+    val asleep = card.sleep?.asleep?.takeIf { it.inWholeMinutes > 0 }
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
         Icon(Symbols.BedtimeFilled, tint = MtColors.Green, size = 18.dp)
         Spacer(Modifier.width(MtSpacing.sm))
-        MtText(stringResource(Res.string.summary_sleep_last_night), MtTheme.type.body, color = MtColors.TextBody, modifier = Modifier.weight(1f))
+        val label = card.earlierNight?.let { "${stringResource(Res.string.summary_sleep_caption)} · ${Dates.monthDay(it)}" }
+            ?: stringResource(Res.string.summary_sleep_last_night)
+        MtText(label, MtTheme.type.body, color = MtColors.TextBody, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(MtSpacing.sm))
         MtText(asleep?.let { formatHoursMinutes(it) } ?: stringResource(Res.string.summary_sleep_not_recorded), MtTheme.type.bodyStrong, color = MtColors.TextPrimary)
     }
