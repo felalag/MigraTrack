@@ -41,5 +41,8 @@ struct MigraTrackWatchApp: App {
         .backgroundTask(.appRefresh(BackgroundSync.identifier)) {
             await BackgroundSync.run()
         }
+        .backgroundTask(.watchConnectivity) {
+            await PhoneConnection.shared.receivePending()
+        }
     }
 }

@@ -133,6 +133,9 @@ Sources: WWDC24 "What's new in watchOS 11" (interactive widgets), WWDC25 session
 The rules live in `shared/sync`; Swift moves JSON strings over WatchConnectivity.
 
 - **Phone → watch:** after every change the phone sends a `PhoneContext` with `updateApplicationContext`. It holds the preset and the episodes of the last 60 days. The system keeps only the newest one.
+  - This channel does not wake the watch app, so the complication would show an ended episode until the app runs again. The phone therefore also sends the context with `transferCurrentComplicationUserInfo`, which wakes the app. The system allows 50 such wakes a day.
+  - The two channels can deliver out of order. `PhoneContext.sentAt` orders the contexts, and the watch ignores one that is older than its last.
+  - **End Episode** in the Live Activity sends the context before its intent returns, because iOS can suspend the app after that.
 - **Watch → phone:** an episode logged on the watch goes into `sync_outbox`.
   - If the phone is reachable, the watch uses `sendMessage`. The phone replies with its new context, which confirms the episode at once.
   - Otherwise the watch queues the batch with `transferUserInfo`.

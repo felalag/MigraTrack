@@ -7,6 +7,7 @@ final class WatchSyncCoordinator: NSObject, WCSessionDelegate {
     static let shared = WatchSyncCoordinator()
 
     private var latestContext: String?
+    private var lastWakingContext: String?
 
     func start() {
         guard WCSession.isSupported() else { return }
@@ -24,6 +25,28 @@ final class WatchSyncCoordinator: NSObject, WCSessionDelegate {
         guard session.activationState == .activated, session.isPaired, session.isWatchAppInstalled,
               let context = latestContext else { return }
         try? session.updateApplicationContext(["context": context])
+        wakeWatch(with: context)
+    }
+
+    /// The application context does not wake the watch app, so the complication would show an ended episode until the
+    /// next launch. This transfer wakes it, up to 50 times a day; after that it goes out as an ordinary transfer.
+    private func wakeWatch(with context: String) {
+        let session = WCSession.default
+        guard context != lastWakingContext else { return }
+        lastWakingContext = context
+        session.outstandingUserInfoTransfers.forEach { $0.cancel() }
+        session.transferCurrentComplicationUserInfo(["context": context])
+    }
+
+    /// Sends the context before an intent returns, because iOS can suspend the app right after it.
+    @MainActor
+    func pushNow() async {
+        for _ in 0..<20 where WCSession.default.activationState != .activated {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        guard let context = try? await PhoneWatchBridge.shared.context() else { return }
+        latestContext = context
+        pushContext()
     }
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {

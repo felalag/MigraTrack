@@ -66,6 +66,30 @@ class SyncTest {
     }
 
     @Test
+    fun anOlderContextThatArrivesLateDoesNotReopenAnEndedEpisode() = runTest {
+        val logged = phoneLog(daysAgo = 0)
+        val ongoing = phoneSync.context()
+        phone.episodes.add(phone.episodes.find(logged.id)!!.copy(endedAt = now))
+        val ended = phoneSync.context()
+
+        watchSync.applyContext(ended)
+        watchSync.applyContext(ongoing)
+
+        assertEquals(now, watch.episodes.find(logged.id)?.endedAt)
+    }
+
+    @Test
+    fun aPhoneClockSetBackStillReachesTheWatch() = runTest {
+        watchSync.applyContext(phoneSync.context())
+        now -= 1.days
+        val logged = phoneLog(daysAgo = 0)
+
+        watchSync.applyContext(phoneSync.context())
+
+        assertEquals(logged.id, watch.episodes.find(logged.id)?.id)
+    }
+
+    @Test
     fun triggersAddedOnThePhoneReachTheWatchMirrorAndWatchLogsHaveNone() = runTest {
         phone.profiles.saveBaseline(BaselineProfile.Initial.copy(triggerIds = setOf("poor-sleep")))
         watchSync.applyContext(phoneSync.context())

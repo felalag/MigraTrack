@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -31,6 +33,7 @@ class PhoneSync(
     private val clock: Clock,
 ) {
     private val receivedChanges = MutableStateFlow(0)
+    private val sentAtLock = Mutex()
 
     /**
      * A new context after every change to the episodes, the preset, the tracking start, or the ids received from the watch.
@@ -38,10 +41,15 @@ class PhoneSync(
      */
     fun contexts(): Flow<String> =
         combine(episodes.observeAll(), profiles.observeBaseline(), profiles.observeUser(), catalog.observeMedications(), receivedChanges) { all, _, _, _, _ -> all }
-            .map { all -> encode(all) }
+            .map { all -> build(all) }
             .distinctUntilChanged()
+            .map { encode(it, nextSentAt()) }
 
-    suspend fun context(): String = encode(episodes.observeAll().first())
+    suspend fun context(): String {
+        // Taken before the read, so a context never claims to be newer than its data.
+        val sentAt = nextSentAt()
+        return encode(build(episodes.observeAll().first()), sentAt)
+    }
 
     /**
      * Adds the episodes the phone does not have and deletes the ones an earlier watch build undid.
@@ -92,9 +100,9 @@ class PhoneSync(
     }
 
     // The watch shows a 30-day ring and the current month; 60 days covers both with room to spare.
-    private suspend fun encode(all: List<Episode>): String {
+    private suspend fun build(all: List<Episode>): PhoneContext {
         val since = clock.now() - CONTEXT_DAYS.days
-        val context = PhoneContext(
+        return PhoneContext(
             preset = preset.preset().toSync(),
             episodes = all.filter { it.startedAt >= since }.map { it.toSync() },
             receivedIds = readReceived(),
@@ -103,7 +111,15 @@ class PhoneSync(
             trackedSince = profiles.user()?.memberSince?.toString(),
             triggers = baselineTriggers(),
         )
-        return SyncJson.encodeToString(PhoneContext.serializer(), context)
+    }
+
+    private fun encode(context: PhoneContext, sentAt: Long): String =
+        SyncJson.encodeToString(PhoneContext.serializer(), context.copy(sentAt = sentAt))
+
+    /** The time, but always after the last one, so that a clock set back does not make the watch ignore the phone. */
+    private suspend fun nextSentAt(): Long = sentAtLock.withLock {
+        val last = documents.read(SENT_AT)?.toLongOrNull() ?: Long.MIN_VALUE
+        maxOf(clock.now().toEpochMilliseconds(), last + 1).also { documents.write(SENT_AT, it.toString()) }
     }
 
     private suspend fun baselineTriggers(): List<SyncTrigger> {
@@ -129,6 +145,7 @@ class PhoneSync(
         const val CONTEXT_DAYS = 60
         const val MAX_RECEIVED_IDS = 200
         private const val RECEIVED = "received-watch-episode-ids"
+        private const val SENT_AT = "context-sent-at"
         private const val APPLIED_EDITS = "applied-watch-edits"
         private val IdList = ListSerializer(String.serializer())
         private val EditTimes = MapSerializer(String.serializer(), Long.serializer())
