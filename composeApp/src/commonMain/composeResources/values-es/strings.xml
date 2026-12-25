@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">Sin datos</string>
     <string name="summary_sleep_last_night">Sueño de anoche</string>
     <string name="summary_sleep_not_recorded">Sin registro</string>
+    <string name="summary_sleep_hint">Use el Apple Watch para dormir o registre el sueño en la app Salud. Si desactivó el acceso, actívelo en Configuración › Salud.</string>
     <string name="summary_sleep_caption">Sueño</string>
     <string name="summary_sleep_connect_title">Vea el sueño de anoche en el resumen</string>
     <string name="summary_sleep_connect_body">MigraTrack lee el sueño de anoche de la app Salud. Los datos se quedan en este iPhone.</string>

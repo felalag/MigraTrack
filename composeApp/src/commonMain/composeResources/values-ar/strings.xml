@@ -85,6 +85,7 @@
     <string name="strip_legend_not_tracked">قبل المتابعة</string>
     <string name="summary_sleep_last_night">النوم الليلة الماضية</string>
     <string name="summary_sleep_not_recorded">غير مسجل</string>
+    <string name="summary_sleep_hint">ارتدِ Apple Watch أثناء النوم أو سجّل النوم في تطبيق «صحتي». إذا أوقفت الوصول، ففعّله في الإعدادات › صحتي.</string>
     <string name="summary_sleep_caption">النوم</string>
     <string name="summary_sleep_connect_title">اعرض نوم الليلة الماضية في الملخص</string>
     <string name="summary_sleep_connect_body">يقرأ MigraTrack نوم الليلة الماضية من Apple Health. تبقى البيانات على هذا iPhone.</string>

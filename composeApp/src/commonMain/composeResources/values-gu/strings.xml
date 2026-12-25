@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">ટ્રૅક થયું નથી</string>
     <string name="summary_sleep_last_night">ગઈ રાતની ઊંઘ</string>
     <string name="summary_sleep_not_recorded">નોંધ નથી</string>
+    <string name="summary_sleep_hint">સૂતી વખતે Apple Watch પહેરો અથવા આરોગ્ય ઍપમાં ઊંઘ ટ્રૅક કરો. જો તમે ઍક્સેસ બંધ કર્યો હોય, તો તેને સેટિંગ્સ › આરોગ્યમાં ચાલુ કરો.</string>
     <string name="summary_sleep_caption">ઊંઘ</string>
     <string name="summary_sleep_connect_title">સારાંશમાં ગઈ રાતની ઊંઘ જુઓ</string>
     <string name="summary_sleep_connect_body">MigraTrack ગઈ રાતની ઊંઘ Apple Healthમાંથી વાંચે છે. ડેટા આ જ iPhone પર રહે છે.</string>

@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">Takip yok</string>
     <string name="summary_sleep_last_night">Dün geceki uyku</string>
     <string name="summary_sleep_not_recorded">Kaydedilmedi</string>
+    <string name="summary_sleep_hint">Uyurken Apple Watch takın veya uykunuzu Sağlık uygulamasında takip edin. Erişimi kapattıysanız Ayarlar › Sağlık bölümünden açın.</string>
     <string name="summary_sleep_caption">Uyku</string>
     <string name="summary_sleep_connect_title">Dün geceki uykuyu Özet’te görün</string>
     <string name="summary_sleep_connect_body">MigraTrack dün geceki uykunuzu Sağlık uygulamasından okur. Veriler bu iPhone’da kalır.</string>

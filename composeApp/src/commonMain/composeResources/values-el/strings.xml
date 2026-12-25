@@ -74,6 +74,7 @@
     <string name="strip_legend_not_tracked">Χωρίς δεδομένα</string>
     <string name="summary_sleep_last_night">Ύπνος χθες βράδυ</string>
     <string name="summary_sleep_not_recorded">Δεν καταγράφηκε</string>
+    <string name="summary_sleep_hint">Φοράτε το Apple Watch στον ύπνο ή καταγράφετε τον ύπνο στην εφαρμογή «Υγεία». Αν απενεργοποιήσατε την πρόσβαση, ενεργοποιήστε την στις Ρυθμίσεις › Υγεία.</string>
     <string name="summary_sleep_caption">Ύπνος</string>
     <string name="summary_sleep_connect_title">Δείτε τον χθεσινό ύπνο στη Σύνοψη</string>
     <string name="summary_sleep_connect_body">Το MigraTrack διαβάζει τον χθεσινό ύπνο από την εφαρμογή «Υγεία». Τα δεδομένα μένουν σε αυτό το iPhone.</string>

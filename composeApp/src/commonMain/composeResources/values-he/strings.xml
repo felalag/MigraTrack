@@ -78,6 +78,7 @@
     <string name="strip_legend_not_tracked">לפני המעקב</string>
     <string name="summary_sleep_last_night">שינה בלילה האחרון</string>
     <string name="summary_sleep_not_recorded">לא נרשמה</string>
+    <string name="summary_sleep_hint">אפשר לענוד Apple Watch בשינה או לתעד שינה ביישום ״בריאות״. אם הגישה כובתה, יש להפעיל אותה ב״הגדרות״ › ״בריאות״.</string>
     <string name="summary_sleep_caption">שינה</string>
     <string name="summary_sleep_connect_title">השינה של הלילה האחרון בסיכום</string>
     <string name="summary_sleep_connect_body">MigraTrack קורא את השינה של הלילה האחרון מ־Apple Health. הנתונים נשארים ב־iPhone הזה.</string>

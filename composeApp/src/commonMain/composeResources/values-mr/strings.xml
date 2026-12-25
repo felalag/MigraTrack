@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">नोंद नाही</string>
     <string name="summary_sleep_last_night">काल रात्रीची झोप</string>
     <string name="summary_sleep_not_recorded">नोंद नाही</string>
+    <string name="summary_sleep_hint">झोपताना Apple Watch घाला किंवा आरोग्य ॲपमध्ये झोपेची नोंद ठेवा. तुम्ही ॲक्सेस बंद केला असल्यास, तो सेटिंग › आरोग्य मध्ये सुरू करा.</string>
     <string name="summary_sleep_caption">झोप</string>
     <string name="summary_sleep_connect_title">सारांशात काल रात्रीची झोप पाहा</string>
     <string name="summary_sleep_connect_body">MigraTrack काल रात्रीची झोप Apple Health मधून वाचते. डेटा याच iPhone वर राहतो.</string>

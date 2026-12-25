@@ -78,6 +78,7 @@
     <string name="strip_legend_not_tracked">Без наблюдения</string>
     <string name="summary_sleep_last_night">Сон прошлой ночью</string>
     <string name="summary_sleep_not_recorded">Нет данных</string>
+    <string name="summary_sleep_hint">Надевайте Apple Watch на ночь или отслеживайте сон в приложении «Здоровье». Если вы отключили доступ, включите его в разделе «Настройки» › «Здоровье».</string>
     <string name="summary_sleep_caption">Сон</string>
     <string name="summary_sleep_connect_title">Сон прошлой ночи в сводке</string>
     <string name="summary_sleep_connect_body">MigraTrack считывает сон прошлой ночи из приложения «Здоровье». Данные остаются на этом iPhone.</string>

@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">ട്രാക്ക് ഇല്ല</string>
     <string name="summary_sleep_last_night">ഇന്നലെ രാത്രിയിലെ ഉറക്കം</string>
     <string name="summary_sleep_not_recorded">രേഖയില്ല</string>
+    <string name="summary_sleep_hint">ഉറങ്ങുമ്പോൾ Apple Watch ധരിക്കൂ, അല്ലെങ്കിൽ ആരോഗ്യം ആപ്പിൽ ഉറക്കം ട്രാക്ക് ചെയ്യൂ. ആക്സസ് ഓഫ് ചെയ്തിട്ടുണ്ടെങ്കിൽ, ക്രമീകരണം › ആരോഗ്യം എന്നതിൽ അത് ഓണാക്കൂ.</string>
     <string name="summary_sleep_caption">ഉറക്കം</string>
     <string name="summary_sleep_connect_title">സംഗ്രഹത്തിൽ ഇന്നലെ രാത്രിയിലെ ഉറക്കം കാണൂ</string>
     <string name="summary_sleep_connect_body">MigraTrack ഇന്നലെ രാത്രിയിലെ ഉറക്കം Apple Health-ൽ നിന്ന് വായിക്കുന്നു. ഡാറ്റ ഈ iPhone-ൽ തന്നെ നിൽക്കും.</string>

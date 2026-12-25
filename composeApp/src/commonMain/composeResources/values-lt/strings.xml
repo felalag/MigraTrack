@@ -80,6 +80,7 @@
     <string name="strip_legend_not_tracked">Nestebėta</string>
     <string name="summary_sleep_last_night">Praėjusios nakties miegas</string>
     <string name="summary_sleep_not_recorded">Neįrašyta</string>
+    <string name="summary_sleep_hint">Miegokite su Apple Watch arba stebėkite miegą programoje „Sveikata“. Jei išjungėte prieigą, įjunkite ją skiltyje Nustatymai › Sveikata.</string>
     <string name="summary_sleep_caption">Miegas</string>
     <string name="summary_sleep_connect_title">Praėjusios nakties miegas suvestinėje</string>
     <string name="summary_sleep_connect_body">MigraTrack nuskaito praėjusios nakties miegą iš programos „Sveikata“. Duomenys lieka šiame iPhone.</string>

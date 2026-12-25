@@ -80,6 +80,7 @@
     <string name="strip_legend_not_tracked">Nesledováno</string>
     <string name="summary_sleep_last_night">Spánek minulou noc</string>
     <string name="summary_sleep_not_recorded">Nezaznamenáno</string>
+    <string name="summary_sleep_hint">Noste Apple Watch při spánku nebo zaznamenávejte spánek v aplikaci Zdraví. Pokud jste přístup vypnuli, zapněte ho v Nastavení › Zdraví.</string>
     <string name="summary_sleep_caption">Spánek</string>
     <string name="summary_sleep_connect_title">Spánek z minulé noci v Přehledu</string>
     <string name="summary_sleep_connect_body">MigraTrack čte spánek z minulé noci z aplikace Zdraví. Data zůstávají v tomto iPhonu.</string>

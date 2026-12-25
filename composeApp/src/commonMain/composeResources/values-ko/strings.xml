@@ -75,6 +75,7 @@
     <string name="strip_legend_not_tracked">기록 안 함</string>
     <string name="summary_sleep_last_night">어젯밤 수면</string>
     <string name="summary_sleep_not_recorded">기록 없음</string>
+    <string name="summary_sleep_hint">Apple Watch를 착용하고 잠자리에 들거나 건강 앱에서 수면을 기록하십시오. 접근을 끈 경우 설정 › 건강에서 켜십시오.</string>
     <string name="summary_sleep_caption">수면</string>
     <string name="summary_sleep_connect_title">요약에서 어젯밤 수면 보기</string>
     <string name="summary_sleep_connect_body">MigraTrack은 Apple 건강에서 어젯밤 수면을 읽습니다. 데이터는 이 iPhone에만 저장됩니다.</string>

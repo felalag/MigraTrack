@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">Non suivi</string>
     <string name="summary_sleep_last_night">Sommeil de la nuit</string>
     <string name="summary_sleep_not_recorded">Non enregistré</string>
+    <string name="summary_sleep_hint">Portez votre Apple Watch la nuit ou suivez votre sommeil dans l’app Santé. Si vous avez désactivé l’accès, activez-le dans Réglages › Santé.</string>
     <string name="summary_sleep_caption">Sommeil</string>
     <string name="summary_sleep_connect_title">Voir le sommeil de la nuit dans le résumé</string>
     <string name="summary_sleep_connect_body">MigraTrack lit le sommeil de la nuit dernière dans l’app Santé. Les données restent sur cet iPhone.</string>

@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">Nem követett</string>
     <string name="summary_sleep_last_night">Tegnap éjjeli alvás</string>
     <string name="summary_sleep_not_recorded">Nincs rögzítve</string>
+    <string name="summary_sleep_hint">Viselje alvás közben az Apple Watchot, vagy kövesse az alvását az Egészség appban. Ha kikapcsolta a hozzáférést, engedélyezze a Beállítások › Egészség menüben.</string>
     <string name="summary_sleep_caption">Alvás</string>
     <string name="summary_sleep_connect_title">A tegnap éjjeli alvás az Összegzésben</string>
     <string name="summary_sleep_connect_body">A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást. Az adatok ezen az iPhone-on maradnak.</string>

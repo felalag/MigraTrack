@@ -131,6 +131,7 @@
     <!-- Value of the sleep row when Apple Health has no sleep for last night. -->
     <string name="summary_sleep_not_recorded">Not recorded</string>
     <!-- Hint under the sleep row without data. "Settings › Health" is the path in the iOS Settings app; use the names of iOS in your language. -->
+    <string name="summary_sleep_hint">Wear Apple Watch to bed or track sleep in the Health app. If you turned off access, enable it in Settings › Health.</string>
     <!-- Caption of the card that asks for Apple Health access. -->
     <string name="summary_sleep_caption">Sleep</string>
     <!-- Title of the card that asks for Apple Health access. -->

@@ -74,6 +74,7 @@
     <string name="strip_legend_not_tracked">Няма данни</string>
     <string name="summary_sleep_last_night">Сън през нощта</string>
     <string name="summary_sleep_not_recorded">Няма запис</string>
+    <string name="summary_sleep_hint">Носете Apple Watch през нощта или проследявайте съня в приложението „Здраве“. Ако сте изключили достъпа, включете го в „Настройки“ › „Здраве“.</string>
     <string name="summary_sleep_caption">Сън</string>
     <string name="summary_sleep_connect_title">Сънят от изминалата нощ в обобщението</string>
     <string name="summary_sleep_connect_body">MigraTrack чете съня от изминалата нощ от „Здраве“. Данните остават на този iPhone.</string>

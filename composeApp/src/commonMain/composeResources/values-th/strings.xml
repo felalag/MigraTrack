@@ -75,6 +75,7 @@
     <string name="strip_legend_not_tracked">ไม่ได้ติดตาม</string>
     <string name="summary_sleep_last_night">การนอนเมื่อคืน</string>
     <string name="summary_sleep_not_recorded">ไม่มีข้อมูล</string>
+    <string name="summary_sleep_hint">สวม Apple Watch ขณะนอน หรือติดตามการนอนในแอปสุขภาพ หากคุณปิดการเข้าถึงไว้ ให้เปิดในการ&#8288;ตั้ง&#8288;ค่า › สุขภาพ</string>
     <string name="summary_sleep_caption">การนอน</string>
     <string name="summary_sleep_connect_title">ดูการนอนเมื่อคืนในหน้าสรุป</string>
     <string name="summary_sleep_connect_body">MigraTrack อ่านข้อมูลการนอนเมื่อคืนจาก Apple Health ข้อมูลจะอยู่ใน iPhone เครื่องนี้เท่านั้น</string>

@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">ଟ୍ରାକ୍ ନାହିଁ</string>
     <string name="summary_sleep_last_night">ଗତ ରାତିର ନିଦ</string>
     <string name="summary_sleep_not_recorded">ରେକର୍ଡ ନାହିଁ</string>
+    <string name="summary_sleep_hint">ଶୋଇବା ସମୟରେ Apple Watch ପିନ୍ଧନ୍ତୁ କିମ୍ବା ସ୍ବାସ୍ଥ୍ଯ ଆପରେ ନିଦ ଟ୍ରାକ୍ କରନ୍ତୁ। ଯଦି ଆପଣ ଆକ୍ସେସ୍ ବନ୍ଦ କରିଛନ୍ତି, ତେବେ ସେଟିଂସ୍ › ସ୍ବାସ୍ଥ୍ଯରେ ତାହା ଚାଲୁ କରନ୍ତୁ।</string>
     <string name="summary_sleep_caption">ନିଦ</string>
     <string name="summary_sleep_connect_title">ସାରାଂଶରେ ଗତ ରାତିର ନିଦ ଦେଖନ୍ତୁ</string>
     <string name="summary_sleep_connect_body">MigraTrack ଗତ ରାତିର ନିଦ Apple Healthରୁ ପଢ଼େ। ଡାଟା ଏହି iPhoneରେ ହିଁ ରହେ।</string>

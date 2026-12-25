@@ -78,6 +78,7 @@
     <string name="strip_legend_not_tracked">Nemonitorizat</string>
     <string name="summary_sleep_last_night">Somnul de azi-noapte</string>
     <string name="summary_sleep_not_recorded">Neînregistrat</string>
+    <string name="summary_sleep_hint">Purtați Apple Watch în timpul somnului sau înregistrați somnul în aplicația Sănătate. Dacă ați dezactivat accesul, activați-l în Configurări › Sănătate.</string>
     <string name="summary_sleep_caption">Somn</string>
     <string name="summary_sleep_connect_title">Somnul de azi-noapte în Rezumat</string>
     <string name="summary_sleep_connect_body">MigraTrack citește somnul de azi-noapte din aplicația Sănătate. Datele rămân pe acest iPhone.</string>

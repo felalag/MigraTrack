@@ -76,6 +76,7 @@
     <string name="strip_legend_not_tracked">Non monitorato</string>
     <string name="summary_sleep_last_night">Sonno di stanotte</string>
     <string name="summary_sleep_not_recorded">Non registrato</string>
+    <string name="summary_sleep_hint">Indossi Apple Watch a letto o registri il sonno nell’app Salute. Se ha disattivato l’accesso, lo attivi in Impostazioni › Salute.</string>
     <string name="summary_sleep_caption">Sonno</string>
     <string name="summary_sleep_connect_title">Veda il sonno di stanotte nel riepilogo</string>
     <string name="summary_sleep_connect_body">MigraTrack legge il sonno di stanotte dall’app Salute. I dati restano su questo iPhone.</string>

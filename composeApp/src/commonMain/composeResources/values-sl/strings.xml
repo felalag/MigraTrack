@@ -81,6 +81,7 @@
     <string name="strip_legend_not_tracked">Ni spremljano</string>
     <string name="summary_sleep_last_night">Spanec sinoči</string>
     <string name="summary_sleep_not_recorded">Ni zabeleženo</string>
+    <string name="summary_sleep_hint">Med spanjem nosite Apple Watch ali spremljajte spanec v aplikaciji Zdravje. Če ste dostop izklopili, ga vklopite v Nastavitve › Zdravje.</string>
     <string name="summary_sleep_caption">Spanec</string>
     <string name="summary_sleep_connect_title">Sinočnji spanec v Povzetku</string>
     <string name="summary_sleep_connect_body">MigraTrack prebere sinočnji spanec iz aplikacije Zdravje. Podatki ostanejo v tem iPhonu.</string>

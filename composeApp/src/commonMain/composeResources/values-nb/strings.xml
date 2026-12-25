@@ -75,6 +75,7 @@
     <string name="strip_legend_not_tracked">Ingen data</string>
     <string name="summary_sleep_last_night">Søvn i natt</string>
     <string name="summary_sleep_not_recorded">Ikke registrert</string>
+    <string name="summary_sleep_hint">Bruk Apple Watch når du sover, eller registrer søvn i Helse-appen. Hvis du har slått av tilgangen, slår du den på i Innstillinger › Helse.</string>
     <string name="summary_sleep_caption">Søvn</string>
     <string name="summary_sleep_connect_title">Se nattens søvn i Oversikt</string>
     <string name="summary_sleep_connect_body">MigraTrack leser nattens søvn fra Helse-appen. Dataene blir på denne iPhonen.</string>

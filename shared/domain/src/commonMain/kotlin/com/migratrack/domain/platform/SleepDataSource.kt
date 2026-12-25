@@ -11,6 +11,9 @@ interface SleepDataSource {
 
     /** Sleep of the night that ended today, or null when the store has no samples. */
     suspend fun lastNight(): SleepSummary?
+
+    /** True when the app can read sleep of any night, which proves that the user granted access. */
+    suspend fun hasAnySleep(): Boolean
 }
 
 enum class SleepAccess {
@@ -19,7 +22,7 @@ enum class SleepAccess {
 
     /**
      * The user saw the permission sheet. Health stores do not reveal whether read access was granted,
-     * so a denial looks like a night without data.
+     * so a denial looks like a store without data.
      */
     Requested,
 }
@@ -28,4 +31,5 @@ object NoSleepDataSource : SleepDataSource {
     override suspend fun access(): SleepAccess = SleepAccess.Unavailable
     override suspend fun requestAccess(): Boolean = false
     override suspend fun lastNight(): SleepSummary? = null
+    override suspend fun hasAnySleep(): Boolean = false
 }

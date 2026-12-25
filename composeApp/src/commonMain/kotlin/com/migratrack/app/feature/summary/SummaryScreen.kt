@@ -50,6 +50,7 @@ import com.migratrack.app.generated.resources.summary_sleep_caption
 import com.migratrack.app.generated.resources.summary_sleep_connect_body
 import com.migratrack.app.generated.resources.summary_sleep_connect_button
 import com.migratrack.app.generated.resources.summary_sleep_connect_title
+import com.migratrack.app.generated.resources.summary_sleep_hint
 import com.migratrack.app.generated.resources.summary_sleep_last_night
 import com.migratrack.app.generated.resources.summary_sleep_not_recorded
 import com.migratrack.app.generated.resources.summary_today_date
@@ -198,6 +199,14 @@ private fun LastThirtyDaysCard(snapshot: SummarySnapshot, sleep: SleepCard) {
             Box(Modifier.fillMaxWidth().height(0.5.dp).background(MtColors.BorderSubtle))
             Spacer(Modifier.height(12.dp))
             SleepRow(sleep.sleep)
+            if (sleep.showsHint) {
+                Spacer(Modifier.height(4.dp))
+                MtText(
+                    stringResource(Res.string.summary_sleep_hint),
+                    MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal),
+                    color = MtColors.TextSecondary,
+                )
+            }
         }
     }
 }

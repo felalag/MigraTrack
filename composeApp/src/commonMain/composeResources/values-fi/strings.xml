@@ -76,6 +76,7 @@
     <string name="strip_legend_not_tracked">Ei seurattu</string>
     <string name="summary_sleep_last_night">Viime yön uni</string>
     <string name="summary_sleep_not_recorded">Ei kirjattu</string>
+    <string name="summary_sleep_hint">Pidä Apple Watchia nukkuessasi tai seuraa unta Terveys-apissa. Jos poistit pääsyn käytöstä, salli se kohdassa Asetukset › Terveys.</string>
     <string name="summary_sleep_caption">Uni</string>
     <string name="summary_sleep_connect_title">Näe viime yön uni Yhteenvedossa</string>
     <string name="summary_sleep_connect_body">MigraTrack lukee viime yön unen Terveys-apista. Tiedot pysyvät tässä iPhonessa.</string>

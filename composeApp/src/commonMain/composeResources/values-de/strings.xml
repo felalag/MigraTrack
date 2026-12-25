@@ -74,6 +74,7 @@
     <string name="strip_legend_not_tracked">Nicht erfasst</string>
     <string name="summary_sleep_last_night">Schlaf letzte Nacht</string>
     <string name="summary_sleep_not_recorded">Nicht aufgezeichnet</string>
+    <string name="summary_sleep_hint">Tragen Sie Ihre Apple Watch beim Schlafen oder erfassen Sie Ihren Schlaf in der Health-App. Wenn Sie den Zugriff deaktiviert haben, aktivieren Sie ihn unter „Einstellungen“ › „Health“.</string>
     <string name="summary_sleep_caption">Schlaf</string>
     <string name="summary_sleep_connect_title">Schlaf der letzten Nacht in der Übersicht</string>
     <string name="summary_sleep_connect_body">MigraTrack liest den Schlaf der letzten Nacht aus Apple Health. Die Daten bleiben auf diesem iPhone.</string>

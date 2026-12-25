@@ -12,6 +12,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.todayIn
 import platform.Foundation.NSDate
+import platform.Foundation.NSPredicate
 import platform.Foundation.NSSortDescriptor
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.timeIntervalSince1970
@@ -67,7 +68,7 @@ class HealthKitSleepDataSource(private val clock: Clock = Clock.System) : SleepD
         // "Last night" is the window from 18:00 yesterday to 14:00 today, which covers late sleepers and naps after dawn.
         val from = today.minus(DatePeriod(days = 1)).atTime(LocalTime(18, 0)).toInstant(zone)
         val until = minOf(today.atTime(LocalTime(14, 0)).toInstant(zone), clock.now())
-        val samples = querySamples(from, until)
+        val samples = querySamples(HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone))
         if (samples.isEmpty()) return null
 
         // iPhone, Apple Watch and third-party apps record the same night; summing them would double count it.
@@ -79,13 +80,15 @@ class HealthKitSleepDataSource(private val clock: Clock = Clock.System) : SleepD
             ?.takeIf { it.asleep > Duration.ZERO }
     }
 
-    private suspend fun querySamples(from: Instant, until: Instant): List<HKCategorySample> =
+    override suspend fun hasAnySleep(): Boolean =
+        HKHealthStore.isHealthDataAvailable() && querySamples(predicate = null, limit = 1u).isNotEmpty()
+
+    private suspend fun querySamples(predicate: NSPredicate?, limit: ULong = HKObjectQueryNoLimit): List<HKCategorySample> =
         suspendCancellableCoroutine { continuation ->
-            val predicate = HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone)
             val query = HKSampleQuery(
                 sampleType = sleepType,
                 predicate = predicate,
-                limit = HKObjectQueryNoLimit,
+                limit = limit,
                 sortDescriptors = listOf(NSSortDescriptor(HKSampleSortIdentifierStartDate, ascending = true)),
             ) { _, results, _ ->
                 continuation.resume(results.orEmpty().filterIsInstance<HKCategorySample>())

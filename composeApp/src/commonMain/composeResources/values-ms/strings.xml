@@ -74,6 +74,7 @@
     <string name="strip_legend_not_tracked">Tidak dipantau</string>
     <string name="summary_sleep_last_night">Tidur malam tadi</string>
     <string name="summary_sleep_not_recorded">Tidak direkodkan</string>
+    <string name="summary_sleep_hint">Pakai Apple Watch semasa tidur atau jejak tidur dalam app Kesihatan. Jika anda telah mematikan akses, hidupkannya dalam Seting › Kesihatan.</string>
     <string name="summary_sleep_caption">Tidur</string>
     <string name="summary_sleep_connect_title">Lihat tidur malam tadi dalam Ringkasan</string>
     <string name="summary_sleep_connect_body">MigraTrack membaca tidur malam tadi daripada Apple Health. Data kekal dalam iPhone ini.</string>

@@ -77,6 +77,7 @@
     <string name="strip_legend_not_tracked">ਟ੍ਰੈਕ ਨਹੀਂ</string>
     <string name="summary_sleep_last_night">ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ</string>
     <string name="summary_sleep_not_recorded">ਦਰਜ ਨਹੀਂ</string>
+    <string name="summary_sleep_hint">ਸੌਣ ਵੇਲੇ Apple Watch ਪਹਿਨੋ ਜਾਂ ਸਿਹਤ ਐਪ ਵਿੱਚ ਨੀਂਦ ਟ੍ਰੈਕ ਕਰੋ। ਜੇ ਤੁਸੀਂ ਪਹੁੰਚ ਬੰਦ ਕੀਤੀ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › ਸਿਹਤ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</string>
     <string name="summary_sleep_caption">ਨੀਂਦ</string>
     <string name="summary_sleep_connect_title">ਸਾਰਾਂਸ਼ ਵਿੱਚ ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ ਦੇਖੋ</string>
     <string name="summary_sleep_connect_body">MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ। ਡਾਟਾ ਇਸੇ iPhone 'ਤੇ ਰਹਿੰਦਾ ਹੈ।</string>
