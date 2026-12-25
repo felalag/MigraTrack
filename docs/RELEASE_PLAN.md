@@ -138,7 +138,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | N20 | Closed on December 25, 2026 | Section 2.6 |
 | N21 | Open | Section 2.6, step 9 |
 | N22 | Closed by PR #92 | Step 12 |
-| N23 | Open: build 15 and two screenshots | Section 2.8, steps 7, 9 and 19 |
+| N23 | Open: build 15 | Section 2.8, step 9 |
 
 ### 2.4 Findings of November 8, 2026
 
@@ -162,7 +162,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 ### 2.6 New findings on December 6, 2026
 
 - **N19. A fourth App ID.** PR #66 added the widget extension `MigraTrackWidgets` with the bundle ID `com.migratrack.app.widgets` ([project.pbxproj](../iosApp/iosApp.xcodeproj/project.pbxproj)). It shows the Live Activity on the Lock Screen, in the Dynamic Island and in the Apple Watch Smart Stack. The iPhone app embeds it, and it has its own privacy manifest ([widgets/PrivacyInfo.xcprivacy](../iosApp/widgets/PrivacyInfo.xcprivacy)). It has no entitlements file, so its App ID needs no capability. Builds 3–11 contain it and reached App Store Connect, so automatic signing registered the App ID. The owner did not report this directly. Step 8 now lists the App ID.
-- **N20. The store screenshots showed an older UI.** The set of November 15, 2026 came from `9afb055`, and PRs #55–#103 changed its screens. On December 24, 2026, a Code session took a new set of 16 screenshots from Debug builds. The watch screenshot 01 comes from `b9ef3ce`, after PR #103 changed its screen. PR #108 then moved the medical disclaimer on the Summary. So on December 25, 2026, a Code session took the iPhone screenshot 01 again in both sizes, with the Summary code of `bff0c2f`. The other 13 come from `1ddb981`:
+- **N20. The store screenshots showed an older UI.** The set of November 15, 2026 came from `9afb055`, and PRs #55–#103 changed its screens. On December 24, 2026, a Code session took a new set of 16 screenshots from Debug builds. The watch screenshot 01 comes from `b9ef3ce`, after PR #103 changed its screen. PR #108 then moved the medical disclaimer on the Summary. So on December 25, 2026, a Code session took the iPhone screenshot 01 again in both sizes, with the Summary code of `bff0c2f`. The iPhone screenshots 04 and 06 are from later that day (N23). The other 9 come from `1ddb981`:
   - **iPhone, 1206 × 2622 and 1320 × 2868:** 01 Summary, 02 Log Episode, 03 Insights, 04 PDF report, 05 Export, 06 onboarding (Your Triggers).
   - **Apple Watch, 416 × 496:** 01 Episode logged with Add Details, 02 the corner complication, 03 Summary, 04 Pain Intensity.
 
@@ -182,7 +182,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
   - A failed export shows one plain message and no technical text.
   - The notes for App Review in [APP_STORE.md](APP_STORE.md#app-review-information) now describe the Live Activity, the reports, and Siri on the watch.
 
-  The store screenshots 04 (PDF report) and 06 (Your Triggers) show the old texts. Take them again in both iPhone sizes before the upload.
+  The store screenshots 04 (PDF report) and 06 (Your Triggers) showed the old texts. On December 25, 2026, a Code session took them again in both iPhone sizes, from a Debug build of `27c7aed` with the same sample data.
 
 #### Device test for step 9
 
