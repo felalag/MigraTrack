@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">ఎగుమతి విఫలమైంది</string>
     <string name="export_failed_message">రిపోర్ట్‌ను సృష్టించలేకపోయాము.</string>
-    <string name="export_write_failed">%1$s సేవ్ చేయలేకపోయాము</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">వాయు పీడనం తగ్గడం</string>
     <string name="trigger_barometric_pressure_description">వాతావరణ మార్పు, ఎత్తులో మార్పు</string>
     <string name="trigger_bright_light">తీవ్రమైన వెలుతురు, ఎండ</string>
-    <string name="trigger_bright_light_description">కాంతి మిరుమిట్లు, మెరుపు, ఫోటోఫోబియా</string>
+    <string name="trigger_bright_light_description">కాంతి మిరుమిట్లు, మెరుపు</string>
     <string name="trigger_heat_humidity">విపరీతమైన వేడి / తేమ</string>
     <string name="trigger_heat_humidity_description">ఉష్ణోగ్రత హెచ్చుతగ్గులు</string>
     <string name="trigger_loud_noise">పెద్ద శబ్దం</string>
-    <string name="trigger_loud_noise_description">ఫోనోఫోబియా, అకస్మాత్తు పెద్ద శబ్దం</string>
+    <string name="trigger_loud_noise_description">అకస్మాత్తు పెద్ద శబ్దం</string>
     <string name="trigger_poor_sleep">తక్కువ / క్రమరహిత నిద్ర</string>
-    <string name="trigger_poor_sleep_description">నిద్ర లోటు, REM నిద్ర లోటు</string>
+    <string name="trigger_poor_sleep_description">తక్కువ నిద్ర, నిద్ర వేళల్లో మార్పు</string>
     <string name="trigger_dehydration">డీహైడ్రేషన్</string>
-    <string name="trigger_dehydration_description">ఎలక్ట్రోలైట్ లోటు</string>
+    <string name="trigger_dehydration_description">తగినంత ద్రవాలు తాగకపోవడం</string>
     <string name="trigger_skipped_meals">భోజనం మానడం / ఉపవాసం</string>
-    <string name="trigger_skipped_meals_description">రక్తంలో చక్కెర తగ్గడం</string>
+    <string name="trigger_skipped_meals_description">ఆలస్యమైన లేదా మానేసిన భోజనం</string>
     <string name="trigger_overexertion">అధిక శారీరక శ్రమ</string>
-    <string name="trigger_overexertion_description">శ్రమ వల్ల రక్తనాళాలపై ఒత్తిడి</string>
+    <string name="trigger_overexertion_description">కఠిన వ్యాయామం లేదా శారీరక పని</string>
     <string name="trigger_emotional_stress">మానసిక ఒత్తిడి / ఒత్తిడి తగ్గాక</string>
-    <string name="trigger_emotional_stress_description">పని ఒత్తిడి ముగిసిన తర్వాత</string>
+    <string name="trigger_emotional_stress_description">ఒత్తిడి సమయంలో లేదా అది ముగిశాక</string>
     <string name="trigger_screen_fatigue">స్క్రీన్ అలసట</string>
-    <string name="trigger_screen_fatigue_description">నీలి కాంతి, కళ్లపై ఒత్తిడి</string>
+    <string name="trigger_screen_fatigue_description">స్క్రీన్ ముందు ఎక్కువ సమయం</string>
     <string name="trigger_hormonal_cycle">హార్మోన్ మార్పులు / నెలసరి చక్రం</string>
     <string name="trigger_hormonal_cycle_description">నెలసరి చక్రంలో మార్పు</string>
     <string name="trigger_caffeine">కెఫీన్ మానడం / అధిక కెఫీన్</string>
-    <string name="trigger_caffeine_description">అడెనోసిన్ రిసెప్టర్ మార్పులు</string>
+    <string name="trigger_caffeine_description">మామూలు కంటే ఎక్కువ లేదా తక్కువ కాఫీ లేదా టీ</string>
     <string name="trigger_aged_cheese">పాత చీజ్ / టైరమిన్</string>
-    <string name="trigger_aged_cheese_description">పులియబెట్టిన అమైన్‌లకు సున్నితత్వం</string>
+    <string name="trigger_aged_cheese_description">చెడ్డార్, పార్మేసాన్, బ్లూ చీజ్</string>
     <string name="trigger_alcohol">మద్యం / రెడ్ వైన్</string>
-    <string name="trigger_alcohol_description">టానిన్లు, హిస్టమిన్</string>
+    <string name="trigger_alcohol_description">వైన్, బీర్, స్పిరిట్స్</string>
     <string name="trigger_sweeteners">కృత్రిమ తీపి పదార్థాలు</string>
     <string name="trigger_sweeteners_description">అస్పార్టేమ్, సుక్రలోజ్</string>
     <string name="trigger_custom_description">మీ సొంత ట్రిగ్గర్</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">మైగ్రేన్ క్లినికల్ రిపోర్ట్</string>
+    <string name="report_title">మైగ్రేన్ డైరీ రిపోర్ట్</string>
     <string name="report_page">MigraTrack · పేజీ %1$s</string>
     <string name="report_patient">రోగి: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

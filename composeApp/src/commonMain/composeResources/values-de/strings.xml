@@ -218,7 +218,6 @@
     </plurals>
     <string name="export_failed_title">Export fehlgeschlagen</string>
     <string name="export_failed_message">Der Bericht konnte nicht erstellt werden.</string>
-    <string name="export_write_failed">%1$s konnte nicht gespeichert werden</string>
 
     <!-- Settings -->
 
@@ -364,31 +363,31 @@
     <string name="trigger_barometric_pressure">Luftdruckabfall</string>
     <string name="trigger_barometric_pressure_description">Wetterfronten, Höhenwechsel</string>
     <string name="trigger_bright_light">Helles Licht &amp; Sonne</string>
-    <string name="trigger_bright_light_description">Blendung, Flackern, Lichtempfindlichkeit</string>
+    <string name="trigger_bright_light_description">Blendung, Flackern</string>
     <string name="trigger_heat_humidity">Große Hitze / Schwüle</string>
     <string name="trigger_heat_humidity_description">Temperaturschwankungen</string>
     <string name="trigger_loud_noise">Lärm</string>
-    <string name="trigger_loud_noise_description">Geräuschempfindlichkeit, Lärmspitzen</string>
+    <string name="trigger_loud_noise_description">Laute oder plötzliche Geräusche</string>
     <string name="trigger_poor_sleep">Schlechter / unregelmäßiger Schlaf</string>
-    <string name="trigger_poor_sleep_description">Schlafmangel, zu wenig REM-Schlaf</string>
+    <string name="trigger_poor_sleep_description">Zu wenig Schlaf, andere Schlafzeiten</string>
     <string name="trigger_dehydration">Flüssigkeitsmangel</string>
-    <string name="trigger_dehydration_description">Verlust von Elektrolyten</string>
+    <string name="trigger_dehydration_description">Zu wenig getrunken</string>
     <string name="trigger_skipped_meals">Ausgelassene Mahlzeiten / Fasten</string>
-    <string name="trigger_skipped_meals_description">Schwelle zur Unterzuckerung</string>
+    <string name="trigger_skipped_meals_description">Späte oder ausgelassene Mahlzeiten</string>
     <string name="trigger_overexertion">Körperliche Überanstrengung</string>
-    <string name="trigger_overexertion_description">Belastung der Gefäße durch Anstrengung</string>
+    <string name="trigger_overexertion_description">Intensiver Sport oder körperliche Arbeit</string>
     <string name="trigger_emotional_stress">Emotionaler Stress / Entspannung danach</string>
-    <string name="trigger_emotional_stress_description">Nachlassende Anspannung nach der Arbeit</string>
+    <string name="trigger_emotional_stress_description">Bei Stress oder nach dem Stress</string>
     <string name="trigger_screen_fatigue">Bildschirmmüdigkeit</string>
-    <string name="trigger_screen_fatigue_description">Viel blaues Licht, Augenkonvergenz</string>
+    <string name="trigger_screen_fatigue_description">Lange Zeit vor dem Bildschirm</string>
     <string name="trigger_hormonal_cycle">Hormonschwankungen / Zyklus</string>
     <string name="trigger_hormonal_cycle_description">Schwankungen im Monatszyklus</string>
     <string name="trigger_caffeine">Koffeinentzug / zu viel Koffein</string>
-    <string name="trigger_caffeine_description">Veränderungen an Adenosinrezeptoren</string>
+    <string name="trigger_caffeine_description">Mehr oder weniger Kaffee oder Tee als sonst</string>
     <string name="trigger_aged_cheese">Gereifter Käse / Tyramin</string>
-    <string name="trigger_aged_cheese_description">Empfindlichkeit für Amine aus Gärung</string>
+    <string name="trigger_aged_cheese_description">Cheddar, Parmesan, Blauschimmelkäse</string>
     <string name="trigger_alcohol">Alkohol / Rotwein</string>
-    <string name="trigger_alcohol_description">Tannine, Histamin</string>
+    <string name="trigger_alcohol_description">Wein, Bier, Spirituosen</string>
     <string name="trigger_sweeteners">Künstliche Süßstoffe</string>
     <string name="trigger_sweeteners_description">Aspartam, Sucralose</string>
     <string name="trigger_custom_description">Eigener Auslöser</string>
@@ -442,7 +441,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinischer Migränebericht</string>
+    <string name="report_title">Bericht aus dem Migräne-Tagebuch</string>
     <string name="report_page">MigraTrack · Seite %1$s</string>
     <string name="report_patient">Patient(in): %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

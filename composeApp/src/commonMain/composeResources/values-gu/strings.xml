@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">એક્સપોર્ટ નિષ્ફળ</string>
     <string name="export_failed_message">રિપોર્ટ બનાવી શકાયો નથી.</string>
-    <string name="export_write_failed">%1$s સેવ કરી શકાઈ નથી</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">હવાનું દબાણ ઘટવું</string>
     <string name="trigger_barometric_pressure_description">હવામાનમાં ફેરફાર, ઊંચાઈમાં ફેરફાર</string>
     <string name="trigger_bright_light">તેજ પ્રકાશ અને તડકો</string>
-    <string name="trigger_bright_light_description">ઝગઝગાટ, ઝબકતો પ્રકાશ, ફોટોફોબિયા</string>
+    <string name="trigger_bright_light_description">ઝગઝગાટ, ઝબકતો પ્રકાશ</string>
     <string name="trigger_heat_humidity">ખૂબ ગરમી / ભેજ</string>
     <string name="trigger_heat_humidity_description">તાપમાનમાં ચઢઉતર</string>
     <string name="trigger_loud_noise">મોટો અવાજ</string>
-    <string name="trigger_loud_noise_description">ફોનોફોબિયા, અચાનક મોટો અવાજ</string>
+    <string name="trigger_loud_noise_description">અચાનક મોટો અવાજ</string>
     <string name="trigger_poor_sleep">ઓછી / અનિયમિત ઊંઘ</string>
-    <string name="trigger_poor_sleep_description">ઊંઘની ખોટ, REM ઊંઘની ખોટ</string>
+    <string name="trigger_poor_sleep_description">ઓછી ઊંઘ, ઊંઘના સમયમાં ફેરફાર</string>
     <string name="trigger_dehydration">પાણીની ઊણપ</string>
-    <string name="trigger_dehydration_description">ઇલેક્ટ્રોલાઇટની ઊણપ</string>
+    <string name="trigger_dehydration_description">પૂરતું પ્રવાહી ન પીવું</string>
     <string name="trigger_skipped_meals">ભોજન છોડવું / ઉપવાસ</string>
-    <string name="trigger_skipped_meals_description">લોહીમાં શુગર ઘટવી</string>
+    <string name="trigger_skipped_meals_description">મોડું ભોજન અથવા ભોજન ન લેવું</string>
     <string name="trigger_overexertion">વધુ પડતો શારીરિક શ્રમ</string>
-    <string name="trigger_overexertion_description">શ્રમથી રક્તવાહિનીઓ પર દબાણ</string>
+    <string name="trigger_overexertion_description">ભારે કસરત અથવા શારીરિક કામ</string>
     <string name="trigger_emotional_stress">તણાવ / તણાવ પછીની રાહત</string>
-    <string name="trigger_emotional_stress_description">કામનું દબાણ પૂરું થયા પછી</string>
+    <string name="trigger_emotional_stress_description">તણાવ દરમિયાન અથવા તે પૂરો થયા પછી</string>
     <string name="trigger_screen_fatigue">સ્ક્રીનનો થાક</string>
-    <string name="trigger_screen_fatigue_description">વાદળી પ્રકાશ, આંખો પર તાણ</string>
+    <string name="trigger_screen_fatigue_description">લાંબો સમય સ્ક્રીન સામે</string>
     <string name="trigger_hormonal_cycle">હોર્મોનમાં ફેરફાર / માસિક ચક્ર</string>
     <string name="trigger_hormonal_cycle_description">માસિક ચક્રમાં ફેરફાર</string>
     <string name="trigger_caffeine">કૅફીન છોડવું / વધુ કૅફીન</string>
-    <string name="trigger_caffeine_description">એડેનોસિન રિસેપ્ટરમાં ફેરફાર</string>
+    <string name="trigger_caffeine_description">સામાન્ય કરતાં વધુ કે ઓછી કૉફી અથવા ચા</string>
     <string name="trigger_aged_cheese">જૂનું ચીઝ / ટાયરામીન</string>
-    <string name="trigger_aged_cheese_description">આથાવાળા એમાઇન પ્રત્યે સંવેદનશીલતા</string>
+    <string name="trigger_aged_cheese_description">ચેડર, પાર્મેઝાન, બ્લૂ ચીઝ</string>
     <string name="trigger_alcohol">દારૂ / રેડ વાઇન</string>
-    <string name="trigger_alcohol_description">ટેનિન, હિસ્ટામિન</string>
+    <string name="trigger_alcohol_description">વાઇન, બિયર, સ્પિરિટ</string>
     <string name="trigger_sweeteners">કૃત્રિમ મીઠાશ</string>
     <string name="trigger_sweeteners_description">એસ્પાર્ટેમ, સુક્રાલોઝ</string>
     <string name="trigger_custom_description">તમારું પોતાનું ટ્રિગર</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">માઇગ્રેનનો ક્લિનિકલ રિપોર્ટ</string>
+    <string name="report_title">માઇગ્રેન ડાયરીનો રિપોર્ટ</string>
     <string name="report_page">MigraTrack · પાનું %1$s</string>
     <string name="report_patient">દર્દી: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

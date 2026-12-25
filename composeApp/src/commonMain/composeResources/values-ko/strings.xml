@@ -206,7 +206,6 @@
     </plurals>
     <string name="export_failed_title">내보내기 실패</string>
     <string name="export_failed_message">보고서를 만들 수 없습니다.</string>
-    <string name="export_write_failed">%1$s 파일을 쓸 수 없습니다</string>
 
     <!-- Settings -->
 
@@ -348,31 +347,31 @@
     <string name="trigger_barometric_pressure">기압 하강</string>
     <string name="trigger_barometric_pressure_description">기상 전선, 고도 변화</string>
     <string name="trigger_bright_light">밝은 빛과 햇빛</string>
-    <string name="trigger_bright_light_description">눈부심, 깜박임, 빛공포증</string>
+    <string name="trigger_bright_light_description">눈부심, 깜박임</string>
     <string name="trigger_heat_humidity">폭염 / 높은 습도</string>
     <string name="trigger_heat_humidity_description">기온 변동</string>
     <string name="trigger_loud_noise">큰 소음</string>
-    <string name="trigger_loud_noise_description">소리공포증, 갑작스러운 큰 소리</string>
+    <string name="trigger_loud_noise_description">갑작스러운 큰 소리</string>
     <string name="trigger_poor_sleep">수면 부족 / 불규칙한 수면</string>
-    <string name="trigger_poor_sleep_description">누적된 수면 부족, 렘수면 부족</string>
+    <string name="trigger_poor_sleep_description">수면 부족, 취침 시간 변화</string>
     <string name="trigger_dehydration">탈수</string>
-    <string name="trigger_dehydration_description">전해질 부족</string>
+    <string name="trigger_dehydration_description">수분 섭취 부족</string>
     <string name="trigger_skipped_meals">끼니 거르기 / 금식</string>
-    <string name="trigger_skipped_meals_description">저혈당 역치</string>
+    <string name="trigger_skipped_meals_description">늦은 식사 또는 거른 식사</string>
     <string name="trigger_overexertion">신체 과로</string>
-    <string name="trigger_overexertion_description">운동으로 인한 혈관 부담</string>
+    <string name="trigger_overexertion_description">격한 운동 또는 육체노동</string>
     <string name="trigger_emotional_stress">정서적 스트레스 / 긴장 이완</string>
-    <string name="trigger_emotional_stress_description">퇴근 후 긴장이 풀릴 때</string>
+    <string name="trigger_emotional_stress_description">스트레스를 받는 동안 또는 끝난 후</string>
     <string name="trigger_screen_fatigue">화면 피로</string>
-    <string name="trigger_screen_fatigue_description">청색광 과다, 눈 모음 부담</string>
+    <string name="trigger_screen_fatigue_description">오랜 시간 화면 보기</string>
     <string name="trigger_hormonal_cycle">호르몬 변화 / 월경 주기</string>
     <string name="trigger_hormonal_cycle_description">월간 주기 변화</string>
     <string name="trigger_caffeine">카페인 금단 / 과다</string>
-    <string name="trigger_caffeine_description">아데노신 수용체 변화</string>
+    <string name="trigger_caffeine_description">평소보다 많거나 적은 커피 또는 차</string>
     <string name="trigger_aged_cheese">숙성 치즈 / 티라민</string>
-    <string name="trigger_aged_cheese_description">발효 식품의 아민에 대한 민감성</string>
+    <string name="trigger_aged_cheese_description">체다, 파르메산, 블루치즈</string>
     <string name="trigger_alcohol">알코올 / 레드 와인</string>
-    <string name="trigger_alcohol_description">타닌, 히스타민</string>
+    <string name="trigger_alcohol_description">와인, 맥주, 증류주</string>
     <string name="trigger_sweeteners">인공 감미료</string>
     <string name="trigger_sweeteners_description">아스파탐, 수크랄로스</string>
     <string name="trigger_custom_description">사용자 유발 요인</string>
@@ -421,7 +420,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">편두통 임상 보고서</string>
+    <string name="report_title">편두통 일기 보고서</string>
     <string name="report_page">MigraTrack · %1$s페이지</string>
     <string name="report_patient">환자: %1$s</string>
     <string name="report_range_with_title">%1$s(%2$s)</string>

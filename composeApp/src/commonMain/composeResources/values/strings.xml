@@ -366,10 +366,8 @@
     </plurals>
     <!-- Title of the alert when the report fails. -->
     <string name="export_failed_title">Export Failed</string>
-    <!-- Message of the alert when the report fails for an unknown reason. -->
+    <!-- Message of the alert when the report fails. -->
     <string name="export_failed_message">The report could not be created.</string>
-    <!-- Message of the alert when the report file cannot be saved. %1$s = file name, for example "MigraTrack-Report-2026-10-24.pdf". -->
-    <string name="export_write_failed">Could not write %1$s</string>
 
     <!-- Settings -->
 
@@ -630,39 +628,39 @@
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_bright_light">Bright Lights &amp; Sunlight</string>
     <!-- Explanation under the trigger "Bright Lights & Sunlight" in onboarding step 2. -->
-    <string name="trigger_bright_light_description">Glare, strobe, photophobia</string>
+    <string name="trigger_bright_light_description">Glare, flickering light</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_heat_humidity">Extreme Heat / Humidity</string>
     <!-- Explanation under the trigger "Extreme Heat / Humidity" in onboarding step 2. -->
-    <string name="trigger_heat_humidity_description">Thermal fluctuations</string>
+    <string name="trigger_heat_humidity_description">Changes in temperature</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_loud_noise">Loud Noise</string>
     <!-- Explanation under the trigger "Loud Noise" in onboarding step 2. -->
-    <string name="trigger_loud_noise_description">Phonophobia, acoustic peaks</string>
+    <string name="trigger_loud_noise_description">Loud or sudden sounds</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_poor_sleep">Poor / Irregular Sleep</string>
     <!-- Explanation under the trigger "Poor / Irregular Sleep" in onboarding step 2. -->
-    <string name="trigger_poor_sleep_description">Sleep debt, REM deficits</string>
+    <string name="trigger_poor_sleep_description">Too little sleep, changed bedtimes</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_dehydration">Dehydration</string>
     <!-- Explanation under the trigger "Dehydration" in onboarding step 2. -->
-    <string name="trigger_dehydration_description">Electrolyte depletion</string>
+    <string name="trigger_dehydration_description">Not enough fluids</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_skipped_meals">Skipped Meals / Fasting</string>
     <!-- Explanation under the trigger "Skipped Meals / Fasting" in onboarding step 2. -->
-    <string name="trigger_skipped_meals_description">Hypoglycemia threshold</string>
+    <string name="trigger_skipped_meals_description">Late or missed meals</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_overexertion">Physical Overexertion</string>
     <!-- Explanation under the trigger "Physical Overexertion" in onboarding step 2. -->
-    <string name="trigger_overexertion_description">Exertional vascular strain</string>
+    <string name="trigger_overexertion_description">Hard exercise or physical work</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_emotional_stress">Emotional Stress / Letdown</string>
     <!-- Explanation under the trigger "Emotional Stress / Letdown" in onboarding step 2. -->
-    <string name="trigger_emotional_stress_description">Post-work decompression lag</string>
+    <string name="trigger_emotional_stress_description">During stress or after it ends</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_screen_fatigue">Screen Fatigue</string>
     <!-- Explanation under the trigger "Screen Fatigue" in onboarding step 2. -->
-    <string name="trigger_screen_fatigue_description">Blue-light overload, convergence</string>
+    <string name="trigger_screen_fatigue_description">Long time in front of a screen</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_hormonal_cycle">Hormonal Shifts / Cycle</string>
     <!-- Explanation under the trigger "Hormonal Shifts / Cycle" in onboarding step 2. -->
@@ -670,15 +668,15 @@
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_caffeine">Caffeine Withdrawal / Excess</string>
     <!-- Explanation under the trigger "Caffeine Withdrawal / Excess" in onboarding step 2. -->
-    <string name="trigger_caffeine_description">Adenosine receptor shifts</string>
+    <string name="trigger_caffeine_description">More or less coffee or tea than usual</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_aged_cheese">Aged Cheese / Tyramine</string>
     <!-- Explanation under the trigger "Aged Cheese / Tyramine" in onboarding step 2. -->
-    <string name="trigger_aged_cheese_description">Fermented amine sensitivity</string>
+    <string name="trigger_aged_cheese_description">Cheddar, Parmesan, blue cheese</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_alcohol">Alcohol / Red Wine</string>
     <!-- Explanation under the trigger "Alcohol / Red Wine" in onboarding step 2. -->
-    <string name="trigger_alcohol_description">Tannins, histamine</string>
+    <string name="trigger_alcohol_description">Wine, beer, spirits</string>
     <!-- Built-in trigger: onboarding step 2, the episode form, Insights and the report. -->
     <string name="trigger_sweeteners">Artificial Sweeteners</string>
     <!-- Explanation under the trigger "Artificial Sweeteners" in onboarding step 2. -->
@@ -767,7 +765,7 @@
 
     <!-- PDF report. The report uses the language of the app. A4 page, small type: keep the length limits. -->
     <!-- Title at the top of the first page. Max 40 characters. -->
-    <string name="report_title">Clinical Migraine Report</string>
+    <string name="report_title">Migraine Diary Report</string>
     <!-- Footer of each page. MigraTrack is the app name; do not translate it. %1$s = page number. -->
     <string name="report_page">MigraTrack · Page %1$s</string>
     <!-- Header line. %1$s = the name that the user entered. -->

@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">ಎಕ್ಸ್‌ಪೋರ್ಟ್ ವಿಫಲವಾಯಿತು</string>
     <string name="export_failed_message">ವರದಿಯನ್ನು ರಚಿಸಲು ಆಗಲಿಲ್ಲ.</string>
-    <string name="export_write_failed">%1$s ಸೇವ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">ವಾಯುಭಾರ ಕುಸಿತ</string>
     <string name="trigger_barometric_pressure_description">ಹವಾಮಾನ ಬದಲಾವಣೆ, ಎತ್ತರದ ಬದಲಾವಣೆ</string>
     <string name="trigger_bright_light">ಪ್ರಖರ ಬೆಳಕು ಮತ್ತು ಬಿಸಿಲು</string>
-    <string name="trigger_bright_light_description">ಕಣ್ಣು ಕೋರೈಸುವ ಬೆಳಕು, ಮಿನುಗು, ಫೋಟೋಫೋಬಿಯಾ</string>
+    <string name="trigger_bright_light_description">ಕಣ್ಣು ಕೋರೈಸುವ ಬೆಳಕು, ಮಿನುಗು</string>
     <string name="trigger_heat_humidity">ಅತಿಯಾದ ಬಿಸಿ / ತೇವಾಂಶ</string>
     <string name="trigger_heat_humidity_description">ತಾಪಮಾನದ ಏರಿಳಿತ</string>
     <string name="trigger_loud_noise">ಜೋರಾದ ಶಬ್ದ</string>
-    <string name="trigger_loud_noise_description">ಫೋನೋಫೋಬಿಯಾ, ಹಠಾತ್ ಜೋರಾದ ಶಬ್ದ</string>
+    <string name="trigger_loud_noise_description">ಹಠಾತ್ ಜೋರಾದ ಶಬ್ದ</string>
     <string name="trigger_poor_sleep">ಕಡಿಮೆ / ಅನಿಯಮಿತ ನಿದ್ರೆ</string>
-    <string name="trigger_poor_sleep_description">ನಿದ್ರೆಯ ಕೊರತೆ, REM ನಿದ್ರೆಯ ಕೊರತೆ</string>
+    <string name="trigger_poor_sleep_description">ಕಡಿಮೆ ನಿದ್ರೆ, ನಿದ್ರೆಯ ಸಮಯದಲ್ಲಿ ಬದಲಾವಣೆ</string>
     <string name="trigger_dehydration">ನಿರ್ಜಲೀಕರಣ</string>
-    <string name="trigger_dehydration_description">ಎಲೆಕ್ಟ್ರೋಲೈಟ್ ಕೊರತೆ</string>
+    <string name="trigger_dehydration_description">ಸಾಕಷ್ಟು ದ್ರವ ಕುಡಿಯದಿರುವುದು</string>
     <string name="trigger_skipped_meals">ಊಟ ಬಿಡುವುದು / ಉಪವಾಸ</string>
-    <string name="trigger_skipped_meals_description">ರಕ್ತದಲ್ಲಿ ಸಕ್ಕರೆ ಇಳಿಕೆ</string>
+    <string name="trigger_skipped_meals_description">ತಡವಾದ ಅಥವಾ ತಪ್ಪಿದ ಊಟ</string>
     <string name="trigger_overexertion">ಅತಿಯಾದ ದೈಹಿಕ ಶ್ರಮ</string>
-    <string name="trigger_overexertion_description">ಶ್ರಮದಿಂದ ರಕ್ತನಾಳಗಳ ಮೇಲೆ ಒತ್ತಡ</string>
+    <string name="trigger_overexertion_description">ಕಠಿಣ ವ್ಯಾಯಾಮ ಅಥವಾ ದೈಹಿಕ ಕೆಲಸ</string>
     <string name="trigger_emotional_stress">ಮಾನಸಿಕ ಒತ್ತಡ / ಒತ್ತಡದ ನಂತರ</string>
-    <string name="trigger_emotional_stress_description">ಕೆಲಸದ ಒತ್ತಡ ಮುಗಿದ ನಂತರ</string>
+    <string name="trigger_emotional_stress_description">ಒತ್ತಡದ ಸಮಯದಲ್ಲಿ ಅಥವಾ ಅದು ಮುಗಿದ ನಂತರ</string>
     <string name="trigger_screen_fatigue">ಸ್ಕ್ರೀನ್ ಆಯಾಸ</string>
-    <string name="trigger_screen_fatigue_description">ನೀಲಿ ಬೆಳಕು, ಕಣ್ಣಿನ ಮೇಲೆ ಒತ್ತಡ</string>
+    <string name="trigger_screen_fatigue_description">ಪರದೆಯ ಮುಂದೆ ದೀರ್ಘ ಸಮಯ</string>
     <string name="trigger_hormonal_cycle">ಹಾರ್ಮೋನ್ ಬದಲಾವಣೆ / ಋತುಚಕ್ರ</string>
     <string name="trigger_hormonal_cycle_description">ಮಾಸಿಕ ಚಕ್ರದ ಬದಲಾವಣೆ</string>
     <string name="trigger_caffeine">ಕೆಫೀನ್ ಬಿಡುವುದು / ಹೆಚ್ಚು ಕೆಫೀನ್</string>
-    <string name="trigger_caffeine_description">ಅಡೆನೊಸಿನ್ ರಿಸೆಪ್ಟರ್ ಬದಲಾವಣೆ</string>
+    <string name="trigger_caffeine_description">ಎಂದಿಗಿಂತ ಹೆಚ್ಚು ಅಥವಾ ಕಡಿಮೆ ಕಾಫಿ ಅಥವಾ ಚಹಾ</string>
     <string name="trigger_aged_cheese">ಹಳೆಯ ಚೀಸ್ / ಟೈರಮೈನ್</string>
-    <string name="trigger_aged_cheese_description">ಹುದುಗಿಸಿದ ಅಮೈನ್‌ಗಳಿಗೆ ಸಂವೇದನೆ</string>
+    <string name="trigger_aged_cheese_description">ಚೆಡ್ಡಾರ್, ಪಾರ್ಮೆಸಾನ್, ಬ್ಲೂ ಚೀಸ್</string>
     <string name="trigger_alcohol">ಮದ್ಯ / ರೆಡ್ ವೈನ್</string>
-    <string name="trigger_alcohol_description">ಟ್ಯಾನಿನ್, ಹಿಸ್ಟಮೈನ್</string>
+    <string name="trigger_alcohol_description">ವೈನ್, ಬಿಯರ್, ಸ್ಪಿರಿಟ್</string>
     <string name="trigger_sweeteners">ಕೃತಕ ಸಿಹಿಕಾರಕಗಳು</string>
     <string name="trigger_sweeteners_description">ಆಸ್ಪರ್ಟೇಮ್, ಸುಕ್ರಲೋಸ್</string>
     <string name="trigger_custom_description">ನಿಮ್ಮದೇ ಟ್ರಿಗರ್</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">ಮೈಗ್ರೇನ್ ಕ್ಲಿನಿಕಲ್ ವರದಿ</string>
+    <string name="report_title">ಮೈಗ್ರೇನ್ ಡೈರಿ ವರದಿ</string>
     <string name="report_page">MigraTrack · ಪುಟ %1$s</string>
     <string name="report_patient">ರೋಗಿ: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

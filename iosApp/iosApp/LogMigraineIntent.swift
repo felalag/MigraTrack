@@ -6,7 +6,7 @@ import ComposeApp
 struct LogMigraineIntent: ForegroundContinuableIntent {
     static let title: LocalizedStringResource = "Log Migraine Episode"
     static let description = IntentDescription(
-        "Logs an episode now with your typical pain intensity and acute medications from MigraTrack."
+        "Logs an episode now with your typical pain intensity from MigraTrack."
     )
     static let openAppWhenRun = false
 
@@ -15,15 +15,10 @@ struct LogMigraineIntent: ForegroundContinuableIntent {
         if try await QuickLogBridge.shared.isEpisodeInProgress().boolValue {
             return .result(dialog: "End the current episode before you log a new one.")
         }
-        guard let summary = try await QuickLogBridge.shared.logEpisode() else {
+        guard let intensity = try await QuickLogBridge.shared.logEpisode() else {
             throw needsToContinueInForegroundError("Finish setup in MigraTrack first.")
         }
-        let intensity = Int(summary.intensity)
-        if summary.medications.isEmpty {
-            return .result(dialog: "Logged a migraine episode: intensity \(intensity) of 10.")
-        }
-        let medications = summary.medications.joined(separator: ", ")
-        return .result(dialog: "Logged a migraine episode: intensity \(intensity) of 10, with \(medications).")
+        return .result(dialog: "Logged a migraine episode: intensity \(intensity.intValue) of 10.")
     }
 }
 

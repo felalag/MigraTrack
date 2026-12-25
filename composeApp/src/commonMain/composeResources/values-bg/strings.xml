@@ -217,7 +217,6 @@
     </plurals>
     <string name="export_failed_title">Неуспешен експорт</string>
     <string name="export_failed_message">Отчетът не можа да бъде създаден.</string>
-    <string name="export_write_failed">Файлът %1$s не можа да бъде записан</string>
 
     <!-- Settings -->
 
@@ -361,31 +360,31 @@
     <string name="trigger_barometric_pressure">Спад на атмосферното налягане</string>
     <string name="trigger_barometric_pressure_description">Атмосферни фронтове, промяна на надморската височина</string>
     <string name="trigger_bright_light">Ярка светлина и слънце</string>
-    <string name="trigger_bright_light_description">Отблясъци, трептене, фотофобия</string>
+    <string name="trigger_bright_light_description">Отблясъци, трептене</string>
     <string name="trigger_heat_humidity">Силна жега / влажност</string>
     <string name="trigger_heat_humidity_description">Температурни колебания</string>
     <string name="trigger_loud_noise">Силен шум</string>
-    <string name="trigger_loud_noise_description">Фонофобия, резки звуци</string>
+    <string name="trigger_loud_noise_description">Резки звуци</string>
     <string name="trigger_poor_sleep">Лош / нередовен сън</string>
-    <string name="trigger_poor_sleep_description">Недоспиване, липса на REM сън</string>
+    <string name="trigger_poor_sleep_description">Малко сън, променени часове за сън</string>
     <string name="trigger_dehydration">Дехидратация</string>
-    <string name="trigger_dehydration_description">Загуба на електролити</string>
+    <string name="trigger_dehydration_description">Недостатъчно течности</string>
     <string name="trigger_skipped_meals">Пропуснато хранене / гладуване</string>
-    <string name="trigger_skipped_meals_description">Праг на хипогликемия</string>
+    <string name="trigger_skipped_meals_description">Късно или пропуснато хранене</string>
     <string name="trigger_overexertion">Физическо пренатоварване</string>
-    <string name="trigger_overexertion_description">Натоварване на съдовете при усилие</string>
+    <string name="trigger_overexertion_description">Тежка тренировка или физически труд</string>
     <string name="trigger_emotional_stress">Стрес / отпускане след стрес</string>
-    <string name="trigger_emotional_stress_description">Спад на напрежението след работа</string>
+    <string name="trigger_emotional_stress_description">По време на стрес или след него</string>
     <string name="trigger_screen_fatigue">Умора от екрана</string>
-    <string name="trigger_screen_fatigue_description">Твърде много синя светлина, конвергенция</string>
+    <string name="trigger_screen_fatigue_description">Дълго време пред екран</string>
     <string name="trigger_hormonal_cycle">Хормонални промени / цикъл</string>
     <string name="trigger_hormonal_cycle_description">Промени през месечния цикъл</string>
     <string name="trigger_caffeine">Спиране или излишък на кофеин</string>
-    <string name="trigger_caffeine_description">Промени в аденозиновите рецептори</string>
+    <string name="trigger_caffeine_description">Повече или по-малко кафе или чай от обичайното</string>
     <string name="trigger_aged_cheese">Отлежало сирене / тирамин</string>
-    <string name="trigger_aged_cheese_description">Чувствителност към амини от ферментирали храни</string>
+    <string name="trigger_aged_cheese_description">Чедър, пармезан, синьо сирене</string>
     <string name="trigger_alcohol">Алкохол / червено вино</string>
-    <string name="trigger_alcohol_description">Танини, хистамин</string>
+    <string name="trigger_alcohol_description">Вино, бира, спиртни напитки</string>
     <string name="trigger_sweeteners">Изкуствени подсладители</string>
     <string name="trigger_sweeteners_description">Аспартам, сукралоза</string>
     <string name="trigger_custom_description">Свой тригер</string>
@@ -436,7 +435,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">Клиничен отчет за мигрена</string>
+    <string name="report_title">Отчет от дневника за мигрена</string>
     <string name="report_page">MigraTrack · Страница %1$s</string>
     <string name="report_patient">Пациент: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

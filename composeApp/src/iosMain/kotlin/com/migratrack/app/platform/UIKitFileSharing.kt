@@ -1,8 +1,5 @@
 package com.migratrack.app.platform
 
-import com.migratrack.app.generated.resources.Res
-import com.migratrack.app.generated.resources.export_write_failed
-import com.migratrack.app.ui.getString
 import com.migratrack.export.ExportFile
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -73,6 +70,6 @@ internal suspend fun writeExport(file: ExportFile): NSURL = withContext(Dispatch
     NSFileManager.defaultManager.createDirectoryAtPath(folder, withIntermediateDirectories = true, attributes = null, error = null)
     val url = NSURL.fileURLWithPath("$folder/${file.fileName}")
     val data = file.bytes.usePinned { pinned -> NSData.create(bytes = pinned.addressOf(0), length = file.bytes.size.toULong()) }
-    check(data.writeToURL(url, atomically = true)) { getString(Res.string.export_write_failed, file.fileName) }
+    check(data.writeToURL(url, atomically = true)) { "Could not write ${file.fileName}" }
     url
 }

@@ -206,7 +206,6 @@
     </plurals>
     <string name="export_failed_title">書き出しに失敗しました</string>
     <string name="export_failed_message">レポートを作成できませんでした。</string>
-    <string name="export_write_failed">%1$sを書き込めませんでした</string>
 
     <!-- Settings -->
 
@@ -348,31 +347,31 @@
     <string name="trigger_barometric_pressure">気圧の低下</string>
     <string name="trigger_barometric_pressure_description">前線の通過、高度の変化</string>
     <string name="trigger_bright_light">まぶしい光と日光</string>
-    <string name="trigger_bright_light_description">ぎらつき、点滅、光過敏</string>
+    <string name="trigger_bright_light_description">ぎらつき、点滅</string>
     <string name="trigger_heat_humidity">猛暑 / 高い湿度</string>
     <string name="trigger_heat_humidity_description">気温の変動</string>
     <string name="trigger_loud_noise">大きな音</string>
-    <string name="trigger_loud_noise_description">音過敏、突然の大音量</string>
+    <string name="trigger_loud_noise_description">突然の大音量</string>
     <string name="trigger_poor_sleep">睡眠不足 / 不規則な睡眠</string>
-    <string name="trigger_poor_sleep_description">寝不足の蓄積、レム睡眠の不足</string>
+    <string name="trigger_poor_sleep_description">睡眠不足、就寝時刻の変化</string>
     <string name="trigger_dehydration">脱水</string>
-    <string name="trigger_dehydration_description">電解質の不足</string>
+    <string name="trigger_dehydration_description">水分不足</string>
     <string name="trigger_skipped_meals">食事抜き / 絶食</string>
-    <string name="trigger_skipped_meals_description">低血糖のしきい値</string>
+    <string name="trigger_skipped_meals_description">食事の遅れや欠食</string>
     <string name="trigger_overexertion">身体の過労</string>
-    <string name="trigger_overexertion_description">運動による血管への負担</string>
+    <string name="trigger_overexertion_description">激しい運動や力仕事</string>
     <string name="trigger_emotional_stress">精神的ストレス / ストレスからの解放</string>
-    <string name="trigger_emotional_stress_description">仕事の後、気がゆるんだとき</string>
+    <string name="trigger_emotional_stress_description">ストレスの最中や終わった後</string>
     <string name="trigger_screen_fatigue">画面による疲れ</string>
-    <string name="trigger_screen_fatigue_description">ブルーライトの浴びすぎ、目の寄せの負担</string>
+    <string name="trigger_screen_fatigue_description">長時間の画面の使用</string>
     <string name="trigger_hormonal_cycle">ホルモンの変動 / 月経周期</string>
     <string name="trigger_hormonal_cycle_description">月ごとの周期の変化</string>
     <string name="trigger_caffeine">カフェインの離脱 / 過剰</string>
-    <string name="trigger_caffeine_description">アデノシン受容体の変化</string>
+    <string name="trigger_caffeine_description">コーヒーやお茶がいつもより多い、または少ない</string>
     <string name="trigger_aged_cheese">熟成チーズ / チラミン</string>
-    <string name="trigger_aged_cheese_description">発酵食品のアミンへの過敏</string>
+    <string name="trigger_aged_cheese_description">チェダー、パルメザン、ブルーチーズ</string>
     <string name="trigger_alcohol">アルコール / 赤ワイン</string>
-    <string name="trigger_alcohol_description">タンニン、ヒスタミン</string>
+    <string name="trigger_alcohol_description">ワイン、ビール、蒸留酒</string>
     <string name="trigger_sweeteners">人工甘味料</string>
     <string name="trigger_sweeteners_description">アスパルテーム、スクラロース</string>
     <string name="trigger_custom_description">カスタムの誘因</string>
@@ -421,7 +420,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">片頭痛の臨床レポート</string>
+    <string name="report_title">片頭痛ダイアリーのレポート</string>
     <string name="report_page">MigraTrack・%1$sページ</string>
     <string name="report_patient">患者：%1$s</string>
     <string name="report_range_with_title">%1$s（%2$s）</string>

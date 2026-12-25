@@ -8,7 +8,7 @@ import WidgetKit
 struct LogMigraineIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Migraine Episode"
     static let description = IntentDescription(
-        "Logs an episode now with your typical pain intensity and acute medications from MigraTrack."
+        "Logs an episode now with your typical pain intensity from MigraTrack."
     )
 
     /// Empty from Siri, which then logs the typical intensity, as the iPhone does. The Shortcuts app can set it.
@@ -24,17 +24,11 @@ struct LogMigraineIntent: AppIntent {
         if status.ongoingEpisodeId != nil {
             return .result(dialog: "End the current episode before you log a new one.")
         }
-        let episode = try await WatchCore.shared.log(
-            intensity: Int32(intensity ?? Int(status.presetIntensity)), withMedications: true
-        )
+        let episode = try await WatchCore.shared.log(intensity: Int32(intensity ?? Int(status.presetIntensity)))
         WKInterfaceDevice.current().play(.success)
         WidgetCenter.shared.reloadAllTimelines()
         PhoneConnection.shared.flush()
-        let level = Int(episode.intensity)
-        if episode.medications.isEmpty {
-            return .result(dialog: "Logged a migraine episode: intensity \(level) of 10.")
-        }
-        return .result(dialog: "Logged a migraine episode: intensity \(level) of 10, with \(episode.medications).")
+        return .result(dialog: "Logged a migraine episode: intensity \(Int(episode.intensity)) of 10.")
     }
 }
 

@@ -233,7 +233,6 @@
     </plurals>
     <string name="export_failed_title">Échec de l’export</string>
     <string name="export_failed_message">Le rapport n’a pas pu être créé.</string>
-    <string name="export_write_failed">Impossible d’enregistrer %1$s</string>
 
     <!-- Settings -->
 
@@ -383,31 +382,31 @@
     <string name="trigger_barometric_pressure">Baisse de pression atmosphérique</string>
     <string name="trigger_barometric_pressure_description">Fronts météo, changements d’altitude</string>
     <string name="trigger_bright_light">Lumière vive et soleil</string>
-    <string name="trigger_bright_light_description">Éblouissement, stroboscope, photophobie</string>
+    <string name="trigger_bright_light_description">Éblouissement, stroboscope</string>
     <string name="trigger_heat_humidity">Chaleur / humidité extrême</string>
     <string name="trigger_heat_humidity_description">Variations de température</string>
     <string name="trigger_loud_noise">Bruit fort</string>
-    <string name="trigger_loud_noise_description">Phonophobie, pics sonores</string>
+    <string name="trigger_loud_noise_description">Bruits forts ou soudains</string>
     <string name="trigger_poor_sleep">Sommeil insuffisant / irrégulier</string>
-    <string name="trigger_poor_sleep_description">Dette de sommeil, manque de sommeil paradoxal</string>
+    <string name="trigger_poor_sleep_description">Manque de sommeil, horaires décalés</string>
     <string name="trigger_dehydration">Déshydratation</string>
-    <string name="trigger_dehydration_description">Perte d’électrolytes</string>
+    <string name="trigger_dehydration_description">Boire trop peu</string>
     <string name="trigger_skipped_meals">Repas sautés / jeûne</string>
-    <string name="trigger_skipped_meals_description">Seuil d’hypoglycémie</string>
+    <string name="trigger_skipped_meals_description">Repas tardifs ou sautés</string>
     <string name="trigger_overexertion">Effort physique excessif</string>
-    <string name="trigger_overexertion_description">Contrainte vasculaire liée à l’effort</string>
+    <string name="trigger_overexertion_description">Sport intense ou travail physique</string>
     <string name="trigger_emotional_stress">Stress émotionnel / relâchement</string>
-    <string name="trigger_emotional_stress_description">Décompression après le travail</string>
+    <string name="trigger_emotional_stress_description">Pendant le stress ou quand il retombe</string>
     <string name="trigger_screen_fatigue">Fatigue liée aux écrans</string>
-    <string name="trigger_screen_fatigue_description">Excès de lumière bleue, convergence</string>
+    <string name="trigger_screen_fatigue_description">Longtemps devant un écran</string>
     <string name="trigger_hormonal_cycle">Variations hormonales / cycle</string>
     <string name="trigger_hormonal_cycle_description">Variations du cycle menstruel</string>
     <string name="trigger_caffeine">Sevrage ou excès de caféine</string>
-    <string name="trigger_caffeine_description">Variations des récepteurs de l’adénosine</string>
+    <string name="trigger_caffeine_description">Plus ou moins de café ou de thé que d’habitude</string>
     <string name="trigger_aged_cheese">Fromage affiné / tyramine</string>
-    <string name="trigger_aged_cheese_description">Sensibilité aux amines de fermentation</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesan, fromage bleu</string>
     <string name="trigger_alcohol">Alcool / vin rouge</string>
-    <string name="trigger_alcohol_description">Tanins, histamine</string>
+    <string name="trigger_alcohol_description">Vin, bière, spiritueux</string>
     <string name="trigger_sweeteners">Édulcorants artificiels</string>
     <string name="trigger_sweeteners_description">Aspartame, sucralose</string>
     <string name="trigger_custom_description">Déclencheur personnalisé</string>
@@ -463,7 +462,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Rapport clinique de migraine</string>
+    <string name="report_title">Rapport du journal de migraine</string>
     <string name="report_page">MigraTrack · Page %1$s</string>
     <string name="report_patient">Patient : %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

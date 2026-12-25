@@ -248,7 +248,6 @@
     </plurals>
     <string name="export_failed_title">Export se nezdařil</string>
     <string name="export_failed_message">Zprávu se nepodařilo vytvořit.</string>
-    <string name="export_write_failed">Nelze zapsat %1$s</string>
 
     <!-- Settings -->
 
@@ -405,31 +404,31 @@
     <string name="trigger_barometric_pressure">Pokles atmosférického tlaku</string>
     <string name="trigger_barometric_pressure_description">Atmosférické fronty, změny nadmořské výšky</string>
     <string name="trigger_bright_light">Jasné světlo a slunce</string>
-    <string name="trigger_bright_light_description">Oslnění, stroboskop, fotofobie</string>
+    <string name="trigger_bright_light_description">Oslnění, stroboskop</string>
     <string name="trigger_heat_humidity">Extrémní horko / vlhkost</string>
     <string name="trigger_heat_humidity_description">Teplotní výkyvy</string>
     <string name="trigger_loud_noise">Hlasitý hluk</string>
-    <string name="trigger_loud_noise_description">Fonofobie, zvukové špičky</string>
+    <string name="trigger_loud_noise_description">Hlasité nebo náhlé zvuky</string>
     <string name="trigger_poor_sleep">Nedostatečný / nepravidelný spánek</string>
-    <string name="trigger_poor_sleep_description">Spánkový dluh, nedostatek REM</string>
+    <string name="trigger_poor_sleep_description">Málo spánku, změna doby spánku</string>
     <string name="trigger_dehydration">Dehydratace</string>
-    <string name="trigger_dehydration_description">Ztráta elektrolytů</string>
+    <string name="trigger_dehydration_description">Málo tekutin</string>
     <string name="trigger_skipped_meals">Vynechané jídlo / hladovění</string>
-    <string name="trigger_skipped_meals_description">Práh hypoglykemie</string>
+    <string name="trigger_skipped_meals_description">Pozdní nebo vynechané jídlo</string>
     <string name="trigger_overexertion">Fyzické přetížení</string>
-    <string name="trigger_overexertion_description">Cévní zátěž při námaze</string>
+    <string name="trigger_overexertion_description">Náročné cvičení nebo fyzická práce</string>
     <string name="trigger_emotional_stress">Emoční stres / uvolnění po stresu</string>
-    <string name="trigger_emotional_stress_description">Opožděné uvolnění po práci</string>
+    <string name="trigger_emotional_stress_description">Při stresu nebo po jeho skončení</string>
     <string name="trigger_screen_fatigue">Únava z obrazovky</string>
-    <string name="trigger_screen_fatigue_description">Přetížení modrým světlem, konvergence</string>
+    <string name="trigger_screen_fatigue_description">Dlouhá doba u obrazovky</string>
     <string name="trigger_hormonal_cycle">Hormonální změny / cyklus</string>
     <string name="trigger_hormonal_cycle_description">Výkyvy během měsíčního cyklu</string>
     <string name="trigger_caffeine">Odvykání / nadbytek kofeinu</string>
-    <string name="trigger_caffeine_description">Změny adenosinových receptorů</string>
+    <string name="trigger_caffeine_description">Více nebo méně kávy či čaje než obvykle</string>
     <string name="trigger_aged_cheese">Zralé sýry / tyramin</string>
-    <string name="trigger_aged_cheese_description">Citlivost na aminy z fermentace</string>
+    <string name="trigger_aged_cheese_description">Čedar, parmazán, sýr s modrou plísní</string>
     <string name="trigger_alcohol">Alkohol / červené víno</string>
-    <string name="trigger_alcohol_description">Taniny, histamin</string>
+    <string name="trigger_alcohol_description">Víno, pivo, lihoviny</string>
     <string name="trigger_sweeteners">Umělá sladidla</string>
     <string name="trigger_sweeteners_description">Aspartam, sukralóza</string>
     <string name="trigger_custom_description">Vlastní spouštěč</string>
@@ -488,7 +487,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinická zpráva o migréně</string>
+    <string name="report_title">Zpráva z deníku migrény</string>
     <string name="report_page">MigraTrack · Strana %1$s</string>
     <string name="report_patient">Pacient: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

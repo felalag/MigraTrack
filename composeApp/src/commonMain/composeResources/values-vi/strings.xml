@@ -205,7 +205,6 @@
     </plurals>
     <string name="export_failed_title">Xuất không thành công</string>
     <string name="export_failed_message">Không thể tạo báo cáo.</string>
-    <string name="export_write_failed">Không thể ghi %1$s</string>
 
     <!-- Settings -->
 
@@ -347,31 +346,31 @@
     <string name="trigger_barometric_pressure">Giảm áp suất khí quyển</string>
     <string name="trigger_barometric_pressure_description">Thay đổi thời tiết, độ cao</string>
     <string name="trigger_bright_light">Ánh sáng mạnh và nắng</string>
-    <string name="trigger_bright_light_description">Chói, đèn nhấp nháy, sợ ánh sáng</string>
+    <string name="trigger_bright_light_description">Chói, đèn nhấp nháy</string>
     <string name="trigger_heat_humidity">Nóng hoặc ẩm cao</string>
     <string name="trigger_heat_humidity_description">Thay đổi nhiệt độ</string>
     <string name="trigger_loud_noise">Tiếng ồn lớn</string>
-    <string name="trigger_loud_noise_description">Sợ âm thanh, tiếng ồn đột ngột</string>
+    <string name="trigger_loud_noise_description">Tiếng ồn đột ngột</string>
     <string name="trigger_poor_sleep">Ngủ kém / không đều</string>
-    <string name="trigger_poor_sleep_description">Thiếu ngủ, thiếu giấc ngủ REM</string>
+    <string name="trigger_poor_sleep_description">Ngủ ít, thay đổi giờ ngủ</string>
     <string name="trigger_dehydration">Mất nước</string>
-    <string name="trigger_dehydration_description">Thiếu chất điện giải</string>
+    <string name="trigger_dehydration_description">Uống không đủ nước</string>
     <string name="trigger_skipped_meals">Bỏ bữa / nhịn ăn</string>
-    <string name="trigger_skipped_meals_description">Ngưỡng hạ đường huyết</string>
+    <string name="trigger_skipped_meals_description">Ăn muộn hoặc bỏ bữa</string>
     <string name="trigger_overexertion">Gắng sức thể chất</string>
-    <string name="trigger_overexertion_description">Căng thẳng mạch máu khi gắng sức</string>
+    <string name="trigger_overexertion_description">Tập luyện nặng hoặc lao động chân tay</string>
     <string name="trigger_emotional_stress">Căng thẳng cảm xúc / sau căng thẳng</string>
-    <string name="trigger_emotional_stress_description">Thả lỏng sau giờ làm việc</string>
+    <string name="trigger_emotional_stress_description">Khi căng thẳng hoặc sau đó</string>
     <string name="trigger_screen_fatigue">Mỏi mắt do màn hình</string>
-    <string name="trigger_screen_fatigue_description">Ánh sáng xanh, mắt phải điều tiết</string>
+    <string name="trigger_screen_fatigue_description">Ngồi lâu trước màn hình</string>
     <string name="trigger_hormonal_cycle">Thay đổi nội tiết / chu kỳ</string>
     <string name="trigger_hormonal_cycle_description">Biến đổi theo chu kỳ kinh nguyệt</string>
     <string name="trigger_caffeine">Thiếu hoặc thừa caffeine</string>
-    <string name="trigger_caffeine_description">Thay đổi ở thụ thể adenosine</string>
+    <string name="trigger_caffeine_description">Uống cà phê hoặc trà nhiều hay ít hơn thường lệ</string>
     <string name="trigger_aged_cheese">Phô mai lâu năm / tyramin</string>
-    <string name="trigger_aged_cheese_description">Nhạy cảm với amin lên men</string>
+    <string name="trigger_aged_cheese_description">Cheddar, Parmesan, phô mai xanh</string>
     <string name="trigger_alcohol">Rượu / vang đỏ</string>
-    <string name="trigger_alcohol_description">Tanin, histamin</string>
+    <string name="trigger_alcohol_description">Rượu vang, bia, rượu mạnh</string>
     <string name="trigger_sweeteners">Chất tạo ngọt nhân tạo</string>
     <string name="trigger_sweeteners_description">Aspartam, sucralose</string>
     <string name="trigger_custom_description">Yếu tố tự thêm</string>
@@ -420,7 +419,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">Báo cáo lâm sàng về migraine</string>
+    <string name="report_title">Báo cáo nhật ký migraine</string>
     <string name="report_page">MigraTrack · Trang %1$s</string>
     <string name="report_patient">Người bệnh: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

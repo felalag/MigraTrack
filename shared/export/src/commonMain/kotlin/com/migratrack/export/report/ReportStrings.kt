@@ -16,7 +16,7 @@ interface ReportStrings {
 
     // PDF: header and footer
 
-    /** "Clinical Migraine Report" */
+    /** "Migraine Diary Report" */
     val title: String
 
     /** "MigraTrack · Page 2" */

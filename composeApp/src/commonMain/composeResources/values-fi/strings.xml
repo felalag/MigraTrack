@@ -219,7 +219,6 @@
     </plurals>
     <string name="export_failed_title">Vienti epäonnistui</string>
     <string name="export_failed_message">Raporttia ei voitu luoda.</string>
-    <string name="export_write_failed">Tiedostoa %1$s ei voitu kirjoittaa</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">Ilmanpaineen lasku</string>
     <string name="trigger_barometric_pressure_description">Säärintamat, korkeuden muutokset</string>
     <string name="trigger_bright_light">Kirkas valo ja auringonvalo</string>
-    <string name="trigger_bright_light_description">Häikäisy, välkkyvä valo, valonarkuus</string>
+    <string name="trigger_bright_light_description">Häikäisy, välkkyvä valo</string>
     <string name="trigger_heat_humidity">Kova kuumuus / kosteus</string>
     <string name="trigger_heat_humidity_description">Lämpötilan vaihtelut</string>
     <string name="trigger_loud_noise">Kova melu</string>
-    <string name="trigger_loud_noise_description">Ääniherkkyys, äänipiikit</string>
+    <string name="trigger_loud_noise_description">Kovat tai äkilliset äänet</string>
     <string name="trigger_poor_sleep">Huono / epäsäännöllinen uni</string>
-    <string name="trigger_poor_sleep_description">Univaje, liian vähän REM-unta</string>
+    <string name="trigger_poor_sleep_description">Liian vähän unta, muuttunut unirytmi</string>
     <string name="trigger_dehydration">Nestehukka</string>
-    <string name="trigger_dehydration_description">Elektrolyyttien menetys</string>
+    <string name="trigger_dehydration_description">Liian vähän nestettä</string>
     <string name="trigger_skipped_meals">Väliin jääneet ateriat / paasto</string>
-    <string name="trigger_skipped_meals_description">Matalan verensokerin raja</string>
+    <string name="trigger_skipped_meals_description">Myöhäiset tai väliin jääneet ateriat</string>
     <string name="trigger_overexertion">Fyysinen ylirasitus</string>
-    <string name="trigger_overexertion_description">Rasituksen aiheuttama verisuonikuormitus</string>
+    <string name="trigger_overexertion_description">Kova liikunta tai fyysinen työ</string>
     <string name="trigger_emotional_stress">Tunneperäinen stressi / stressin laukeaminen</string>
-    <string name="trigger_emotional_stress_description">Viivästynyt rentoutuminen työn jälkeen</string>
+    <string name="trigger_emotional_stress_description">Stressin aikana tai sen jälkeen</string>
     <string name="trigger_screen_fatigue">Näyttöväsymys</string>
-    <string name="trigger_screen_fatigue_description">Liikaa sinistä valoa, konvergenssi</string>
+    <string name="trigger_screen_fatigue_description">Pitkä aika näytön ääressä</string>
     <string name="trigger_hormonal_cycle">Hormonaaliset muutokset / kierto</string>
     <string name="trigger_hormonal_cycle_description">Kuukautiskierron vaihtelut</string>
     <string name="trigger_caffeine">Kofeiinin vieroitus / liikakäyttö</string>
-    <string name="trigger_caffeine_description">Adenosiinireseptorien muutokset</string>
+    <string name="trigger_caffeine_description">Tavallista enemmän tai vähemmän kahvia tai teetä</string>
     <string name="trigger_aged_cheese">Kypsytetyt juustot / tyramiini</string>
-    <string name="trigger_aged_cheese_description">Herkkyys käymisen amiineille</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesaani, sinihomejuusto</string>
     <string name="trigger_alcohol">Alkoholi / punaviini</string>
-    <string name="trigger_alcohol_description">Tanniinit, histamiini</string>
+    <string name="trigger_alcohol_description">Viini, olut, väkevät juomat</string>
     <string name="trigger_sweeteners">Keinotekoiset makeutusaineet</string>
     <string name="trigger_sweeteners_description">Aspartaami, sukraloosi</string>
     <string name="trigger_custom_description">Oma laukaisija</string>
@@ -443,7 +442,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Kliininen migreeniraportti</string>
+    <string name="report_title">Migreenipäiväkirjan raportti</string>
     <string name="report_page">MigraTrack · Sivu %1$s</string>
     <string name="report_patient">Potilas: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

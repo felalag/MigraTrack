@@ -218,7 +218,6 @@
     </plurals>
     <string name="export_failed_title">Exporteren mislukt</string>
     <string name="export_failed_message">Het rapport kon niet worden gemaakt.</string>
-    <string name="export_write_failed">%1$s kon niet worden opgeslagen</string>
 
     <!-- Settings -->
 
@@ -364,31 +363,31 @@
     <string name="trigger_barometric_pressure">Dalende luchtdruk</string>
     <string name="trigger_barometric_pressure_description">Weerfronten, hoogteverschillen</string>
     <string name="trigger_bright_light">Fel licht en zon</string>
-    <string name="trigger_bright_light_description">Verblinding, flitslicht, fotofobie</string>
+    <string name="trigger_bright_light_description">Verblinding, flitslicht</string>
     <string name="trigger_heat_humidity">Grote hitte / vochtigheid</string>
     <string name="trigger_heat_humidity_description">Temperatuurschommelingen</string>
     <string name="trigger_loud_noise">Hard geluid</string>
-    <string name="trigger_loud_noise_description">Fonofobie, geluidspieken</string>
+    <string name="trigger_loud_noise_description">Harde of plotselinge geluiden</string>
     <string name="trigger_poor_sleep">Slechte / onregelmatige slaap</string>
-    <string name="trigger_poor_sleep_description">Slaaptekort, weinig REM-slaap</string>
+    <string name="trigger_poor_sleep_description">Te weinig slaap, andere bedtijden</string>
     <string name="trigger_dehydration">Uitdroging</string>
-    <string name="trigger_dehydration_description">Verlies van elektrolyten</string>
+    <string name="trigger_dehydration_description">Te weinig drinken</string>
     <string name="trigger_skipped_meals">Overgeslagen maaltijden / vasten</string>
-    <string name="trigger_skipped_meals_description">Grens van lage bloedsuiker</string>
+    <string name="trigger_skipped_meals_description">Late of overgeslagen maaltijden</string>
     <string name="trigger_overexertion">Lichamelijke overbelasting</string>
-    <string name="trigger_overexertion_description">Belasting van de bloedvaten door inspanning</string>
+    <string name="trigger_overexertion_description">Zware training of lichamelijk werk</string>
     <string name="trigger_emotional_stress">Emotionele stress / ontspanning erna</string>
-    <string name="trigger_emotional_stress_description">Spanning die na het werk wegvalt</string>
+    <string name="trigger_emotional_stress_description">Tijdens stress of als die voorbij is</string>
     <string name="trigger_screen_fatigue">Schermvermoeidheid</string>
-    <string name="trigger_screen_fatigue_description">Veel blauw licht, convergentie</string>
+    <string name="trigger_screen_fatigue_description">Lange tijd voor een scherm</string>
     <string name="trigger_hormonal_cycle">Hormonale schommelingen / cyclus</string>
     <string name="trigger_hormonal_cycle_description">Schommelingen in de menstruatiecyclus</string>
     <string name="trigger_caffeine">Te weinig of te veel cafeïne</string>
-    <string name="trigger_caffeine_description">Veranderingen in adenosinereceptoren</string>
+    <string name="trigger_caffeine_description">Meer of minder koffie of thee dan normaal</string>
     <string name="trigger_aged_cheese">Belegen kaas / tyramine</string>
-    <string name="trigger_aged_cheese_description">Gevoeligheid voor amines uit gisting</string>
+    <string name="trigger_aged_cheese_description">Cheddar, Parmezaan, blauwe kaas</string>
     <string name="trigger_alcohol">Alcohol / rode wijn</string>
-    <string name="trigger_alcohol_description">Tannines, histamine</string>
+    <string name="trigger_alcohol_description">Wijn, bier, sterkedrank</string>
     <string name="trigger_sweeteners">Kunstmatige zoetstoffen</string>
     <string name="trigger_sweeteners_description">Aspartaam, sucralose</string>
     <string name="trigger_custom_description">Eigen trigger</string>
@@ -442,7 +441,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinisch migrainerapport</string>
+    <string name="report_title">Rapport uit het migrainedagboek</string>
     <string name="report_page">MigraTrack · Pagina %1$s</string>
     <string name="report_patient">Patiënt: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

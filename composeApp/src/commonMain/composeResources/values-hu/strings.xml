@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">Sikertelen exportálás</string>
     <string name="export_failed_message">A jelentést nem sikerült létrehozni.</string>
-    <string name="export_write_failed">Nem sikerült írni: %1$s</string>
 
     <!-- Settings -->
 
@@ -367,31 +366,31 @@
     <string name="trigger_barometric_pressure">Légnyomáscsökkenés</string>
     <string name="trigger_barometric_pressure_description">Időjárási frontok, magasságváltozás</string>
     <string name="trigger_bright_light">Erős fény és napfény</string>
-    <string name="trigger_bright_light_description">Vakító fény, stroboszkóp, fotofóbia</string>
+    <string name="trigger_bright_light_description">Vakító fény, stroboszkóp</string>
     <string name="trigger_heat_humidity">Nagy hőség / páratartalom</string>
     <string name="trigger_heat_humidity_description">Hőmérséklet-ingadozás</string>
     <string name="trigger_loud_noise">Hangos zaj</string>
-    <string name="trigger_loud_noise_description">Fonofóbia, zajcsúcsok</string>
+    <string name="trigger_loud_noise_description">Hangos vagy hirtelen zajok</string>
     <string name="trigger_poor_sleep">Rossz / rendszertelen alvás</string>
-    <string name="trigger_poor_sleep_description">Alváshiány, REM-hiány</string>
+    <string name="trigger_poor_sleep_description">Kevés alvás, megváltozott alvásidő</string>
     <string name="trigger_dehydration">Kiszáradás</string>
-    <string name="trigger_dehydration_description">Elektrolitvesztés</string>
+    <string name="trigger_dehydration_description">Kevés folyadék</string>
     <string name="trigger_skipped_meals">Kihagyott étkezés / böjt</string>
-    <string name="trigger_skipped_meals_description">Hipoglikémiás küszöb</string>
+    <string name="trigger_skipped_meals_description">Késői vagy kihagyott étkezés</string>
     <string name="trigger_overexertion">Fizikai túlterhelés</string>
-    <string name="trigger_overexertion_description">Terhelés okozta érrendszeri megterhelés</string>
+    <string name="trigger_overexertion_description">Megerőltető edzés vagy fizikai munka</string>
     <string name="trigger_emotional_stress">Érzelmi stressz / stressz utáni ellazulás</string>
-    <string name="trigger_emotional_stress_description">Munka utáni késleltetett ellazulás</string>
+    <string name="trigger_emotional_stress_description">Stressz közben vagy utána</string>
     <string name="trigger_screen_fatigue">Képernyő okozta fáradtság</string>
-    <string name="trigger_screen_fatigue_description">Túl sok kék fény, konvergencia</string>
+    <string name="trigger_screen_fatigue_description">Hosszú idő a képernyő előtt</string>
     <string name="trigger_hormonal_cycle">Hormonális változás / ciklus</string>
     <string name="trigger_hormonal_cycle_description">A havi ciklus ingadozásai</string>
     <string name="trigger_caffeine">Koffeinmegvonás / -túladagolás</string>
-    <string name="trigger_caffeine_description">Adenozinreceptor-változások</string>
+    <string name="trigger_caffeine_description">A szokásosnál több vagy kevesebb kávé vagy tea</string>
     <string name="trigger_aged_cheese">Érlelt sajtok / tiramin</string>
-    <string name="trigger_aged_cheese_description">Érzékenység erjedési aminokra</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmezán, kék sajt</string>
     <string name="trigger_alcohol">Alkohol / vörösbor</string>
-    <string name="trigger_alcohol_description">Tanninok, hisztamin</string>
+    <string name="trigger_alcohol_description">Bor, sör, tömény italok</string>
     <string name="trigger_sweeteners">Mesterséges édesítőszerek</string>
     <string name="trigger_sweeteners_description">Aszpartám, szukralóz</string>
     <string name="trigger_custom_description">Saját kiváltó tényező</string>
@@ -444,7 +443,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinikai migrénjelentés</string>
+    <string name="report_title">Migrénnapló-jelentés</string>
     <string name="report_page">MigraTrack · %1$s. oldal</string>
     <string name="report_patient">Beteg: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

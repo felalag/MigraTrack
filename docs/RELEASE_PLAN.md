@@ -99,7 +99,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | D4 | Closed by PR #15 | The complication shows "–" when the read fails. |
 | D5 | Superseded by PR #77 | The report shows the start, the end and the duration of an episode. |
 | D6 | Closed by PR #16 | [strings.xml:529](../composeApp/src/commonMain/composeResources/values/strings.xml#L529) says "15 or more headache days a month". The ranges are "5–7" and "8+" ([strings.xml:547](../composeApp/src/commonMain/composeResources/values/strings.xml#L547)). |
-| D7 | Open, low risk | Guideline 5.1.1(ix) asks for a legal entity in healthcare. The review notes say that the app is a diary with no diagnosis and no treatment. |
+| D7 | Open, low risk | Guideline 5.1.1(ix) asks for a legal entity that provides the services in healthcare. The review notes say that the app provides no healthcare service. |
 | D8 | Closed by PR #16 | [privacy-policy.md:15](legal/files/privacy-policy.md#L15) names the developer. Line 21 gives the retention. |
 | D9 | Closed by PR #15 | The Delete All Data dialog names the watch copy and the backups. |
 | D10 | Closed by PR #29 | [SystemFormats.kt](../composeApp/src/iosMain/kotlin/com/migratrack/app/ui/SystemFormats.kt) uses the region format. PR #47 updated the D10 row in REVIEW_READINESS.md. |
@@ -138,6 +138,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | N20 | Closed on December 25, 2026 | Section 2.6 |
 | N21 | Open | Section 2.6, step 9 |
 | N22 | Closed by PR #92 | Step 12 |
+| N23 | Open: build 15 and two screenshots | Section 2.8, steps 7, 9 and 19 |
 
 ### 2.4 Findings of November 8, 2026
 
@@ -171,6 +172,33 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 ### 2.7 New finding on December 11, 2026
 
 - **N22. The localized descriptions name the removed control.** PRs #87 and #88 removed the Log Migraine and End Episode controls from the watch, and the English description in [APP_STORE.md](APP_STORE.md) no longer names a control. The third APPLE WATCH line of the 46 files in [app-store](app-store/) offered a control in Control Center, for example in [de.md:46](app-store/de.md#L46). A description that promises a feature the app does not have can fail App Review (guideline 2.3, Accurate Metadata). PR #92 removes that part of the line in each language, so step 12 can copy the fields.
+
+### 2.8 New finding on December 25, 2026
+
+- **N23. An App Review audit of build 14.** The audit read the code, the metadata and the archive. Build 14 does not have these changes, so the submission needs build 15 or later:
+  - Siri and Shortcuts save no medications, on the iPhone and on the watch. Before, they saved each acute medication of the profile as taken, and the report counted it (guideline 1.4.1).
+  - Twelve trigger descriptions use plain words. Before, some named a mechanism without a source, for example "Adenosine receptor shifts".
+  - The report has the title "Migraine Diary Report" in place of "Clinical Migraine Report".
+  - A failed export shows one plain message and no technical text.
+  - The notes for App Review in [APP_STORE.md](APP_STORE.md#app-review-information) now describe the Live Activity, the reports, and Siri on the watch.
+
+  The store screenshots 04 (PDF report) and 06 (Your Triggers) show the old texts. Take them again in both iPhone sizes before the upload.
+
+#### Device test for step 9
+
+Use an iPhone with a paired Apple Watch and the build from TestFlight. Nobody reported a device test before December 25, 2026.
+
+| # | Do this | Expected result |
+|---|---|---|
+| 1 | Delete the app, install the build, and complete the setup with two acute medications. | The Summary opens. No permission dialog shows before you ask for one. |
+| 2 | Say "Log a migraine in MigraTrack" to the iPhone. | Siri names the intensity and no medication. The episode in Edit Episode has no medications. |
+| 3 | Lock the iPhone. Look at the Lock Screen, the Dynamic Island and the watch Smart Stack. | Each one shows the elapsed time. |
+| 4 | Tap the stop button on the Lock Screen. | The episode ends on the iPhone and on the watch. The complication stops its timer in a few seconds. |
+| 5 | Say the same phrase to the watch. | The watch names the intensity and no medication. The episode shows on the iPhone. |
+| 6 | End the episode. Turn on airplane mode on the iPhone, and log and end an episode on the watch. Turn airplane mode off. | The iPhone gets the episode with its end. |
+| 7 | Tap Connect Apple Health and allow Sleep. Then repeat on a clean install and do not allow it. | The Summary shows the sleep, or "Not recorded" with a hint. The app continues to work. |
+| 8 | Export the PDF and the Excel file. Share one of them. | Both open. The title is "Migraine Diary Report", and the PDF counts no medication from steps 2 and 5. |
+| 9 | Tap Delete All Data. | The welcome screen shows. The watch deletes its copy at the next sync. |
 
 ## 3. Apple requirements on November 8, 2026
 

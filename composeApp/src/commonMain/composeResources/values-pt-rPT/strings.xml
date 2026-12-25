@@ -68,7 +68,6 @@
     <string name="export_symptoms_subtitle">Tipos de aura e a sua frequência</string>
     <string name="export_triggers_subtitle">Desencadeantes anotados e a sua frequência</string>
     <string name="export_share">Partilhar</string>
-    <string name="export_write_failed">Não foi possível guardar %1$s</string>
 
     <!-- Settings -->
 
@@ -124,7 +123,7 @@
     <string name="trigger_category_stress_emotions">Stress e emoções</string>
     <string name="trigger_category_hormonal">Hormonas</string>
     <string name="trigger_barometric_pressure_description">Frentes meteorológicas, mudanças de altitude</string>
-    <string name="trigger_bright_light_description">Encandeamento, luz intermitente, fotofobia</string>
+    <string name="trigger_bright_light_description">Encandeamento, luz intermitente</string>
     <string name="trigger_heat_humidity">Calor / humidade extremos</string>
     <string name="trigger_loud_noise">Ruído forte</string>
     <string name="trigger_skipped_meals">Refeições saltadas / jejum</string>
@@ -189,4 +188,8 @@
     <string name="episode_ended_banner">Crise terminada.</string>
     <string name="episode_discard_confirm">Ignorar alterações</string>
     <string name="episode_discard_title">Ignorar as alterações?</string>
+    <string name="trigger_skipped_meals_description">Refeições tardias ou omitidas</string>
+    <string name="trigger_emotional_stress_description">Durante o stress ou quando ele acaba</string>
+    <string name="trigger_screen_fatigue_description">Muito tempo em frente a um ecrã</string>
+    <string name="trigger_alcohol_description">Vinho, cerveja, bebidas espirituosas</string>
 </resources>

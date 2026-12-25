@@ -111,7 +111,7 @@ final class WatchModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            logged = try await WatchCore.shared.log(intensity: Int32(intensity), withMedications: false)
+            logged = try await WatchCore.shared.log(intensity: Int32(intensity))
             logger = .logged
             WKInterfaceDevice.current().play(.success)
             await refresh()

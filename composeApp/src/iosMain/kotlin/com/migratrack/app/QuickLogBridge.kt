@@ -1,8 +1,5 @@
 package com.migratrack.app
 
-import com.migratrack.app.ui.load
-import com.migratrack.app.ui.text
-import com.migratrack.domain.model.Episode
 import kotlinx.coroutines.flow.first
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -15,14 +12,7 @@ object QuickLogBridge {
     @Throws(IllegalStateException::class, CancellationException::class)
     suspend fun isEpisodeInProgress(): Boolean = appGraph.episodes.observeAll().first().any { it.isOngoing(appGraph.clock.now()) }
 
-    /** Logs an episode from the baseline preset and returns what Siri reports, or null before onboarding. */
+    /** Logs an episode with the typical intensity and returns that intensity, or null before onboarding. */
     @Throws(IllegalStateException::class, CancellationException::class)
-    suspend fun logEpisode(): QuickLogSummary? = appGraph.quickLog()?.quickLogSummary()
+    suspend fun logEpisode(): Int? = appGraph.quickLog()?.intensity?.value
 }
-
-/** Names a built-in medication in the language of the app, as the screens do, so Siri does not read the stored English copy. */
-internal suspend fun Episode.quickLogSummary(): QuickLogSummary =
-    QuickLogSummary(intensity.value, medications.map { it.text.load() })
-
-/** The facts of a quick log. Swift makes the sentence, so the String Catalog holds its translations. */
-class QuickLogSummary(val intensity: Int, val medications: List<String>)

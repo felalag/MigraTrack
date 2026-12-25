@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">എക്സ്പോർട്ട് പരാജയപ്പെട്ടു</string>
     <string name="export_failed_message">റിപ്പോർട്ട് സൃഷ്ടിക്കാനായില്ല.</string>
-    <string name="export_write_failed">%1$s സേവ് ചെയ്യാനായില്ല</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">അന്തരീക്ഷമർദ്ദം കുറയൽ</string>
     <string name="trigger_barometric_pressure_description">കാലാവസ്ഥാ മാറ്റം, ഉയരത്തിലെ മാറ്റം</string>
     <string name="trigger_bright_light">കടുത്ത വെളിച്ചവും വെയിലും</string>
-    <string name="trigger_bright_light_description">തിളക്കം, മിന്നുന്ന വെളിച്ചം, ഫോട്ടോഫോബിയ</string>
+    <string name="trigger_bright_light_description">തിളക്കം, മിന്നുന്ന വെളിച്ചം</string>
     <string name="trigger_heat_humidity">കടുത്ത ചൂട് / ഈർപ്പം</string>
     <string name="trigger_heat_humidity_description">താപനിലയിലെ ഏറ്റക്കുറച്ചിൽ</string>
     <string name="trigger_loud_noise">ഉച്ചത്തിലുള്ള ശബ്ദം</string>
-    <string name="trigger_loud_noise_description">ഫോണോഫോബിയ, പെട്ടെന്നുള്ള ഉച്ചശബ്ദം</string>
+    <string name="trigger_loud_noise_description">പെട്ടെന്നുള്ള ഉച്ചശബ്ദം</string>
     <string name="trigger_poor_sleep">കുറഞ്ഞ / ക്രമരഹിത ഉറക്കം</string>
-    <string name="trigger_poor_sleep_description">ഉറക്കക്കുറവ്, REM ഉറക്കക്കുറവ്</string>
+    <string name="trigger_poor_sleep_description">കുറഞ്ഞ ഉറക്കം, ഉറക്കസമയത്തിലെ മാറ്റം</string>
     <string name="trigger_dehydration">നിർജ്ജലീകരണം</string>
-    <string name="trigger_dehydration_description">ഇലക്ട്രോലൈറ്റ് കുറവ്</string>
+    <string name="trigger_dehydration_description">ആവശ്യത്തിന് വെള്ളം കുടിക്കാത്തത്</string>
     <string name="trigger_skipped_meals">ഭക്ഷണം ഒഴിവാക്കൽ / ഉപവാസം</string>
-    <string name="trigger_skipped_meals_description">രക്തത്തിലെ പഞ്ചസാര കുറയൽ</string>
+    <string name="trigger_skipped_meals_description">വൈകിയതോ ഒഴിവാക്കിയതോ ആയ ഭക്ഷണം</string>
     <string name="trigger_overexertion">അമിത ശാരീരിക അധ്വാനം</string>
-    <string name="trigger_overexertion_description">അധ്വാനം മൂലം രക്തക്കുഴലുകളിൽ സമ്മർദ്ദം</string>
+    <string name="trigger_overexertion_description">കഠിന വ്യായാമം അല്ലെങ്കിൽ ശാരീരിക ജോലി</string>
     <string name="trigger_emotional_stress">മാനസിക സമ്മർദ്ദം / അതിനു ശേഷം</string>
-    <string name="trigger_emotional_stress_description">ജോലിസമ്മർദ്ദം കഴിഞ്ഞശേഷം</string>
+    <string name="trigger_emotional_stress_description">സമ്മർദ്ദ സമയത്തോ അതിനുശേഷമോ</string>
     <string name="trigger_screen_fatigue">സ്ക്രീൻ ക്ഷീണം</string>
-    <string name="trigger_screen_fatigue_description">നീല വെളിച്ചം, കണ്ണിന് ആയാസം</string>
+    <string name="trigger_screen_fatigue_description">ഏറെ നേരം സ്ക്രീനിനു മുന്നിൽ</string>
     <string name="trigger_hormonal_cycle">ഹോർമോൺ മാറ്റങ്ങൾ / ആർത്തവചക്രം</string>
     <string name="trigger_hormonal_cycle_description">മാസചക്രത്തിലെ മാറ്റം</string>
     <string name="trigger_caffeine">കഫീൻ നിർത്തൽ / അധിക കഫീൻ</string>
-    <string name="trigger_caffeine_description">അഡിനോസിൻ റിസപ്റ്റർ മാറ്റങ്ങൾ</string>
+    <string name="trigger_caffeine_description">പതിവിലും കൂടുതലോ കുറവോ കാപ്പി അല്ലെങ്കിൽ ചായ</string>
     <string name="trigger_aged_cheese">പഴകിയ ചീസ് / ടൈറമിൻ</string>
-    <string name="trigger_aged_cheese_description">പുളിപ്പിച്ച അമൈനുകളോടുള്ള സംവേദനക്ഷമത</string>
+    <string name="trigger_aged_cheese_description">ചെഡ്ഡാർ, പാർമെസാൻ, ബ്ലൂ ചീസ്</string>
     <string name="trigger_alcohol">മദ്യം / റെഡ് വൈൻ</string>
-    <string name="trigger_alcohol_description">ടാനിനുകൾ, ഹിസ്റ്റമിൻ</string>
+    <string name="trigger_alcohol_description">വൈൻ, ബിയർ, സ്പിരിറ്റ്</string>
     <string name="trigger_sweeteners">കൃത്രിമ മധുരം</string>
     <string name="trigger_sweeteners_description">അസ്പാർട്ടേം, സുക്രലോസ്</string>
     <string name="trigger_custom_description">നിങ്ങളുടെ സ്വന്തം ട്രിഗർ</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">മൈഗ്രേൻ ക്ലിനിക്കൽ റിപ്പോർട്ട്</string>
+    <string name="report_title">മൈഗ്രേൻ ഡയറി റിപ്പോർട്ട്</string>
     <string name="report_page">MigraTrack · പേജ് %1$s</string>
     <string name="report_patient">രോഗി: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

@@ -249,7 +249,6 @@
     </plurals>
     <string name="export_failed_title">Eksportuoti nepavyko</string>
     <string name="export_failed_message">Nepavyko sukurti ataskaitos.</string>
-    <string name="export_write_failed">Nepavyko įrašyti %1$s</string>
 
     <!-- Settings -->
 
@@ -405,31 +404,31 @@
     <string name="trigger_barometric_pressure">Atmosferos slėgio kritimas</string>
     <string name="trigger_barometric_pressure_description">Orų frontai, aukščio pokyčiai</string>
     <string name="trigger_bright_light">Ryški šviesa ir saulė</string>
-    <string name="trigger_bright_light_description">Akinimas, stroboskopas, fotofobija</string>
+    <string name="trigger_bright_light_description">Akinimas, stroboskopas</string>
     <string name="trigger_heat_humidity">Didelis karštis / drėgmė</string>
     <string name="trigger_heat_humidity_description">Temperatūros svyravimai</string>
     <string name="trigger_loud_noise">Didelis triukšmas</string>
-    <string name="trigger_loud_noise_description">Fonofobija, garso pikai</string>
+    <string name="trigger_loud_noise_description">Garsūs arba staigūs garsai</string>
     <string name="trigger_poor_sleep">Prastas / nereguliarus miegas</string>
-    <string name="trigger_poor_sleep_description">Miego trūkumas, REM stoka</string>
+    <string name="trigger_poor_sleep_description">Per mažai miego, pasikeitęs miego laikas</string>
     <string name="trigger_dehydration">Dehidratacija</string>
-    <string name="trigger_dehydration_description">Elektrolitų netekimas</string>
+    <string name="trigger_dehydration_description">Per mažai skysčių</string>
     <string name="trigger_skipped_meals">Praleisti valgiai / badavimas</string>
-    <string name="trigger_skipped_meals_description">Hipoglikemijos slenkstis</string>
+    <string name="trigger_skipped_meals_description">Vėlyvas arba praleistas valgis</string>
     <string name="trigger_overexertion">Fizinis persitempimas</string>
-    <string name="trigger_overexertion_description">Kraujagyslių apkrova per krūvį</string>
+    <string name="trigger_overexertion_description">Sunki treniruotė arba fizinis darbas</string>
     <string name="trigger_emotional_stress">Emocinis stresas / atsipalaidavimas po streso</string>
-    <string name="trigger_emotional_stress_description">Pavėluotas atsipalaidavimas po darbo</string>
+    <string name="trigger_emotional_stress_description">Per stresą arba jam pasibaigus</string>
     <string name="trigger_screen_fatigue">Nuovargis nuo ekrano</string>
-    <string name="trigger_screen_fatigue_description">Per daug mėlynos šviesos, konvergencija</string>
+    <string name="trigger_screen_fatigue_description">Ilgas laikas prie ekrano</string>
     <string name="trigger_hormonal_cycle">Hormonų pokyčiai / ciklas</string>
     <string name="trigger_hormonal_cycle_description">Mėnesinių ciklo svyravimai</string>
     <string name="trigger_caffeine">Kofeino nutraukimas / perteklius</string>
-    <string name="trigger_caffeine_description">Adenozino receptorių pokyčiai</string>
+    <string name="trigger_caffeine_description">Daugiau ar mažiau kavos ar arbatos nei įprastai</string>
     <string name="trigger_aged_cheese">Brandinti sūriai / tiraminas</string>
-    <string name="trigger_aged_cheese_description">Jautrumas fermentacijos aminams</string>
+    <string name="trigger_aged_cheese_description">Čederis, parmezanas, mėlynasis sūris</string>
     <string name="trigger_alcohol">Alkoholis / raudonasis vynas</string>
-    <string name="trigger_alcohol_description">Taninai, histaminas</string>
+    <string name="trigger_alcohol_description">Vynas, alus, stiprieji gėrimai</string>
     <string name="trigger_sweeteners">Dirbtiniai saldikliai</string>
     <string name="trigger_sweeteners_description">Aspartamas, sukralozė</string>
     <string name="trigger_custom_description">Savas veiksnys</string>
@@ -487,7 +486,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinikinė migrenos ataskaita</string>
+    <string name="report_title">Migrenos dienoraščio ataskaita</string>
     <string name="report_page">MigraTrack · %1$s psl.</string>
     <string name="report_patient">Pacientas: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

@@ -7,6 +7,7 @@ import com.migratrack.domain.model.BaselineProfile
 import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.LogSource
+import com.migratrack.domain.model.MedicationIntake
 import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
@@ -121,17 +122,17 @@ class SyncTest {
     }
 
     @Test
-    fun siriDraftKeepsThePresetMedicationsAndTheScale() = runTest {
+    fun draftHasNoMedicationsAndStaysOnTheScale() = runTest {
         phone.profiles.saveBaseline(
             BaselineProfile.Initial.copy(typicalIntensity = PainIntensity(6), medicationIds = setOf("ibuprofen-400")),
         )
         watchSync.applyContext(phoneSync.context())
 
-        val draft = watchSync.draft(intensity = 9, withMedications = true)
+        val draft = watchSync.draft(intensity = 9)
         assertEquals(PainIntensity(9), draft.intensity)
-        assertEquals(listOf("Ibuprofen 400mg"), draft.medications.map { it.displayName })
-        assertEquals(PainIntensity(10), watchSync.draft(intensity = 12, withMedications = true).intensity)
-        assertEquals(PainIntensity(1), watchSync.draft(intensity = 0, withMedications = true).intensity)
+        assertEquals(emptyList(), draft.medications)
+        assertEquals(PainIntensity(10), watchSync.draft(intensity = 12).intensity)
+        assertEquals(PainIntensity(1), watchSync.draft(intensity = 0).intensity)
     }
 
     @Test
@@ -369,7 +370,8 @@ class SyncTest {
     fun aMedicationKeepsItsRowWhenTheUserUnchecksItOnTheWatch() = runTest {
         phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
         watchSync.applyContext(phoneSync.context())
-        val logged = watchLog(withMedications = true)
+        val taken = watchSync.preset().medications.map { MedicationIntake(it.id, it.name, it.dose, now) }
+        val logged = watchEdit(watchLog()) { it.copy(medications = taken) }
         val rows = watchSync.medicationChoices(logged)
 
         val unchecked = watchEdit(logged) { episode -> episode.copy(medications = episode.medications.drop(1)) }
@@ -443,7 +445,7 @@ class SyncTest {
         watchSync.applyContext(phoneSync.context())
 
         assertFalse(watchSync.isLinked())
-        assertFailsWith<IllegalStateException> { watchSync.draft(intensity = 7, withMedications = true) }
+        assertFailsWith<IllegalStateException> { watchSync.draft(intensity = 7) }
 
         onboardPhone()
         watchSync.applyContext(phoneSync.context())
@@ -475,8 +477,8 @@ class SyncTest {
     private suspend fun assertNotNullBatch(): String = requireNotNull(watchSync.pendingBatch()) { "expected a batch" }
 
     /** What WatchCore.log does when the user saves on the watch. */
-    private suspend fun watchLog(intensity: Int = 7, withMedications: Boolean = false): Episode =
-        LogEpisode(watch.episodes, clock)(watchSync.draft(intensity, withMedications), LogSource.App).also { watchSync.queue(it) }
+    private suspend fun watchLog(intensity: Int = 7): Episode =
+        LogEpisode(watch.episodes, clock)(watchSync.draft(intensity), LogSource.App).also { watchSync.queue(it) }
 
     /** What WatchCore does when the user changes the episode on the watch. */
     private suspend fun watchEdit(episode: Episode, change: (Episode) -> Episode): Episode {

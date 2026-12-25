@@ -57,7 +57,7 @@ The watch app and its extension link the same `MigraCore.framework`. `Brand.swif
 | `SyncOutbox`, `DocumentStore` | domain | SQLDelight tables `sync_outbox` and `document` | Wear OS uses the same sync rules with the Data Layer API. |
 
 `GetLoggingPreset` turns the baseline profile into the default form: the typical intensity and the acute medications of the treatment blueprint.
-The Log Episode form starts from it, and quick logging saves it unchanged. The watch has no baseline of its own; it receives the preset from the phone. The watch logger starts at the preset intensity and keeps the preset medications (`WatchSync.draft`).
+The Log Episode form starts from it. Quick logging takes only the intensity, because the user did not confirm that they took a medication. The watch has no baseline of its own; it receives the preset from the phone. The watch logger starts at the preset intensity and saves no medications (`WatchSync.draft`). **Add Details** offers the preset medications.
 
 ## Episodes and the calendar
 

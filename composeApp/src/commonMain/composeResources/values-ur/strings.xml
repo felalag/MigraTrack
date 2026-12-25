@@ -219,7 +219,6 @@
     </plurals>
     <string name="export_failed_title">ایکسپورٹ ناکام ہو گیا</string>
     <string name="export_failed_message">رپورٹ نہیں بن سکی۔</string>
-    <string name="export_write_failed">%1$s محفوظ نہیں ہو سکی</string>
 
     <!-- Settings -->
 
@@ -361,31 +360,31 @@
     <string name="trigger_barometric_pressure">ہوا کا دباؤ کم ہونا</string>
     <string name="trigger_barometric_pressure_description">موسمی تبدیلی، اونچائی میں تبدیلی</string>
     <string name="trigger_bright_light">تیز روشنی اور دھوپ</string>
-    <string name="trigger_bright_light_description">چکاچوند، جھلملاتی روشنی، فوٹوفوبیا</string>
+    <string name="trigger_bright_light_description">چکاچوند، جھلملاتی روشنی</string>
     <string name="trigger_heat_humidity">شدید گرمی / نمی</string>
     <string name="trigger_heat_humidity_description">درجۂ حرارت میں اتار چڑھاؤ</string>
     <string name="trigger_loud_noise">تیز شور</string>
-    <string name="trigger_loud_noise_description">فونوفوبیا، شور کی چوٹیاں</string>
+    <string name="trigger_loud_noise_description">تیز یا اچانک آوازیں</string>
     <string name="trigger_poor_sleep">خراب / بے قاعدہ نیند</string>
-    <string name="trigger_poor_sleep_description">نیند کی کمی، REM نیند کی کمی</string>
+    <string name="trigger_poor_sleep_description">کم نیند، سونے کے وقت میں تبدیلی</string>
     <string name="trigger_dehydration">پانی کی کمی</string>
-    <string name="trigger_dehydration_description">نمکیات کی کمی</string>
+    <string name="trigger_dehydration_description">ناکافی پانی پینا</string>
     <string name="trigger_skipped_meals">کھانا چھوڑنا / روزہ</string>
-    <string name="trigger_skipped_meals_description">خون میں شکر کم ہونا</string>
+    <string name="trigger_skipped_meals_description">دیر سے کھانا یا کھانا چھوڑنا</string>
     <string name="trigger_overexertion">حد سے زیادہ جسمانی مشقت</string>
-    <string name="trigger_overexertion_description">مشقت سے خون کی نالیوں پر دباؤ</string>
+    <string name="trigger_overexertion_description">سخت ورزش یا جسمانی کام</string>
     <string name="trigger_emotional_stress">ذہنی دباؤ / اس کے بعد سکون</string>
-    <string name="trigger_emotional_stress_description">کام کے دباؤ کے بعد سر درد</string>
+    <string name="trigger_emotional_stress_description">ذہنی دباؤ کے دوران یا اس کے بعد</string>
     <string name="trigger_screen_fatigue">اسکرین کی تھکن</string>
-    <string name="trigger_screen_fatigue_description">نیلی روشنی، آنکھوں کا ہم مرکز ہونا</string>
+    <string name="trigger_screen_fatigue_description">اسکرین کے سامنے طویل وقت</string>
     <string name="trigger_hormonal_cycle">ہارمونل تبدیلیاں / ماہواری</string>
     <string name="trigger_hormonal_cycle_description">ماہانہ سائیکل میں تبدیلی</string>
     <string name="trigger_caffeine">کیفین چھوڑنا / زیادتی</string>
-    <string name="trigger_caffeine_description">ایڈینوسین ریسیپٹرز میں تبدیلی</string>
+    <string name="trigger_caffeine_description">معمول سے زیادہ یا کم کافی یا چائے</string>
     <string name="trigger_aged_cheese">پرانا پنیر / ٹائرامین</string>
-    <string name="trigger_aged_cheese_description">خمیر شدہ امائنز سے حساسیت</string>
+    <string name="trigger_aged_cheese_description">چیڈر، پارمیزان، بلیو چیز</string>
     <string name="trigger_alcohol">الکحل / ریڈ وائن</string>
-    <string name="trigger_alcohol_description">ٹیننز، ہسٹامین</string>
+    <string name="trigger_alcohol_description">وائن، بیئر، اسپرٹ</string>
     <string name="trigger_sweeteners">مصنوعی مٹھاس</string>
     <string name="trigger_sweeteners_description">اسپارٹیم، سکرالوز</string>
     <string name="trigger_custom_description">آپ کا اپنا محرک</string>
@@ -432,7 +431,7 @@
         <item quantity="other">%1$s دوروں</item>
     </plurals>
 
-    <string name="report_title">مائیگرین کی طبی رپورٹ</string>
+    <string name="report_title">مائیگرین ڈائری کی رپورٹ</string>
     <string name="report_page">MigraTrack · صفحہ %1$s</string>
     <string name="report_patient">مریض: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

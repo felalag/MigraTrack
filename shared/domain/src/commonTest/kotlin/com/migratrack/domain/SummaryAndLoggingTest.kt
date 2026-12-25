@@ -101,7 +101,7 @@ class SummaryAndLoggingTest {
     }
 
     @Test
-    fun quickLogUsesTypicalIntensityAndAcuteBlueprintMedications() = runTest {
+    fun quickLogUsesTypicalIntensityAndMarksNoMedicationAsTaken() = runTest {
         val baseline = BaselineProfile.Initial.copy(
             typicalIntensity = PainIntensity(6),
             medicationIds = setOf("ibuprofen-400", "riboflavin-400"),
@@ -118,9 +118,8 @@ class SummaryAndLoggingTest {
         val episode = assertNotNull(quickLog())
 
         assertEquals(PainIntensity(6), episode.intensity)
-        assertEquals(listOf("ibuprofen-400"), episode.medications.map { it.medicationId })
+        assertEquals(emptyList(), episode.medications)
         assertEquals(LogSource.QuickLog, episode.source)
-        assertEquals(clock.instant, episode.medications.single().takenAt)
         assertEquals(listOf(episode), episodes.state.value)
     }
 

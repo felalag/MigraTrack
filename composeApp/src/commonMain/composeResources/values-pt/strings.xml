@@ -233,7 +233,6 @@
     </plurals>
     <string name="export_failed_title">Falha na exportação</string>
     <string name="export_failed_message">Não foi possível criar o relatório.</string>
-    <string name="export_write_failed">Não foi possível salvar %1$s</string>
 
     <!-- Settings -->
 
@@ -383,31 +382,31 @@
     <string name="trigger_barometric_pressure">Queda da pressão atmosférica</string>
     <string name="trigger_barometric_pressure_description">Frentes frias, mudanças de altitude</string>
     <string name="trigger_bright_light">Luz forte e sol</string>
-    <string name="trigger_bright_light_description">Ofuscamento, luz piscante, fotofobia</string>
+    <string name="trigger_bright_light_description">Ofuscamento, luz piscante</string>
     <string name="trigger_heat_humidity">Calor / umidade extremos</string>
     <string name="trigger_heat_humidity_description">Variações de temperatura</string>
     <string name="trigger_loud_noise">Barulho alto</string>
-    <string name="trigger_loud_noise_description">Fonofobia, picos de som</string>
+    <string name="trigger_loud_noise_description">Sons altos ou repentinos</string>
     <string name="trigger_poor_sleep">Sono ruim / irregular</string>
-    <string name="trigger_poor_sleep_description">Falta de sono, pouco sono REM</string>
+    <string name="trigger_poor_sleep_description">Dormir pouco, mudança de horário</string>
     <string name="trigger_dehydration">Desidratação</string>
-    <string name="trigger_dehydration_description">Perda de eletrólitos</string>
+    <string name="trigger_dehydration_description">Beber pouco líquido</string>
     <string name="trigger_skipped_meals">Refeições puladas / jejum</string>
-    <string name="trigger_skipped_meals_description">Limiar de hipoglicemia</string>
+    <string name="trigger_skipped_meals_description">Refeições atrasadas ou puladas</string>
     <string name="trigger_overexertion">Esforço físico excessivo</string>
-    <string name="trigger_overexertion_description">Sobrecarga vascular pelo esforço</string>
+    <string name="trigger_overexertion_description">Exercício intenso ou trabalho físico</string>
     <string name="trigger_emotional_stress">Estresse emocional / relaxamento depois</string>
-    <string name="trigger_emotional_stress_description">Descompressão depois do trabalho</string>
+    <string name="trigger_emotional_stress_description">Durante o estresse ou quando ele acaba</string>
     <string name="trigger_screen_fatigue">Cansaço por telas</string>
-    <string name="trigger_screen_fatigue_description">Excesso de luz azul, convergência</string>
+    <string name="trigger_screen_fatigue_description">Muito tempo diante da tela</string>
     <string name="trigger_hormonal_cycle">Alterações hormonais / ciclo</string>
     <string name="trigger_hormonal_cycle_description">Variação do ciclo menstrual</string>
     <string name="trigger_caffeine">Abstinência ou excesso de cafeína</string>
-    <string name="trigger_caffeine_description">Alterações nos receptores de adenosina</string>
+    <string name="trigger_caffeine_description">Mais ou menos café ou chá que o habitual</string>
     <string name="trigger_aged_cheese">Queijo curado / tiramina</string>
-    <string name="trigger_aged_cheese_description">Sensibilidade a aminas fermentadas</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesão, queijo azul</string>
     <string name="trigger_alcohol">Álcool / vinho tinto</string>
-    <string name="trigger_alcohol_description">Taninos, histamina</string>
+    <string name="trigger_alcohol_description">Vinho, cerveja, destilados</string>
     <string name="trigger_sweeteners">Adoçantes artificiais</string>
     <string name="trigger_sweeteners_description">Aspartame, sucralose</string>
     <string name="trigger_custom_description">Gatilho próprio</string>
@@ -463,7 +462,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Relatório clínico de enxaqueca</string>
+    <string name="report_title">Relatório do diário de enxaqueca</string>
     <string name="report_page">MigraTrack · Página %1$s</string>
     <string name="report_patient">Paciente: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

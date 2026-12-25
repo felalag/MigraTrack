@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">एक्सपोर्ट अयशस्वी</string>
     <string name="export_failed_message">रिपोर्ट तयार करता आला नाही.</string>
-    <string name="export_write_failed">%1$s जतन करता आली नाही</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">हवेचा दाब कमी होणे</string>
     <string name="trigger_barometric_pressure_description">हवामानातील बदल, उंचीतील बदल</string>
     <string name="trigger_bright_light">प्रखर प्रकाश आणि ऊन</string>
-    <string name="trigger_bright_light_description">चकाकी, लुकलुकणारा प्रकाश, फोटोफोबिया</string>
+    <string name="trigger_bright_light_description">चकाकी, लुकलुकणारा प्रकाश</string>
     <string name="trigger_heat_humidity">खूप उष्णता / दमटपणा</string>
     <string name="trigger_heat_humidity_description">तापमानातील चढ-उतार</string>
     <string name="trigger_loud_noise">मोठा आवाज</string>
-    <string name="trigger_loud_noise_description">फोनोफोबिया, अचानक मोठा आवाज</string>
+    <string name="trigger_loud_noise_description">अचानक मोठा आवाज</string>
     <string name="trigger_poor_sleep">अपुरी / अनियमित झोप</string>
-    <string name="trigger_poor_sleep_description">झोपेची कमतरता, REM झोपेची कमतरता</string>
+    <string name="trigger_poor_sleep_description">कमी झोप, झोपेच्या वेळेत बदल</string>
     <string name="trigger_dehydration">पाण्याची कमतरता</string>
-    <string name="trigger_dehydration_description">इलेक्ट्रोलाइटची कमतरता</string>
+    <string name="trigger_dehydration_description">पुरेसे द्रव न पिणे</string>
     <string name="trigger_skipped_meals">जेवण चुकणे / उपवास</string>
-    <string name="trigger_skipped_meals_description">रक्तातील साखर कमी होणे</string>
+    <string name="trigger_skipped_meals_description">उशिरा जेवण किंवा जेवण चुकणे</string>
     <string name="trigger_overexertion">जास्त शारीरिक श्रम</string>
-    <string name="trigger_overexertion_description">श्रमामुळे रक्तवाहिन्यांवर ताण</string>
+    <string name="trigger_overexertion_description">कठीण व्यायाम किंवा शारीरिक काम</string>
     <string name="trigger_emotional_stress">ताण / ताण संपल्यानंतर</string>
-    <string name="trigger_emotional_stress_description">कामाचा ताण संपल्यानंतर</string>
+    <string name="trigger_emotional_stress_description">तणावाच्या वेळी किंवा तो संपल्यानंतर</string>
     <string name="trigger_screen_fatigue">स्क्रीनमुळे थकवा</string>
-    <string name="trigger_screen_fatigue_description">निळा प्रकाश, डोळ्यांवर ताण</string>
+    <string name="trigger_screen_fatigue_description">स्क्रीनसमोर बराच वेळ</string>
     <string name="trigger_hormonal_cycle">हार्मोनमधील बदल / मासिक पाळी</string>
     <string name="trigger_hormonal_cycle_description">मासिक चक्रातील बदल</string>
     <string name="trigger_caffeine">कॅफिन सोडणे / जास्त कॅफिन</string>
-    <string name="trigger_caffeine_description">ॲडेनोसिन रिसेप्टरमधील बदल</string>
+    <string name="trigger_caffeine_description">नेहमीपेक्षा जास्त किंवा कमी कॉफी किंवा चहा</string>
     <string name="trigger_aged_cheese">जुने चीज / टायरामीन</string>
-    <string name="trigger_aged_cheese_description">आंबवलेल्या अमाइनची संवेदनशीलता</string>
+    <string name="trigger_aged_cheese_description">चेडर, पार्मेझान, ब्लू चीज</string>
     <string name="trigger_alcohol">दारू / रेड वाइन</string>
-    <string name="trigger_alcohol_description">टॅनिन, हिस्टामीन</string>
+    <string name="trigger_alcohol_description">वाइन, बिअर, स्पिरिट</string>
     <string name="trigger_sweeteners">कृत्रिम गोडवा</string>
     <string name="trigger_sweeteners_description">ॲस्पार्टेम, सुक्रालोज</string>
     <string name="trigger_custom_description">तुमचा स्वतःचा ट्रिगर</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">मायग्रेनचा क्लिनिकल रिपोर्ट</string>
+    <string name="report_title">मायग्रेन डायरीचा रिपोर्ट</string>
     <string name="report_page">MigraTrack · पान %1$s</string>
     <string name="report_patient">रुग्ण: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>
