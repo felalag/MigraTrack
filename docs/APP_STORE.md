@@ -50,50 +50,49 @@ The name "MigraTrack" alone is reserved by an app record of another developer. A
 
 ### Promotional text (170 characters)
 
-Log migraine attacks on iPhone or Apple Watch, see your patterns, and share a report with your doctor.
+Log a migraine from your iPhone or Apple Watch in seconds. No account. No server. No analytics. Share a PDF or Excel report with your doctor when you choose.
 
 ### Description (4000 characters)
 
 ```text
-MigraTrack is a diary for your migraine attacks. Log an attack in seconds, see your patterns over time, and take a clear report to your next appointment.
+Log a migraine from your iPhone or Apple Watch in seconds.
+No account. No server. No analytics. Your data stays with you.
 
-LOG AN ATTACK
-- Record the start time, the pain intensity from 1 to 10, the aura, the symptoms, the triggers, and the medications.
-- Your typical intensity and your usual acute medications fill in each new log, so one tap is often enough.
+MigraTrack is a migraine and headache diary for the moment an attack starts. When the pain is bad, you need fewer steps. Save the episode now and add the details later.
+
+FAST LOGGING
+- iPhone: your typical intensity and your usual acute medications fill in each new log, so one tap is often enough.
+- Apple Watch: tap the Log Migraine complication on your watch face, turn the Digital Crown to set the intensity, and save.
+- Siri: say "Log a migraine in MigraTrack" to log an attack with your typical intensity.
+- Live Activity: see how long the attack lasts on the Lock Screen, and end the episode there.
+
+A COMPLETE DIARY
+- Record the start time, the pain intensity from 1 to 10, the pain location, the aura, the symptoms, the triggers, and the medications.
 - Log an attack on a past day from the calendar, or edit an episode later.
+- With your permission, see last night's sleep from the Health app on the Summary. MigraTrack does not write to the Health app.
 
 SEE YOUR PATTERNS
-- The Summary shows your pain-free days and your last attacks.
-- Insights shows attacks per week, month, six months, and year, with a month calendar.
-
-APPLE HEALTH
-- With your permission, MigraTrack reads your sleep from the Health app and shows last night's sleep on the Summary.
-- MigraTrack does not write to the Health app.
-
-APPLE WATCH
-- See your pain-free days on your wrist.
-- Turn the Digital Crown to set the intensity and log an attack. The episode goes to your iPhone.
-- Add the Log Migraine complication to your watch face.
-
-SIRI AND SHORTCUTS
-- Say "Log a migraine in MigraTrack" to log an attack with your typical intensity.
+- The Summary shows your last 30 days and your last episode.
+- Insights shows your episodes per week, month, six months, and year, with a month calendar.
 
 REPORTS FOR YOUR DOCTOR
 - Export a PDF report or an Excel file for the period that you choose.
-- Select what the report includes: medications, aura and warning symptoms, and pain charts.
+- Select what the report includes: medications, aura and warning symptoms, triggers, and pain charts.
+- You decide when to share a report and with whom.
 
 PRIVATE BY DESIGN
-- No account, no server, no analytics, no advertising.
-- Your data stays on your iPhone and your Apple Watch.
+- No account and no sign-up.
+- No server, no analytics, no advertising.
+- Your diary stays on your iPhone and your Apple Watch. If you back up your iPhone, your diary is part of that backup.
 - Settings › Delete All Data deletes everything at any time.
 
-MigraTrack is not a medical device and does not give medical advice. Speak with your doctor before you change your treatment.
+MigraTrack is a diary, not a medical device. It does not give medical advice, and it does not identify the cause of your headaches. Speak with your doctor before you change your treatment.
 ```
 
 ### Keywords (100 bytes)
 
 ```text
-tracker,aura,pain,trigger,sleep,medication,attack,journal,calendar,pdf,watch,symptom,triptan,chronic
+tracker,pain,symptom,trigger,medication,attack,aura,journal,calendar,chronic,tension,watch,menstrual
 ```
 
 100 bytes. The name and the subtitle are searchable already, so the list does not repeat "migraine", "diary", "headache", "log", "doctor" or "reports".
