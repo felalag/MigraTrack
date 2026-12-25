@@ -250,7 +250,6 @@
     </plurals>
     <string name="export_failed_title">Izvoz ni uspel</string>
     <string name="export_failed_message">Poročila ni bilo mogoče ustvariti.</string>
-    <string name="export_write_failed">Ni mogoče zapisati %1$s</string>
 
     <!-- Settings -->
 
@@ -406,31 +405,31 @@
     <string name="trigger_barometric_pressure">Padec zračnega tlaka</string>
     <string name="trigger_barometric_pressure_description">Vremenske fronte, sprememba nadmorske višine</string>
     <string name="trigger_bright_light">Močna svetloba in sonce</string>
-    <string name="trigger_bright_light_description">Bleščanje, stroboskop, fotofobija</string>
+    <string name="trigger_bright_light_description">Bleščanje, stroboskop</string>
     <string name="trigger_heat_humidity">Huda vročina / vlaga</string>
     <string name="trigger_heat_humidity_description">Temperaturna nihanja</string>
     <string name="trigger_loud_noise">Glasen hrup</string>
-    <string name="trigger_loud_noise_description">Fonofobija, zvočni vrhovi</string>
+    <string name="trigger_loud_noise_description">Glasni ali nenadni zvoki</string>
     <string name="trigger_poor_sleep">Slab / neredni spanec</string>
-    <string name="trigger_poor_sleep_description">Pomanjkanje spanca, premalo faze REM</string>
+    <string name="trigger_poor_sleep_description">Premalo spanca, spremenjen čas spanja</string>
     <string name="trigger_dehydration">Dehidracija</string>
-    <string name="trigger_dehydration_description">Izguba elektrolitov</string>
+    <string name="trigger_dehydration_description">Premalo tekočine</string>
     <string name="trigger_skipped_meals">Izpuščeni obroki / post</string>
-    <string name="trigger_skipped_meals_description">Prag hipoglikemije</string>
+    <string name="trigger_skipped_meals_description">Pozni ali izpuščeni obroki</string>
     <string name="trigger_overexertion">Telesna preobremenitev</string>
-    <string name="trigger_overexertion_description">Žilna obremenitev ob naporu</string>
+    <string name="trigger_overexertion_description">Naporna vadba ali fizično delo</string>
     <string name="trigger_emotional_stress">Čustveni stres / sprostitev po stresu</string>
-    <string name="trigger_emotional_stress_description">Zapoznela sprostitev po delu</string>
+    <string name="trigger_emotional_stress_description">Med stresom ali po njem</string>
     <string name="trigger_screen_fatigue">Utrujenost od zaslona</string>
-    <string name="trigger_screen_fatigue_description">Preveč modre svetlobe, konvergenca</string>
+    <string name="trigger_screen_fatigue_description">Dolgo časa pred zaslonom</string>
     <string name="trigger_hormonal_cycle">Hormonske spremembe / cikel</string>
     <string name="trigger_hormonal_cycle_description">Nihanja med mesečnim ciklom</string>
     <string name="trigger_caffeine">Odtegnitev / preveč kofeina</string>
-    <string name="trigger_caffeine_description">Spremembe adenozinskih receptorjev</string>
+    <string name="trigger_caffeine_description">Več ali manj kave ali čaja kot običajno</string>
     <string name="trigger_aged_cheese">Zoreli siri / tiramin</string>
-    <string name="trigger_aged_cheese_description">Občutljivost na amine iz fermentacije</string>
+    <string name="trigger_aged_cheese_description">Čedar, parmezan, modri sir</string>
     <string name="trigger_alcohol">Alkohol / rdeče vino</string>
-    <string name="trigger_alcohol_description">Tanini, histamin</string>
+    <string name="trigger_alcohol_description">Vino, pivo, žgane pijače</string>
     <string name="trigger_sweeteners">Umetna sladila</string>
     <string name="trigger_sweeteners_description">Aspartam, sukraloza</string>
     <string name="trigger_custom_description">Lasten sprožilec</string>
@@ -489,7 +488,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinično poročilo o migreni</string>
+    <string name="report_title">Poročilo iz dnevnika migrene</string>
     <string name="report_page">MigraTrack · Stran %1$s</string>
     <string name="report_patient">Pacient: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

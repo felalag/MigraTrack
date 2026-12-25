@@ -233,7 +233,6 @@
     </plurals>
     <string name="export_failed_title">No s’ha pogut exportar</string>
     <string name="export_failed_message">No s’ha pogut crear l’informe.</string>
-    <string name="export_write_failed">No s’ha pogut desar %1$s</string>
 
     <!-- Settings -->
 
@@ -383,31 +382,31 @@
     <string name="trigger_barometric_pressure">Baixada de pressió atmosfèrica</string>
     <string name="trigger_barometric_pressure_description">Fronts, canvis d’altitud</string>
     <string name="trigger_bright_light">Llum intensa i sol</string>
-    <string name="trigger_bright_light_description">Enlluernament, llum estroboscòpica, fotofòbia</string>
+    <string name="trigger_bright_light_description">Enlluernament, llum estroboscòpica</string>
     <string name="trigger_heat_humidity">Calor / humitat extremes</string>
     <string name="trigger_heat_humidity_description">Canvis de temperatura</string>
     <string name="trigger_loud_noise">Soroll fort</string>
-    <string name="trigger_loud_noise_description">Fonofòbia, pics de soroll</string>
+    <string name="trigger_loud_noise_description">Sons forts o sobtats</string>
     <string name="trigger_poor_sleep">Son escassa / irregular</string>
-    <string name="trigger_poor_sleep_description">Manca de son, poca son REM</string>
+    <string name="trigger_poor_sleep_description">Dormir poc, canvis d’horari de son</string>
     <string name="trigger_dehydration">Deshidratació</string>
-    <string name="trigger_dehydration_description">Pèrdua d’electròlits</string>
+    <string name="trigger_dehydration_description">Beure pocs líquids</string>
     <string name="trigger_skipped_meals">Àpats saltats / dejuni</string>
-    <string name="trigger_skipped_meals_description">Llindar d’hipoglucèmia</string>
+    <string name="trigger_skipped_meals_description">Àpats tardans o omesos</string>
     <string name="trigger_overexertion">Esforç físic excessiu</string>
-    <string name="trigger_overexertion_description">Càrrega vascular per l’esforç</string>
+    <string name="trigger_overexertion_description">Exercici intens o feina física</string>
     <string name="trigger_emotional_stress">Estrès emocional / relaxació posterior</string>
-    <string name="trigger_emotional_stress_description">Descompressió després de la feina</string>
+    <string name="trigger_emotional_stress_description">Durant l’estrès o quan s’acaba</string>
     <string name="trigger_screen_fatigue">Fatiga per pantalles</string>
-    <string name="trigger_screen_fatigue_description">Excés de llum blava, convergència</string>
+    <string name="trigger_screen_fatigue_description">Molta estona davant d’una pantalla</string>
     <string name="trigger_hormonal_cycle">Canvis hormonals / cicle</string>
     <string name="trigger_hormonal_cycle_description">Variació del cicle menstrual</string>
     <string name="trigger_caffeine">Abstinència o excés de cafeïna</string>
-    <string name="trigger_caffeine_description">Canvis en els receptors d’adenosina</string>
+    <string name="trigger_caffeine_description">Més o menys cafè o te del que és habitual</string>
     <string name="trigger_aged_cheese">Formatge curat / tiramina</string>
-    <string name="trigger_aged_cheese_description">Sensibilitat a les amines fermentades</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesà, formatge blau</string>
     <string name="trigger_alcohol">Alcohol / vi negre</string>
-    <string name="trigger_alcohol_description">Tanins, histamina</string>
+    <string name="trigger_alcohol_description">Vi, cervesa, licors</string>
     <string name="trigger_sweeteners">Edulcorants artificials</string>
     <string name="trigger_sweeteners_description">Aspartam, sucralosa</string>
     <string name="trigger_custom_description">Desencadenant propi</string>
@@ -463,7 +462,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Informe clínic de migranya</string>
+    <string name="report_title">Informe del diari de migranya</string>
     <string name="report_page">MigraTrack · Pàgina %1$s</string>
     <string name="report_patient">Pacient: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

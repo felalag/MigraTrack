@@ -233,7 +233,6 @@
     </plurals>
     <string name="export_failed_title">הייצוא נכשל</string>
     <string name="export_failed_message">לא ניתן היה ליצור את הדוח.</string>
-    <string name="export_write_failed">לא ניתן היה לכתוב את %1$s</string>
 
     <!-- Settings -->
 
@@ -379,31 +378,31 @@
     <string name="trigger_barometric_pressure">ירידה בלחץ הברומטרי</string>
     <string name="trigger_barometric_pressure_description">חזיתות מזג אוויר, שינויי גובה</string>
     <string name="trigger_bright_light">אור חזק ושמש</string>
-    <string name="trigger_bright_light_description">סנוור, אור מהבהב, פוטופוביה</string>
+    <string name="trigger_bright_light_description">סנוור, אור מהבהב</string>
     <string name="trigger_heat_humidity">חום קיצוני / לחות</string>
     <string name="trigger_heat_humidity_description">תנודות טמפרטורה</string>
     <string name="trigger_loud_noise">רעש חזק</string>
-    <string name="trigger_loud_noise_description">פונופוביה, שיאי רעש</string>
+    <string name="trigger_loud_noise_description">רעשים חזקים או פתאומיים</string>
     <string name="trigger_poor_sleep">שינה לקויה / לא סדירה</string>
-    <string name="trigger_poor_sleep_description">חוסר שינה, מחסור בשנת REM</string>
+    <string name="trigger_poor_sleep_description">מעט שינה, שינוי בשעות השינה</string>
     <string name="trigger_dehydration">התייבשות</string>
-    <string name="trigger_dehydration_description">חוסר באלקטרוליטים</string>
+    <string name="trigger_dehydration_description">שתייה לא מספקת</string>
     <string name="trigger_skipped_meals">ארוחות שדולגו / צום</string>
-    <string name="trigger_skipped_meals_description">סף היפוגליקמיה</string>
+    <string name="trigger_skipped_meals_description">ארוחות מאוחרות או דילוג על ארוחות</string>
     <string name="trigger_overexertion">מאמץ גופני מופרז</string>
-    <string name="trigger_overexertion_description">עומס על כלי הדם במאמץ</string>
+    <string name="trigger_overexertion_description">אימון קשה או עבודה פיזית</string>
     <string name="trigger_emotional_stress">לחץ רגשי / הרפיה אחריו</string>
-    <string name="trigger_emotional_stress_description">כאב ראש כשהלחץ בעבודה יורד</string>
+    <string name="trigger_emotional_stress_description">בזמן לחץ או אחרי שהוא נגמר</string>
     <string name="trigger_screen_fatigue">עייפות מסכים</string>
-    <string name="trigger_screen_fatigue_description">עומס אור כחול, התכנסות העיניים</string>
+    <string name="trigger_screen_fatigue_description">זמן רב מול מסך</string>
     <string name="trigger_hormonal_cycle">שינויים הורמונליים / מחזור</string>
     <string name="trigger_hormonal_cycle_description">שינויים במחזור החודשי</string>
     <string name="trigger_caffeine">גמילה מקפאין / עודף קפאין</string>
-    <string name="trigger_caffeine_description">שינויים בקולטני אדנוזין</string>
+    <string name="trigger_caffeine_description">יותר או פחות קפה או תה מהרגיל</string>
     <string name="trigger_aged_cheese">גבינות מיושנות / טירמין</string>
-    <string name="trigger_aged_cheese_description">רגישות לאמינים מתסיסה</string>
+    <string name="trigger_aged_cheese_description">צ׳דר, פרמזן, גבינה כחולה</string>
     <string name="trigger_alcohol">אלכוהול / יין אדום</string>
-    <string name="trigger_alcohol_description">טאנינים, היסטמין</string>
+    <string name="trigger_alcohol_description">יין, בירה, משקאות חריפים</string>
     <string name="trigger_sweeteners">ממתיקים מלאכותיים</string>
     <string name="trigger_sweeteners_description">אספרטיים, סוכרלוז</string>
     <string name="trigger_custom_description">גורם מעורר משלך</string>
@@ -452,7 +451,7 @@
         <item quantity="other">%1$s התקפים</item>
     </plurals>
 
-    <string name="report_title">דוח קליני על מיגרנה</string>
+    <string name="report_title">דוח מיומן המיגרנה</string>
     <string name="report_page">MigraTrack · עמוד %1$s</string>
     <string name="report_patient">מטופל/ת: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

@@ -48,18 +48,18 @@ The watch app has three screens:
 
 1. **Summary.** The pain-free days of the last 30 as a number and a bar, the date of the last attack, and a **Log Migraine** button.
 2. **Pain Intensity.** Turn the Digital Crown to set 1–10, then tap **Save Episode**. The logger starts at your typical intensity.
-3. **Episode logged.** A checkmark confirms the save. **Done** or the close button returns to the summary.
+3. **Episode logged.** A checkmark confirms the save. **Add Details** opens the medications, the location, the symptoms and the triggers. The close button returns to the summary.
 
 During an episode, the summary shows "Episode in progress" and its start time, and **End Episode** takes the place of **Log Migraine**. A new episode cannot start before that one ends. After **End Episode**, "Episode ended" confirms the end.
 
-The episode gets the acute medications of your treatment blueprint, and it goes to the iPhone at once. It has no triggers. To add them, edit the episode on the iPhone.
+The episode goes to the iPhone at once. It has no medications and no triggers, because you did not confirm any. To add them, tap **Add Details** on the watch or edit the episode on the iPhone.
 
 | Where | What a tap does |
 |---|---|
 | Watch app: **Log Migraine** | Opens Pain Intensity. |
 | Complication "Log Migraine", on the watch face or in the Smart Stack | Opens the watch app on Pain Intensity. During an episode, it opens the summary with **End Episode**. The rectangular style also shows your pain-free days, or "–" if it cannot read them. |
 | iPhone Live Activity, in the watch Smart Stack and as an icon on the watch face | Shows the episode in progress. **End Episode** ends it on the iPhone, and the iPhone sends the end to the watch. |
-| iPhone: Spotlight, Siri, Shortcuts, Action button | Saves on the iPhone at once with your typical intensity: "Log a migraine in MigraTrack". Before onboarding, Siri says "Finish setup in MigraTrack first." and offers to open the app. |
+| iPhone: Spotlight, Siri, Shortcuts, Action button | Saves on the iPhone at once with your typical intensity and no medications: "Log a migraine in MigraTrack". Before onboarding, Siri says "Finish setup in MigraTrack first." and offers to open the app. |
 
 ## Test
 

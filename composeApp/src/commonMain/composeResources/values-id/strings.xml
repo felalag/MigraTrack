@@ -205,7 +205,6 @@
     </plurals>
     <string name="export_failed_title">Ekspor gagal</string>
     <string name="export_failed_message">Laporan tidak dapat dibuat.</string>
-    <string name="export_write_failed">Tidak dapat menulis %1$s</string>
 
     <!-- Settings -->
 
@@ -347,31 +346,31 @@
     <string name="trigger_barometric_pressure">Penurunan tekanan udara</string>
     <string name="trigger_barometric_pressure_description">Perubahan cuaca, ketinggian</string>
     <string name="trigger_bright_light">Cahaya terang dan sinar matahari</string>
-    <string name="trigger_bright_light_description">Silau, lampu kedip, fotofobia</string>
+    <string name="trigger_bright_light_description">Silau, lampu kedip</string>
     <string name="trigger_heat_humidity">Panas atau lembap ekstrem</string>
     <string name="trigger_heat_humidity_description">Perubahan suhu</string>
     <string name="trigger_loud_noise">Suara keras</string>
-    <string name="trigger_loud_noise_description">Fonofobia, bunyi mendadak</string>
+    <string name="trigger_loud_noise_description">Bunyi mendadak</string>
     <string name="trigger_poor_sleep">Tidur buruk / tidak teratur</string>
-    <string name="trigger_poor_sleep_description">Kurang tidur, kurang tidur REM</string>
+    <string name="trigger_poor_sleep_description">Kurang tidur, jam tidur berubah</string>
     <string name="trigger_dehydration">Dehidrasi</string>
-    <string name="trigger_dehydration_description">Kekurangan elektrolit</string>
+    <string name="trigger_dehydration_description">Kurang minum</string>
     <string name="trigger_skipped_meals">Telat makan / puasa</string>
-    <string name="trigger_skipped_meals_description">Ambang hipoglikemia</string>
+    <string name="trigger_skipped_meals_description">Terlambat atau melewatkan makan</string>
     <string name="trigger_overexertion">Aktivitas fisik berlebihan</string>
-    <string name="trigger_overexertion_description">Beban pembuluh darah saat beraktivitas</string>
+    <string name="trigger_overexertion_description">Olahraga berat atau kerja fisik</string>
     <string name="trigger_emotional_stress">Stres emosional / setelah stres</string>
-    <string name="trigger_emotional_stress_description">Saat santai setelah bekerja</string>
+    <string name="trigger_emotional_stress_description">Saat stres atau setelah stres berakhir</string>
     <string name="trigger_screen_fatigue">Lelah karena layar</string>
-    <string name="trigger_screen_fatigue_description">Cahaya biru, mata terus memfokus</string>
+    <string name="trigger_screen_fatigue_description">Lama di depan layar</string>
     <string name="trigger_hormonal_cycle">Perubahan hormon / siklus</string>
     <string name="trigger_hormonal_cycle_description">Perubahan siklus bulanan</string>
     <string name="trigger_caffeine">Kurang atau kelebihan kafein</string>
-    <string name="trigger_caffeine_description">Perubahan reseptor adenosin</string>
+    <string name="trigger_caffeine_description">Kopi atau teh lebih banyak atau sedikit dari biasanya</string>
     <string name="trigger_aged_cheese">Keju tua / tiramin</string>
-    <string name="trigger_aged_cheese_description">Kepekaan terhadap amina fermentasi</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesan, keju biru</string>
     <string name="trigger_alcohol">Alkohol / anggur merah</string>
-    <string name="trigger_alcohol_description">Tanin, histamin</string>
+    <string name="trigger_alcohol_description">Anggur, bir, minuman keras</string>
     <string name="trigger_sweeteners">Pemanis buatan</string>
     <string name="trigger_sweeteners_description">Aspartam, sukralosa</string>
     <string name="trigger_custom_description">Pencetus tambahan</string>
@@ -420,7 +419,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">Laporan klinis migren</string>
+    <string name="report_title">Laporan buku harian migren</string>
     <string name="report_page">MigraTrack · Halaman %1$s</string>
     <string name="report_patient">Pasien: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

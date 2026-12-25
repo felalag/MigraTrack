@@ -276,7 +276,6 @@
     </plurals>
     <string name="export_failed_title">تعذّر التصدير</string>
     <string name="export_failed_message">تعذّر إنشاء التقرير.</string>
-    <string name="export_write_failed">تعذّرت كتابة %1$s</string>
 
     <!-- Settings -->
 
@@ -434,31 +433,31 @@
     <string name="trigger_barometric_pressure">انخفاض الضغط الجوي</string>
     <string name="trigger_barometric_pressure_description">جبهات الطقس، تغيّر الارتفاع</string>
     <string name="trigger_bright_light">الأضواء الساطعة والشمس</string>
-    <string name="trigger_bright_light_description">الوهج، الضوء الوامض، رهاب الضوء</string>
+    <string name="trigger_bright_light_description">الوهج، الضوء الوامض</string>
     <string name="trigger_heat_humidity">الحر الشديد / الرطوبة</string>
     <string name="trigger_heat_humidity_description">تقلبات الحرارة</string>
     <string name="trigger_loud_noise">الضجيج العالي</string>
-    <string name="trigger_loud_noise_description">رهاب الصوت، ذروات الصوت</string>
+    <string name="trigger_loud_noise_description">أصوات عالية أو مفاجئة</string>
     <string name="trigger_poor_sleep">نوم سيئ / غير منتظم</string>
-    <string name="trigger_poor_sleep_description">قلة النوم، نقص نوم حركة العين السريعة</string>
+    <string name="trigger_poor_sleep_description">قلة النوم، تغيّر مواعيد النوم</string>
     <string name="trigger_dehydration">الجفاف</string>
-    <string name="trigger_dehydration_description">نقص الأملاح المعدنية</string>
+    <string name="trigger_dehydration_description">قلة شرب السوائل</string>
     <string name="trigger_skipped_meals">تفويت الوجبات / الصيام</string>
-    <string name="trigger_skipped_meals_description">انخفاض سكر الدم</string>
+    <string name="trigger_skipped_meals_description">تأخير الوجبات أو تفويتها</string>
     <string name="trigger_overexertion">الإجهاد البدني المفرط</string>
-    <string name="trigger_overexertion_description">إجهاد وعائي ناتج عن المجهود</string>
+    <string name="trigger_overexertion_description">تمرين شاق أو عمل بدني</string>
     <string name="trigger_emotional_stress">التوتر النفسي / ما بعده</string>
-    <string name="trigger_emotional_stress_description">الصداع بعد انتهاء ضغط العمل</string>
+    <string name="trigger_emotional_stress_description">أثناء التوتر أو بعد انتهائه</string>
     <string name="trigger_screen_fatigue">إجهاد الشاشات</string>
-    <string name="trigger_screen_fatigue_description">الضوء الأزرق، تقارب العينين</string>
+    <string name="trigger_screen_fatigue_description">وقت طويل أمام الشاشة</string>
     <string name="trigger_hormonal_cycle">التغيرات الهرمونية / الدورة</string>
     <string name="trigger_hormonal_cycle_description">تغيرات الدورة الشهرية</string>
     <string name="trigger_caffeine">انسحاب الكافيين / الإفراط فيه</string>
-    <string name="trigger_caffeine_description">تغيرات مستقبلات الأدينوسين</string>
+    <string name="trigger_caffeine_description">قهوة أو شاي أكثر أو أقل من المعتاد</string>
     <string name="trigger_aged_cheese">الأجبان المعتّقة / التيرامين</string>
-    <string name="trigger_aged_cheese_description">حساسية للأمينات المخمّرة</string>
+    <string name="trigger_aged_cheese_description">الشيدر، البارميزان، الجبن الأزرق</string>
     <string name="trigger_alcohol">الكحول / النبيذ الأحمر</string>
-    <string name="trigger_alcohol_description">التانينات، الهستامين</string>
+    <string name="trigger_alcohol_description">النبيذ، البيرة، المشروبات الروحية</string>
     <string name="trigger_sweeteners">المحليات الصناعية</string>
     <string name="trigger_sweeteners_description">الأسبارتام، السكرالوز</string>
     <string name="trigger_custom_description">محفز خاص</string>
@@ -513,7 +512,7 @@
         <item quantity="other">%1$s نوبة</item>
     </plurals>
 
-    <string name="report_title">تقرير سريري عن الصداع النصفي</string>
+    <string name="report_title">تقرير يوميات الصداع النصفي</string>
     <string name="report_page">MigraTrack · صفحة %1$s</string>
     <string name="report_patient">المريض: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

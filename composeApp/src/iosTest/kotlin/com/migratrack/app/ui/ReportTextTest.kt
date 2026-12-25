@@ -11,7 +11,7 @@ class ReportTextTest {
     fun reportTextsComeFromTheResourcesWithTheirPluralForms() = runTest {
         val strings = loadReportStrings(rightToLeft = false, SystemNumberFormats(NSLocale("en_US")))
 
-        assertEquals("Clinical Migraine Report", strings.title)
+        assertEquals("Migraine Diary Report", strings.title)
         assertEquals("MigraTrack · Page 2", strings.page(2))
         assertEquals("Mild 1–3", strings.legendMild(1, 3))
         assertEquals("45 min", strings.duration(0, 45))

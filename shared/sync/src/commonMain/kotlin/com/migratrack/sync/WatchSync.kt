@@ -36,15 +36,14 @@ class WatchSync(
 
     /**
      * The preset with the intensity the user chose on the watch, kept within 1–10.
-     * The logger leaves [withMedications] off: the user marks what they took, so the report lists no dose they did not take.
+     * It has no medications: the user marks what they took, so the report lists no dose they did not take.
      * @throws IllegalStateException before the watch [isLinked], so that nothing is logged ahead of onboarding on the phone.
      */
-    suspend fun draft(intensity: Int, withMedications: Boolean): EpisodeDraft {
+    suspend fun draft(intensity: Int): EpisodeDraft {
         check(isLinked()) { "Finish setup in MigraTrack on iPhone first." }
-        val preset = preset()
-        return preset.copy(
+        return preset().copy(
             intensity = PainIntensity(intensity.coerceIn(PainIntensity.RANGE)),
-            medications = if (withMedications) preset.medications else emptyList(),
+            medications = emptyList(),
         )
     }
 

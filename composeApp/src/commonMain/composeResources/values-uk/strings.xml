@@ -245,7 +245,6 @@
     </plurals>
     <string name="export_failed_title">Помилка експорту</string>
     <string name="export_failed_message">Не вдалося створити звіт.</string>
-    <string name="export_write_failed">Не вдалося записати %1$s</string>
 
     <!-- Settings -->
 
@@ -397,31 +396,31 @@
     <string name="trigger_barometric_pressure">Падіння атмосферного тиску</string>
     <string name="trigger_barometric_pressure_description">Атмосферні фронти, перепади висоти</string>
     <string name="trigger_bright_light">Яскраве світло і сонце</string>
-    <string name="trigger_bright_light_description">Відблиски, мерехтіння, світлобоязнь</string>
+    <string name="trigger_bright_light_description">Відблиски, мерехтіння</string>
     <string name="trigger_heat_humidity">Сильна спека / вологість</string>
     <string name="trigger_heat_humidity_description">Перепади температури</string>
     <string name="trigger_loud_noise">Гучний шум</string>
-    <string name="trigger_loud_noise_description">Звукобоязнь, різкі звуки</string>
+    <string name="trigger_loud_noise_description">Різкі звуки</string>
     <string name="trigger_poor_sleep">Поганий / нерегулярний сон</string>
-    <string name="trigger_poor_sleep_description">Недосипання, нестача швидкого сну</string>
+    <string name="trigger_poor_sleep_description">Мало сну, зміна режиму сну</string>
     <string name="trigger_dehydration">Зневоднення</string>
-    <string name="trigger_dehydration_description">Втрата електролітів</string>
+    <string name="trigger_dehydration_description">Мало рідини</string>
     <string name="trigger_skipped_meals">Пропуск їжі / голодування</string>
-    <string name="trigger_skipped_meals_description">Поріг гіпоглікемії</string>
+    <string name="trigger_skipped_meals_description">Пізня або пропущена їжа</string>
     <string name="trigger_overexertion">Фізичне перенапруження</string>
-    <string name="trigger_overexertion_description">Навантаження на судини під час зусилля</string>
+    <string name="trigger_overexertion_description">Важке тренування або фізична праця</string>
     <string name="trigger_emotional_stress">Стрес / розслаблення після стресу</string>
-    <string name="trigger_emotional_stress_description">Спад напруги після роботи</string>
+    <string name="trigger_emotional_stress_description">Під час стресу або після нього</string>
     <string name="trigger_screen_fatigue">Втома від екрана</string>
-    <string name="trigger_screen_fatigue_description">Надлишок синього світла, конвергенція</string>
+    <string name="trigger_screen_fatigue_description">Довгий час перед екраном</string>
     <string name="trigger_hormonal_cycle">Гормональні зміни / цикл</string>
     <string name="trigger_hormonal_cycle_description">Зміни протягом менструального циклу</string>
     <string name="trigger_caffeine">Відміна або надлишок кофеїну</string>
-    <string name="trigger_caffeine_description">Зміни аденозинових рецепторів</string>
+    <string name="trigger_caffeine_description">Більше або менше кави чи чаю, ніж зазвичай</string>
     <string name="trigger_aged_cheese">Витриманий сир / тирамін</string>
-    <string name="trigger_aged_cheese_description">Чутливість до амінів ферментованих продуктів</string>
+    <string name="trigger_aged_cheese_description">Чедер, пармезан, блакитний сир</string>
     <string name="trigger_alcohol">Алкоголь / червоне вино</string>
-    <string name="trigger_alcohol_description">Таніни, гістамін</string>
+    <string name="trigger_alcohol_description">Вино, пиво, міцні напої</string>
     <string name="trigger_sweeteners">Штучні підсолоджувачі</string>
     <string name="trigger_sweeteners_description">Аспартам, сукралоза</string>
     <string name="trigger_custom_description">Свій тригер</string>
@@ -477,7 +476,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">Клінічний звіт про мігрень</string>
+    <string name="report_title">Звіт зі щоденника мігрені</string>
     <string name="report_page">MigraTrack · Сторінка %1$s</string>
     <string name="report_patient">Пацієнт: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

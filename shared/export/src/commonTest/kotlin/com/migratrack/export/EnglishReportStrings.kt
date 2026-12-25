@@ -8,7 +8,7 @@ object EnglishReportStrings : ReportStrings {
     override val listSeparator = ", "
     override fun uppercase(text: String) = text.uppercase()
 
-    override val title = "Clinical Migraine Report"
+    override val title = "Migraine Diary Report"
     override fun page(number: Int) = "MigraTrack · Page $number"
     override fun patient(name: String) = "Patient: $name"
     override fun rangeWithTitle(range: String, title: String) = "$range ($title)"

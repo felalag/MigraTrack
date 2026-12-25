@@ -398,3 +398,9 @@ Languages: the ten languages of India. Scope: the keys of the checklist, section
 - Privacy Policy, all ten texts: no account, no server, no analytics; sleep read only; WatchConnectivity; backups; sharing; Delete All Data; contact; changes.
 - Terms of Service, all ten texts: not a medical device, talk to your clinician, the emergency sentence, backups, personal non-commercial use, "as is", the limitation of liability.
 - Each legal translation starts with the sentence that the English text is legally binding.
+
+## Trigger descriptions and report title (December 25, 2026)
+
+Scope: twelve `trigger_*_description` keys, `report_title`, and the description of the Log Migraine App Intent, in all 47 languages. The English source changed, so each translation is new, except `trigger_heat_humidity_description`, which already had plain words. Portuguese (Portugal) has its own text for five descriptions.
+
+Claude wrote the translations. The second pass of the checklist did not take place, and no native speaker read them.

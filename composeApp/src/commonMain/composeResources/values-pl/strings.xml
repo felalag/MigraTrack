@@ -248,7 +248,6 @@
     </plurals>
     <string name="export_failed_title">Eksport nieudany</string>
     <string name="export_failed_message">Nie udało się utworzyć raportu.</string>
-    <string name="export_write_failed">Nie udało się zapisać pliku %1$s</string>
 
     <!-- Settings -->
 
@@ -403,31 +402,31 @@
     <string name="trigger_barometric_pressure">Spadek ciśnienia atmosferycznego</string>
     <string name="trigger_barometric_pressure_description">Fronty atmosferyczne, zmiana wysokości</string>
     <string name="trigger_bright_light">Jasne światło i słońce</string>
-    <string name="trigger_bright_light_description">Olśnienie, stroboskop, fotofobia</string>
+    <string name="trigger_bright_light_description">Olśnienie, stroboskop</string>
     <string name="trigger_heat_humidity">Upał / duża wilgotność</string>
     <string name="trigger_heat_humidity_description">Wahania temperatury</string>
     <string name="trigger_loud_noise">Głośny hałas</string>
-    <string name="trigger_loud_noise_description">Fonofobia, szczyty dźwięku</string>
+    <string name="trigger_loud_noise_description">Głośne lub nagłe dźwięki</string>
     <string name="trigger_poor_sleep">Zły / nieregularny sen</string>
-    <string name="trigger_poor_sleep_description">Niedobór snu, za mało fazy REM</string>
+    <string name="trigger_poor_sleep_description">Za mało snu, zmiana pór snu</string>
     <string name="trigger_dehydration">Odwodnienie</string>
-    <string name="trigger_dehydration_description">Utrata elektrolitów</string>
+    <string name="trigger_dehydration_description">Za mało płynów</string>
     <string name="trigger_skipped_meals">Pominięte posiłki / post</string>
-    <string name="trigger_skipped_meals_description">Próg hipoglikemii</string>
+    <string name="trigger_skipped_meals_description">Późne lub pominięte posiłki</string>
     <string name="trigger_overexertion">Przeciążenie fizyczne</string>
-    <string name="trigger_overexertion_description">Obciążenie naczyń przy wysiłku</string>
+    <string name="trigger_overexertion_description">Ciężki trening lub praca fizyczna</string>
     <string name="trigger_emotional_stress">Stres / odprężenie po stresie</string>
-    <string name="trigger_emotional_stress_description">Spadek napięcia po pracy</string>
+    <string name="trigger_emotional_stress_description">W czasie stresu lub po nim</string>
     <string name="trigger_screen_fatigue">Zmęczenie ekranem</string>
-    <string name="trigger_screen_fatigue_description">Nadmiar niebieskiego światła, konwergencja</string>
+    <string name="trigger_screen_fatigue_description">Długi czas przed ekranem</string>
     <string name="trigger_hormonal_cycle">Zmiany hormonalne / cykl</string>
     <string name="trigger_hormonal_cycle_description">Wahania w cyklu miesięcznym</string>
     <string name="trigger_caffeine">Odstawienie / nadmiar kofeiny</string>
-    <string name="trigger_caffeine_description">Zmiany w receptorach adenozyny</string>
+    <string name="trigger_caffeine_description">Więcej lub mniej kawy lub herbaty niż zwykle</string>
     <string name="trigger_aged_cheese">Dojrzałe sery / tyramina</string>
-    <string name="trigger_aged_cheese_description">Wrażliwość na aminy z fermentacji</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmezan, ser pleśniowy</string>
     <string name="trigger_alcohol">Alkohol / czerwone wino</string>
-    <string name="trigger_alcohol_description">Taniny, histamina</string>
+    <string name="trigger_alcohol_description">Wino, piwo, mocne alkohole</string>
     <string name="trigger_sweeteners">Sztuczne słodziki</string>
     <string name="trigger_sweeteners_description">Aspartam, sukraloza</string>
     <string name="trigger_custom_description">Własny czynnik</string>
@@ -486,7 +485,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Raport kliniczny – migrena</string>
+    <string name="report_title">Raport z dziennika migreny</string>
     <string name="report_page">MigraTrack · Strona %1$s</string>
     <string name="report_patient">Pacjent: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

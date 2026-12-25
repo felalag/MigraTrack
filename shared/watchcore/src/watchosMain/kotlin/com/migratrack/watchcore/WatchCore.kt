@@ -39,8 +39,6 @@ data class WatchStatus(
 data class WatchEpisode(
     val id: String,
     val intensity: Int,
-    /** The medications saved with it, for example "Ibuprofen 400mg, Sumatriptan 50mg"; empty when none. */
-    val medications: String,
 )
 
 /** One row of the Edit Episode list on the watch. */
@@ -105,10 +103,10 @@ object WatchCore {
         lastEnded = null
     }
 
-    /** Saves an episode with [intensity] and queues it for the phone. [withMedications] adds the phone's preset medications. */
+    /** Saves an episode with [intensity] and queues it for the phone. */
     @Throws(Exception::class)
-    suspend fun log(intensity: Int, withMedications: Boolean): WatchEpisode {
-        val episode = logEpisode(sync.draft(intensity, withMedications), LogSource.App)
+    suspend fun log(intensity: Int): WatchEpisode {
+        val episode = logEpisode(sync.draft(intensity), LogSource.App)
         sync.queue(episode)
         return episode.toWatch()
     }
@@ -179,5 +177,5 @@ object WatchCore {
     @Throws(Exception::class)
     suspend fun markDelivered(batch: String) = sync.markDelivered(batch)
 
-    private fun Episode.toWatch() = WatchEpisode(id.value, intensity.value, medications.joinToString(", ") { it.displayName })
+    private fun Episode.toWatch() = WatchEpisode(id.value, intensity.value)
 }

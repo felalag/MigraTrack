@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">Dışa aktarma başarısız</string>
     <string name="export_failed_message">Rapor oluşturulamadı.</string>
-    <string name="export_write_failed">%1$s yazılamadı</string>
 
     <!-- Settings -->
 
@@ -369,31 +368,31 @@
     <string name="trigger_barometric_pressure">Atmosfer basıncında düşüş</string>
     <string name="trigger_barometric_pressure_description">Hava cepheleri, yükseklik değişimi</string>
     <string name="trigger_bright_light">Parlak ışık ve güneş</string>
-    <string name="trigger_bright_light_description">Kamaşma, çakar ışık, fotofobi</string>
+    <string name="trigger_bright_light_description">Kamaşma, çakar ışık</string>
     <string name="trigger_heat_humidity">Aşırı sıcak / nem</string>
     <string name="trigger_heat_humidity_description">Sıcaklık dalgalanmaları</string>
     <string name="trigger_loud_noise">Yüksek gürültü</string>
-    <string name="trigger_loud_noise_description">Fonofobi, ses tepeleri</string>
+    <string name="trigger_loud_noise_description">Yüksek veya ani sesler</string>
     <string name="trigger_poor_sleep">Kötü / düzensiz uyku</string>
-    <string name="trigger_poor_sleep_description">Uyku borcu, REM eksikliği</string>
+    <string name="trigger_poor_sleep_description">Az uyku, değişen uyku saatleri</string>
     <string name="trigger_dehydration">Sıvı kaybı (dehidratasyon)</string>
-    <string name="trigger_dehydration_description">Elektrolit kaybı</string>
+    <string name="trigger_dehydration_description">Yetersiz sıvı alımı</string>
     <string name="trigger_skipped_meals">Atlanan öğün / oruç</string>
-    <string name="trigger_skipped_meals_description">Hipoglisemi eşiği</string>
+    <string name="trigger_skipped_meals_description">Geciken veya atlanan öğünler</string>
     <string name="trigger_overexertion">Fiziksel aşırı zorlanma</string>
-    <string name="trigger_overexertion_description">Eforla gelen damar yükü</string>
+    <string name="trigger_overexertion_description">Ağır egzersiz veya bedensel iş</string>
     <string name="trigger_emotional_stress">Duygusal stres / stres sonrası gevşeme</string>
-    <string name="trigger_emotional_stress_description">İş sonrası gecikmeli gevşeme</string>
+    <string name="trigger_emotional_stress_description">Stres sırasında veya sonrasında</string>
     <string name="trigger_screen_fatigue">Ekran yorgunluğu</string>
-    <string name="trigger_screen_fatigue_description">Aşırı mavi ışık, konverjans</string>
+    <string name="trigger_screen_fatigue_description">Ekran karşısında uzun süre</string>
     <string name="trigger_hormonal_cycle">Hormonal değişim / döngü</string>
     <string name="trigger_hormonal_cycle_description">Aylık döngü dalgalanmaları</string>
     <string name="trigger_caffeine">Kafein yoksunluğu / fazlası</string>
-    <string name="trigger_caffeine_description">Adenozin reseptörü değişimleri</string>
+    <string name="trigger_caffeine_description">Her zamankinden çok veya az kahve ya da çay</string>
     <string name="trigger_aged_cheese">Olgunlaşmış peynir / tiramin</string>
-    <string name="trigger_aged_cheese_description">Fermente aminlere duyarlılık</string>
+    <string name="trigger_aged_cheese_description">Çedar, parmesan, mavi peynir</string>
     <string name="trigger_alcohol">Alkol / kırmızı şarap</string>
-    <string name="trigger_alcohol_description">Tanenler, histamin</string>
+    <string name="trigger_alcohol_description">Şarap, bira, sert içkiler</string>
     <string name="trigger_sweeteners">Yapay tatlandırıcılar</string>
     <string name="trigger_sweeteners_description">Aspartam, sukraloz</string>
     <string name="trigger_custom_description">Özel tetikleyici</string>
@@ -446,7 +445,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinik migren raporu</string>
+    <string name="report_title">Migren günlüğü raporu</string>
     <string name="report_page">MigraTrack · Sayfa %1$s</string>
     <string name="report_patient">Hasta: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

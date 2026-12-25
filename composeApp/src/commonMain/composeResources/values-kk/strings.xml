@@ -219,7 +219,6 @@
     </plurals>
     <string name="export_failed_title">Экспорт сәтсіз аяқталды</string>
     <string name="export_failed_message">Есепті жасау мүмкін болмады.</string>
-    <string name="export_write_failed">Файлды жазу мүмкін болмады: %1$s</string>
 
     <!-- Settings -->
 
@@ -364,31 +363,31 @@
     <string name="trigger_barometric_pressure">Атмосфералық қысымның төмендеуі</string>
     <string name="trigger_barometric_pressure_description">Атмосфералық фронттар, биіктіктің өзгеруі</string>
     <string name="trigger_bright_light">Жарқын жарық және күн</string>
-    <string name="trigger_bright_light_description">Шағылысу, жыпылықтау, фотофобия</string>
+    <string name="trigger_bright_light_description">Шағылысу, жыпылықтау</string>
     <string name="trigger_heat_humidity">Қатты ыстық / ылғалдылық</string>
     <string name="trigger_heat_humidity_description">Температураның ауытқуы</string>
     <string name="trigger_loud_noise">Қатты шу</string>
-    <string name="trigger_loud_noise_description">Фонофобия, кенет шыққан дыбыстар</string>
+    <string name="trigger_loud_noise_description">Кенет шыққан дыбыстар</string>
     <string name="trigger_poor_sleep">Нашар / тұрақсыз ұйқы</string>
-    <string name="trigger_poor_sleep_description">Ұйқының жетіспеуі, REM ұйқысының аздығы</string>
+    <string name="trigger_poor_sleep_description">Аз ұйықтау, ұйқы уақытының өзгеруі</string>
     <string name="trigger_dehydration">Сусыздану</string>
-    <string name="trigger_dehydration_description">Электролиттердің жоғалуы</string>
+    <string name="trigger_dehydration_description">Сұйықтықты аз ішу</string>
     <string name="trigger_skipped_meals">Тамақты өткізіп алу / аштық</string>
-    <string name="trigger_skipped_meals_description">Гипогликемия шегі</string>
+    <string name="trigger_skipped_meals_description">Кеш тамақтану немесе тамақты өткізіп алу</string>
     <string name="trigger_overexertion">Физикалық шамадан тыс жүктеме</string>
-    <string name="trigger_overexertion_description">Күш салу кезіндегі тамырларға жүктеме</string>
+    <string name="trigger_overexertion_description">Ауыр жаттығу немесе дене еңбегі</string>
     <string name="trigger_emotional_stress">Стресс / стресстен кейінгі босаңсу</string>
-    <string name="trigger_emotional_stress_description">Жұмыстан кейінгі шиеленістің басылуы</string>
+    <string name="trigger_emotional_stress_description">Стресс кезінде немесе одан кейін</string>
     <string name="trigger_screen_fatigue">Экраннан шаршау</string>
-    <string name="trigger_screen_fatigue_description">Көк жарықтың артықтығы, конвергенция</string>
+    <string name="trigger_screen_fatigue_description">Экран алдында ұзақ отыру</string>
     <string name="trigger_hormonal_cycle">Гормондық өзгерістер / цикл</string>
     <string name="trigger_hormonal_cycle_description">Етеккір циклі ішіндегі өзгерістер</string>
     <string name="trigger_caffeine">Кофеинді тоқтату немесе артық ішу</string>
-    <string name="trigger_caffeine_description">Аденозин рецепторларының өзгеруі</string>
+    <string name="trigger_caffeine_description">Кофе не шай әдеттегіден көп немесе аз</string>
     <string name="trigger_aged_cheese">Ұзақ сақталған ірімшік / тирамин</string>
-    <string name="trigger_aged_cheese_description">Ашытылған өнімдердің аминдеріне сезімталдық</string>
+    <string name="trigger_aged_cheese_description">Чеддер, пармезан, көк ірімшік</string>
     <string name="trigger_alcohol">Алкоголь / қызыл шарап</string>
-    <string name="trigger_alcohol_description">Таниндер, гистамин</string>
+    <string name="trigger_alcohol_description">Шарап, сыра, күшті ішімдіктер</string>
     <string name="trigger_sweeteners">Жасанды тәттілендіргіштер</string>
     <string name="trigger_sweeteners_description">Аспартам, сукралоза</string>
     <string name="trigger_custom_description">Өз триггеріңіз</string>
@@ -439,7 +438,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">Мигрень бойынша клиникалық есеп</string>
+    <string name="report_title">Мигрень күнделігінің есебі</string>
     <string name="report_page">MigraTrack · %1$s-бет</string>
     <string name="report_patient">Пациент: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

@@ -234,7 +234,6 @@
     </plurals>
     <string name="export_failed_title">Exportul a eșuat</string>
     <string name="export_failed_message">Raportul nu a putut fi creat.</string>
-    <string name="export_write_failed">%1$s nu a putut fi scris</string>
 
     <!-- Settings -->
 
@@ -386,31 +385,31 @@
     <string name="trigger_barometric_pressure">Scăderea presiunii atmosferice</string>
     <string name="trigger_barometric_pressure_description">Fronturi atmosferice, schimbări de altitudine</string>
     <string name="trigger_bright_light">Lumină puternică și soare</string>
-    <string name="trigger_bright_light_description">Strălucire, stroboscop, fotofobie</string>
+    <string name="trigger_bright_light_description">Strălucire, stroboscop</string>
     <string name="trigger_heat_humidity">Căldură / umiditate extremă</string>
     <string name="trigger_heat_humidity_description">Variații de temperatură</string>
     <string name="trigger_loud_noise">Zgomot puternic</string>
-    <string name="trigger_loud_noise_description">Fonofobie, vârfuri acustice</string>
+    <string name="trigger_loud_noise_description">Sunete puternice sau bruște</string>
     <string name="trigger_poor_sleep">Somn insuficient / neregulat</string>
-    <string name="trigger_poor_sleep_description">Deficit de somn, deficit REM</string>
+    <string name="trigger_poor_sleep_description">Prea puțin somn, ore de somn schimbate</string>
     <string name="trigger_dehydration">Deshidratare</string>
-    <string name="trigger_dehydration_description">Pierdere de electroliți</string>
+    <string name="trigger_dehydration_description">Prea puține lichide</string>
     <string name="trigger_skipped_meals">Mese sărite / post</string>
-    <string name="trigger_skipped_meals_description">Pragul hipoglicemiei</string>
+    <string name="trigger_skipped_meals_description">Mese târzii sau sărite</string>
     <string name="trigger_overexertion">Efort fizic excesiv</string>
-    <string name="trigger_overexertion_description">Solicitare vasculară la efort</string>
+    <string name="trigger_overexertion_description">Exerciții intense sau muncă fizică</string>
     <string name="trigger_emotional_stress">Stres emoțional / relaxare după stres</string>
-    <string name="trigger_emotional_stress_description">Relaxare întârziată după muncă</string>
+    <string name="trigger_emotional_stress_description">În timpul stresului sau după el</string>
     <string name="trigger_screen_fatigue">Oboseală de la ecran</string>
-    <string name="trigger_screen_fatigue_description">Exces de lumină albastră, convergență</string>
+    <string name="trigger_screen_fatigue_description">Mult timp în fața ecranului</string>
     <string name="trigger_hormonal_cycle">Schimbări hormonale / ciclu</string>
     <string name="trigger_hormonal_cycle_description">Variații în ciclul lunar</string>
     <string name="trigger_caffeine">Sevraj / exces de cofeină</string>
-    <string name="trigger_caffeine_description">Modificări ale receptorilor de adenozină</string>
+    <string name="trigger_caffeine_description">Mai multă sau mai puțină cafea ori ceai decât de obicei</string>
     <string name="trigger_aged_cheese">Brânzeturi maturate / tiramină</string>
-    <string name="trigger_aged_cheese_description">Sensibilitate la aminele din fermentație</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmezan, brânză albastră</string>
     <string name="trigger_alcohol">Alcool / vin roșu</string>
-    <string name="trigger_alcohol_description">Taninuri, histamină</string>
+    <string name="trigger_alcohol_description">Vin, bere, băuturi spirtoase</string>
     <string name="trigger_sweeteners">Îndulcitori artificiali</string>
     <string name="trigger_sweeteners_description">Aspartam, sucraloză</string>
     <string name="trigger_custom_description">Factor propriu</string>
@@ -465,7 +464,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Raport clinic de migrenă</string>
+    <string name="report_title">Raport din jurnalul de migrenă</string>
     <string name="report_page">MigraTrack · Pagina %1$s</string>
     <string name="report_patient">Pacient: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

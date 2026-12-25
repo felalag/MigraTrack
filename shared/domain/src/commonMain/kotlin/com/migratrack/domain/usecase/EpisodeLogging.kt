@@ -158,14 +158,14 @@ fun Episode.toDraft(catalog: List<Medication>, triggerCatalog: List<Trigger>): E
     )
 }
 
-/** The draft that quick logging saves as is. The phone builds it; the watch receives a copy. */
+/** The usual intensity and acute medications. The phone builds the draft; the watch receives a copy. */
 fun interface PresetProvider {
     suspend fun preset(): EpisodeDraft
 }
 
 /**
- * Builds the draft that pre-fills the Log Episode form and that quick logging saves as is:
- * the typical intensity and the acute medications of the treatment blueprint.
+ * Builds the draft that pre-fills the Log Episode form: the typical intensity and the acute medications
+ * of the treatment blueprint.
  */
 class GetLoggingPreset(
     private val profiles: ProfileRepository,
@@ -182,7 +182,7 @@ class GetLoggingPreset(
     }
 }
 
-/** One-tap logging for the iPhone App Shortcut. */
+/** One-tap logging for the iPhone App Shortcut. It saves no medications: the user did not confirm that they took them. */
 class QuickLogEpisode(
     private val profiles: ProfileRepository,
     private val preset: PresetProvider,
@@ -191,6 +191,6 @@ class QuickLogEpisode(
     /** @return null before onboarding, when there is no preset to log and the app still shows the welcome screen. */
     suspend operator fun invoke(): Episode? {
         if (profiles.baseline() == null) return null
-        return logEpisode(preset.preset(), LogSource.QuickLog)
+        return logEpisode(preset.preset().copy(medications = emptyList()), LogSource.QuickLog)
     }
 }

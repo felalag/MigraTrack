@@ -220,7 +220,6 @@
     </plurals>
     <string name="export_failed_title">ஏற்றுமதி தோல்வியடைந்தது</string>
     <string name="export_failed_message">அறிக்கையை உருவாக்க முடியவில்லை.</string>
-    <string name="export_write_failed">%1$s-ஐச் சேமிக்க முடியவில்லை</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">காற்றழுத்தம் குறைதல்</string>
     <string name="trigger_barometric_pressure_description">வானிலை மாற்றம், உயர மாற்றம்</string>
     <string name="trigger_bright_light">கடும் ஒளி மற்றும் வெயில்</string>
-    <string name="trigger_bright_light_description">கண்கூச்சம், மின்னும் ஒளி, ஃபோட்டோஃபோபியா</string>
+    <string name="trigger_bright_light_description">கண்கூச்சம், மின்னும் ஒளி</string>
     <string name="trigger_heat_humidity">கடும் வெப்பம் / ஈரப்பதம்</string>
     <string name="trigger_heat_humidity_description">வெப்பநிலை ஏற்ற இறக்கம்</string>
     <string name="trigger_loud_noise">உரத்த சத்தம்</string>
-    <string name="trigger_loud_noise_description">ஃபோனோஃபோபியா, திடீர் உரத்த ஒலி</string>
+    <string name="trigger_loud_noise_description">திடீர் உரத்த ஒலி</string>
     <string name="trigger_poor_sleep">குறைந்த / ஒழுங்கற்ற உறக்கம்</string>
-    <string name="trigger_poor_sleep_description">உறக்கக் குறைபாடு, REM உறக்கக் குறைபாடு</string>
+    <string name="trigger_poor_sleep_description">குறைந்த உறக்கம், உறங்கும் நேர மாற்றம்</string>
     <string name="trigger_dehydration">நீரிழப்பு</string>
-    <string name="trigger_dehydration_description">எலக்ட்ரோலைட் குறைபாடு</string>
+    <string name="trigger_dehydration_description">போதிய நீர் அருந்தாமை</string>
     <string name="trigger_skipped_meals">உணவைத் தவிர்த்தல் / விரதம்</string>
-    <string name="trigger_skipped_meals_description">இரத்தச் சர்க்கரை குறைதல்</string>
+    <string name="trigger_skipped_meals_description">தாமதமான அல்லது தவறிய உணவு</string>
     <string name="trigger_overexertion">அதிக உடல் உழைப்பு</string>
-    <string name="trigger_overexertion_description">உழைப்பால் இரத்த நாளங்களில் அழுத்தம்</string>
+    <string name="trigger_overexertion_description">கடும் உடற்பயிற்சி அல்லது உடல் உழைப்பு</string>
     <string name="trigger_emotional_stress">மன அழுத்தம் / அதன் பிறகு தளர்வு</string>
-    <string name="trigger_emotional_stress_description">வேலை அழுத்தம் முடிந்த பிறகு</string>
+    <string name="trigger_emotional_stress_description">மன அழுத்தத்தின்போது அல்லது அதன் பிறகு</string>
     <string name="trigger_screen_fatigue">திரைச் சோர்வு</string>
-    <string name="trigger_screen_fatigue_description">நீல ஒளி, கண் அழுத்தம்</string>
+    <string name="trigger_screen_fatigue_description">நீண்ட நேரம் திரையின் முன்</string>
     <string name="trigger_hormonal_cycle">ஹார்மோன் மாற்றம் / மாதவிடாய்ச் சுழற்சி</string>
     <string name="trigger_hormonal_cycle_description">மாதச் சுழற்சி மாற்றம்</string>
     <string name="trigger_caffeine">காஃபின் நிறுத்தம் / அதிக காஃபின்</string>
-    <string name="trigger_caffeine_description">அடினோசின் ஏற்பி மாற்றங்கள்</string>
+    <string name="trigger_caffeine_description">வழக்கத்தைவிட அதிக அல்லது குறைந்த காபி அல்லது தேநீர்</string>
     <string name="trigger_aged_cheese">பழைய சீஸ் / டைரமின்</string>
-    <string name="trigger_aged_cheese_description">நொதித்த அமீன்களுக்கு உணர்திறன்</string>
+    <string name="trigger_aged_cheese_description">செடார், பார்மேசான், ப்ளூ சீஸ்</string>
     <string name="trigger_alcohol">மது / சிவப்பு ஒயின்</string>
-    <string name="trigger_alcohol_description">டானின், ஹிஸ்டமின்</string>
+    <string name="trigger_alcohol_description">வைன், பீர், மதுபானங்கள்</string>
     <string name="trigger_sweeteners">செயற்கை இனிப்பூட்டிகள்</string>
     <string name="trigger_sweeteners_description">அஸ்பார்டேம், சுக்ரலோஸ்</string>
     <string name="trigger_custom_description">உங்கள் சொந்தத் தூண்டி</string>
@@ -441,7 +440,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">ஒற்றைத் தலைவலி மருத்துவ அறிக்கை</string>
+    <string name="report_title">ஒற்றைத் தலைவலி நாட்குறிப்பு அறிக்கை</string>
     <string name="report_page">MigraTrack · பக்கம் %1$s</string>
     <string name="report_patient">நோயாளி: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

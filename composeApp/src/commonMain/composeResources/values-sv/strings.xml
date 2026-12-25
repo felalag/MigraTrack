@@ -218,7 +218,6 @@
     </plurals>
     <string name="export_failed_title">Exporten misslyckades</string>
     <string name="export_failed_message">Rapporten kunde inte skapas.</string>
-    <string name="export_write_failed">Kunde inte skriva %1$s</string>
 
     <!-- Settings -->
 
@@ -366,31 +365,31 @@
     <string name="trigger_barometric_pressure">Fallande lufttryck</string>
     <string name="trigger_barometric_pressure_description">Väderfronter, höjdförändringar</string>
     <string name="trigger_bright_light">Starkt ljus och solljus</string>
-    <string name="trigger_bright_light_description">Bländning, stroboskopljus, ljuskänslighet</string>
+    <string name="trigger_bright_light_description">Bländning, stroboskopljus</string>
     <string name="trigger_heat_humidity">Extrem värme / luftfuktighet</string>
     <string name="trigger_heat_humidity_description">Temperaturväxlingar</string>
     <string name="trigger_loud_noise">Högt ljud</string>
-    <string name="trigger_loud_noise_description">Ljudkänslighet, ljudtoppar</string>
+    <string name="trigger_loud_noise_description">Höga eller plötsliga ljud</string>
     <string name="trigger_poor_sleep">Dålig / oregelbunden sömn</string>
-    <string name="trigger_poor_sleep_description">Sömnbrist, för lite REM-sömn</string>
+    <string name="trigger_poor_sleep_description">För lite sömn, ändrade sovtider</string>
     <string name="trigger_dehydration">Uttorkning</string>
-    <string name="trigger_dehydration_description">Förlust av elektrolyter</string>
+    <string name="trigger_dehydration_description">För lite vätska</string>
     <string name="trigger_skipped_meals">Hoppat över måltid / fasta</string>
-    <string name="trigger_skipped_meals_description">Gräns för lågt blodsocker</string>
+    <string name="trigger_skipped_meals_description">Sena eller överhoppade måltider</string>
     <string name="trigger_overexertion">Fysisk överansträngning</string>
-    <string name="trigger_overexertion_description">Belastning på blodkärlen vid ansträngning</string>
+    <string name="trigger_overexertion_description">Hård träning eller fysiskt arbete</string>
     <string name="trigger_emotional_stress">Känslomässig stress / avslappning efter stress</string>
-    <string name="trigger_emotional_stress_description">Fördröjd avslappning efter jobbet</string>
+    <string name="trigger_emotional_stress_description">Under stress eller när den är över</string>
     <string name="trigger_screen_fatigue">Skärmtrötthet</string>
-    <string name="trigger_screen_fatigue_description">För mycket blått ljus, konvergens</string>
+    <string name="trigger_screen_fatigue_description">Lång tid framför en skärm</string>
     <string name="trigger_hormonal_cycle">Hormonella svängningar / cykel</string>
     <string name="trigger_hormonal_cycle_description">Svängningar i menstruationscykeln</string>
     <string name="trigger_caffeine">Koffeinabstinens / för mycket koffein</string>
-    <string name="trigger_caffeine_description">Förändringar i adenosinreceptorer</string>
+    <string name="trigger_caffeine_description">Mer eller mindre kaffe eller te än vanligt</string>
     <string name="trigger_aged_cheese">Lagrad ost / tyramin</string>
-    <string name="trigger_aged_cheese_description">Känslighet för aminer från jäsning</string>
+    <string name="trigger_aged_cheese_description">Cheddar, parmesan, ädelost</string>
     <string name="trigger_alcohol">Alkohol / rött vin</string>
-    <string name="trigger_alcohol_description">Tanniner, histamin</string>
+    <string name="trigger_alcohol_description">Vin, öl, sprit</string>
     <string name="trigger_sweeteners">Konstgjorda sötningsmedel</string>
     <string name="trigger_sweeteners_description">Aspartam, sukralos</string>
     <string name="trigger_custom_description">Egen trigger</string>
@@ -443,7 +442,7 @@
 
     <!-- PDF report -->
 
-    <string name="report_title">Klinisk migränrapport</string>
+    <string name="report_title">Rapport från migrändagboken</string>
     <string name="report_page">MigraTrack · Sida %1$s</string>
     <string name="report_patient">Patient: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

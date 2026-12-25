@@ -157,7 +157,7 @@ class ExportViewModel(private val graph: AppGraph) : ViewModel() {
         } catch (failure: Exception) {
             graph.services.dialogs.alert(
                 title = getString(Res.string.export_failed_title),
-                message = failure.message ?: getString(Res.string.export_failed_message),
+                message = getString(Res.string.export_failed_message),
             )
         } finally {
             running.value = null

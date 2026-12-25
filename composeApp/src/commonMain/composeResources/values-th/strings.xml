@@ -206,7 +206,6 @@
     </plurals>
     <string name="export_failed_title">ส่งออกไม่สำเร็จ</string>
     <string name="export_failed_message">ไม่สามารถสร้างรายงานได้</string>
-    <string name="export_write_failed">ไม่สามารถเขียน %1$s</string>
 
     <!-- Settings -->
 
@@ -348,31 +347,31 @@
     <string name="trigger_barometric_pressure">ความกดอากาศลดลง</string>
     <string name="trigger_barometric_pressure_description">อากาศเปลี่ยน ระดับความสูงเปลี่ยน</string>
     <string name="trigger_bright_light">แสงจ้าและแสงแดด</string>
-    <string name="trigger_bright_light_description">แสงแยงตา แสงกะพริบ แพ้แสง</string>
+    <string name="trigger_bright_light_description">แสงแยงตา แสงกะพริบ</string>
     <string name="trigger_heat_humidity">ร้อนจัด / ชื้นจัด</string>
     <string name="trigger_heat_humidity_description">อุณหภูมิเปลี่ยนแปลง</string>
     <string name="trigger_loud_noise">เสียงดัง</string>
-    <string name="trigger_loud_noise_description">แพ้เสียง เสียงดังฉับพลัน</string>
+    <string name="trigger_loud_noise_description">เสียงดังฉับพลัน</string>
     <string name="trigger_poor_sleep">นอนไม่พอ / นอนไม่เป็น&#8288;เวลา</string>
-    <string name="trigger_poor_sleep_description">อดนอน นอนหลับระยะ REM ไม่พอ</string>
+    <string name="trigger_poor_sleep_description">นอนน้อย เวลานอนเปลี่ยน</string>
     <string name="trigger_dehydration">ขาดน้ำ</string>
-    <string name="trigger_dehydration_description">ขาดเกลือแร่</string>
+    <string name="trigger_dehydration_description">ดื่มน้ำไม่พอ</string>
     <string name="trigger_skipped_meals">อด&#8288;อาหาร / ข้ามมื้อ</string>
-    <string name="trigger_skipped_meals_description">ระดับน้ำตาลในเลือดต่ำ</string>
+    <string name="trigger_skipped_meals_description">กินอาหารช้าหรืองดมื้ออาหาร</string>
     <string name="trigger_overexertion">ออกแรงมากเกินไป</string>
-    <string name="trigger_overexertion_description">หลอดเลือดทำงานหนักขณะออกแรง</string>
+    <string name="trigger_overexertion_description">ออกกำลังกายหนักหรือใช้แรงงาน</string>
     <string name="trigger_emotional_stress">ความเครียด / ช่วงหลังความเครียด</string>
-    <string name="trigger_emotional_stress_description">ช่วงผ่อนคลายหลังเลิกงาน</string>
+    <string name="trigger_emotional_stress_description">ระหว่างเครียดหรือหลังหายเครียด</string>
     <string name="trigger_screen_fatigue">ตาล้าจากหน้าจอ</string>
-    <string name="trigger_screen_fatigue_description">แสงสีฟ้า ตาต้องเพ่งนาน</string>
+    <string name="trigger_screen_fatigue_description">อยู่หน้าจอเป็นเวลานาน</string>
     <string name="trigger_hormonal_cycle">ฮอร์โมนเปลี่ยน / รอบเดือน</string>
     <string name="trigger_hormonal_cycle_description">การเปลี่ยนแปลงตามรอบเดือน</string>
     <string name="trigger_caffeine">ขาดหรือได้รับคาเฟอีนมากเกินไป</string>
-    <string name="trigger_caffeine_description">การเปลี่ยนแปลงของตัวรับอะดีโนซีน</string>
+    <string name="trigger_caffeine_description">กาแฟหรือชามากหรือน้อยกว่าปกติ</string>
     <string name="trigger_aged_cheese">ชีสบ่มนาน / ไทรามีน</string>
-    <string name="trigger_aged_cheese_description">ไวต่อเอมีนจากการหมัก</string>
+    <string name="trigger_aged_cheese_description">เชดดาร์ พาร์เมซาน บลูชีส</string>
     <string name="trigger_alcohol">แอลกอฮอล์ / ไวน์แดง</string>
-    <string name="trigger_alcohol_description">แทนนิน ฮิสตามีน</string>
+    <string name="trigger_alcohol_description">ไวน์ เบียร์ สุรา</string>
     <string name="trigger_sweeteners">สารให้ความหวานเทียม</string>
     <string name="trigger_sweeteners_description">แอสปาร์แตม ซูคราโลส</string>
     <string name="trigger_custom_description">สิ่ง&#8288;กระตุ้นที่เพิ่มเอง</string>
@@ -421,7 +420,7 @@
     </plurals>
 
     <!-- PDF report -->
-    <string name="report_title">รายงานทางคลินิกเรื่องไมเกรน</string>
+    <string name="report_title">รายงานบันทึกไมเกรน</string>
     <string name="report_page">MigraTrack · หน้า %1$s</string>
     <string name="report_patient">ผู้ป่วย: %1$s</string>
     <string name="report_range_with_title">%1$s (%2$s)</string>

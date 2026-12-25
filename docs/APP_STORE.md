@@ -160,33 +160,39 @@ Apps in the EU/EEA, UK, or US with the Health & Fitness or Medical category must
 | Notes | The text below. The limit is 4000 bytes. |
 
 ```text
-MigraTrack is a migraine diary. It has no account, no server, no analytics, and no advertising. All data stays on the device: a local SQLite database on the iPhone and the App Group container on the Apple Watch. The iPhone and the watch exchange episodes directly through WatchConnectivity.
+MigraTrack is a personal migraine diary. It has no account, no server, no purchases, no analytics, and no advertising. No sign-in or demo account is necessary. All data stays on the device: a local SQLite database on the iPhone and the App Group container on the Apple Watch.
 
-ONBOARDING (iPhone)
+The app provides no healthcare service. It gives no diagnosis, no dosage advice, and no treatment advice, and it is not a medical device. The user records their own data for their own use. The Summary, the last setup step, and the Terms of Service tell the user to speak with a doctor.
+
+SETUP (iPhone)
 1. Tap Get Started. The Terms of Service and the Privacy Policy links are on this screen.
 2. Step 1: select a diagnosis and set the typical pain intensity. Tap Continue to Triggers.
 3. Step 2: select some triggers. Tap Continue to Medications.
 4. Step 3: select an acute medication. Tap Finish Setup.
 
-LOG AN EPISODE
-On the Summary, tap Log Migraine Episode (or open the Log tab), change any field, and tap Save Episode. The Summary and Insights update at once. In Insights, tap the month button (for example "Oct 2026") to open the calendar, then tap a day to edit its episode.
+LOG AND END AN EPISODE
+On the Summary, tap Log Migraine Episode, change any field, and tap Save Episode. The form starts with the acute medications of the setup. Remove a medication that was not taken.
+A new episode is in progress until the user ends it. Tap End Episode on the Summary. A new episode cannot start before that.
 
-HEALTHKIT
-On the Summary, tap Connect Apple Health and allow Sleep. The app only reads sleep analysis. It writes nothing to HealthKit. The sleep card shows last night's sleep. In the simulator, add a sleep sample in the Health app first.
+LIVE ACTIVITY
+After the user logs an episode that starts now, a Live Activity shows the elapsed time on the Lock Screen, in the Dynamic Island, and in the Apple Watch Smart Stack. Its stop button ends the episode. It shows no other content.
+
+HISTORY AND REPORTS
+In Insights, tap the month button (for example "Dec 2026") to open the calendar, then tap a day to add or edit an episode.
+In Export, select a period and tap Export PDF Report or Export as Excel. A report leaves the device only when the user shares it.
+
+HEALTHKIT (OPTIONAL)
+On the Summary, tap Connect Apple Health and allow Sleep. The app reads only sleep analysis, to show last night's sleep on the Summary. It writes nothing to HealthKit. All other features work without this permission.
 
 APPLE WATCH
-Install the app on a paired watch. Open the iPhone app once so that it sends the logging preset. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. Add Details adds medications and symptoms. The episode shows on the iPhone.
+Open the iPhone app once after the setup. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. Add Details adds medications and symptoms. The episode shows on the iPhone.
+Complication: touch and hold the watch face, tap Edit, and add MigraTrack > Log Migraine. A tap opens the intensity screen, or the first screen with End Episode during an episode.
 
-COMPLICATION
-Touch and hold the watch face, tap Edit, and add MigraTrack > Log Migraine to a complication slot. A tap opens the watch app on the intensity screen. During an episode, a tap opens the watch app on its first screen, where End Episode ends the episode.
-
-APP SHORTCUT
-Say "Log a migraine in MigraTrack" to Siri, or run Log Migraine from Spotlight or the Shortcuts app. The shortcut saves an episode with the typical intensity and confirms it in a dialog.
+SIRI AND SHORTCUTS (iPhone and Apple Watch)
+Say "Log a migraine in MigraTrack", or run Log Migraine from the Shortcuts app. This saves an episode with the typical intensity and no medications, and confirms it in a dialog. The user adds details later.
 
 DELETE DATA
-Settings > Delete All Data deletes all data on the iPhone.
-
-The app is not a medical device and gives no medical advice. The Terms of Service in the app say so.
+Tap the gear icon, then Delete All Data. This deletes all data on the iPhone. The watch deletes its copy at the next sync.
 ```
 
 ## Screenshots
