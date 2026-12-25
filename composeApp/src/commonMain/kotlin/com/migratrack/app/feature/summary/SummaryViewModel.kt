@@ -20,6 +20,7 @@ import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.SleepSummary
 import com.migratrack.domain.model.trackedSince
+import com.migratrack.domain.platform.NightEnd
 import com.migratrack.domain.platform.SleepAccess
 import com.migratrack.domain.platform.SleepDataSource
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +29,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
 
 sealed interface SleepCard {
@@ -37,14 +42,27 @@ sealed interface SleepCard {
     data object Hidden : SleepCard
     data object NeedsAccess : SleepCard
 
-    /** [showsHint] is true when the app can read no sleep at all: the access is off, or Health has no sleep. */
-    data class Loaded(val sleep: SleepSummary?, val showsHint: Boolean) : SleepCard
+    /**
+     * [earlierNight] is the date of the night that [sleep] belongs to, when it is not last night.
+     * [showsHint] is true when the app can read no sleep at all: the access is off, or Health has no sleep.
+     */
+    data class Loaded(val sleep: SleepSummary?, val showsHint: Boolean = false, val earlierNight: LocalDate? = null) : SleepCard
 }
 
-internal suspend fun SleepDataSource.card(): SleepCard = when (access()) {
+internal suspend fun SleepDataSource.card(now: LocalDateTime): SleepCard = when (access()) {
     SleepAccess.Unavailable -> SleepCard.Hidden
     SleepAccess.NotRequested -> SleepCard.NeedsAccess
-    SleepAccess.Requested -> lastNight().let { SleepCard.Loaded(it, showsHint = it == null && !hasAnySleep()) }
+    SleepAccess.Requested -> latestNight(now)
+}
+
+/** Until the night of today is over, its sleep can still arrive, so the night before stands in for it. */
+private suspend fun SleepDataSource.latestNight(now: LocalDateTime): SleepCard.Loaded {
+    night(now.date)?.let { return SleepCard.Loaded(it) }
+    if (now.time < NightEnd) {
+        val yesterday = now.date.minus(1, DateTimeUnit.DAY)
+        night(yesterday)?.let { return SleepCard.Loaded(it, earlierNight = yesterday) }
+    }
+    return SleepCard.Loaded(sleep = null, showsHint = !hasAnySleep())
 }
 
 /** [ongoing] is the newest episode that has not ended yet, if it started within the last 24 hours. */
@@ -68,7 +86,7 @@ class SummaryViewModel(private val graph: AppGraph) : ViewModel() {
     }
 
     fun refreshSleep() = viewModelScope.launch {
-        sleepCard.value = graph.services.sleep.card()
+        sleepCard.value = graph.services.sleep.card(graph.clock.now().toLocalDateTime(graph.timeZone()))
     }
 
     fun connectHealth() = viewModelScope.launch {

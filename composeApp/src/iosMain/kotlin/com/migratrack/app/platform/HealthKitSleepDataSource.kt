@@ -1,16 +1,17 @@
 package com.migratrack.app.platform
 
 import com.migratrack.domain.model.SleepSummary
+import com.migratrack.domain.platform.NightEnd
 import com.migratrack.domain.platform.SleepAccess
 import com.migratrack.domain.platform.SleepDataSource
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
-import kotlinx.datetime.todayIn
 import platform.Foundation.NSDate
 import platform.Foundation.NSPredicate
 import platform.Foundation.NSSortDescriptor
@@ -29,13 +30,12 @@ import platform.HealthKit.HKSampleQuery
 import platform.HealthKit.HKSampleSortIdentifierStartDate
 import platform.HealthKit.predicateForSamplesWithStartDate
 import kotlin.coroutines.resume
-import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
-/** Reads last night's sleep stages from HealthKit. MigraTrack only reads; it never writes to Health. */
-class HealthKitSleepDataSource(private val clock: Clock = Clock.System) : SleepDataSource {
+/** Reads the sleep stages of a night from HealthKit. MigraTrack only reads; it never writes to Health. */
+class HealthKitSleepDataSource : SleepDataSource {
     private val store = HKHealthStore()
     private val sleepType = requireNotNull(HKObjectType.categoryTypeForIdentifier(HKCategoryTypeIdentifierSleepAnalysis))
 
@@ -61,13 +61,12 @@ class HealthKitSleepDataSource(private val clock: Clock = Clock.System) : SleepD
         }
     }
 
-    override suspend fun lastNight(): SleepSummary? {
+    override suspend fun night(date: LocalDate): SleepSummary? {
         if (!HKHealthStore.isHealthDataAvailable()) return null
         val zone = TimeZone.currentSystemDefault()
-        val today = clock.todayIn(zone)
-        // "Last night" is the window from 18:00 yesterday to 14:00 today, which covers late sleepers and naps after dawn.
-        val from = today.minus(DatePeriod(days = 1)).atTime(LocalTime(18, 0)).toInstant(zone)
-        val until = minOf(today.atTime(LocalTime(14, 0)).toInstant(zone), clock.now())
+        // From 18:00 the day before, which covers late sleepers and naps after dawn.
+        val from = date.minus(DatePeriod(days = 1)).atTime(LocalTime(18, 0)).toInstant(zone)
+        val until = date.atTime(NightEnd).toInstant(zone)
         val samples = querySamples(HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone))
         if (samples.isEmpty()) return null
 
