@@ -31,8 +31,7 @@ Build 15 adds PR #111 (N23). A Code session archived `429b33d` (PR #111) with on
 The work that remains:
 
 1. **Test build 15 on devices (B1, step 9).** Build 15 is uploaded and contains all pull requests up to #111 (N23). No device test is on record.
-2. **Upload the store screenshots (B2, step 13).** The set of December 24, 2026 is ready, with a new Summary of December 25, 2026 (N20). The owner uploads it.
-3. **The App Store Connect forms are not complete (B3).** The state of the version fields, the localizations and the App Review information is not known (steps 11, 12 and 19).
+2. **The App Store Connect forms are not complete (B3).** The state of the version fields, the localizations and the App Review information is not known (steps 11, 12 and 19).
 
 ## 2. Current state
 
@@ -64,7 +63,7 @@ On December 12, 2026, `origin/main` contains all pull requests from #1 to #96, e
 | User Defaults read only in Debug, Pages `exclude` entries end with `/` | #48 | Closes N12 and N6 |
 | Signing team | #49 | Closes B1 in the code. Automatic signing registered the App IDs and the App Group. |
 | This file, store name "MigraTrack: Migraine Diary" | #50, #53 | Closes N13 and step 22. #53 records step 7. |
-| iPhone Duo proposals and adaptation: tab rail, two panes, fold avoidance, popovers, landscape | #51, #52 | No open finding. iPhone Duo screenshots stay for 1.1 (section 7). |
+| iPhone Duo proposals and adaptation: tab rail, two panes, fold avoidance, popovers, landscape | #51, #52 | No open finding. The iPhone Duo screenshots are in the store set of 1.0 (N20). |
 | Health update purpose string, `verifyPurposeStrings` in `check` | #54 | The first upload of build 1 failed without `NSHealthUpdateUsageDescription`. With it, build 1 reached App Store Connect. |
 | iPhone UI: onboarding back chevron only, "Today" under the Summary strip, Export tiles, calendar day count and month swipes, tab swipe | #55–#60 | The store screenshots of November 15 are older (N20). |
 | Apple Watch W1–W6: privacy on a lowered wrist, Double Tap, Siri on the watch, medications and Edit Episode, end of an episode | #63–#66 | #66 adds the Live Activity extension (N19) and closes J1. |
@@ -89,7 +88,7 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
 | ID | Status | Evidence |
 |---|---|---|
 | B1 | Open: device test of build 15 | [Config.xcconfig:3](../iosApp/Configuration/Config.xcconfig#L3) has `TEAM_ID = V3D2X838L7` (PR #49). [Config.xcconfig:14](../iosApp/Configuration/Config.xcconfig#L14) has build 15. The PRs that set each build number say that builds 1–8 are in App Store Connect, and the archives of builds 9 and 10 record their uploads. Build 11 has PRs #93–#95. On December 12, 2026, a Code session archived `5bde6fe`, signed it with team `V3D2X838L7` and uploaded it with `xcodebuild -exportArchive`. The result was "Upload succeeded", and the archive on the build Mac records the upload (section 6). The processing in App Store Connect was not complete when the session ended. The archives of builds 12 and 13 record their uploads on December 24, 2026. Build 13 has PRs #101–#103. The archive of build 14 records its upload on December 25, 2026, and build 14 has PRs #107–#109 (N21). The archive of build 15 records its upload on the same day, and build 15 has PR #111 (N23). Nobody reported the TestFlight state of builds 9–15 or a device test. |
-| B2 | Open: upload | The set of December 24, 2026 is ready, with a new Summary of December 25, 2026 (N20). The upload remains (step 13). |
+| B2 | Closed on December 25, 2026 | The owner reported the upload (step 13). |
 | B3 | Open | The forms are in App Store Connect (section 5, steps 11–19). The age rating is complete (step 14). |
 | B4 | Closed by PR #92 | The 46 localized descriptions in [app-store](app-store/) name only the complication (N22). |
 | R1 | Closed by PRs #13, #18 | The icon is a 5 × 5 day-dot grid. The Summary uses a day strip, and the watch uses a gauge. |
@@ -169,6 +168,8 @@ The section "Remaining before release" of October 16, 2026 was never committed. 
   - **Apple Watch, 416 × 496:** 01 Episode logged with Add Details, 02 the corner complication, 03 Summary, 04 Pain Intensity.
 
   The files are in `app-store-screenshots/` in the project folder on the build Mac, outside Git. They are plain screenshots with sample data and no alpha channel. The set does not show the "Episode in progress" card, the Live Activity, or End Episode on the watch.
+
+  The owner uploads the designed set in `app-store-screenshots/final-b2`. Each image has a short headline, a light background, and the app screen in a plain frame. `iphone-6.3`, `iphone-6.9` and `watch-b2` use the plain screenshots above. `iphone-duo-outer` (1398 × 2034) and `iphone-duo-inner` (2853 × 2007) use new screenshots of December 25, 2026, from a Debug build of `27c7aed` on an iPhone Duo simulator with iOS 27.1. `creative-assets` has the product page header (3840 × 1646) and the search results image (3840 × 2560). `watch` has the plain watch screenshots as a reserve.
 - **N21. Builds 7–13 lack later changes.** PR #76 set build 7 before PR #77 merged. So build 7 does not have the six iPhone fixes of PR #77, among them the duration in the reports and the Live Activity after an edit of the start. PR #78 set build 8 for them. Build 8 does not have the four fixes of PRs #80–#83, and the new screenshots show these fixes (N20). PR #84 set build 9 for them, and build 9 was uploaded on December 6, 2026. Build 9 does not have PRs #87 and #88. PR #90 set build 10 for them, and build 10 was uploaded on December 11, 2026. Build 10 does not have PRs #93–#95. PR #88 caused the error that PR #93 fixes, so build 10 has this error. PR #96 sets build 11, and build 11 was uploaded on December 12, 2026. Build 11 does not have PRs #98 and #99. PR #100 sets build 12 for them, and build 12 was uploaded on December 24, 2026. Build 12 does not have PRs #101–#103. PR #105 sets build 13 for them, and build 13 was uploaded on December 24, 2026. Build 13 does not have PRs #107–#109. Build 14 has them, and it was uploaded on December 25, 2026. The store screenshots show the form of PR #102, the "Episode logged" screen of PR #103 and the Summary of PR #108. Build 14 does not have PR #111 (N23). Submit build 15 or later (step 20).
 
 ### 2.7 New finding on December 11, 2026
@@ -210,7 +211,7 @@ Nobody read these pages again after November 8, 2026. Read the Apple Developer N
 |---|---|---|---|
 | Xcode and SDK | Now: Xcode 26 or later with the iOS 26 and watchOS 26 SDKs (since April 28, 2026), and iOS 13 or later as the target (since September 9, 2026). From April 2027: the iOS 27 and watchOS 27 SDKs, and iOS 15 or later. | Xcode 27.2 meets both. | [Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/), [Submit your apps](https://developer.apple.com/app-store/submissions/) |
 | iPhone screenshots | Required: at least one screenshot for "iPhone with Dynamic Island (medium display)", 1206 × 2622 or 1179 × 2556. Without a set for the large display (1320 × 2868, 1290 × 2796 or 1260 × 2736), App Store Connect requires the older Face ID set. App Store Connect scales the largest set down to smaller sizes. | iPhone 18 Pro gives 1206 × 2622. iPhone 18 Pro Max gives 1320 × 2868. Upload both. | [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) |
-| iPhone Duo screenshots | Outer display 1398 × 2034, inner display 2007 × 2853. Optional now. From April 2027, required for apps built with the iOS 27.1 SDK or later. With them, the product page shows a "made for iPhone Duo" badge. | Optional for 1.0. Required for the first update after April 2027, because Xcode 27.2 builds with a later SDK than 27.1. | Same page; [Prepare for iPhone Duo](https://developer.apple.com/iphone-duo/prepare/); Apple Developer News, October 5, 2026 |
+| iPhone Duo screenshots | Outer display 1398 × 2034, inner display 2007 × 2853. Optional now. From April 2027, required for apps built with the iOS 27.1 SDK or later. With them, the product page shows a "made for iPhone Duo" badge. | Optional for 1.0, and the store set has both displays (N20). Required for the first update after April 2027, because Xcode 27.2 builds with a later SDK than 27.1. | Same page; [Prepare for iPhone Duo](https://developer.apple.com/iphone-duo/prepare/); Apple Developer News, October 5, 2026 |
 | Apple Watch screenshots | One of six sizes, for example 416 × 496 (Series 10–12). Use the same size in all localizations. | Use the Series 12 (46 mm) simulator. | Screenshot specifications |
 | Localized metadata | 50 localizations. Each has its own name, subtitle, description, keywords, promotional text and Privacy Policy URL. A new localization takes the screenshots of the primary language until you upload others. A storefront without a matching localization shows the primary language. | 46 files in [app-store](app-store/) + English (U.S.). English (U.K.), (Australia) and (Canada) are optional; without them these storefronts show English (U.S.). | [App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-store-localizations), [Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information) |
 | Languages of the binary | Apple separates the metadata languages from the languages of the binary. The product page lists the languages of the binary. | The archive has 51 `.lproj` folders (section 6). | Localize app information |
@@ -227,12 +228,11 @@ Nobody read these pages again after November 8, 2026. Read the Apple Developer N
 | ID | Blocker | Owner | Steps |
 |---|---|---|---|
 | B1 | A test of build 15 on an iPhone with a paired Apple Watch | Owner | 9 |
-| B2 | The upload of the new store screenshots (N20) | Owner | 13 |
 | B3 | App Store Connect forms | Owner | 11, 12, 19 |
 
 ## 5. Step-by-step plan
 
-Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on December 12, 2026. Step 13 has the state of December 24, 2026. Steps 7, 8, 9 and 14 have the state of December 25, 2026. "Not known" means that the owner did not report the state. A status of November 14, 2026 is the last state that the owner reported.
+Do the steps in this order. A step can start when the steps in its "Needs" column are done. The "Status" column gives the state on December 12, 2026. Steps 7, 8, 9, 13 and 14 have the state of December 25, 2026. "Not known" means that the owner did not report the state. A status of November 14, 2026 is the last state that the owner reported.
 
 | # | Step | Owner | Needs | Status | Done when |
 |---|---|---|---|---|---|
@@ -248,7 +248,7 @@ Do the steps in this order. A step can start when the steps in its "Needs" colum
 | 10 | **App record.** Add a new iOS app: primary language English (U.S.), bundle ID `com.migratrack.app`, a SKU. | Owner | 8 | Done on November 14, 2026, with the name "MigraTrack: Migraine Diary" (N16). | — |
 | 11 | **App information.** Subtitle "Headache Log & Doctor Reports", categories (Health & Fitness, Medical), Privacy Policy URL, Support URL, copyright, description, keywords, promotional text from [APP_STORE.md](APP_STORE.md). | Owner | 10 | App Information done on November 14, 2026. The fields of version 1.0: not known | The English (U.S.) page is complete. |
 | 12 | **Localizations.** Add the 46 localizations that have a file in [app-store](app-store/). Copy the fields from the file. The name is "MigraTrack: Migraine Diary" in each localization. | Owner | 11 | Not known | Each added localization has a name, subtitle, description and keywords. |
-| 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Open. Upload `app-store-screenshots/iphone-6.9`, `iphone-6.3` and `watch`. Do not upload the set of November 15, 2026. | The iPhone and watch sets show no warning. |
+| 13 | **Screenshots.** Upload the English sets of step 7. The other localizations take them. | Owner | 7, 10 | Done on December 25, 2026. The owner reported the upload of the set in `app-store-screenshots/final-b2` (N20), and confirmed the set for the large iPhone display. | The iPhone and watch sets show no warning. |
 | 14 | **Age rating.** Answer the questionnaire from APP_STORE.md, with "No" for Social Media, Shared Location, and Dating and Relationships (N8, N15). | Owner | 10 | Done on December 25, 2026, with the two questions of November 16, 2026. The owner reported the result 4+. | The two new questions have the answer "No", and the result is 4+. |
 | 15 | **App Privacy.** Answer "No, we do not collect data from this app". | Owner | 10 | Done on November 14, 2026 | The page shows "Data Not Collected". |
 | 16 | **Regulated medical device.** Answer "No". | Owner | 10 | Done on November 14, 2026 | The declaration is saved. |
@@ -284,13 +284,13 @@ On December 12, 2026, `origin/main` was at `5b8327e` (PR #96), and the tests ran
 | Live Activity of PRs #94 and #95 | Debug build on an iPhone 18 Pro simulator, iOS 27.0 | The Lock Screen, the Always On screen, and the expanded and compact Dynamic Island show the new design. The stop button ends the episode. English and Russian fit at the largest text size, and Arabic mirrors. Nobody tested the minimal view or VoiceOver. |
 | Store screenshots, December 24, 2026 | Debug builds of `1ddb981` and, for the watch screenshot 01, of `b9ef3ce`, on iPhone 18 Pro, iPhone 18 Pro Max and Apple Watch Series 12 (46 mm) simulators. `sips` for the size and the alpha channel | 16 files: 6 of 1206 × 2622, 6 of 1320 × 2868, and 4 of 416 × 496. No alpha channel. |
 | iPhone screenshot 01, December 25, 2026 | A Debug build with the Summary code of `bff0c2f`, on iPhone 18 Pro and iPhone 18 Pro Max simulators. `sips` for the size and the alpha channel | 2 files, 1206 × 2622 and 1320 × 2868. No alpha channel. They replace the files of December 24, 2026. |
+| Designed store set, December 25, 2026 | `sips` for the size and the alpha channel of the files in `app-store-screenshots/final-b2` | 6 files each of 1206 × 2622, 1320 × 2868, 1398 × 2034 and 2853 × 2007, 4 designed files of 416 × 496, the header and the search results image. No alpha channel. |
 
 ## 7. Postpone to version 1.1
 
 - **The journeys J2–J11.** PR #66 closed J1. Start with J2 (medication times), then J3 and J6 (month table for the doctor). J6 keeps only the monthly migraine days, because PR #77 added the end and the duration of each episode. They change the database and the report.
 - **Apple Watch proposals W7–W12** of PR #62.
 - **Larger Text (D1) and VoiceOver (D2).** Summary, Log Episode and Edit Episode grow to 200%. Let the other screens grow too. On a 40 mm watch at the largest text size, the title "Edit Episode" is cut. Test VoiceOver on a device. Then declare both labels.
-- **iPhone Duo screenshots.** Necessary for the first update after April 2027.
 - **Localized screenshots.** `scripts/l10n-screenshots.sh` makes them. They are optional on the store.
 - **A native reader for each language.** Correct the translations from the feedback of users.
 - **Siri phrases** in more languages. [AppShortcuts.xcstrings](../iosApp/iosApp/AppShortcuts.xcstrings) has 25 Siri languages now.
