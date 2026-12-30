@@ -32,6 +32,7 @@ class XlsxPackageTest {
             "[Content_Types].xml", "_rels/.rels", "xl/workbook.xml", "xl/_rels/workbook.xml.rels",
             "xl/styles.xml", "xl/sharedStrings.xml",
             "xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml", "xl/worksheets/sheet3.xml", "xl/worksheets/sheet4.xml",
+            "xl/worksheets/sheet5.xml",
         )
         assertEquals(expected, parts.keys)
         val parser = DocumentBuilderFactory.newInstance().newDocumentBuilder()
@@ -74,7 +75,7 @@ class XlsxPackageTest {
         val ltr = unzip(ReportWorkbook.write(report(listOf(episode(20))), EnglishReportStrings))
 
         val sheets = rtl.keys.filter { it.startsWith("xl/worksheets/") }
-        assertEquals(4, sheets.size)
+        assertEquals(5, sheets.size)
         sheets.forEach { assertTrue("""<sheetView rightToLeft="1" workbookViewId="0">""" in rtl.getValue(it).decodeToString(), it) }
         sheets.forEach { assertFalse("rightToLeft" in ltr.getValue(it).decodeToString(), it) }
     }

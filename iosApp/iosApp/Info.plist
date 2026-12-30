@@ -29,9 +29,9 @@
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>MigraTrack reads last night's sleep from Apple Health and shows it on the Summary. The data stays on this iPhone.</string>
+	<string>MigraTrack reads last night's sleep from Apple Health and shows it on the Summary. If you turn it on in Export, the app also adds your sleep and your menstrual cycle to the report. This data leaves your iPhone only in a report that you share.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>MigraTrack does not save anything to Apple Health. It only reads last night's sleep.</string>
+	<string>MigraTrack does not save anything to Apple Health.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>

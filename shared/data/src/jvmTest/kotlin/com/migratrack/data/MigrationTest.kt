@@ -9,6 +9,8 @@ import kotlinx.coroutines.test.runTest
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Data checks for the migrations; the Gradle check task already compares the migrated schema with the current one. */
@@ -27,5 +29,20 @@ class MigrationTest {
         assertEquals(false, preferences.includeMedications)
         assertEquals(ExportRange.Last30Days, preferences.range)
         assertTrue(preferences.includeTriggers)
+        assertFalse(preferences.includeCycle || preferences.includeSleep)
+    }
+
+    @Test
+    fun aCustomMedicationOfVersionFourHasNoClassAfterTheMigration() = runTest {
+        val file = File.createTempFile("migratrack-v4", ".db").also { it.deleteOnExit() }
+        File("src/commonMain/sqldelight/databases/4.db").copyTo(file, overwrite = true)
+        val driver = JdbcSqliteDriver("jdbc:sqlite:${file.path}")
+        driver.execute(null, "INSERT INTO custom_medication VALUES ('custom-medication-1', 'Relief', '', 'Acute', 1)", 0)
+
+        MigraTrackDatabase.Schema.migrate(driver, oldVersion = 4, newVersion = MigraTrackDatabase.Schema.version)
+        val medication = LocalStore(driver, Dispatchers.Unconfined).catalog.medications().last()
+
+        assertEquals("Relief", medication.name)
+        assertNull(medication.drugClass)
     }
 }

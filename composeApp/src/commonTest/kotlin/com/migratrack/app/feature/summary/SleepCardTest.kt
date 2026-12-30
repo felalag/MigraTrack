@@ -1,5 +1,6 @@
 package com.migratrack.app.feature.summary
 
+import com.migratrack.domain.model.SleepPhase
 import com.migratrack.domain.model.SleepSummary
 import com.migratrack.domain.platform.SleepAccess
 import com.migratrack.domain.platform.SleepDataSource
@@ -48,6 +49,7 @@ class SleepCardTest {
         override suspend fun access() = access
         override suspend fun requestAccess() = true
         override suspend fun night(date: LocalDate) = nights.toMap()[date]
+        override suspend fun phases(range: ClosedRange<LocalDate>) = emptyList<SleepPhase>()
         override suspend fun hasAnySleep() = nights.isNotEmpty()
     }
 }

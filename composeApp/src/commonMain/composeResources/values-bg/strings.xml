@@ -54,6 +54,10 @@
     <string name="pain_scale_middle">%1$s Осезаема</string>
     <string name="pain_scale_high">%1$s Изтощителна</string>
     <string name="medication_remove">Премахни %1$s</string>
+    <string name="medication_class_message">Какъв вид е лекарството?</string>
+    <string name="medication_class_triptan">Триптан</string>
+    <string name="medication_class_simple_analgesic">Обикновено обезболяващо, например ибупрофен</string>
+    <string name="medication_class_other">Друго или не знам</string>
     <string name="duration_minutes">%1$s мин</string>
     <string name="duration_hours_minutes">%1$s ч %2$s мин</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Носете Apple Watch през нощта или проследявайте съня в приложението „Здраве“. Ако сте изключили достъпа, включете го в „Настройки“ › „Здраве“.</string>
     <string name="summary_sleep_caption">Сън</string>
     <string name="summary_sleep_connect_title">Сънят от изминалата нощ в обобщението</string>
-    <string name="summary_sleep_connect_body">MigraTrack чете съня от изминалата нощ от „Здраве“. Данните остават на този iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack чете съня от изминалата нощ от „Здраве“. Тези данни напускат вашия iPhone само в отчет, който вие споделяте.</string>
     <string name="summary_sleep_connect_button">Свържи „Здраве“</string>
     <string name="summary_last_episode">Последен пристъп</string>
     <string name="summary_last_episode_none">Все още няма</string>
@@ -207,6 +211,8 @@
     <string name="export_triggers_subtitle">Отбелязани тригери и тяхната честота</string>
     <string name="export_pain_charts">Графики на интензитета на болката</string>
     <string name="export_pain_charts_subtitle">Интензитет на болката по дни, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Менструален цикъл</string>
+    <string name="export_health_subtitle">Сравнение с дните с мигрена по данни от „Здраве“</string>
     <string name="export_pdf">Експорт на отчет в PDF</string>
     <string name="export_excel">Експорт в Excel (.xlsx)</string>
     <string name="export_share">Сподели</string>
@@ -445,6 +451,32 @@
     <string name="report_stat_migraine_days">Дни с мигрена</string>
     <string name="report_stat_pain_free_days">Дни без болка</string>
     <string name="report_stat_average_intensity">Ср. интензитет /10</string>
+    <string name="report_monthly_title">Обобщение по месеци</string>
+    <string name="report_column_month">Месец</string>
+    <string name="report_column_triptan_days">Дни с триптан</string>
+    <string name="report_column_analgesic_days">Дни с обикновен аналгетик</string>
+    <string name="report_column_acute_days">Дни с лекарство при пристъп</string>
+    <string name="report_overuse_note">* Достига границата на ICHD-3 за прекомерна употреба на лекарства: %1$s дни с триптан или %2$s дни с обикновен аналгетик на месец за повече от %3$s месеца. Това не е диагноза.</string>
+    <string name="report_average_duration">Средно времетраене</string>
+    <string name="report_intakes_per_episode">Приеми на лекарства на пристъп</string>
+    <string name="report_no_health_data">„Здраве“ няма данни за този период.</string>
+    <string name="report_cycle_title">Менструален цикъл</string>
+    <string name="report_cycle_window">Дни от %1$s до %2$s</string>
+    <string name="report_cycle_other_days">Останали дни</string>
+    <string name="report_cycle_share">Цикли с мигрена в тези дни</string>
+    <string name="report_cycle_note">Ден 1 е първият ден на менструацията. Няма ден 0. Сравнението не показва причина.</string>
+    <string name="report_cycle_too_few">Менструации с пълни данни, нужни за сравнението: %1$s.</string>
+    <string name="report_cycle_day">Ден от цикъла: %1$s</string>
+    <string name="report_sleep_title">Сън</string>
+    <string name="report_sleep_before_migraine">Преди дни с мигрена</string>
+    <string name="report_sleep_before_pain_free">Преди дни без болка</string>
+    <string name="report_sleep_average">Среден сън</string>
+    <string name="report_sleep_awake">Средно време в будност</string>
+    <string name="report_sleep_short">Кратки нощи</string>
+    <string name="report_sleep_note">Кратка нощ е сън с поне 1 час под медианата на пациента (%1$s). Нощта не се брои, когато пристъпът започва преди събуждането. Сравнението не показва причина.</string>
+    <string name="report_sleep_missing">Нощи без данни: %1$s</string>
+    <string name="report_sleep_too_few">Нощи от всеки вид, нужни за сравнението: %1$s.</string>
+    <string name="report_sleep_before">Сън %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Проследяването започна на %1$s. %2$s по-ранен ден от този период няма записи и не се брои за ден без болка.</item>
         <item quantity="other">Проследяването започна на %1$s. %2$s по-ранни дни от този период нямат записи и не се броят за дни без болка.</item>
@@ -516,6 +548,8 @@
     <string name="report_header_medication">Лекарство</string>
     <string name="report_header_dose">Доза</string>
     <string name="report_header_date">Дата</string>
+    <string name="report_header_sleep">Сън (мин)</string>
+    <string name="report_header_awake">Будност (мин)</string>
     <string name="report_header_peak_pain">Максимален интензитет на болката (1–10, 0 = без болка)</string>
     <string name="report_header_day">Ден</string>
     <string name="report_header_field">Поле</string>

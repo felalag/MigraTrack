@@ -12,6 +12,7 @@ import androidx.compose.ui.uikit.LocalUIViewController
 import androidx.compose.ui.window.ComposeUIViewController
 import com.migratrack.app.di.AppGraph
 import com.migratrack.app.platform.AppInfo
+import com.migratrack.app.platform.HealthKitMenstruationDataSource
 import com.migratrack.app.platform.HealthKitSleepDataSource
 import com.migratrack.app.platform.PlatformServices
 import com.migratrack.app.platform.UIKitDialogs
@@ -37,6 +38,7 @@ internal val appGraph: AppGraph by lazy {
             dialogs = UIKitDialogs(),
             files = UIKitFileSharing(),
             sleep = HealthKitSleepDataSource(),
+            menstruation = HealthKitMenstruationDataSource(),
             pdfRenderer = UIKitPdfRenderer(),
             appInfo = bundleAppInfo(),
         ),

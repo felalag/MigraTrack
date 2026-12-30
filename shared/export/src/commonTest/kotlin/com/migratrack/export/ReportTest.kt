@@ -2,12 +2,16 @@ package com.migratrack.export
 
 import com.migratrack.domain.model.ExportPreferences
 import com.migratrack.domain.model.ExportRange
+import com.migratrack.domain.model.NotedTrigger
+import com.migratrack.domain.model.SleepPhase
 import com.migratrack.export.format.DateFormats
 import com.migratrack.export.format.NumberFormats
 import com.migratrack.export.pdf.PdfRenderer
 import com.migratrack.export.pdf.ReportCanvas
 import com.migratrack.export.pdf.ReportPdf
 import com.migratrack.export.pdf.TextStyle
+import com.migratrack.export.report.ClinicalReport
+import com.migratrack.export.report.HealthData
 import com.migratrack.export.report.ReportStrings
 import com.migratrack.export.xlsx.Cell
 import com.migratrack.export.xlsx.ReportWorkbook
@@ -20,8 +24,10 @@ import kotlin.time.Duration.Companion.minutes
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.number
+import kotlinx.datetime.toInstant
 
 class ReportTest {
 
@@ -34,6 +40,16 @@ class ReportTest {
         assertEquals(28, report.stats.painFreeDays)
         assertEquals(30, report.days.size)
         assertEquals(listOf("Ibuprofen 400mg", "Riboflavin 400mg"), report.baseline?.treatments)
+    }
+
+    @Test
+    fun anEpisodeThatStartedBeforeTheRangeStillMarksItsDaysInTheRange() {
+        val before = episode(24, month = 9)
+        val report = report(listOf(before.copy(endedAt = before.startedAt + 48.hours)), ExportPreferences(range = ExportRange.Last30Days))
+
+        assertEquals(LocalDate(2026, 9, 25), report.from)
+        assertEquals(0, report.stats.episodes)
+        assertEquals(2, report.stats.migraineDays)
     }
 
     @Test
@@ -74,7 +90,7 @@ class ReportTest {
     @Test
     fun workbookDropsSheetsAndColumnsThatTheTogglesExclude() {
         val all = ReportWorkbook.sheets(report(listOf(episode(20))), EnglishReportStrings)
-        assertEquals(listOf("Episodes", "Medications", "Daily Pain", "Profile"), all.map { it.name })
+        assertEquals(listOf("Episodes", "Monthly Summary", "Medications", "Daily Pain", "Profile"), all.map { it.name })
         assertEquals("Possible Triggers", all.first().columns.last().title)
         assertEquals(8, all.first().columns.size)
 
@@ -85,7 +101,8 @@ class ReportTest {
             ),
             EnglishReportStrings,
         )
-        assertEquals(listOf("Episodes", "Profile"), bare.map { it.name })
+        assertEquals(listOf("Episodes", "Monthly Summary", "Profile"), bare.map { it.name })
+        assertEquals(4, bare[1].columns.size)
         assertEquals(5, bare.first().columns.size)
     }
 
@@ -154,10 +171,28 @@ class ReportTest {
     }
 
     @Test
-    fun reportShowsNoMedicationTimeBecauseTheUserNeverEntersOne() {
+    fun reportShowsTheMedicationTimeThatTheUserEntered() {
         val logged = episode(20)
-        val later = logged.copy(medications = logged.medications.map { it.copy(takenAt = it.takenAt + 2.hours) })
-        val report = report(listOf(later))
+        val first = logged.medications.single()
+        val doses = listOf(first.copy(takenAt = first.takenAt + 2.hours), first.copy(takenAt = first.takenAt + 20.hours))
+        val report = report(listOf(logged.copy(medications = doses)))
+
+        val canvas = RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
+        val times = report.episodes.single().medications.map { requireNotNull(it.takenAt) }
+        assertTrue(
+            "Ibuprofen 400mg\n${EnglishDateFormats.time(times[0])}\nIbuprofen 400mg\nOct 21 ${EnglishDateFormats.time(times[1])}" in canvas.texts,
+            canvas.texts.toString(),
+        )
+        assertTrue("2 intakes" in canvas.texts)
+
+        val medications = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Medications" }
+        assertEquals("Date & Time", medications.columns[3].title)
+        assertEquals(times.map(Cell::DateTime), medications.rows.map { it[3] })
+    }
+
+    @Test
+    fun reportShowsNoTimeForAMedicationWithoutOne() {
+        val report = report(listOf(episode(20)))
 
         val canvas = RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
         assertTrue("Ibuprofen 400mg" in canvas.texts)
@@ -165,6 +200,7 @@ class ReportTest {
 
         val medications = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Medications" }
         assertEquals("Episode Started", medications.columns.first().title)
+        assertEquals(Cell.Empty, medications.rows.single()[3])
         assertEquals(Cell.DateTime(LocalDateTime(2026, 10, 20, 9, 30)), medications.rows.single().first())
     }
 
@@ -258,6 +294,37 @@ class ReportTest {
     }
 
     @Test
+    fun rightToLeftPdfKeepsTheMinusBeforeTheCycleDay() {
+        val arabic = object : ReportStrings by EnglishReportStrings {
+            override val rightToLeft = true
+        }
+        val report = report(emptyList(), health = HealthData(flowDays = setOf(LocalDate(2026, 10, 1))))
+        val canvas = RecordingRenderer().also { ReportPdf.render(report, it, arabic, EnglishDateFormats, EnglishNumberFormats) }
+
+        assertTrue("\u200E−2" in canvas.texts)
+        assertFalse("−2" in canvas.texts)
+    }
+
+    @Test
+    fun painChartStaysOnThePageOfItsTitle() {
+        for (range in ExportRange.entries) {
+            val canvas = pdf(report(listOf(episode(20)), ExportPreferences(range = range)))
+            val page = canvas.pageTexts.single { "Pain Intensity Timeline (1–10)" in it }
+            assertTrue("Mild 1–3" in page, range.name)
+        }
+    }
+
+    @Test
+    fun episodeTableStartsOnThePageOfItsTitle() {
+        for (triggers in 0..20) {
+            val episode = episode(20).copy(triggers = List(triggers) { NotedTrigger("custom-$it", "Trigger $it") })
+            val canvas = pdf(report(listOf(episode)))
+            val page = canvas.pageTexts.single { "Episodes" in it }
+            assertTrue(page.any { it.startsWith("Oct 20, 2026") }, "$triggers triggers")
+        }
+    }
+
+    @Test
     fun tableHeadersUseTheUpperCaseOfTheLanguage() {
         val turkish = object : ReportStrings by EnglishReportStrings {
             override val columnSymptoms = "Belirtiler"
@@ -268,6 +335,92 @@ class ReportTest {
         }
         assertTrue("BELİRTİLER" in canvas.texts)
     }
+
+    @Test
+    fun pdfAndWorkbookGiveTheNumbersOfEachMonth() {
+        val report = report((1..15).map { episode(it) } + episode(30, month = 9), ExportPreferences(range = ExportRange.Last30Days))
+        val canvas = pdf(report)
+
+        assertTrue("MONTHLY SUMMARY" !in canvas.texts && "Monthly Summary" in canvas.texts)
+        assertTrue("Sep 2026\nSep 25 – Sep 30" in canvas.texts)
+        assertTrue("15 *" in canvas.texts)
+        assertTrue(canvas.texts.any { it.startsWith("* Reaches a limit of the ICHD-3") })
+        assertTrue("Oct 2026" in canvas.texts)
+
+        val sheet = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Monthly Summary" }
+        assertEquals(
+            listOf("2026-10", "2026-10-01 to 2026-10-24").map(Cell::Text) + listOf(15.0, 6.0, 0.0, 15.0, 15.0).map(Cell::Number),
+            sheet.rows.last(),
+        )
+    }
+
+    @Test
+    fun pdfOfAYearHasTheMonthTableButNoCalendars() {
+        val canvas = pdf(report(listOf(episode(20)), ExportPreferences(range = ExportRange.Last365Days)))
+
+        assertTrue("Oct 2026\nOct 1 – Oct 24" in canvas.texts)
+        assertFalse("Oct 2026" in canvas.texts)
+    }
+
+    @Test
+    fun monthlySummaryKeepsOnlyThePainWithoutMedications() {
+        val canvas = pdf(report((1..15).map { episode(it) }, ExportPreferences(includeMedications = false)))
+
+        assertTrue("Monthly Summary" in canvas.texts)
+        assertFalse(canvas.texts.any { it.contains("analgesic", ignoreCase = true) || it.contains("acute", ignoreCase = true) })
+    }
+
+    @Test
+    fun cycleSectionComparesTheWindowWithOtherDays() {
+        val starts = listOf(LocalDate(2026, 8, 5), LocalDate(2026, 9, 2), LocalDate(2026, 9, 30))
+        val report = report(listOf(episode(5, month = 8), episode(1, month = 9), episode(20)), health = HealthData(flowDays = starts.toSet()))
+        val canvas = pdf(report)
+
+        assertTrue("2/3 (67%)" in canvas.texts)
+        assertTrue("2/15 (13%)" in canvas.texts)
+        assertTrue("DAYS −2 TO 3" in canvas.texts)
+        assertTrue(canvas.texts.any { it.endsWith("\nCycle day −1") })
+        assertTrue(canvas.texts.any { it.contains("does not show a cause") && it.contains("There is no day 0") })
+        assertEquals(30, report.cycle!!.rows.first().days.size + 2)
+    }
+
+    @Test
+    fun healthSectionsSayWhenTheyHaveNoOrTooLittleData() {
+        val none = pdf(report(listOf(episode(20)), health = HealthData(emptySet(), emptyList())))
+        assertEquals(2, none.texts.count { it == "Apple Health gives no data for this range." })
+
+        val little = pdf(report(listOf(episode(20)), health = HealthData(setOf(LocalDate(2026, 10, 1)), listOf(night(19)))))
+        assertTrue("Periods with complete data that the comparison needs: 3." in little.texts)
+        assertTrue("Nights of each kind that the comparison needs: 5." in little.texts)
+
+        val off = pdf(report(listOf(episode(20))))
+        assertFalse("Sleep" in off.texts || "Menstrual Cycle" in off.texts)
+    }
+
+    @Test
+    fun sleepSectionComparesTheNightsAndTheWorkbookListsThem() {
+        val report = report((11..15).map { episode(it) }, health = HealthData(sleepPhases = (1..24).map { night(it, hours = if (it in 11..15) 5 else 8) }))
+        val canvas = pdf(report)
+
+        assertTrue("5/5 (100%)" in canvas.texts)
+        assertTrue("0/19 (0%)" in canvas.texts)
+        assertTrue(canvas.texts.any { it.contains("(8 h 0 min)") })
+        assertTrue("Nights with no data: 66" in canvas.texts)
+        assertTrue(canvas.texts.any { it.endsWith("\nSleep 5 h 0 min") })
+
+        val sheet = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Sleep" }
+        assertEquals(24, sheet.rows.size)
+        assertEquals(listOf(Cell.Text("2026-10-11"), Cell.Number(300.0), Cell.Empty), sheet.rows[10])
+    }
+
+    /** Ends at 07:00 UTC on [day] of October. */
+    private fun night(day: Int, hours: Int = 8): SleepPhase {
+        val end = LocalDateTime(2026, 10, day, 7, 0).toInstant(TimeZone.UTC)
+        return SleepPhase("watch", end - hours.hours, end, isAsleep = true)
+    }
+
+    private fun pdf(report: ClinicalReport) =
+        RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
 
     /** Records draw calls. Text wraps at half the font size per character, 1.2 × font size per line. */
     private class RecordingRenderer : PdfRenderer, ReportCanvas {

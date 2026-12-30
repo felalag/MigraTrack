@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s ملحوظ</string>
     <string name="pain_scale_high">%1$s معيق</string>
     <string name="medication_remove">إزالة %1$s</string>
+    <string name="medication_class_message">ما نوع هذا الدواء؟</string>
+    <string name="medication_class_triptan">تريبتان</string>
+    <string name="medication_class_simple_analgesic">مسكّن بسيط، مثل الإيبوبروفين</string>
+    <string name="medication_class_other">نوع آخر أو غير متأكد</string>
     <string name="duration_minutes">%1$s د</string>
     <string name="duration_hours_minutes">%1$s س %2$s د</string>
 
@@ -88,7 +92,7 @@
     <string name="summary_sleep_hint">ارتدِ Apple Watch أثناء النوم أو سجّل النوم في تطبيق «صحتي». إذا أوقفت الوصول، ففعّله في الإعدادات › صحتي.</string>
     <string name="summary_sleep_caption">النوم</string>
     <string name="summary_sleep_connect_title">اعرض نوم الليلة الماضية في الملخص</string>
-    <string name="summary_sleep_connect_body">يقرأ MigraTrack نوم الليلة الماضية من Apple Health. تبقى البيانات على هذا iPhone.</string>
+    <string name="summary_sleep_connect_body">يقرأ MigraTrack نوم الليلة الماضية من Apple Health. لا تغادر هذه البيانات جهاز iPhone إلا في تقرير تشاركه أنت.</string>
     <string name="summary_sleep_connect_button">ربط Apple Health</string>
     <string name="summary_last_episode">آخر نوبة</string>
     <string name="summary_last_episode_none">لا توجد بعد</string>
@@ -262,6 +266,8 @@
     <string name="export_triggers_subtitle">المحفزات المسجلة وتكرارها</string>
     <string name="export_pain_charts">رسوم شدة الألم</string>
     <string name="export_pain_charts_subtitle">شدة الألم عبر الزمن، 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">الدورة الشهرية</string>
+    <string name="export_health_subtitle">مقارنة بأيام الصداع النصفي، من تطبيق «صحتي»</string>
     <string name="export_pdf">تصدير تقرير PDF</string>
     <string name="export_excel">تصدير كملف Excel (.xlsx)‎</string>
     <string name="export_share">مشاركة</string>
@@ -522,6 +528,32 @@
     <string name="report_stat_migraine_days">أيام الصداع النصفي</string>
     <string name="report_stat_pain_free_days">أيام دون ألم</string>
     <string name="report_stat_average_intensity">متوسط الشدة /10</string>
+    <string name="report_monthly_title">الملخص الشهري</string>
+    <string name="report_column_month">الشهر</string>
+    <string name="report_column_triptan_days">أيام التريبتان</string>
+    <string name="report_column_analgesic_days">أيام المسكّن البسيط</string>
+    <string name="report_column_acute_days">أيام دواء النوبة</string>
+    <string name="report_overuse_note">* يبلغ حد ICHD-3 للإفراط في استعمال الأدوية: %1$s أيام تريبتان أو %2$s يومًا من المسكّن البسيط في الشهر، لأكثر من %3$s أشهر. هذا ليس تشخيصًا.</string>
+    <string name="report_average_duration">متوسط المدة</string>
+    <string name="report_intakes_per_episode">مرات تناول الدواء لكل نوبة</string>
+    <string name="report_no_health_data">لا توجد بيانات في تطبيق «صحتي» لهذه الفترة.</string>
+    <string name="report_cycle_title">الدورة الشهرية</string>
+    <string name="report_cycle_window">الأيام من %1$s إلى %2$s</string>
+    <string name="report_cycle_other_days">الأيام الأخرى</string>
+    <string name="report_cycle_share">الدورات التي حدث فيها صداع نصفي في هذه الأيام</string>
+    <string name="report_cycle_note">اليوم 1 هو أول أيام الحيض. لا يوجد يوم 0. لا تدل المقارنة على سبب.</string>
+    <string name="report_cycle_too_few">عدد مرات الحيض ذات البيانات الكاملة اللازم للمقارنة: %1$s.</string>
+    <string name="report_cycle_day">يوم الدورة: %1$s</string>
+    <string name="report_sleep_title">النوم</string>
+    <string name="report_sleep_before_migraine">قبل أيام الصداع النصفي</string>
+    <string name="report_sleep_before_pain_free">قبل الأيام دون ألم</string>
+    <string name="report_sleep_average">متوسط النوم</string>
+    <string name="report_sleep_awake">متوسط وقت اليقظة ليلًا</string>
+    <string name="report_sleep_short">الليالي القصيرة</string>
+    <string name="report_sleep_note">الليلة القصيرة أقل بساعة واحدة على الأقل من وسيط نوم المريض (%1$s). لا تُحسب الليلة إذا بدأت النوبة قبل الاستيقاظ. لا تدل المقارنة على سبب.</string>
+    <string name="report_sleep_missing">الليالي دون بيانات: %1$s</string>
+    <string name="report_sleep_too_few">عدد الليالي اللازم للمقارنة من كل نوع: %1$s.</string>
+    <string name="report_sleep_before">النوم %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="zero">بدأت المتابعة في %1$s. لا توجد سجلات لـ %2$s يوم سابق من هذه الفترة، ولا تُحسب أيامًا دون ألم.</item>
         <item quantity="one">بدأت المتابعة في %1$s. لا توجد سجلات ليوم واحد سابق من هذه الفترة، ولا يُحسب يومًا دون ألم.</item>
@@ -612,6 +644,8 @@
     <string name="report_header_medication">الدواء</string>
     <string name="report_header_dose">الجرعة</string>
     <string name="report_header_date">التاريخ</string>
+    <string name="report_header_sleep">النوم (د)</string>
+    <string name="report_header_awake">اليقظة (د)</string>
     <string name="report_header_peak_pain">أعلى شدة للألم (1&#8288;–&#8288;10، 0 = دون ألم)</string>
     <string name="report_header_day">اليوم</string>
     <string name="report_header_field">الحقل</string>

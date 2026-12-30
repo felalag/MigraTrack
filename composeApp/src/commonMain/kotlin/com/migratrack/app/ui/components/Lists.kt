@@ -84,9 +84,9 @@ fun ListRow(
         IconTile(icon, tint = iconTint, background = iconBackground)
         Spacer(Modifier.width(MtSpacing.md))
         Column(Modifier.weight(1f)) {
-            MtText(title, MtTheme.type.bodyStrong, color = titleColor, maxLines = 2)
+            MtText(title, MtTheme.type.bodyStrong, color = titleColor, maxLines = 4)
             if (subtitle != null) {
-                MtText(subtitle, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, maxLines = 2)
+                MtText(subtitle, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, maxLines = 4)
             }
         }
         when (trailing) {

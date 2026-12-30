@@ -29,6 +29,11 @@ Every string of the app uses the terms of this file. One term names one thing. A
 | treatment blueprint | The list of acute and preventive medications in the baseline profile. | "Treatment Blueprint" | |
 | baseline profile | The data from onboarding: diagnoses, frequency, typical duration, typical intensity, known triggers and treatment blueprint. | "Baseline Profile", "Set up your baseline profile." | headache profile |
 | report | The PDF or XLSX file that Export makes for a clinician. | "MigraTrack report", "Export" | |
+| drug class | The kind of an acute medication: triptan, simple analgesic, or another. The catalog sets it, and the user selects it for a custom medication. | "What kind of medication is it?" | medication type |
+| simple analgesic | Paracetamol, ibuprofen, naproxen or a similar medication with one active substance. The ICHD-3 uses this term. In the class question, write "simple pain reliever". | "Simple analgesic days" | painkiller |
+| acute medication day | A day with one or more intakes against the pain. Metoclopramide and electrolytes do not count. | "Acute medication days" | |
+| cycle day | A day of the menstrual cycle. Day 1 is the first day of menstruation, day −1 is the day before it, and there is no day 0. | "Cycle day 3", "Days −2 to 3" | |
+| short night | A night with at least 1 hour less sleep than the median of the user. | "Short nights" | bad night |
 
 ## Writing rules for the English source
 
@@ -38,6 +43,60 @@ Every string of the app uses the terms of this file. One term names one thing. A
 - Keep the Title Case of buttons and titles in English. Translations use the case rules of their language.
 
 ## Translations
+
+### Terms of the Monthly Summary, cycle and sleep sections
+
+These terms are in the report since version 1.1. Claude translated them. No medical source and no native speaker has checked them. European Portuguese and the other regional languages use the terms of their base language.
+
+| Language | menstrual cycle | triptan days | simple analgesic days | acute medication days | short nights |
+|---|---|---|---|---|---|
+| `ar` | الدورة الشهرية | أيام التريبتان | أيام المسكّن البسيط | أيام دواء النوبة | الليالي القصيرة |
+| `be` | Менструальны цыкл | Дні з трыптанам | Дні з простым анальгетыкам | Дні з лякарствам ад прыступу | Кароткія ночы |
+| `bg` | Менструален цикъл | Дни с триптан | Дни с обикновен аналгетик | Дни с лекарство при пристъп | Кратки нощи |
+| `bn` | মাসিক চক্র | ট্রিপটানের দিন | সাধারণ ব্যথানাশকের দিন | অ্যাটাকের ওষুধের দিন | ছোট রাত |
+| `ca` | Cicle menstrual | Dies amb triptan | Dies amb analgèsic simple | Dies amb medicació aguda | Nits curtes |
+| `cs` | Menstruační cyklus | Dny s triptanem | Dny s jednoduchým analgetikem | Dny s akutním lékem | Krátké noci |
+| `da` | Menstruationscyklus | Dage med triptan | Dage med simpelt analgetikum | Dage med anfaldsmedicin | Korte nætter |
+| `de` | Menstruationszyklus | Triptantage | Tage mit einfachem Analgetikum | Tage mit Akutmittel | Kurze Nächte |
+| `el` | Κύκλος περιόδου | Μέρες με τριπτάνη | Μέρες με απλό αναλγητικό | Μέρες με φάρμακο κρίσης | Σύντομες νύχτες |
+| `es` | Ciclo menstrual | Días con triptán | Días con analgésico simple | Días con medicación aguda | Noches cortas |
+| `fi` | Kuukautiskierto | Triptaanipäivät | Tavallisen kipulääkkeen päivät | Päivät, joina kohtauslääke | Lyhyet yöt |
+| `fr` | Cycle menstruel | Jours avec triptan | Jours avec antalgique simple | Jours avec traitement de crise | Nuits courtes |
+| `gu` | માસિક ચક્ર | ટ્રિપ્ટાનના દિવસ | સાદી પીડાનાશક દવાના દિવસ | હુમલાની દવાના દિવસ | ટૂંકી રાતો |
+| `he` | מחזור הווסת | ימי טריפטן | ימי משכך כאבים פשוט | ימי תרופה להתקף | לילות קצרים |
+| `hi` | मासिक चक्र | ट्रिप्टान के दिन | साधारण दर्द-निवारक के दिन | दौरे की दवा के दिन | छोटी रातें |
+| `hr` | Menstrualni ciklus | Dani s triptanom | Dani s jednostavnim analgetikom | Dani s akutnim lijekom | Kratke noći |
+| `hu` | Menstruációs ciklus | Triptános napok | Napok egyszerű analgetikummal | Napok roham elleni szerrel | Rövid éjszakák |
+| `id` | Siklus menstruasi | Hari dengan triptan | Hari dengan analgesik sederhana | Hari dengan obat serangan | Malam pendek |
+| `it` | Ciclo mestruale | Giorni con triptano | Giorni con analgesico semplice | Giorni con farmaco acuto | Notti brevi |
+| `ja` | 月経周期 | トリプタンの日数 | 単一成分鎮痛薬の日数 | 急性期治療薬の日数 | 睡眠の短い夜 |
+| `kk` | Етеккір циклі | Триптан ішкен күндер | Қарапайым анальгетик күндері | Ұстамаға қарсы дәрі күндері | Қысқа түндер |
+| `kn` | ಋತುಚಕ್ರ | ಟ್ರಿಪ್ಟಾನ್ ದಿನಗಳು | ಸರಳ ನೋವು ನಿವಾರಕ ದಿನಗಳು | ಅಟ್ಯಾಕ್ ಔಷಧದ ದಿನಗಳು | ಕಡಿಮೆ ನಿದ್ರೆಯ ರಾತ್ರಿಗಳು |
+| `ko` | 월경 주기 | 트립탄 복용일 | 단일 성분 진통제 복용일 | 급성기 약 복용일 | 짧은 밤 |
+| `lt` | Mėnesinių ciklas | Dienos su triptanu | Dienos su paprastu analgetiku | Dienos su vaistu nuo priepuolio | Trumpos naktys |
+| `ml` | ആർത്തവചക്രം | ട്രിപ്റ്റാൻ ദിവസങ്ങൾ | ലളിത വേദനസംഹാരി ദിവസങ്ങൾ | അറ്റാക്ക് മരുന്ന് ദിവസങ്ങൾ | ഉറക്കം കുറഞ്ഞ രാത്രികൾ |
+| `mr` | मासिक पाळी चक्र | ट्रिप्टानचे दिवस | साध्या वेदनाशामकाचे दिवस | झटक्यावरील औषधाचे दिवस | लहान रात्री |
+| `ms` | Kitaran haid | Hari dengan triptan | Hari dengan analgesik ringkas | Hari dengan ubat serangan | Malam pendek |
+| `nb` | Menstruasjonssyklus | Dager med triptan | Dager med enkelt analgetikum | Dager med anfallsmedisin | Korte netter |
+| `nl` | Menstruatiecyclus | Dagen met triptaan | Dagen met eenvoudige pijnstiller | Dagen met medicatie bij aanval | Korte nachten |
+| `or` | ଋତୁଚକ୍ର | ଟ୍ରିପ୍ଟାନ୍ ଦିନ | ସାଧାରଣ ପୀଡ଼ାନାଶକ ଦିନ | ଆଟାକ୍ ଔଷଧ ଦିନ | ଛୋଟ ରାତି |
+| `pa` | ਮਾਹਵਾਰੀ ਚੱਕਰ | ਟ੍ਰਿਪਟਾਨ ਦੇ ਦਿਨ | ਸਧਾਰਨ ਦਰਦ-ਨਿਵਾਰਕ ਦੇ ਦਿਨ | ਦੌਰੇ ਦੀ ਦਵਾਈ ਦੇ ਦਿਨ | ਛੋਟੀਆਂ ਰਾਤਾਂ |
+| `pl` | Cykl menstruacyjny | Dni z tryptanem | Dni z prostym analgetykiem | Dni z lekiem doraźnym | Krótkie noce |
+| `pt` | Ciclo menstrual | Dias com triptano | Dias com analgésico simples | Dias com medicação aguda | Noites curtas |
+| `ro` | Ciclu menstrual | Zile cu triptan | Zile cu analgezic simplu | Zile cu medicație acută | Nopți scurte |
+| `ru` | Менструальный цикл | Дни с триптаном | Дни с простым анальгетиком | Дни с лекарством от приступа | Короткие ночи |
+| `sk` | Menštruačný cyklus | Dni s triptánom | Dni s jednoduchým analgetikom | Dni s akútnym liekom | Krátke noci |
+| `sl` | Menstrualni cikel | Dnevi s triptanom | Dnevi s preprostim analgetikom | Dnevi z zdravilom ob napadu | Kratke noči |
+| `sv` | Menscykel | Dagar med triptan | Dagar med enkelt analgetikum | Dagar med anfallsmedicin | Korta nätter |
+| `ta` | மாதவிடாய்ச் சுழற்சி | டிரிப்டான் நாட்கள் | எளிய வலி நிவாரணி நாட்கள் | தாக்குதல் மருந்து நாட்கள் | குறுகிய இரவுகள் |
+| `te` | నెలసరి చక్రం | ట్రిప్టాన్ రోజులు | సాధారణ నొప్పి నివారిణి రోజులు | ఎటాక్ మందు రోజులు | తక్కువ నిద్ర రాత్రులు |
+| `th` | รอบเดือน | วันที่ใช้ทริปแทน | วันที่ใช้ยาแก้ปวดทั่วไป | วันที่ใช้ยาบรรเทาอาการ | คืนที่นอนน้อย |
+| `tr` | Âdet döngüsü | Triptan günleri | Basit analjezik günleri | Atak ilacı günleri | Kısa geceler |
+| `uk` | Менструальний цикл | Дні з триптаном | Дні з простим анальгетиком | Дні з ліками від нападу | Короткі ночі |
+| `ur` | ماہواری کا چکر | ٹرپٹان کے دن | سادہ درد کش دوا کے دن | دورے کی دوا کے دن | مختصر راتیں |
+| `vi` | Chu kỳ kinh nguyệt | Ngày dùng triptan | Ngày dùng giảm đau đơn thuần | Ngày dùng thuốc cắt cơn | Đêm ngủ ít |
+| `zh-Hans` | 月经周期 | 使用曲普坦的天数 | 使用单一成分止痛药的天数 | 使用急性期药物的天数 | 睡眠不足的夜晚 |
+| `zh-Hant` | 月經週期 | 使用翠普登的天數 | 使用單一成分止痛藥的天數 | 使用急性期藥物的天數 | 睡眠不足的夜晚 |
 
 ### Russian and Belarusian
 

@@ -8,307 +8,307 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يقرأ MigraTrack نوم الليلة الماضية من تطبيق «صحتي» ويعرضه في الملخص. تبقى البيانات على هذا iPhone."
+            "value" : "يقرأ MigraTrack نوم الليلة الماضية من تطبيق «صحتي» ويعرضه في الملخص. إذا فعّلت ذلك في «تصدير»، يضيف التطبيق أيضًا نومك ودورتك الشهرية إلى التقرير. لا تغادر هذه البيانات جهاز iPhone إلا في تقرير تشاركه أنت."
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack счытвае сон мінулай ночы з Apple Health і паказвае яго ў зводцы. Даныя застаюцца на гэтым iPhone."
+            "value" : "MigraTrack счытвае сон мінулай ночы з Apple Health і паказвае яго ў зводцы. Калі вы ўключыце гэта ў экспарце, праграма таксама дадасць у справаздачу сон і менструальны цыкл. Гэтыя даныя пакідаюць iPhone толькі ў справаздачы, якой вы дзеліцеся."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack чете съня от изминалата нощ от „Здраве“ и го показва в обобщението. Данните остават на този iPhone."
+            "value" : "MigraTrack чете съня от изминалата нощ от „Здраве“ и го показва в обобщението. Ако включите това в „Експорт“, приложението добавя в отчета и съня, и менструалния цикъл. Тези данни напускат вашия iPhone само в отчет, който вие споделяте."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack গত রাতের ঘুম Apple Health থেকে পড়ে এবং সারসংক্ষেপে দেখায়। ডেটা এই iPhone-এই থাকে।"
+            "value" : "MigraTrack গত রাতের ঘুম Apple Health থেকে পড়ে এবং সারসংক্ষেপে দেখায়। আপনি এক্সপোর্টে এটি চালু করলে অ্যাপটি রিপোর্টে আপনার ঘুম ও মাসিক চক্রও যোগ করে। এই ডেটা আপনার iPhone থেকে শুধু আপনার শেয়ার করা রিপোর্টে বাইরে যায়।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack llegeix la son d’aquesta nit de l’app Salut i la mostra al resum. Les dades es queden en aquest iPhone."
+            "value" : "MigraTrack llegeix la son d’aquesta nit de l’app Salut i la mostra al resum. Si ho activeu a Exporta, l’app també afegeix a l’informe la vostra son i el vostre cicle menstrual. Aquestes dades només surten del vostre iPhone en un informe que compartiu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack čte spánek z minulé noci z aplikace Zdraví a zobrazuje ho v Přehledu. Data zůstávají v tomto iPhonu."
+            "value" : "MigraTrack čte spánek z minulé noci z aplikace Zdraví a zobrazuje ho v Přehledu. Pokud to zapnete v Exportu, aplikace přidá do zprávy také váš spánek a menstruační cyklus. Tato data opustí váš iPhone jen ve zprávě, kterou sdílíte."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack læser nattens søvn fra appen Sundhed og viser den i Oversigt. Dataene bliver på denne iPhone."
+            "value" : "MigraTrack læser nattens søvn fra appen Sundhed og viser den i Oversigt. Hvis du slår det til i Eksport, føjer appen også din søvn og din menstruationscyklus til rapporten. Disse data forlader kun din iPhone i en rapport, som du deler."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack liest den Schlaf der letzten Nacht aus Apple Health und zeigt ihn in der Übersicht. Die Daten bleiben auf diesem iPhone."
+            "value" : "MigraTrack liest den Schlaf der letzten Nacht aus Apple Health und zeigt ihn in der Übersicht. Wenn Sie es unter „Export“ einschalten, fügt die App dem Bericht auch Ihren Schlaf und Ihren Menstruationszyklus hinzu. Diese Daten verlassen Ihr iPhone nur in einem Bericht, den Sie teilen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το MigraTrack διαβάζει τον χθεσινό ύπνο από την εφαρμογή «Υγεία» και τον δείχνει στη Σύνοψη. Τα δεδομένα μένουν σε αυτό το iPhone."
+            "value" : "Το MigraTrack διαβάζει τον χθεσινό ύπνο από την εφαρμογή «Υγεία» και τον δείχνει στη Σύνοψη. Αν το ενεργοποιήσετε στην «Εξαγωγή», η εφαρμογή προσθέτει στην αναφορά και τον ύπνο και τον κύκλο περιόδου. Αυτά τα δεδομένα φεύγουν από το iPhone μόνο σε αναφορά που μοιράζεστε εσείς."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack reads last night's sleep from Apple Health and shows it on the Summary. The data stays on this iPhone."
+            "value" : "MigraTrack reads last night's sleep from Apple Health and shows it on the Summary. If you turn it on in Export, the app also adds your sleep and your menstrual cycle to the report. This data leaves your iPhone only in a report that you share."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lee el sueño de anoche de la app Salud y lo muestra en el resumen. Los datos se quedan en este iPhone."
+            "value" : "MigraTrack lee el sueño de anoche de la app Salud y lo muestra en el resumen. Si lo activa en Exportar, la app también añade al informe su sueño y su ciclo menstrual. Estos datos solo salen de su iPhone en un informe que usted comparte."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lee el sueño de anoche de la app Salud y lo muestra en el resumen. Los datos se quedan en este iPhone."
+            "value" : "MigraTrack lee el sueño de anoche de la app Salud y lo muestra en el resumen. Si lo activa en Exportar, la app también añade al informe su sueño y su ciclo menstrual. Estos datos solo salen de su iPhone en un informe que usted comparte."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lukee viime yön unen Terveys-apista ja näyttää sen Yhteenvedossa. Tiedot pysyvät tässä iPhonessa."
+            "value" : "MigraTrack lukee viime yön unen Terveys-apista ja näyttää sen Yhteenvedossa. Jos otat tämän käyttöön Vienti-välilehdellä, appi lisää raporttiin myös unesi ja kuukautiskiertosi. Nämä tiedot poistuvat iPhonestasi vain raportissa, jonka jaat."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lit le sommeil de la nuit dernière dans l’app Santé et l’affiche dans le résumé. Les données restent sur cet iPhone."
+            "value" : "MigraTrack lit le sommeil de la nuit dernière dans l’app Santé et l’affiche dans le résumé. Si vous l’activez dans Exporter, l’app ajoute aussi votre sommeil et votre cycle menstruel au rapport. Ces données ne quittent votre iPhone que dans un rapport que vous partagez."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lit le sommeil de la nuit dernière dans l’app Santé et l’affiche dans le résumé. Les données restent sur cet iPhone."
+            "value" : "MigraTrack lit le sommeil de la nuit dernière dans l’app Santé et l’affiche dans le résumé. Si vous l’activez dans Exporter, l’app ajoute aussi votre sommeil et votre cycle menstruel au rapport. Ces données ne quittent votre iPhone que dans un rapport que vous partagez."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ગઈ રાતની ઊંઘ Apple Healthમાંથી વાંચે છે અને તેને સારાંશમાં બતાવે છે. ડેટા આ જ iPhone પર રહે છે."
+            "value" : "MigraTrack ગઈ રાતની ઊંઘ Apple Healthમાંથી વાંચે છે અને તેને સારાંશમાં બતાવે છે. જો તમે આને એક્સપોર્ટમાં ચાલુ કરો, તો ઍપ રિપોર્ટમાં તમારી ઊંઘ અને માસિક ચક્ર પણ ઉમેરે છે. આ ડેટા તમારા iPhoneની બહાર ફક્ત તમે શેર કરો તે રિપોર્ટમાં જ જાય છે."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack קורא את השינה של הלילה האחרון מהיישום ״בריאות״ ומציג אותה בסיכום. הנתונים נשארים ב‑iPhone הזה."
+            "value" : "MigraTrack קורא את השינה של הלילה האחרון מהיישום ״בריאות״ ומציג אותה בסיכום. אם מפעילים זאת ב״ייצוא״, היישום מוסיף לדוח גם את השינה ואת מחזור הווסת. הנתונים האלה יוצאים מה־iPhone רק בדוח שמשתפים ממנו."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack पिछली रात की नींद Apple Health से पढ़ता है और उसे सारांश में दिखाता है। डेटा इसी iPhone पर रहता है।"
+            "value" : "MigraTrack पिछली रात की नींद Apple Health से पढ़ता है और उसे सारांश में दिखाता है। अगर आप इसे एक्सपोर्ट में चालू करें, तो ऐप रिपोर्ट में आपकी नींद और मासिक चक्र भी जोड़ता है। यह डेटा आपके iPhone से सिर्फ़ उस रिपोर्ट में बाहर जाता है जिसे आप शेयर करते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack čita san prošle noći iz aplikacije Zdravlje i prikazuje ga na Pregledu. Podaci ostaju na ovom iPhoneu."
+            "value" : "MigraTrack čita san prošle noći iz aplikacije Zdravlje i prikazuje ga na Pregledu. Ako to uključite u Izvozu, aplikacija u izvješće dodaje i vaš san i menstrualni ciklus. Ti podaci napuštaju vaš iPhone samo u izvješću koje podijelite."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást, és megjeleníti az Összegzésben. Az adatok ezen az iPhone-on maradnak."
+            "value" : "A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást, és megjeleníti az Összegzésben. Ha bekapcsolja az Exportálás lapon, az app az alvását és a menstruációs ciklusát is hozzáadja a jelentéshez. Ezek az adatok csak olyan jelentésben hagyják el az iPhone-t, amelyet Ön megoszt."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack membaca tidur semalam dari app Kesehatan untuk ditampilkan di Ringkasan. Data tetap ada di iPhone ini."
+            "value" : "MigraTrack membaca tidur semalam dari app Kesehatan untuk ditampilkan di Ringkasan. Jika Anda menyalakannya di Ekspor, app juga menambahkan tidur dan siklus menstruasi Anda ke laporan. Data ini hanya meninggalkan iPhone Anda dalam laporan yang Anda bagikan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack legge il sonno di stanotte dall’app Salute e lo mostra nel riepilogo. I dati restano su questo iPhone."
+            "value" : "MigraTrack legge il sonno di stanotte dall’app Salute e lo mostra nel riepilogo. Se lo attiva in Esporta, l’app aggiunge al report anche il suo sonno e il suo ciclo mestruale. Questi dati lasciano il suo iPhone solo in un report che lei condivide."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrackはヘルスケアから昨夜の睡眠を読み取り、概要に表示します。データはこのiPhoneの中だけに保存されます。"
+            "value" : "MigraTrackはヘルスケアから昨夜の睡眠を読み取り、概要に表示します。「書き出し」でオンにすると、このAppは睡眠と月経周期もレポートに追加します。このデータがiPhoneの外に出るのは、ご自身が共有するレポートに含まれる場合だけです。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack кешегі түнгі ұйқыны «Денсаулық» қолданбасынан оқып, шолуда көрсетеді. Деректер осы iPhone-да қалады."
+            "value" : "MigraTrack кешегі түнгі ұйқыны «Денсаулық» қолданбасынан оқып, шолуда көрсетеді. Егер мұны экспортта қоссаңыз, қолданба есепке ұйқы мен етеккір циклін де қосады. Бұл деректер iPhone-нан тек сіз бөліскен есеп ішінде шығады."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು Apple Healthನಿಂದ ಓದಿ ಸಾರಾಂಶದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ. ಡೇಟಾ ಇದೇ iPhoneನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
+            "value" : "MigraTrack ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು Apple Healthನಿಂದ ಓದಿ ಸಾರಾಂಶದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ. ನೀವು ಇದನ್ನು ವರದಿ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿದರೆ, ಆ್ಯಪ್ ವರದಿಗೆ ನಿಮ್ಮ ನಿದ್ರೆ ಮತ್ತು ಋತುಚಕ್ರವನ್ನೂ ಸೇರಿಸುತ್ತದೆ. ನೀವು ಹಂಚಿಕೊಳ್ಳುವ ವರದಿಯಲ್ಲಿ ಮಾತ್ರ ಈ ಡೇಟಾ ನಿಮ್ಮ iPhoneನಿಂದ ಹೊರಗೆ ಹೋಗುತ್ತದೆ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack은 건강 앱에서 어젯밤 수면을 읽어 요약에 표시합니다. 데이터는 이 iPhone에만 저장됩니다."
+            "value" : "MigraTrack은 건강 앱에서 어젯밤 수면을 읽어 요약에 표시합니다. 내보내기에서 켜면 이 앱은 수면과 월경 주기도 보고서에 추가합니다. 이 데이터는 사용자가 공유하는 보고서에 포함될 때만 iPhone 밖으로 나갑니다."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack nuskaito praėjusios nakties miegą iš programos „Sveikata“ ir rodo jį suvestinėje. Duomenys lieka šiame iPhone."
+            "value" : "MigraTrack nuskaito praėjusios nakties miegą iš programos „Sveikata“ ir rodo jį suvestinėje. Jei tai įjungsite skiltyje „Eksportas“, programėlė į ataskaitą įtrauks ir jūsų miegą bei mėnesinių ciklą. Šie duomenys palieka jūsų iPhone tik ataskaitoje, kuria dalijatės."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ഇന്നലെ രാത്രിയിലെ ഉറക്കം Apple Health-ൽ നിന്ന് വായിച്ച് സംഗ്രഹത്തിൽ കാണിക്കുന്നു. ഡാറ്റ ഈ iPhone-ൽ തന്നെ നിൽക്കും."
+            "value" : "MigraTrack ഇന്നലെ രാത്രിയിലെ ഉറക്കം Apple Health-ൽ നിന്ന് വായിച്ച് സംഗ്രഹത്തിൽ കാണിക്കുന്നു. നിങ്ങൾ ഇത് \"പങ്കിടൂ\" ടാബിൽ ഓണാക്കിയാൽ, ആപ്പ് റിപ്പോർട്ടിൽ നിങ്ങളുടെ ഉറക്കവും ആർത്തവചക്രവും ചേർക്കും. നിങ്ങൾ പങ്കിടുന്ന റിപ്പോർട്ടിൽ മാത്രമേ ഈ ഡാറ്റ നിങ്ങളുടെ iPhone-ന് പുറത്തുപോകൂ."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack काल रात्रीची झोप Apple Health मधून वाचते आणि ती सारांशात दाखवते. डेटा याच iPhone वर राहतो."
+            "value" : "MigraTrack काल रात्रीची झोप Apple Health मधून वाचते आणि ती सारांशात दाखवते. तुम्ही हे एक्सपोर्टमध्ये सुरू केल्यास, ॲप रिपोर्टमध्ये तुमची झोप आणि मासिक पाळी चक्रही जोडते. हा डेटा तुमच्या iPhone बाहेर फक्त तुम्ही शेअर केलेल्या रिपोर्टमध्ये जातो."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack membaca tidur malam tadi daripada app Kesihatan untuk dipaparkan dalam Ringkasan. Data kekal dalam iPhone ini."
+            "value" : "MigraTrack membaca tidur malam tadi daripada app Kesihatan untuk dipaparkan dalam Ringkasan. Jika anda menghidupkannya dalam Eksport, app turut menambah tidur dan kitaran haid anda pada laporan. Data ini hanya meninggalkan iPhone anda dalam laporan yang anda kongsi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack leser nattens søvn fra Helse-appen og viser den i Oversikt. Dataene blir på denne iPhonen."
+            "value" : "MigraTrack leser nattens søvn fra Helse-appen og viser den i Oversikt. Hvis du slår det på i Eksport, legger appen også til søvnen og menstruasjonssyklusen din i rapporten. Disse dataene forlater iPhonen bare i en rapport som du deler."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack leest de slaap van vannacht uit de Gezondheid-app en toont die in het overzicht. De gegevens blijven op deze iPhone."
+            "value" : "MigraTrack leest de slaap van vannacht uit de Gezondheid-app en toont die in het overzicht. Als u dit inschakelt in Exporteren, voegt de app ook uw slaap en uw menstruatiecyclus toe aan het rapport. Deze gegevens verlaten uw iPhone alleen in een rapport dat u deelt."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ଗତ ରାତିର ନିଦ Apple Healthରୁ ପଢ଼େ ଏବଂ ତାହା ସାରାଂଶରେ ଦେଖାଏ। ଡାଟା ଏହି iPhoneରେ ହିଁ ରହେ।"
+            "value" : "MigraTrack ଗତ ରାତିର ନିଦ Apple Healthରୁ ପଢ଼େ ଏବଂ ତାହା ସାରାଂଶରେ ଦେଖାଏ। ଯଦି ଆପଣ ଏହାକୁ ଏକ୍ସପୋର୍ଟରେ ଚାଲୁ କରନ୍ତି, ତେବେ ଆପ୍ ରିପୋର୍ଟରେ ଆପଣଙ୍କ ନିଦ ଓ ଋତୁଚକ୍ର ମଧ୍ୟ ଯୋଡ଼େ। ଏହି ଡାଟା ଆପଣଙ୍କ iPhoneରୁ କେବଳ ଆପଣ ସେୟାର କରୁଥିବା ରିପୋର୍ଟରେ ବାହାରକୁ ଯାଏ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਇਸਨੂੰ ਸਾਰਾਂਸ਼ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ। ਡਾਟਾ ਇਸੇ iPhone 'ਤੇ ਰਹਿੰਦਾ ਹੈ।"
+            "value" : "MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਇਸਨੂੰ ਸਾਰਾਂਸ਼ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਇਸਨੂੰ ਐਕਸਪੋਰਟ ਵਿੱਚ ਚਾਲੂ ਕਰੋ, ਤਾਂ ਐਪ ਰਿਪੋਰਟ ਵਿੱਚ ਤੁਹਾਡੀ ਨੀਂਦ ਅਤੇ ਮਾਹਵਾਰੀ ਚੱਕਰ ਵੀ ਜੋੜਦਾ ਹੈ। ਇਹ ਡਾਟਾ ਤੁਹਾਡੇ iPhone ਤੋਂ ਸਿਰਫ਼ ਉਸ ਰਿਪੋਰਟ ਵਿੱਚ ਬਾਹਰ ਜਾਂਦਾ ਹੈ ਜੋ ਤੁਸੀਂ ਸਾਂਝੀ ਕਰਦੇ ਹੋ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack odczytuje sen z ostatniej nocy z aplikacji Zdrowie i pokazuje go w Przeglądzie. Dane pozostają na tym iPhonie."
+            "value" : "MigraTrack odczytuje sen z ostatniej nocy z aplikacji Zdrowie i pokazuje go w Przeglądzie. Po włączeniu tej opcji w Eksporcie aplikacja dodaje do raportu także sen i cykl menstruacyjny. Te dane opuszczają iPhone’a tylko w raporcie udostępnionym przez użytkownika."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MigraTrack lê o sono da última noite no app Saúde e o mostra no resumo. Os dados ficam neste iPhone."
+            "value" : "O MigraTrack lê o sono da última noite no app Saúde e o mostra no resumo. Se você ativar isso em Exportar, o app também adiciona ao relatório seu sono e seu ciclo menstrual. Esses dados só saem do seu iPhone em um relatório que você compartilha."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MigraTrack lê o sono da última noite na app Saúde e mostra-o no resumo. Os dados ficam neste iPhone."
+            "value" : "O MigraTrack lê o sono da última noite na app Saúde e mostra-o no resumo. Se ativar esta opção em Exportar, a app também adiciona ao relatório o seu sono e o seu ciclo menstrual. Estes dados só saem do seu iPhone num relatório que o próprio partilha."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack citește somnul de azi-noapte din aplicația Sănătate și îl afișează în Rezumat. Datele rămân pe acest iPhone."
+            "value" : "MigraTrack citește somnul de azi-noapte din aplicația Sănătate și îl afișează în Rezumat. Dacă activați acest lucru în Export, aplicația adaugă în raport și somnul, și ciclul menstrual. Aceste date părăsesc iPhone-ul numai într-un raport pe care îl partajați."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack считывает сон прошлой ночи из приложения «Здоровье» и показывает его в сводке. Данные остаются на этом iPhone."
+            "value" : "MigraTrack считывает сон прошлой ночи из приложения «Здоровье» и показывает его в сводке. Если вы включите это в экспорте, приложение также добавит в отчёт сон и менструальный цикл. Эти данные покидают iPhone только в отчёте, которым вы делитесь."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack číta spánok z minulej noci z aplikácie Zdravie a zobrazuje ho v Prehľade. Údaje zostávajú v tomto iPhone."
+            "value" : "MigraTrack číta spánok z minulej noci z aplikácie Zdravie a zobrazuje ho v Prehľade. Ak to zapnete v Exporte, aplikácia pridá do správy aj váš spánok a menštruačný cyklus. Tieto údaje opustia váš iPhone iba v správe, ktorú zdieľate."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack prebere sinočnji spanec iz aplikacije Zdravje in ga prikaže v Povzetku. Podatki ostanejo v tem iPhonu."
+            "value" : "MigraTrack prebere sinočnji spanec iz aplikacije Zdravje in ga prikaže v Povzetku. Če to vklopite v Izvozu, aplikacija v poročilo doda tudi vaš spanec in menstrualni cikel. Ti podatki zapustijo vaš iPhone samo v poročilu, ki ga delite."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack läser nattens sömn från appen Hälsa och visar den i Översikt. Datan stannar på den här iPhonen."
+            "value" : "MigraTrack läser nattens sömn från appen Hälsa och visar den i Översikt. Om du slår på det i Exportera lägger appen även till din sömn och din menscykel i rapporten. Dessa data lämnar din iPhone endast i en rapport som du delar."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack நேற்றிரவு உறக்கத்தை Apple Health-இலிருந்து படித்துச் சுருக்கத்தில் காட்டுகிறது. தரவு இந்த iPhone-இலேயே இருக்கும்."
+            "value" : "MigraTrack நேற்றிரவு உறக்கத்தை Apple Health-இலிருந்து படித்துச் சுருக்கத்தில் காட்டுகிறது. ஏற்றுமதியில் இதை இயக்கினால், ஆப்ஸ் அறிக்கையில் உங்கள் உறக்கத்தையும் மாதவிடாய்ச் சுழற்சியையும் சேர்க்கும். நீங்கள் பகிரும் அறிக்கையில் மட்டுமே இந்தத் தரவு உங்கள் iPhone-ஐ விட்டு வெளியே செல்லும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack నిన్న రాత్రి నిద్రను Apple Health నుండి చదివి సారాంశంలో చూపుతుంది. డేటా ఈ iPhoneలోనే ఉంటుంది."
+            "value" : "MigraTrack నిన్న రాత్రి నిద్రను Apple Health నుండి చదివి సారాంశంలో చూపుతుంది. మీరు దీన్ని ఎగుమతిలో ఆన్ చేస్తే, యాప్ రిపోర్ట్‌కు మీ నిద్రను, నెలసరి చక్రాన్ని కూడా జోడిస్తుంది. ఈ డేటా మీరు షేర్ చేసే రిపోర్ట్‌లో మాత్రమే మీ iPhone బయటకు వెళ్తుంది."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack อ่านข้อมูลการนอนเมื่อคืนจากแอปสุขภาพเพื่อแสดงในหน้าสรุป ข้อมูลจะอยู่ใน iPhone เครื่องนี้เท่านั้น"
+            "value" : "MigraTrack อ่านข้อมูลการนอนเมื่อคืนจากแอปสุขภาพเพื่อแสดงในหน้าสรุป หากคุณเปิดใช้ในส่งออก แอปจะเพิ่มการนอนและรอบเดือนของคุณในรายงานด้วย ข้อมูลนี้ออกจาก iPhone ของคุณเฉพาะในรายงานที่คุณแชร์เท่านั้น"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack dün geceki uykunuzu Sağlık uygulamasından okur ve Özet’te gösterir. Veriler bu iPhone’da kalır."
+            "value" : "MigraTrack dün geceki uykunuzu Sağlık uygulamasından okur ve Özet’te gösterir. Bunu Dışa aktar bölümünde açarsanız uygulama rapora uykunuzu ve âdet döngünüzü de ekler. Bu veriler iPhone’unuzdan yalnızca paylaştığınız bir raporla çıkar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack зчитує сон минулої ночі з програми «Здоровʼя» і показує його у зведенні. Дані залишаються на цьому iPhone."
+            "value" : "MigraTrack зчитує сон минулої ночі з програми «Здоровʼя» і показує його у зведенні. Якщо ви ввімкнете це в експорті, програма також додасть до звіту сон і менструальний цикл. Ці дані залишають iPhone лише у звіті, яким ви ділитеся."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack پچھلی رات کی نیند Apple Health سے پڑھتا ہے اور اسے خلاصے میں دکھاتا ہے۔ ڈیٹا اسی iPhone پر رہتا ہے۔"
+            "value" : "MigraTrack پچھلی رات کی نیند Apple Health سے پڑھتا ہے اور اسے خلاصے میں دکھاتا ہے۔ اگر آپ اسے ایکسپورٹ میں فعال کریں تو ایپ رپورٹ میں آپ کی نیند اور ماہواری کا چکر بھی شامل کرتی ہے۔ یہ ڈیٹا آپ کے iPhone سے صرف اس رپورٹ میں باہر جاتا ہے جو آپ شیئر کرتے ہیں۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack đọc giấc ngủ đêm qua từ ứng dụng Sức khỏe để hiển thị trong Tổng quan. Dữ liệu chỉ ở trên iPhone này."
+            "value" : "MigraTrack đọc giấc ngủ đêm qua từ ứng dụng Sức khỏe để hiển thị trong Tổng quan. Nếu bạn bật trong mục Xuất, ứng dụng cũng thêm giấc ngủ và chu kỳ kinh nguyệt của bạn vào báo cáo. Dữ liệu này chỉ rời khỏi iPhone của bạn trong báo cáo mà bạn chia sẻ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack 会从“健康”读取昨晚的睡眠数据，并显示在概览中。数据只保存在这台 iPhone 上。"
+            "value" : "MigraTrack 会从“健康”读取昨晚的睡眠数据，并显示在概览中。如果您在“导出”中开启，本 App 还会将您的睡眠和月经周期添加到报告中。这些数据仅在您共享的报告中离开您的 iPhone。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack 會從「健康」讀取昨晚的睡眠資料，並顯示在摘要中。資料只保留在這部 iPhone 上。"
+            "value" : "MigraTrack 會從「健康」讀取昨晚的睡眠資料，並顯示在摘要中。如果您在「匯出」中開啟，本 App 也會將您的睡眠和月經週期加入報告。這些資料只會在您分享的報告中離開您的 iPhone。"
           }
         }
       }
@@ -320,307 +320,307 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يحفظ MigraTrack أي شيء في تطبيق «صحتي». هو يقرأ نوم الليلة الماضية فقط."
+            "value" : "لا يحفظ MigraTrack أي شيء في تطبيق «صحتي»."
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack нічога не захоўвае ў Apple Health. Ён толькі счытвае сон мінулай ночы."
+            "value" : "MigraTrack нічога не захоўвае ў Apple Health."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack не записва нищо в „Здраве“. Приложението само чете съня от изминалата нощ."
+            "value" : "MigraTrack не записва нищо в „Здраве“."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health-এ কিছুই সংরক্ষণ করে না। এটি শুধু গত রাতের ঘুম পড়ে।"
+            "value" : "MigraTrack Apple Health-এ কিছুই সংরক্ষণ করে না।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack no desa res a l’app Salut. Només llegeix la son d’aquesta nit."
+            "value" : "MigraTrack no desa res a l’app Salut."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack do aplikace Zdraví nic neukládá. Pouze čte spánek z minulé noci."
+            "value" : "MigraTrack do aplikace Zdraví nic neukládá."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack gemmer intet i appen Sundhed. Appen læser kun nattens søvn."
+            "value" : "MigraTrack gemmer intet i appen Sundhed."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack speichert nichts in Apple Health. Die App liest nur den Schlaf der letzten Nacht."
+            "value" : "MigraTrack speichert nichts in Apple Health."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το MigraTrack δεν αποθηκεύει τίποτα στην εφαρμογή «Υγεία». Διαβάζει μόνο τον χθεσινό ύπνο."
+            "value" : "Το MigraTrack δεν αποθηκεύει τίποτα στην εφαρμογή «Υγεία»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack does not save anything to Apple Health. It only reads last night's sleep."
+            "value" : "MigraTrack does not save anything to Apple Health."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack no guarda nada en la app Salud. Solo lee el sueño de anoche."
+            "value" : "MigraTrack no guarda nada en la app Salud."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack no guarda nada en la app Salud. Solo lee el sueño de anoche."
+            "value" : "MigraTrack no guarda nada en la app Salud."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ei tallenna mitään Terveys-appiin. Se lukee vain viime yön unen."
+            "value" : "MigraTrack ei tallenna mitään Terveys-appiin."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack n’enregistre rien dans l’app Santé. L’app lit seulement le sommeil de la nuit dernière."
+            "value" : "MigraTrack n’enregistre rien dans l’app Santé."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack n’enregistre rien dans l’app Santé. L’app lit seulement le sommeil de la nuit dernière."
+            "value" : "MigraTrack n’enregistre rien dans l’app Santé."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Healthમાં કંઈ પણ સાચવતું નથી. તે ફક્ત ગઈ રાતની ઊંઘ વાંચે છે."
+            "value" : "MigraTrack Apple Healthમાં કંઈ પણ સાચવતું નથી."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack לא שומר דבר ביישום ״בריאות״. הוא רק קורא את השינה של הלילה האחרון."
+            "value" : "MigraTrack לא שומר דבר ביישום ״בריאות״."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health में कुछ भी सेव नहीं करता। यह केवल पिछली रात की नींद पढ़ता है।"
+            "value" : "MigraTrack Apple Health में कुछ भी सेव नहीं करता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ne sprema ništa u aplikaciju Zdravlje. Samo čita san prošle noći."
+            "value" : "MigraTrack ne sprema ništa u aplikaciju Zdravlje."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A MigraTrack semmit sem ment az Egészség appba. Csak a tegnap éjjeli alvást olvassa be."
+            "value" : "A MigraTrack semmit sem ment az Egészség appba."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack tidak menyimpan apa pun ke app Kesehatan. App ini hanya membaca tidur semalam."
+            "value" : "MigraTrack tidak menyimpan apa pun ke app Kesehatan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack non salva nulla nell’app Salute. Legge solo il sonno di stanotte."
+            "value" : "MigraTrack non salva nulla nell’app Salute."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrackはヘルスケアにデータを書き込みません。昨夜の睡眠を読み取るだけです。"
+            "value" : "MigraTrackはヘルスケアにデータを書き込みません。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack «Денсаулық» қолданбасына ештеңе сақтамайды. Ол тек кешегі түнгі ұйқыны оқиды."
+            "value" : "MigraTrack «Денсаулық» қолданбасына ештеңе сақтамайды."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Healthಗೆ ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ. ಇದು ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು ಮಾತ್ರ ಓದುತ್ತದೆ."
+            "value" : "MigraTrack Apple Healthಗೆ ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack은 건강 앱에 아무것도 저장하지 않습니다. 어젯밤 수면만 읽습니다."
+            "value" : "MigraTrack은 건강 앱에 아무것도 저장하지 않습니다."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack nieko neįrašo į programą „Sveikata“. Ji tik nuskaito praėjusios nakties miegą."
+            "value" : "MigraTrack nieko neįrašo į programą „Sveikata“."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health-ൽ ഒന്നും സേവ് ചെയ്യുന്നില്ല. ഇത് ഇന്നലെ രാത്രിയിലെ ഉറക്കം മാത്രം വായിക്കുന്നു."
+            "value" : "MigraTrack Apple Health-ൽ ഒന്നും സേവ് ചെയ്യുന്നില്ല."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health मध्ये काहीही सेव्ह करत नाही. ते फक्त काल रात्रीची झोप वाचते."
+            "value" : "MigraTrack Apple Health मध्ये काहीही सेव्ह करत नाही."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack tidak menyimpan apa-apa ke dalam app Kesihatan. App ini hanya membaca tidur malam tadi."
+            "value" : "MigraTrack tidak menyimpan apa-apa ke dalam app Kesihatan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack lagrer ingenting i Helse-appen. Appen leser bare nattens søvn."
+            "value" : "MigraTrack lagrer ingenting i Helse-appen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack bewaart niets in de Gezondheid-app. De app leest alleen de slaap van vannacht."
+            "value" : "MigraTrack bewaart niets in de Gezondheid-app."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Healthରେ କିଛି ସେଭ୍ କରେ ନାହିଁ। ଏହା କେବଳ ଗତ ରାତିର ନିଦ ପଢ଼େ।"
+            "value" : "MigraTrack Apple Healthରେ କିଛି ସେଭ୍ କରେ ନାହିଁ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health ਵਿੱਚ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਕਰਦਾ। ਇਹ ਸਿਰਫ਼ ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ ਪੜ੍ਹਦਾ ਹੈ।"
+            "value" : "MigraTrack Apple Health ਵਿੱਚ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਕਰਦਾ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack nic nie zapisuje w aplikacji Zdrowie. Odczytuje tylko sen z ostatniej nocy."
+            "value" : "MigraTrack nic nie zapisuje w aplikacji Zdrowie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MigraTrack não salva nada no app Saúde. Ele só lê o sono da última noite."
+            "value" : "O MigraTrack não salva nada no app Saúde."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MigraTrack não guarda nada na app Saúde. Apenas lê o sono da última noite."
+            "value" : "O MigraTrack não guarda nada na app Saúde."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack nu salvează nimic în aplicația Sănătate. Citește doar somnul de azi-noapte."
+            "value" : "MigraTrack nu salvează nimic în aplicația Sănătate."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ничего не сохраняет в приложение «Здоровье». Оно только считывает сон прошлой ночи."
+            "value" : "MigraTrack ничего не сохраняет в приложение «Здоровье»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack do aplikácie Zdravie nič neukladá. Iba číta spánok z minulej noci."
+            "value" : "MigraTrack do aplikácie Zdravie nič neukladá."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack v aplikacijo Zdravje ne shrani ničesar. Samo prebere sinočnji spanec."
+            "value" : "MigraTrack v aplikacijo Zdravje ne shrani ničesar."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack sparar ingenting i appen Hälsa. Appen läser bara nattens sömn."
+            "value" : "MigraTrack sparar ingenting i appen Hälsa."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Health-இல் எதையும் சேமிக்காது. இது நேற்றிரவு உறக்கத்தை மட்டுமே படிக்கிறது."
+            "value" : "MigraTrack Apple Health-இல் எதையும் சேமிக்காது."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack Apple Healthలో దేనినీ సేవ్ చేయదు. ఇది నిన్న రాత్రి నిద్రను మాత్రమే చదువుతుంది."
+            "value" : "MigraTrack Apple Healthలో దేనినీ సేవ్ చేయదు."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack ไม่บันทึกข้อมูลใดๆ ลงในแอปสุขภาพ แอปจะอ่านเฉพาะข้อมูลการนอนเมื่อคืนเท่านั้น"
+            "value" : "MigraTrack ไม่บันทึกข้อมูลใดๆ ลงในแอปสุขภาพ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack, Sağlık uygulamasına hiçbir şey kaydetmez. Yalnızca dün geceki uykunuzu okur."
+            "value" : "MigraTrack, Sağlık uygulamasına hiçbir şey kaydetmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack нічого не зберігає в програмі «Здоровʼя». Вона лише зчитує сон минулої ночі."
+            "value" : "MigraTrack нічого не зберігає в програмі «Здоровʼя»."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack، Apple Health میں کچھ بھی محفوظ نہیں کرتا۔ یہ صرف پچھلی رات کی نیند پڑھتا ہے۔"
+            "value" : "MigraTrack، Apple Health میں کچھ بھی محفوظ نہیں کرتا۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack không lưu gì vào ứng dụng Sức khỏe. Ứng dụng chỉ đọc giấc ngủ đêm qua."
+            "value" : "MigraTrack không lưu gì vào ứng dụng Sức khỏe."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack 不会向“健康”写入任何数据，只会读取昨晚的睡眠。"
+            "value" : "MigraTrack 不会向“健康”写入任何数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MigraTrack 不會向「健康」寫入任何資料，只會讀取昨晚的睡眠。"
+            "value" : "MigraTrack 不會向「健康」寫入任何資料。"
           }
         }
       }

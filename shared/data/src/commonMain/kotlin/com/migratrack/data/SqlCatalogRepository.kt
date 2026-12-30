@@ -5,6 +5,7 @@ import app.cash.sqldelight.coroutines.mapToList
 import com.migratrack.data.db.Custom_medication
 import com.migratrack.data.db.Custom_trigger
 import com.migratrack.data.db.MigraTrackDatabase
+import com.migratrack.domain.model.DrugClass
 import com.migratrack.domain.model.Medication
 import com.migratrack.domain.model.MedicationCatalog
 import com.migratrack.domain.model.MedicationRole
@@ -47,10 +48,10 @@ internal class SqlCatalogRepository(
         row.toDomain()
     }
 
-    override suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole): Medication =
+    override suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole, drugClass: DrugClass?): Medication =
         withContext(dispatcher) {
-            val row = Custom_medication("custom-medication-${newId()}", name.trim(), dose.trim(), role.name, clock.now().toEpochMilliseconds())
-            queries.insertCustomMedication(row.id, row.name, row.dose, row.role, row.created_at)
+            val row = Custom_medication("custom-medication-${newId()}", name.trim(), dose.trim(), role.name, clock.now().toEpochMilliseconds(), drugClass?.name)
+            queries.insertCustomMedication(row.id, row.name, row.dose, row.role, row.created_at, row.drug_class)
             row.toDomain()
         }
 }
@@ -64,4 +65,5 @@ private fun Custom_medication.toDomain() = Medication(
     dose = dose,
     role = enumOrNull<MedicationRole>(role) ?: MedicationRole.Acute,
     isCustom = true,
+    drugClass = drug_class?.let { enumOrNull<DrugClass>(it) },
 )

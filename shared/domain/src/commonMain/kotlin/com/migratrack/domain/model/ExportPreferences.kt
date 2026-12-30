@@ -5,6 +5,9 @@ data class ExportPreferences(
     val includeSymptoms: Boolean = true,
     val includePainCharts: Boolean = true,
     val includeTriggers: Boolean = true,
+    /** Off by default: these sections put Apple Health data in a file that the user shares. */
+    val includeCycle: Boolean = false,
+    val includeSleep: Boolean = false,
     val range: ExportRange = ExportRange.Last90Days,
 )
 

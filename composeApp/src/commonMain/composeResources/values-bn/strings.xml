@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s মাঝারি</string>
     <string name="pain_scale_high">%1$s অসহ্য</string>
     <string name="medication_remove">%1$s সরান</string>
+    <string name="medication_class_message">এটি কোন ধরনের ওষুধ?</string>
+    <string name="medication_class_triptan">ট্রিপটান</string>
+    <string name="medication_class_simple_analgesic">সাধারণ ব্যথানাশক, যেমন আইবুপ্রোফেন</string>
+    <string name="medication_class_other">অন্য বা নিশ্চিত নই</string>
     <string name="duration_minutes">%1$s মিনিট</string>
     <string name="duration_hours_minutes">%1$s ঘণ্টা %2$s মিনিট</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">ঘুমানোর সময় Apple Watch পরুন বা স্বাস্থ্য অ্যাপে ঘুম ট্র্যাক করুন। অ্যাক্সেস বন্ধ করে থাকলে সেটিংস › স্বাস্থ্য-এ তা চালু করুন।</string>
     <string name="summary_sleep_caption">ঘুম</string>
     <string name="summary_sleep_connect_title">সারসংক্ষেপে গত রাতের ঘুম দেখুন</string>
-    <string name="summary_sleep_connect_body">MigraTrack গত রাতের ঘুম Apple Health থেকে পড়ে। ডেটা এই iPhone-এই থাকে।</string>
+    <string name="summary_sleep_connect_body">MigraTrack গত রাতের ঘুম Apple Health থেকে পড়ে। এই ডেটা আপনার iPhone থেকে শুধু আপনার শেয়ার করা রিপোর্টে বাইরে যায়।</string>
     <string name="summary_sleep_connect_button">Apple Health যুক্ত করুন</string>
     <string name="summary_last_episode">শেষ অ্যাটাক</string>
     <string name="summary_last_episode_none">এখনো নেই</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">লেখা ট্রিগার ও তাদের সংখ্যা</string>
     <string name="export_pain_charts">ব্যথার তীব্রতার চার্ট</string>
     <string name="export_pain_charts_subtitle">সময়ের সঙ্গে ব্যথার তীব্রতা, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">মাসিক চক্র</string>
+    <string name="export_health_subtitle">মাইগ্রেনের দিনের সঙ্গে তুলনা, Apple Health থেকে</string>
     <string name="export_pdf">PDF রিপোর্ট এক্সপোর্ট করুন</string>
     <string name="export_excel">Excel (.xlsx) এক্সপোর্ট করুন</string>
     <string name="export_share">শেয়ার করুন</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">মাইগ্রেনের দিন</string>
     <string name="report_stat_pain_free_days">ব্যথামুক্ত দিন</string>
     <string name="report_stat_average_intensity">গড় তীব্রতা /10</string>
+    <string name="report_monthly_title">মাসভিত্তিক সারসংক্ষেপ</string>
+    <string name="report_column_month">মাস</string>
+    <string name="report_column_triptan_days">ট্রিপটানের দিন</string>
+    <string name="report_column_analgesic_days">সাধারণ ব্যথানাশকের দিন</string>
+    <string name="report_column_acute_days">অ্যাটাকের ওষুধের দিন</string>
+    <string name="report_overuse_note">* ওষুধের অতিরিক্ত ব্যবহারের ICHD-3 সীমায় পৌঁছেছে: মাসে %1$s দিন ট্রিপটান বা %2$s দিন সাধারণ ব্যথানাশক, %3$s মাসের বেশি সময় ধরে। এটি রোগনির্ণয় নয়।</string>
+    <string name="report_average_duration">গড় সময়কাল</string>
+    <string name="report_intakes_per_episode">প্রতি অ্যাটাকে নেওয়া ওষুধ</string>
+    <string name="report_no_health_data">Apple Health-এ এই সময়সীমার কোনো ডেটা নেই।</string>
+    <string name="report_cycle_title">মাসিক চক্র</string>
+    <string name="report_cycle_window">দিন %1$s থেকে %2$s</string>
+    <string name="report_cycle_other_days">অন্যান্য দিন</string>
+    <string name="report_cycle_share">এই দিনগুলোতে মাইগ্রেনসহ চক্র</string>
+    <string name="report_cycle_note">দিন 1 হলো মাসিকের প্রথম দিন। দিন 0 নেই। তুলনাটি কোনো কারণ দেখায় না।</string>
+    <string name="report_cycle_too_few">তুলনার জন্য প্রয়োজনীয় সম্পূর্ণ ডেটাসহ মাসিক: %1$s।</string>
+    <string name="report_cycle_day">চক্রের দিন: %1$s</string>
+    <string name="report_sleep_title">ঘুম</string>
+    <string name="report_sleep_before_migraine">মাইগ্রেনের দিনের আগে</string>
+    <string name="report_sleep_before_pain_free">ব্যথামুক্ত দিনের আগে</string>
+    <string name="report_sleep_average">গড় ঘুম</string>
+    <string name="report_sleep_awake">রাতে জেগে থাকার গড় সময়</string>
+    <string name="report_sleep_short">ছোট রাত</string>
+    <string name="report_sleep_note">ছোট রাত রোগীর ঘুমের মধ্যমার (%1$s) চেয়ে অন্তত 1 ঘণ্টা কম। জাগার আগে অ্যাটাক শুরু হলে রাতটি গণনা হয় না। তুলনাটি কোনো কারণ দেখায় না।</string>
+    <string name="report_sleep_missing">ডেটা ছাড়া রাত: %1$s</string>
+    <string name="report_sleep_too_few">তুলনার জন্য প্রতিটি ধরনের প্রয়োজনীয় রাত: %1$s।</string>
+    <string name="report_sleep_before">ঘুম %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ট্র্যাকিং %1$s তারিখে শুরু হয়েছে। এই সময়সীমার আগের %2$s দিনের কোনো রেকর্ড নেই, এবং তা ব্যথামুক্ত দিন হিসেবে গোনা হয় না।</item>
         <item quantity="other">ট্র্যাকিং %1$s তারিখে শুরু হয়েছে। এই সময়সীমার আগের %2$s দিনের কোনো রেকর্ড নেই, এবং সেগুলো ব্যথামুক্ত দিন হিসেবে গোনা হয় না।</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">ওষুধ</string>
     <string name="report_header_dose">ডোজ</string>
     <string name="report_header_date">তারিখ</string>
+    <string name="report_header_sleep">ঘুম (মিনিট)</string>
+    <string name="report_header_awake">জাগরণ (মিনিট)</string>
     <string name="report_header_peak_pain">ব্যথার সর্বোচ্চ তীব্রতা (1–10, 0 = ব্যথামুক্ত)</string>
     <string name="report_header_day">দিন</string>
     <string name="report_header_field">ক্ষেত্র</string>

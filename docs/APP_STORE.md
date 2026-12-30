@@ -110,7 +110,7 @@ Apple defines "collect" as sending data off the device so that the developer or 
 | Data | Where it goes | Collected? |
 |---|---|---|
 | Episodes, baseline profile, name | The app database on the iPhone | No |
-| Sleep from HealthKit | Read on the iPhone, never sent | No |
+| Sleep and menstruation from HealthKit | Read on the iPhone for the Summary and for each report. Not stored, and never sent to a server | No |
 | Episodes between iPhone and Apple Watch | WatchConnectivity, directly between the user's own devices | No |
 | PDF and Excel reports | Leave the device only when the user shares them | No |
 
@@ -181,7 +181,9 @@ In Insights, tap the month button (for example "Dec 2026") to open the calendar,
 In Export, select a period and tap Export PDF Report or Export as Excel. A report leaves the device only when the user shares it.
 
 HEALTHKIT (OPTIONAL)
-On the Summary, tap Connect Apple Health and allow Sleep. The app reads only sleep analysis, to show last night's sleep on the Summary. It writes nothing to HealthKit. All other features work without this permission.
+On the Summary, tap Connect Apple Health and allow Sleep. The app shows last night's sleep on the Summary.
+In Export, turn on Sleep or Menstrual Cycle. The app then asks for that permission, and the report compares the sleep or the cycle days with the migraine days. Both options are off by default.
+The app reads only sleep analysis and menstrual flow. It does not store them, and it writes nothing to HealthKit. The data leaves the iPhone only in a report that the user shares. All other features work without these permissions.
 
 APPLE WATCH
 Open the iPhone app once after the setup. On the watch, tap Log Migraine, turn the Digital Crown to set the intensity, and tap Save Episode. Add Details adds medications and symptoms. The episode shows on the iPhone.

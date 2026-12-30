@@ -2,7 +2,7 @@
 
 Tento překlad slouží pro vaše pohodlí. Právně závazný je anglický text.
 
-Platné od 16. října 2026
+Platné od 30. prosince 2026
 
 ## Shrnutí
 
@@ -22,7 +22,9 @@ Tato data zůstávají v databázi uvnitř aplikace ve vašem iPhonu. Zůstávaj
 
 S vaším svolením aplikace čte váš spánek z aplikace Zdraví, aby ukázala spánek z minulé noci. Aplikace do aplikace Zdraví nic nezapisuje.
 
-Data o spánku neopouštějí váš iPhone. Svolení můžete kdykoli odebrat v aplikaci Zdraví.
+Pokud to zapnete v Exportu, aplikace přidá do zprávy také váš spánek a menstruační cyklus. Tato data opustí váš iPhone jen ve zprávě, kterou sdílíte.
+
+Svolení můžete kdykoli odebrat v aplikaci Zdraví.
 
 ## Apple Watch
 

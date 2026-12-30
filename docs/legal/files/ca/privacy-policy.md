@@ -2,7 +2,7 @@
 
 Aquesta traducció és per a la vostra comoditat. Només el text en anglès té validesa jurídica.
 
-En vigor des del 16 d’octubre de 2026
+En vigor des del 30 de desembre de 2026
 
 ## Resum
 
@@ -22,7 +22,9 @@ Aquestes dades es queden en una base de dades dins de l’app al vostre iPhone. 
 
 Amb el vostre permís, l’app llegeix la son de l’app Salut per mostrar la son d’aquesta nit. L’app no escriu res a Salut.
 
-Les dades de son no surten del vostre iPhone. Podeu retirar el permís a l’app Salut en qualsevol moment.
+Si ho activeu a Exporta, l’app també afegeix a l’informe la vostra son i el vostre cicle menstrual. Aquestes dades només surten del vostre iPhone en un informe que compartiu.
+
+Podeu retirar el permís a l’app Salut en qualsevol moment.
 
 ## Apple Watch
 

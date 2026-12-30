@@ -39,11 +39,11 @@ import com.migratrack.app.ui.nameText
 import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
-import com.migratrack.domain.model.Medication
 import com.migratrack.domain.model.MedicationRole
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.model.Trigger
+import com.migratrack.domain.usecase.DraftIntake
 import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.EpisodeInProgress
 import com.migratrack.domain.usecase.toDraft
@@ -166,18 +166,37 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
         edit { it.copy(triggers = it.triggers + trigger) }
     }
 
-    fun removeMedication(medication: Medication) =
-        edit { draft -> draft.copy(medications = draft.medications.filterNot { it.id == medication.id }) }
+    fun removeMedication(index: Int) =
+        edit { draft -> draft.copy(medications = draft.medications.filterIndexed { i, _ -> i != index }) }
+
+    /** A medication can come before the start, during the aura, or after the end. */
+    fun pickTakenAt(index: Int) = viewModelScope.launch {
+        val draft = _state.value.draft ?: return@launch
+        val intake = draft.medications.getOrNull(index) ?: return@launch
+        val now = graph.clock.now()
+        val picked = graph.services.dialogs.pickDate(
+            title = intake.medication.nameText.load(),
+            initial = intake.takenAt ?: draft.startedAt ?: now,
+            latest = now,
+            mode = DatePickerMode.DateAndTime,
+        ) ?: return@launch
+        // The picker has no seconds, so a time in the minute of the start means the start.
+        val atStart = picked.epochSeconds / 60 == (draft.startedAt ?: now).epochSeconds / 60
+        edit { current ->
+            current.copy(medications = current.medications.mapIndexed { i, it -> if (i == index) it.copy(takenAt = if (atStart) null else picked) else it })
+        }
+    }
 
     fun clearMedications() = edit { it.copy(medications = emptyList()) }
 
-    /** Native action sheet: blueprint medications first, then the rest of the catalog, then a custom entry. */
+    /**
+     * Native action sheet: blueprint medications first, then the rest of the catalog, then a custom entry.
+     * It keeps the medications the form has, because the user can take a second dose.
+     */
     fun addMedication() = viewModelScope.launch {
         val draft = _state.value.draft ?: return@launch
         val blueprint = graph.profiles.baseline()?.medicationIds.orEmpty()
-        val taken = draft.medications.map { it.id }.toSet()
         val candidates = graph.catalog.medications()
-            .filter { it.id !in taken }
             .sortedWith(compareBy({ it.id !in blueprint }, { it.role != MedicationRole.Acute }))
         val dialogs = graph.services.dialogs
         val choice = dialogs.chooseAction(
@@ -195,9 +214,15 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
                 confirmTitle = getString(Res.string.common_add),
             )?.trim()
             if (name.isNullOrEmpty()) return@launch
-            graph.catalog.addCustomMedication(name, dose = "", role = MedicationRole.Acute)
+            graph.catalog.addCustomMedication(name, dose = "", role = MedicationRole.Acute, drugClass = dialogs.chooseDrugClass(name))
         }
-        edit { it.copy(medications = it.medications + medication) }
+        val now = graph.clock.now()
+        edit {
+            val takenAt = if (it.startedAt != null && it.isOngoing(now)) now else null
+            it.copy(medications = it.medications + DraftIntake(medication, takenAt))
+        }
+        // Two doses of one medication differ only in the time.
+        if (draft.medications.any { it.medication.id == medication.id }) pickTakenAt(draft.medications.size)
     }
 
     fun pickStart() = viewModelScope.launch {

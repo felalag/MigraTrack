@@ -9,6 +9,7 @@ import com.migratrack.app.platform.SheetAction
 import com.migratrack.app.platform.SystemDialogs
 import com.migratrack.data.AppleDatabase
 import com.migratrack.data.LocalStore
+import com.migratrack.domain.platform.NoMenstruationDataSource
 import com.migratrack.domain.platform.NoSleepDataSource
 import com.migratrack.export.ExportFile
 import com.migratrack.export.pdf.PdfRenderer
@@ -50,6 +51,7 @@ class ExportFailureTest {
                 dialogs = dialogs,
                 files = BrokenFiles,
                 sleep = NoSleepDataSource,
+                menstruation = NoMenstruationDataSource,
                 pdfRenderer = PdfRenderer { _, _, _ -> ByteArray(1) },
                 appInfo = AppInfo(version = "1.0", build = "1", isDebug = true),
             ),

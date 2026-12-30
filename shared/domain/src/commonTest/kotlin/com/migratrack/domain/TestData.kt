@@ -1,6 +1,7 @@
 package com.migratrack.domain
 
 import com.migratrack.domain.model.BaselineProfile
+import com.migratrack.domain.model.DrugClass
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.ExportPreferences
@@ -82,6 +83,6 @@ class InMemoryCatalog : CatalogRepository {
     override suspend fun medications() = medications.value
     override suspend fun addCustomTrigger(name: String) =
         Trigger("custom-$name", name, TriggerCategory.Custom, isCustom = true).also { triggers.value += it }
-    override suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole) =
-        Medication("custom-$name", name, dose, role, isCustom = true).also { medications.value += it }
+    override suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole, drugClass: DrugClass?) =
+        Medication("custom-$name", name, dose, role, isCustom = true, drugClass = drugClass).also { medications.value += it }
 }

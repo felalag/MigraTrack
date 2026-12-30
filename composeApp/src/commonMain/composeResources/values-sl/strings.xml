@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Opazna</string>
     <string name="pain_scale_high">%1$s Hromeča</string>
     <string name="medication_remove">Odstrani %1$s</string>
+    <string name="medication_class_message">Katera vrsta zdravila je to?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Preprosto zdravilo proti bolečinam, npr. ibuprofen</string>
+    <string name="medication_class_other">Drugo ali ne vem</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -84,7 +88,7 @@
     <string name="summary_sleep_hint">Med spanjem nosite Apple Watch ali spremljajte spanec v aplikaciji Zdravje. Če ste dostop izklopili, ga vklopite v Nastavitve › Zdravje.</string>
     <string name="summary_sleep_caption">Spanec</string>
     <string name="summary_sleep_connect_title">Sinočnji spanec v Povzetku</string>
-    <string name="summary_sleep_connect_body">MigraTrack prebere sinočnji spanec iz aplikacije Zdravje. Podatki ostanejo v tem iPhonu.</string>
+    <string name="summary_sleep_connect_body">MigraTrack prebere sinočnji spanec iz aplikacije Zdravje. Ti podatki zapustijo vaš iPhone samo v poročilu, ki ga delite.</string>
     <string name="summary_sleep_connect_button">Poveži aplikacijo Zdravje</string>
     <string name="summary_last_episode">Zadnji napad</string>
     <string name="summary_last_episode_none">Še nobenega</string>
@@ -238,6 +242,8 @@
     <string name="export_triggers_subtitle">Označeni sprožilci in njihova pogostost</string>
     <string name="export_pain_charts">Grafi jakosti bolečine</string>
     <string name="export_pain_charts_subtitle">Potek jakosti bolečine, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Menstrualni cikel</string>
+    <string name="export_health_subtitle">Primerjava z dnevi z migreno, iz aplikacije Zdravje</string>
     <string name="export_pdf">Izvozi poročilo PDF</string>
     <string name="export_excel">Izvozi v Excel (.xlsx)</string>
     <string name="export_share">Deli</string>
@@ -499,6 +505,32 @@
     <!-- Equal to the watch caption, max 16 characters there: "Pain-free". -->
     <string name="report_stat_pain_free_days">Brez bolečin</string>
     <string name="report_stat_average_intensity">Povprečna jakost /10</string>
+    <string name="report_monthly_title">Mesečni povzetek</string>
+    <string name="report_column_month">Mesec</string>
+    <string name="report_column_triptan_days">Dnevi s triptanom</string>
+    <string name="report_column_analgesic_days">Dnevi s preprostim analgetikom</string>
+    <string name="report_column_acute_days">Dnevi z zdravilom ob napadu</string>
+    <string name="report_overuse_note">* Doseže mejo ICHD-3 za čezmerno uporabo zdravil: %1$s dni s triptanom ali %2$s dni s preprostim analgetikom na mesec, dlje kot %3$s mesece. To ni diagnoza.</string>
+    <string name="report_average_duration">Povprečno trajanje</string>
+    <string name="report_intakes_per_episode">Vzeta zdravila na napad</string>
+    <string name="report_no_health_data">Aplikacija Zdravje nima podatkov za to obdobje.</string>
+    <string name="report_cycle_title">Menstrualni cikel</string>
+    <string name="report_cycle_window">Dnevi od %1$s do %2$s</string>
+    <string name="report_cycle_other_days">Drugi dnevi</string>
+    <string name="report_cycle_share">Cikli z migreno v teh dneh</string>
+    <string name="report_cycle_note">Dan 1 je prvi dan menstruacije. Dneva 0 ni. Primerjava ne kaže vzroka.</string>
+    <string name="report_cycle_too_few">Število menstruacij s popolnimi podatki, potrebno za primerjavo: %1$s.</string>
+    <string name="report_cycle_day">Dan cikla: %1$s</string>
+    <string name="report_sleep_title">Spanec</string>
+    <string name="report_sleep_before_migraine">Pred dnevi z migreno</string>
+    <string name="report_sleep_before_pain_free">Pred dnevi brez bolečin</string>
+    <string name="report_sleep_average">Povprečni spanec</string>
+    <string name="report_sleep_awake">Povprečni čas budnosti</string>
+    <string name="report_sleep_short">Kratke noči</string>
+    <string name="report_sleep_note">Kratka noč je vsaj 1 uro pod mediano spanca pacienta (%1$s). Noč ne šteje, če se napad začne pred prebujanjem. Primerjava ne kaže vzroka.</string>
+    <string name="report_sleep_missing">Noči brez podatkov: %1$s</string>
+    <string name="report_sleep_too_few">Število noči vsake vrste, potrebno za primerjavo: %1$s.</string>
+    <string name="report_sleep_before">Spanec %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Spremljanje se je začelo %1$s. %2$s prejšnji dan tega obdobja nima zapisov in se ne šteje kot dan brez bolečin.</item>
         <item quantity="two">Spremljanje se je začelo %1$s. %2$s prejšnja dneva tega obdobja nimata zapisov in se ne štejeta kot dneva brez bolečin.</item>
@@ -582,6 +614,8 @@
     <string name="report_header_medication">Zdravilo</string>
     <string name="report_header_dose">Odmerek</string>
     <string name="report_header_date">Datum</string>
+    <string name="report_header_sleep">Spanec (min)</string>
+    <string name="report_header_awake">Budnost (min)</string>
     <string name="report_header_peak_pain">Največja jakost bolečine (1–10, 0 = brez bolečin)</string>
     <string name="report_header_day">Dan</string>
     <string name="report_header_field">Polje</string>

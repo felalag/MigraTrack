@@ -37,7 +37,7 @@
     <string name="strip_legend_not_tracked">Sem dados</string>
     <string name="summary_sleep_not_recorded">Sem registo</string>
     <string name="summary_sleep_hint">Use o Apple Watch para dormir ou registe o sono na app Saúde. Se desativou o acesso, ative-o em Definições › Saúde.</string>
-    <string name="summary_sleep_connect_body">O MigraTrack lê o sono da última noite na app Saúde. Os dados ficam neste iPhone.</string>
+    <string name="summary_sleep_connect_body">O MigraTrack lê o sono da última noite na app Saúde. Estes dados só saem do seu iPhone num relatório que o próprio partilha.</string>
     <string name="summary_sleep_connect_button">Ligar à app Saúde</string>
 
     <!-- Episode form -->
@@ -192,4 +192,8 @@
     <string name="trigger_emotional_stress_description">Durante o stress ou quando ele acaba</string>
     <string name="trigger_screen_fatigue_description">Muito tempo em frente a um ecrã</string>
     <string name="trigger_alcohol_description">Vinho, cerveja, bebidas espirituosas</string>
+    <string name="export_health_subtitle">Comparação com os dias de enxaqueca, da app Saúde</string>
+    <string name="report_intakes_per_episode">Tomas de medicamentos por crise</string>
+    <string name="report_no_health_data">A app Saúde não tem dados deste período.</string>
+    <string name="report_sleep_note">Uma noite curta fica pelo menos 1 hora abaixo da mediana de sono do doente (%1$s). Uma noite não conta quando a crise começa antes de o doente acordar. A comparação não indica uma causa.</string>
 </resources>

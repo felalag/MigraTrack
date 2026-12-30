@@ -62,7 +62,7 @@ class SyncTest {
         assertEquals(listOf(recent.id), watch.episodes.observeAll().first().map { it.id })
         val preset = watchSync.preset()
         assertEquals(PainIntensity(6), preset.intensity)
-        assertEquals(listOf("Ibuprofen 400mg"), preset.medications.map { it.displayName })
+        assertEquals(listOf("Ibuprofen 400mg"), preset.medications.map { it.medication.displayName })
         assertTrue(watchSync.isLinked())
     }
 
@@ -370,13 +370,30 @@ class SyncTest {
     fun aMedicationKeepsItsRowWhenTheUserUnchecksItOnTheWatch() = runTest {
         phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
         watchSync.applyContext(phoneSync.context())
-        val taken = watchSync.preset().medications.map { MedicationIntake(it.id, it.name, it.dose, now) }
+        val taken = watchSync.preset().medications.map { MedicationIntake(it.medication.id, it.medication.name, it.medication.dose, now) }
         val logged = watchEdit(watchLog()) { it.copy(medications = taken) }
         val rows = watchSync.medicationChoices(logged)
 
         val unchecked = watchEdit(logged) { episode -> episode.copy(medications = episode.medications.drop(1)) }
 
         assertEquals(rows, watchSync.medicationChoices(unchecked))
+    }
+
+    @Test
+    fun turningOnAMedicationOnTheWatchKeepsBothDosesFromThePhone() = runTest {
+        phone.profiles.saveBaseline(BaselineProfile.Initial.copy(medicationIds = setOf("ibuprofen-400", "sumatriptan-50")))
+        val logged = phoneLog(daysAgo = 0)
+        val doses = listOf(1, 2).map { MedicationIntake("ibuprofen-400", "Ibuprofen", "400mg", logged.startedAt + it.minutes) }
+        phone.episodes.add(logged.copy(medications = doses))
+        watchSync.applyContext(phoneSync.context())
+        val onWatch = requireNotNull(watch.episodes.find(logged.id))
+        assertEquals(doses, onWatch.medications)
+
+        assertEquals(doses, watchSync.withMedication(onWatch, "ibuprofen-400", isTaken = true).medications)
+        val both = watchSync.withMedication(onWatch, "sumatriptan-50", isTaken = true)
+        assertEquals(listOf("ibuprofen-400", "ibuprofen-400", "sumatriptan-50"), both.medications.map { it.medicationId })
+        assertNull(both.enteredTime(both.medications.last()))
+        assertEquals(emptyList(), watchSync.withMedication(onWatch, "ibuprofen-400", isTaken = false).medications)
     }
 
     @Test

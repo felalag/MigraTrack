@@ -2,7 +2,7 @@
 
 Deze vertaling is er alleen voor uw gemak. Alleen de Engelse tekst is juridisch bindend.
 
-Geldig vanaf 16 oktober 2026
+Geldig vanaf 30 december 2026
 
 ## Samenvatting
 
@@ -22,7 +22,9 @@ Deze gegevens blijven in een database in de app op uw iPhone. Ze blijven daar to
 
 Met uw toestemming leest de app uw slaap uit de Gezondheid-app om de slaap van vannacht te tonen. De app schrijft niets naar Gezondheid.
 
-Slaapgegevens verlaten uw iPhone niet. U kunt de toestemming op elk moment intrekken in de Gezondheid-app.
+Als u dit inschakelt in Exporteren, voegt de app ook uw slaap en uw menstruatiecyclus toe aan het rapport. Deze gegevens verlaten uw iPhone alleen in een rapport dat u deelt.
+
+U kunt de toestemming op elk moment intrekken in de Gezondheid-app.
 
 ## Apple Watch
 

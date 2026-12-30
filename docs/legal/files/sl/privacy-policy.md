@@ -2,7 +2,7 @@
 
 Ta prevod je zgolj v pomoč. Pravno zavezujoče je besedilo v angleščini.
 
-Velja od 16. oktobra 2026
+Velja od 30. decembra 2026
 
 ## Povzetek
 
@@ -22,7 +22,9 @@ Ti podatki ostanejo v zbirki podatkov v aplikaciji v vašem iPhonu. Tam ostanejo
 
 Z vašim dovoljenjem aplikacija prebere vaš spanec iz aplikacije Zdravje, da prikaže sinočnji spanec. Aplikacija v aplikacijo Zdravje ne zapiše ničesar.
 
-Podatki o spanju ne zapustijo vašega iPhona. Dovoljenje lahko kadar koli odstranite v aplikaciji Zdravje.
+Če to vklopite v Izvozu, aplikacija v poročilo doda tudi vaš spanec in menstrualni cikel. Ti podatki zapustijo vaš iPhone samo v poročilu, ki ga delite.
+
+Dovoljenje lahko kadar koli odstranite v aplikaciji Zdravje.
 
 ## Apple Watch
 

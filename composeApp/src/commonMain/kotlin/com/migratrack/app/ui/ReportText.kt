@@ -3,6 +3,7 @@ package com.migratrack.app.ui
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.allPluralStringResources
 import com.migratrack.app.generated.resources.allStringResources
+import com.migratrack.app.generated.resources.report_average_duration
 import com.migratrack.app.generated.resources.report_baseline_diagnoses
 import com.migratrack.app.generated.resources.report_baseline_duration
 import com.migratrack.app.generated.resources.report_baseline_frequency
@@ -10,13 +11,24 @@ import com.migratrack.app.generated.resources.report_baseline_intensity
 import com.migratrack.app.generated.resources.report_baseline_title
 import com.migratrack.app.generated.resources.report_baseline_treatments
 import com.migratrack.app.generated.resources.report_baseline_triggers
+import com.migratrack.app.generated.resources.report_column_acute_days
+import com.migratrack.app.generated.resources.report_column_analgesic_days
 import com.migratrack.app.generated.resources.report_column_date_time
 import com.migratrack.app.generated.resources.report_column_duration
 import com.migratrack.app.generated.resources.report_column_epicenter
 import com.migratrack.app.generated.resources.report_column_medications
+import com.migratrack.app.generated.resources.report_column_month
 import com.migratrack.app.generated.resources.report_column_pain
 import com.migratrack.app.generated.resources.report_column_symptoms
 import com.migratrack.app.generated.resources.report_column_triggers
+import com.migratrack.app.generated.resources.report_column_triptan_days
+import com.migratrack.app.generated.resources.report_cycle_day
+import com.migratrack.app.generated.resources.report_cycle_note
+import com.migratrack.app.generated.resources.report_cycle_other_days
+import com.migratrack.app.generated.resources.report_cycle_share
+import com.migratrack.app.generated.resources.report_cycle_title
+import com.migratrack.app.generated.resources.report_cycle_too_few
+import com.migratrack.app.generated.resources.report_cycle_window
 import com.migratrack.app.generated.resources.report_day_migraine
 import com.migratrack.app.generated.resources.report_day_not_tracked
 import com.migratrack.app.generated.resources.report_day_pain_free
@@ -26,6 +38,7 @@ import com.migratrack.app.generated.resources.report_duration_minutes
 import com.migratrack.app.generated.resources.report_episode_count
 import com.migratrack.app.generated.resources.report_episodes_title
 import com.migratrack.app.generated.resources.report_generated
+import com.migratrack.app.generated.resources.report_header_awake
 import com.migratrack.app.generated.resources.report_header_date
 import com.migratrack.app.generated.resources.report_header_day
 import com.migratrack.app.generated.resources.report_header_dose
@@ -38,11 +51,13 @@ import com.migratrack.app.generated.resources.report_header_medication
 import com.migratrack.app.generated.resources.report_header_medications
 import com.migratrack.app.generated.resources.report_header_pain_intensity
 import com.migratrack.app.generated.resources.report_header_peak_pain
+import com.migratrack.app.generated.resources.report_header_sleep
 import com.migratrack.app.generated.resources.report_header_started
 import com.migratrack.app.generated.resources.report_header_symptoms
 import com.migratrack.app.generated.resources.report_header_triggers
 import com.migratrack.app.generated.resources.report_header_value
 import com.migratrack.app.generated.resources.report_intakes
+import com.migratrack.app.generated.resources.report_intakes_per_episode
 import com.migratrack.app.generated.resources.report_intensity_of_ten
 import com.migratrack.app.generated.resources.report_iso_range
 import com.migratrack.app.generated.resources.report_legend_mild
@@ -50,12 +65,15 @@ import com.migratrack.app.generated.resources.report_legend_moderate
 import com.migratrack.app.generated.resources.report_legend_not_tracked
 import com.migratrack.app.generated.resources.report_legend_severe
 import com.migratrack.app.generated.resources.report_medication_title
+import com.migratrack.app.generated.resources.report_monthly_title
 import com.migratrack.app.generated.resources.report_no_episodes
+import com.migratrack.app.generated.resources.report_no_health_data
 import com.migratrack.app.generated.resources.report_no_medications
 import com.migratrack.app.generated.resources.report_no_symptoms
 import com.migratrack.app.generated.resources.report_no_triggers
 import com.migratrack.app.generated.resources.report_none
 import com.migratrack.app.generated.resources.report_not_set
+import com.migratrack.app.generated.resources.report_overuse_note
 import com.migratrack.app.generated.resources.report_page
 import com.migratrack.app.generated.resources.report_pain_chart_title
 import com.migratrack.app.generated.resources.report_patient
@@ -74,6 +92,16 @@ import com.migratrack.app.generated.resources.report_sheet_daily_pain
 import com.migratrack.app.generated.resources.report_sheet_episodes
 import com.migratrack.app.generated.resources.report_sheet_medications
 import com.migratrack.app.generated.resources.report_sheet_profile
+import com.migratrack.app.generated.resources.report_sleep_average
+import com.migratrack.app.generated.resources.report_sleep_awake
+import com.migratrack.app.generated.resources.report_sleep_before
+import com.migratrack.app.generated.resources.report_sleep_before_migraine
+import com.migratrack.app.generated.resources.report_sleep_before_pain_free
+import com.migratrack.app.generated.resources.report_sleep_missing
+import com.migratrack.app.generated.resources.report_sleep_note
+import com.migratrack.app.generated.resources.report_sleep_short
+import com.migratrack.app.generated.resources.report_sleep_title
+import com.migratrack.app.generated.resources.report_sleep_too_few
 import com.migratrack.app.generated.resources.report_stat_average_intensity
 import com.migratrack.app.generated.resources.report_stat_episodes
 import com.migratrack.app.generated.resources.report_stat_migraine_days
@@ -123,7 +151,8 @@ private class ResourceReportStrings(
 
     override val title = text(Res.string.report_title)
     override fun page(number: Int) = text(Res.string.report_page, n(number))
-    override fun patient(name: String) = text(Res.string.report_patient, name)
+    // The isolate keeps a Latin name apart from the date after it on the same line.
+    override fun patient(name: String) = text(Res.string.report_patient, if (rightToLeft) "\u2068$name\u2069" else name)
     override fun rangeWithTitle(range: String, title: String) = text(Res.string.report_range_with_title, range, title)
     override fun generated(date: String) = text(Res.string.report_generated, date)
     override val disclaimer = text(Res.string.report_disclaimer)
@@ -133,6 +162,36 @@ private class ResourceReportStrings(
     override val statPainFreeDays = text(Res.string.report_stat_pain_free_days)
     override val statAverageIntensity = text(Res.string.report_stat_average_intensity)
     override fun untrackedNote(trackedSince: String, days: Int) = plural(Res.plurals.report_untracked_note, days, trackedSince, n(days))
+
+    override val monthlyTitle = text(Res.string.report_monthly_title)
+    override val columnMonth = text(Res.string.report_column_month)
+    override val columnTriptanDays = text(Res.string.report_column_triptan_days)
+    override val columnAnalgesicDays = text(Res.string.report_column_analgesic_days)
+    override val columnAcuteDays = text(Res.string.report_column_acute_days)
+    override fun overuseNote(triptanDays: Int, analgesicDays: Int, months: Int) =
+        text(Res.string.report_overuse_note, n(triptanDays), n(analgesicDays), n(months))
+    override val averageDuration = text(Res.string.report_average_duration)
+    override val intakesPerEpisode = text(Res.string.report_intakes_per_episode)
+    override val noHealthData = text(Res.string.report_no_health_data)
+    override val cycleTitle = text(Res.string.report_cycle_title)
+    override fun cycleWindow(from: String, to: String) = text(Res.string.report_cycle_window, from, to)
+    override val cycleOtherDays = text(Res.string.report_cycle_other_days)
+    override val cycleShare = text(Res.string.report_cycle_share)
+    override val cycleNote = text(Res.string.report_cycle_note)
+    override fun cycleTooFew(cycles: Int) = text(Res.string.report_cycle_too_few, n(cycles))
+    override fun cycleDay(day: String) = text(Res.string.report_cycle_day, day)
+    override val sleepTitle = text(Res.string.report_sleep_title)
+    override val sleepBeforeMigraine = text(Res.string.report_sleep_before_migraine)
+    override val sleepBeforePainFree = text(Res.string.report_sleep_before_pain_free)
+    override val sleepAverage = text(Res.string.report_sleep_average)
+    override val sleepAwake = text(Res.string.report_sleep_awake)
+    override val sleepShort = text(Res.string.report_sleep_short)
+    override fun sleepNote(median: String) = text(Res.string.report_sleep_note, median)
+    override fun sleepMissing(nights: Int) = text(Res.string.report_sleep_missing, n(nights))
+    override fun sleepTooFew(nights: Int) = text(Res.string.report_sleep_too_few, n(nights))
+    override fun sleepBefore(duration: String) = text(Res.string.report_sleep_before, duration)
+    override val headerSleep = text(Res.string.report_header_sleep)
+    override val headerAwake = text(Res.string.report_header_awake)
 
     override val baselineTitle = text(Res.string.report_baseline_title)
     override val baselineDiagnoses = text(Res.string.report_baseline_diagnoses)

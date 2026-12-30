@@ -98,6 +98,14 @@
     <string name="pain_scale_high">%1$s Disabling</string>
     <!-- VoiceOver label of the x button on a medication card. %1$s = medication name and dose. -->
     <string name="medication_remove">Remove %1$s</string>
+    <!-- Message of the action sheet after the user names a custom medication. The title is that name. -->
+    <string name="medication_class_message">What kind of medication is it?</string>
+    <!-- Choice for the kind of a custom medication: a drug class. -->
+    <string name="medication_class_triptan">Triptan</string>
+    <!-- Choice for the kind of a custom medication: paracetamol, ibuprofen and similar, with one active substance. -->
+    <string name="medication_class_simple_analgesic">Simple pain reliever, such as ibuprofen</string>
+    <!-- Choice for the kind of a custom medication. -->
+    <string name="medication_class_other">Other or not sure</string>
     <!-- Sleep time under one hour. %1$s = minutes. -->
     <string name="duration_minutes">%1$s min</string>
     <!-- Sleep time. %1$s = hours, %2$s = minutes. -->
@@ -137,7 +145,7 @@
     <!-- Title of the card that asks for Apple Health access. -->
     <string name="summary_sleep_connect_title">See last night's sleep on the Summary</string>
     <!-- Text of the card that asks for Apple Health access. -->
-    <string name="summary_sleep_connect_body">MigraTrack reads last night's sleep from Apple Health. The data stays on this iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack reads last night's sleep from Apple Health. This data leaves your iPhone only in a report that you share.</string>
     <!-- Button of the card that asks for Apple Health access. "Apple Health" is a product name. -->
     <string name="summary_sleep_connect_button">Connect Apple Health</string>
     <!-- Caption of the card with the date of the last episode. -->
@@ -173,7 +181,7 @@
     <string name="episode_acute_therapy">Medications</string>
     <!-- Row under the medications of the episode form. -->
     <string name="episode_add_medication_row">Add Medication / Hydration Electrolytes</string>
-    <!-- Row title and date picker title: when the episode started. -->
+    <!-- Row title and date picker title: when the episode started. Also the time of a medication when the user entered none. -->
     <string name="episode_start">Episode Start</string>
     <!-- Value of the Episode Start row when the episode starts at the moment of saving. -->
     <string name="episode_start_now">Now</string>
@@ -351,6 +359,10 @@
     <string name="export_pain_charts">Pain Intensity Charts</string>
     <!-- Subtitle of the chart option. Write the scale as in the glossary. -->
     <string name="export_pain_charts_subtitle">Pain intensity timeline, 1–10</string>
+    <!-- Report option: a section that compares the days around menstruation with other days. -->
+    <string name="export_cycle">Menstrual Cycle</string>
+    <!-- Subtitle of the menstrual cycle option and of the sleep option. "Apple Health" is the Health app of iOS. -->
+    <string name="export_health_subtitle">Comparison with migraine days, from Apple Health</string>
     <!-- Main button. Max 28 characters. -->
     <string name="export_pdf">Export PDF Report</string>
     <!-- Second button. "Excel" is a product name. Max 28 characters. -->
@@ -789,6 +801,58 @@
         <item quantity="one">Tracking started on %1$s. %2$s earlier day of this range has no records and does not count as a pain-free day.</item>
         <item quantity="other">Tracking started on %1$s. %2$s earlier days of this range have no records and do not count as pain-free days.</item>
     </plurals>
+    <!-- Section title and sheet name: one row for each month. Max 31 characters. -->
+    <string name="report_monthly_title">Monthly Summary</string>
+    <!-- Column header of the monthly summary, shown in upper case. -->
+    <string name="report_column_month">Month</string>
+    <!-- Column header of the monthly summary: days with a triptan. Shown in upper case. -->
+    <string name="report_column_triptan_days">Triptan days</string>
+    <!-- Column header of the monthly summary: days with paracetamol, ibuprofen or a similar medication with one active substance. Shown in upper case. -->
+    <string name="report_column_analgesic_days">Simple analgesic days</string>
+    <!-- Column header of the monthly summary and legend: days with any medication against the pain. Glossary: acute medication. Shown in upper case. -->
+    <string name="report_column_acute_days">Acute medication days</string>
+    <!-- Note under the monthly summary; the star marks numbers in the table. ICHD-3 is the headache classification. %1$s = 10, %2$s = 15, %3$s = 3. -->
+    <string name="report_overuse_note">* Reaches a limit of the ICHD-3 for medication overuse: %1$s triptan days or %2$s simple analgesic days in a month, for more than %3$s months. This is not a diagnosis.</string>
+    <!-- Row label in the cycle table: how long the episodes lasted. -->
+    <string name="report_average_duration">Average duration</string>
+    <!-- Row label in the cycle table. Glossary: medication intake. -->
+    <string name="report_intakes_per_episode">Medication intakes per episode</string>
+    <!-- Text of the cycle and sleep sections without data. The app cannot know if the access is off. -->
+    <string name="report_no_health_data">Apple Health gives no data for this range.</string>
+    <!-- Section title. The same text as the option in Export. -->
+    <string name="report_cycle_title">Menstrual Cycle</string>
+    <!-- Column header and legend: days of the menstrual cycle. %1$s = "−2", two days before menstruation. %2$s = 3. -->
+    <string name="report_cycle_window">Days %1$s to %2$s</string>
+    <!-- Column header next to "Days −2 to 3": all other days of the cycle. -->
+    <string name="report_cycle_other_days">Other days</string>
+    <!-- Row label. "These days" are the days −2 to 3 of the column header. Value: "3 of 4 (75%)". -->
+    <string name="report_cycle_share">Cycles with a migraine on these days</string>
+    <!-- Note under the cycle table. -->
+    <string name="report_cycle_note">Day 1 is the first day of menstruation. There is no day 0. The comparison does not show a cause.</string>
+    <!-- Text in place of the cycle table when there is too little data. "Periods" are menstrual periods. %1$s = 3. -->
+    <string name="report_cycle_too_few">Periods with complete data that the comparison needs: %1$s.</string>
+    <!-- Line under the date of an episode. %1$s = day of the menstrual cycle, for example 3 or −2. -->
+    <string name="report_cycle_day">Cycle day %1$s</string>
+    <!-- Section title and sheet name. Max 31 characters. -->
+    <string name="report_sleep_title">Sleep</string>
+    <!-- Column header of the sleep table: nights before migraine days. -->
+    <string name="report_sleep_before_migraine">Before migraine days</string>
+    <!-- Column header of the sleep table: nights before pain-free days. -->
+    <string name="report_sleep_before_pain_free">Before pain-free days</string>
+    <!-- Row label: average time asleep in a night. -->
+    <string name="report_sleep_average">Average sleep</string>
+    <!-- Row label: average time awake during a night. -->
+    <string name="report_sleep_awake">Average time awake</string>
+    <!-- Row label: number of nights with little sleep. report_sleep_note explains it. -->
+    <string name="report_sleep_short">Short nights</string>
+    <!-- Note under the sleep table. %1$s = a duration, for example "7 h 10 min". -->
+    <string name="report_sleep_note">A short night is at least 1 hour below the median sleep of the patient (%1$s). A night does not count when the migraine starts before the patient wakes. The comparison does not show a cause.</string>
+    <!-- Note under the sleep table. %1$s = number of nights. -->
+    <string name="report_sleep_missing">Nights with no data: %1$s</string>
+    <!-- Text in place of the sleep table when there is too little data: nights before migraine days and before pain-free days. %1$s = 5. -->
+    <string name="report_sleep_too_few">Nights of each kind that the comparison needs: %1$s.</string>
+    <!-- Line under the date of an episode: the sleep of the night before. %1$s = a duration, for example "6 h 20 min". -->
+    <string name="report_sleep_before">Sleep %1$s</string>
     <!-- Section title. Glossary: baseline profile. -->
     <string name="report_baseline_title">Baseline Profile</string>
     <!-- Row label in the baseline section. Max 24 characters. -->
@@ -910,6 +974,10 @@
     <string name="report_header_dose">Dose</string>
     <!-- Column header in the Daily Pain sheet. -->
     <string name="report_header_date">Date</string>
+    <!-- Column header in the Sleep sheet: time asleep, in minutes. -->
+    <string name="report_header_sleep">Sleep (min)</string>
+    <!-- Column header in the Sleep sheet: time awake during the night, in minutes. -->
+    <string name="report_header_awake">Awake (min)</string>
     <!-- Column header in the Daily Pain sheet: highest intensity of the day; a pain-free day has 0. -->
     <string name="report_header_peak_pain">Peak Pain Intensity (1–10, 0 = pain-free)</string>
     <!-- Column header in the Daily Pain sheet: the kind of day. -->

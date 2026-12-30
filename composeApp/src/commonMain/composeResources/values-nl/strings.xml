@@ -54,6 +54,10 @@
     <string name="pain_scale_middle">%1$s Merkbaar</string>
     <string name="pain_scale_high">%1$s Verlammend</string>
     <string name="medication_remove">%1$s verwijderen</string>
+    <string name="medication_class_message">Wat voor medicijn is het?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Eenvoudige pijnstiller, zoals ibuprofen</string>
+    <string name="medication_class_other">Anders of weet ik niet</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s u %2$s min</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Draag uw Apple Watch tijdens het slapen of houd uw slaap bij in de Gezondheid-app. Als u de toegang hebt uitgeschakeld, schakel die dan in via Instellingen › Gezondheid.</string>
     <string name="summary_sleep_caption">Slaap</string>
     <string name="summary_sleep_connect_title">Zie de slaap van vannacht in het overzicht</string>
-    <string name="summary_sleep_connect_body">MigraTrack leest de slaap van vannacht uit de Gezondheid-app. De gegevens blijven op deze iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack leest de slaap van vannacht uit de Gezondheid-app. Deze gegevens verlaten uw iPhone alleen in een rapport dat u deelt.</string>
     <string name="summary_sleep_connect_button">Gezondheid koppelen</string>
     <string name="summary_last_episode">Laatste aanval</string>
     <string name="summary_last_episode_none">Nog geen</string>
@@ -208,6 +212,8 @@
     <string name="export_pain_charts">Grafieken van de pijnintensiteit</string>
     <!-- &#x2060; (word joiner) keeps "1–10" on one line at large text sizes. -->
     <string name="export_pain_charts_subtitle">Verloop van de pijnintensiteit, 1&#x2060;–&#x2060;10</string>
+    <string name="export_cycle">Menstruatiecyclus</string>
+    <string name="export_health_subtitle">Vergelijking met migrainedagen, uit Gezondheid</string>
     <string name="export_pdf">PDF-rapport exporteren</string>
     <string name="export_excel">Exporteren als Excel (.xlsx)</string>
     <string name="export_share">Delen</string>
@@ -451,6 +457,32 @@
     <string name="report_stat_migraine_days">Migrainedagen</string>
     <string name="report_stat_pain_free_days">Pijnvrije dagen</string>
     <string name="report_stat_average_intensity">Gem. intensiteit /10</string>
+    <string name="report_monthly_title">Maandoverzicht</string>
+    <string name="report_column_month">Maand</string>
+    <string name="report_column_triptan_days">Dagen met triptaan</string>
+    <string name="report_column_analgesic_days">Dagen met eenvoudige pijnstiller</string>
+    <string name="report_column_acute_days">Dagen met medicatie bij aanval</string>
+    <string name="report_overuse_note">* Bereikt een grens van de ICHD-3 voor overgebruik van medicatie: %1$s dagen met een triptaan of %2$s dagen met een eenvoudige pijnstiller per maand, langer dan %3$s maanden. Dit is geen diagnose.</string>
+    <string name="report_average_duration">Gemiddelde duur</string>
+    <string name="report_intakes_per_episode">Medicijninname per aanval</string>
+    <string name="report_no_health_data">Gezondheid heeft geen gegevens voor deze periode.</string>
+    <string name="report_cycle_title">Menstruatiecyclus</string>
+    <string name="report_cycle_window">Dag %1$s tot en met %2$s</string>
+    <string name="report_cycle_other_days">Andere dagen</string>
+    <string name="report_cycle_share">Cycli met migraine op deze dagen</string>
+    <string name="report_cycle_note">Dag 1 is de eerste dag van de menstruatie. Er is geen dag 0. De vergelijking toont geen oorzaak.</string>
+    <string name="report_cycle_too_few">Menstruaties met volledige gegevens die de vergelijking nodig heeft: %1$s.</string>
+    <string name="report_cycle_day">Cyclusdag %1$s</string>
+    <string name="report_sleep_title">Slaap</string>
+    <string name="report_sleep_before_migraine">Vóór migrainedagen</string>
+    <string name="report_sleep_before_pain_free">Vóór pijnvrije dagen</string>
+    <string name="report_sleep_average">Gemiddelde slaap</string>
+    <string name="report_sleep_awake">Gemiddelde tijd wakker</string>
+    <string name="report_sleep_short">Korte nachten</string>
+    <string name="report_sleep_note">Een korte nacht ligt minstens 1 uur onder de mediane slaap van de patiënt (%1$s). Een nacht telt niet mee als de aanval begint voordat de patiënt wakker wordt. De vergelijking toont geen oorzaak.</string>
+    <string name="report_sleep_missing">Nachten zonder gegevens: %1$s</string>
+    <string name="report_sleep_too_few">Nachten van elke soort die de vergelijking nodig heeft: %1$s.</string>
+    <string name="report_sleep_before">Slaap %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Het bijhouden begon op %1$s. %2$s eerdere dag van deze periode heeft geen gegevens en telt niet als pijnvrije dag.</item>
         <item quantity="other">Het bijhouden begon op %1$s. %2$s eerdere dagen van deze periode hebben geen gegevens en tellen niet als pijnvrije dagen.</item>
@@ -523,6 +555,8 @@
     <string name="report_header_medication">Medicijn</string>
     <string name="report_header_dose">Dosis</string>
     <string name="report_header_date">Datum</string>
+    <string name="report_header_sleep">Slaap (min)</string>
+    <string name="report_header_awake">Wakker (min)</string>
     <string name="report_header_peak_pain">Hoogste pijnintensiteit (1–10, 0 = pijnvrij)</string>
     <string name="report_header_day">Dag</string>
     <string name="report_header_field">Veld</string>

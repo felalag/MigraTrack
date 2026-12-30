@@ -2,7 +2,7 @@
 
 Terjemahan ini disediakan untuk kemudahan Anda. Teks bahasa Inggris adalah teks yang mengikat secara hukum.
 
-Berlaku sejak 16 Oktober 2026
+Berlaku sejak 30 Desember 2026
 
 ## Ringkasan
 
@@ -22,7 +22,9 @@ Data ini tetap berada dalam basis data di dalam app di iPhone Anda. Data tetap d
 
 Dengan izin Anda, app membaca data tidur Anda dari Apple Health untuk menampilkan tidur semalam. App tidak menulis apa pun ke Apple Health.
 
-Data tidur tidak meninggalkan iPhone Anda. Anda dapat mencabut izin ini di app Kesehatan kapan saja.
+Jika Anda menyalakannya di Ekspor, app juga menambahkan tidur dan siklus menstruasi Anda ke laporan. Data ini hanya meninggalkan iPhone Anda dalam laporan yang Anda bagikan.
+
+Anda dapat mencabut izin ini di app Kesehatan kapan saja.
 
 ## Apple Watch
 

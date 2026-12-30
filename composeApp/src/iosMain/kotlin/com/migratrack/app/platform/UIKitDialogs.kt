@@ -10,9 +10,6 @@ import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import platform.Foundation.NSDate
-import platform.Foundation.dateWithTimeIntervalSince1970
-import platform.Foundation.timeIntervalSince1970
 import platform.UIKit.NSLayoutConstraint
 import platform.UIKit.UIAction
 import platform.UIKit.UIAlertAction
@@ -174,7 +171,3 @@ class UIKitDialogs : SystemDialogs {
         }
     }
 }
-
-private fun Instant.toNSDate(): NSDate = NSDate.dateWithTimeIntervalSince1970(toEpochMilliseconds() / 1000.0)
-
-private fun NSDate.toInstant(): Instant = Instant.fromEpochMilliseconds((timeIntervalSince1970 * 1000).toLong())

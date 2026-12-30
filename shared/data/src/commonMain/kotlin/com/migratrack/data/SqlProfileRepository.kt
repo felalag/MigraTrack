@@ -71,6 +71,8 @@ internal class SqlProfileRepository(
                 include_pain_charts = preferences.includePainCharts.toLong(),
                 range = preferences.range.name,
                 include_triggers = preferences.includeTriggers.toLong(),
+                include_cycle = preferences.includeCycle.toLong(),
+                include_sleep = preferences.includeSleep.toLong(),
             )
         }
     }
@@ -95,4 +97,6 @@ private fun Export_preferences.toDomain() = ExportPreferences(
     includePainCharts = include_pain_charts == 1L,
     range = enumOrNull<ExportRange>(range) ?: ExportRange.Last90Days,
     includeTriggers = include_triggers == 1L,
+    includeCycle = include_cycle == 1L,
+    includeSleep = include_sleep == 1L,
 )

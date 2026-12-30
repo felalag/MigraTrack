@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Juntamas</string>
     <string name="pain_scale_high">%1$s Sekinantis</string>
     <string name="medication_remove">Pašalinti %1$s</string>
+    <string name="medication_class_message">Kokios rūšies tai vaistas?</string>
+    <string name="medication_class_triptan">Triptanas</string>
+    <string name="medication_class_simple_analgesic">Paprastas vaistas nuo skausmo, pvz., ibuprofenas</string>
+    <string name="medication_class_other">Kitas arba nežinau</string>
     <string name="duration_minutes">%1$s min.</string>
     <string name="duration_hours_minutes">%1$s val. %2$s min.</string>
 
@@ -83,7 +87,7 @@
     <string name="summary_sleep_hint">Miegokite su Apple Watch arba stebėkite miegą programoje „Sveikata“. Jei išjungėte prieigą, įjunkite ją skiltyje Nustatymai › Sveikata.</string>
     <string name="summary_sleep_caption">Miegas</string>
     <string name="summary_sleep_connect_title">Praėjusios nakties miegas suvestinėje</string>
-    <string name="summary_sleep_connect_body">MigraTrack nuskaito praėjusios nakties miegą iš programos „Sveikata“. Duomenys lieka šiame iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack nuskaito praėjusios nakties miegą iš programos „Sveikata“. Šie duomenys palieka jūsų iPhone tik ataskaitoje, kuria dalijatės.</string>
     <string name="summary_sleep_connect_button">Prijungti „Sveikata“</string>
     <string name="summary_last_episode">Paskutinis priepuolis</string>
     <string name="summary_last_episode_none">Dar nėra</string>
@@ -237,6 +241,8 @@
     <string name="export_triggers_subtitle">Pažymėti veiksniai ir jų dažnis</string>
     <string name="export_pain_charts">Skausmo intensyvumo grafikai</string>
     <string name="export_pain_charts_subtitle">Skausmo intensyvumo kitimas, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Mėnesinių ciklas</string>
+    <string name="export_health_subtitle">Palyginimas su migrenos dienomis, iš programos „Sveikata“</string>
     <string name="export_pdf">Eksportuoti PDF ataskaitą</string>
     <string name="export_excel">Eksportuoti į Excel (.xlsx)</string>
     <string name="export_share">Bendrinti</string>
@@ -497,6 +503,32 @@
     <!-- Equal to the watch caption, max 16 characters there: "Pain-free". -->
     <string name="report_stat_pain_free_days">Be skausmo</string>
     <string name="report_stat_average_intensity">Vid. intensyvumas /10</string>
+    <string name="report_monthly_title">Mėnesio suvestinė</string>
+    <string name="report_column_month">Mėnuo</string>
+    <string name="report_column_triptan_days">Dienos su triptanu</string>
+    <string name="report_column_analgesic_days">Dienos su paprastu analgetiku</string>
+    <string name="report_column_acute_days">Dienos su vaistu nuo priepuolio</string>
+    <string name="report_overuse_note">* Siekia ICHD-3 per dažno vaistų vartojimo ribą: %1$s dienų su triptanu arba %2$s dienų su paprastu analgetiku per mėnesį ilgiau nei %3$s mėnesius. Tai nėra diagnozė.</string>
+    <string name="report_average_duration">Vidutinė trukmė</string>
+    <string name="report_intakes_per_episode">Vaistų vartojimas per priepuolį</string>
+    <string name="report_no_health_data">Programoje „Sveikata“ nėra šio laikotarpio duomenų.</string>
+    <string name="report_cycle_title">Mėnesinių ciklas</string>
+    <string name="report_cycle_window">Dienos nuo %1$s iki %2$s</string>
+    <string name="report_cycle_other_days">Kitos dienos</string>
+    <string name="report_cycle_share">Ciklai su migrena šiomis dienomis</string>
+    <string name="report_cycle_note">1 diena yra pirmoji mėnesinių diena. 0 dienos nėra. Palyginimas nerodo priežasties.</string>
+    <string name="report_cycle_too_few">Palyginimui reikia mėnesinių su visais duomenimis: %1$s.</string>
+    <string name="report_cycle_day">Ciklo diena: %1$s</string>
+    <string name="report_sleep_title">Miegas</string>
+    <string name="report_sleep_before_migraine">Prieš dienas su migrena</string>
+    <string name="report_sleep_before_pain_free">Prieš dienas be skausmo</string>
+    <string name="report_sleep_average">Vidutinis miegas</string>
+    <string name="report_sleep_awake">Vidutinis būdravimo laikas</string>
+    <string name="report_sleep_short">Trumpos naktys</string>
+    <string name="report_sleep_note">Trumpa naktis – bent 1 valanda mažiau už paciento miego medianą (%1$s). Naktis neskaičiuojama, kai priepuolis prasideda prieš pabundant. Palyginimas nerodo priežasties.</string>
+    <string name="report_sleep_missing">Naktys be duomenų: %1$s</string>
+    <string name="report_sleep_too_few">Palyginimui reikia kiekvienos rūšies naktų: %1$s.</string>
+    <string name="report_sleep_before">Miegas %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Stebėjimas pradėtas %1$s. %2$s ankstesnė šio laikotarpio diena neturi įrašų ir nelaikoma diena be skausmo.</item>
         <item quantity="few">Stebėjimas pradėtas %1$s. %2$s ankstesnės šio laikotarpio dienos neturi įrašų ir nelaikomos dienomis be skausmo.</item>
@@ -580,6 +612,8 @@
     <string name="report_header_medication">Vaistas</string>
     <string name="report_header_dose">Dozė</string>
     <string name="report_header_date">Data</string>
+    <string name="report_header_sleep">Miegas (min.)</string>
+    <string name="report_header_awake">Būdravimas (min.)</string>
     <string name="report_header_peak_pain">Didžiausias skausmo intensyvumas (1–10, 0 = be skausmo)</string>
     <string name="report_header_day">Diena</string>
     <string name="report_header_field">Laukas</string>

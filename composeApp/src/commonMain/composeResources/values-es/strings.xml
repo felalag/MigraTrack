@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Notable</string>
     <string name="pain_scale_high">%1$s Invalidante</string>
     <string name="medication_remove">Quitar %1$s</string>
+    <string name="medication_class_message">¿Qué tipo de medicamento es?</string>
+    <string name="medication_class_triptan">Triptán</string>
+    <string name="medication_class_simple_analgesic">Analgésico simple, como el ibuprofeno</string>
+    <string name="medication_class_other">Otro o no lo sé</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">Use el Apple Watch para dormir o registre el sueño en la app Salud. Si desactivó el acceso, actívelo en Configuración › Salud.</string>
     <string name="summary_sleep_caption">Sueño</string>
     <string name="summary_sleep_connect_title">Vea el sueño de anoche en el resumen</string>
-    <string name="summary_sleep_connect_body">MigraTrack lee el sueño de anoche de la app Salud. Los datos se quedan en este iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack lee el sueño de anoche de la app Salud. Estos datos solo salen de su iPhone en un informe que usted comparte.</string>
     <string name="summary_sleep_connect_button">Conectar con Salud</string>
     <string name="summary_last_episode">Última crisis</string>
     <string name="summary_last_episode_none">Ninguna todavía</string>
@@ -222,6 +226,8 @@
     <string name="export_pain_charts">Gráficas de intensidad del dolor</string>
     <!-- &#x2060; (word joiner) keeps "1–10" on one line at large text sizes. -->
     <string name="export_pain_charts_subtitle">Evolución de la intensidad del dolor, 1&#x2060;–&#x2060;10</string>
+    <string name="export_cycle">Ciclo menstrual</string>
+    <string name="export_health_subtitle">Comparación con los días con migraña, desde Salud</string>
     <string name="export_pdf">Exportar informe PDF</string>
     <string name="export_excel">Exportar a Excel (.xlsx)</string>
     <string name="export_share">Compartir</string>
@@ -472,6 +478,32 @@
     <string name="report_stat_migraine_days">Días con migraña</string>
     <string name="report_stat_pain_free_days">Días sin dolor</string>
     <string name="report_stat_average_intensity">Intensidad media /10</string>
+    <string name="report_monthly_title">Resumen mensual</string>
+    <string name="report_column_month">Mes</string>
+    <string name="report_column_triptan_days">Días con triptán</string>
+    <string name="report_column_analgesic_days">Días con analgésico simple</string>
+    <string name="report_column_acute_days">Días con medicación aguda</string>
+    <string name="report_overuse_note">* Alcanza un límite de la ICHD-3 para el uso excesivo de medicación: %1$s días con triptán o %2$s días con analgésico simple al mes, durante más de %3$s meses. Esto no es un diagnóstico.</string>
+    <string name="report_average_duration">Duración media</string>
+    <string name="report_intakes_per_episode">Tomas de medicamentos por crisis</string>
+    <string name="report_no_health_data">La app Salud no tiene datos de este periodo.</string>
+    <string name="report_cycle_title">Ciclo menstrual</string>
+    <string name="report_cycle_window">Días %1$s a %2$s</string>
+    <string name="report_cycle_other_days">Otros días</string>
+    <string name="report_cycle_share">Ciclos con migraña en estos días</string>
+    <string name="report_cycle_note">El día 1 es el primer día de la menstruación. No hay día 0. La comparación no indica una causa.</string>
+    <string name="report_cycle_too_few">Menstruaciones con datos completos que necesita la comparación: %1$s.</string>
+    <string name="report_cycle_day">Día del ciclo: %1$s</string>
+    <string name="report_sleep_title">Sueño</string>
+    <string name="report_sleep_before_migraine">Antes de días con migraña</string>
+    <string name="report_sleep_before_pain_free">Antes de días sin dolor</string>
+    <string name="report_sleep_average">Sueño medio</string>
+    <string name="report_sleep_awake">Tiempo despierto medio</string>
+    <string name="report_sleep_short">Noches cortas</string>
+    <string name="report_sleep_note">Una noche corta está al menos 1 hora por debajo de la mediana de sueño del paciente (%1$s). Una noche no cuenta cuando la crisis empieza antes de despertar. La comparación no indica una causa.</string>
+    <string name="report_sleep_missing">Noches sin datos: %1$s</string>
+    <string name="report_sleep_too_few">Noches de cada tipo que necesita la comparación: %1$s.</string>
+    <string name="report_sleep_before">Sueño %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">El seguimiento comenzó el %1$s. %2$s día anterior de este periodo no tiene registros y no cuenta como día sin dolor.</item>
         <item quantity="many">El seguimiento comenzó el %1$s. %2$s días anteriores de este periodo no tienen registros y no cuentan como días sin dolor.</item>
@@ -549,6 +581,8 @@
     <string name="report_header_medication">Medicamento</string>
     <string name="report_header_dose">Dosis</string>
     <string name="report_header_date">Fecha</string>
+    <string name="report_header_sleep">Sueño (min)</string>
+    <string name="report_header_awake">Despierto (min)</string>
     <string name="report_header_peak_pain">Intensidad máxima del dolor (1–10, 0 = sin dolor)</string>
     <string name="report_header_day">Día</string>
     <string name="report_header_field">Campo</string>

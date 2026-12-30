@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s മിതമായ</string>
     <string name="pain_scale_high">%1$s അസഹ്യം</string>
     <string name="medication_remove">%1$s നീക്കൂ</string>
+    <string name="medication_class_message">ഇത് ഏത് തരം മരുന്നാണ്?</string>
+    <string name="medication_class_triptan">ട്രിപ്റ്റാൻ</string>
+    <string name="medication_class_simple_analgesic">ലളിതമായ വേദനസംഹാരി, ഉദാ. ഐബുപ്രോഫെൻ</string>
+    <string name="medication_class_other">മറ്റുള്ളവ അല്ലെങ്കിൽ ഉറപ്പില്ല</string>
     <string name="duration_minutes">%1$s മിനിറ്റ്</string>
     <string name="duration_hours_minutes">%1$s മണിക്കൂർ %2$s മിനിറ്റ്</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">ഉറങ്ങുമ്പോൾ Apple Watch ധരിക്കൂ, അല്ലെങ്കിൽ ആരോഗ്യം ആപ്പിൽ ഉറക്കം ട്രാക്ക് ചെയ്യൂ. ആക്സസ് ഓഫ് ചെയ്തിട്ടുണ്ടെങ്കിൽ, ക്രമീകരണം › ആരോഗ്യം എന്നതിൽ അത് ഓണാക്കൂ.</string>
     <string name="summary_sleep_caption">ഉറക്കം</string>
     <string name="summary_sleep_connect_title">സംഗ്രഹത്തിൽ ഇന്നലെ രാത്രിയിലെ ഉറക്കം കാണൂ</string>
-    <string name="summary_sleep_connect_body">MigraTrack ഇന്നലെ രാത്രിയിലെ ഉറക്കം Apple Health-ൽ നിന്ന് വായിക്കുന്നു. ഡാറ്റ ഈ iPhone-ൽ തന്നെ നിൽക്കും.</string>
+    <string name="summary_sleep_connect_body">MigraTrack ഇന്നലെ രാത്രിയിലെ ഉറക്കം Apple Health-ൽ നിന്ന് വായിക്കുന്നു. നിങ്ങൾ പങ്കിടുന്ന റിപ്പോർട്ടിൽ മാത്രമേ ഈ ഡാറ്റ നിങ്ങളുടെ iPhone-ന് പുറത്തുപോകൂ.</string>
     <string name="summary_sleep_connect_button">Apple Health ബന്ധിപ്പിക്കൂ</string>
     <string name="summary_last_episode">അവസാന അറ്റാക്ക്</string>
     <string name="summary_last_episode_none">ഇതുവരെ ഇല്ല</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">എഴുതിയ ട്രിഗറുകളും അവയുടെ എണ്ണവും</string>
     <string name="export_pain_charts">വേദനയുടെ തീവ്രതാ ചാർട്ടുകൾ</string>
     <string name="export_pain_charts_subtitle">കാലക്രമത്തിൽ വേദനയുടെ തീവ്രത, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">ആർത്തവചക്രം</string>
+    <string name="export_health_subtitle">മൈഗ്രേൻ ദിവസങ്ങളുമായുള്ള താരതമ്യം, Apple Health-ൽ നിന്ന്</string>
     <string name="export_pdf">PDF റിപ്പോർട്ട് എക്സ്പോർട്ട്</string>
     <string name="export_excel">Excel (.xlsx) എക്സ്പോർട്ട്</string>
     <string name="export_share">പങ്കിടൂ</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">മൈഗ്രേൻ ദിവസങ്ങൾ</string>
     <string name="report_stat_pain_free_days">വേദനരഹിതം</string>
     <string name="report_stat_average_intensity">ശരാശരി തീവ്രത /10</string>
+    <string name="report_monthly_title">പ്രതിമാസ സംഗ്രഹം</string>
+    <string name="report_column_month">മാസം</string>
+    <string name="report_column_triptan_days">ട്രിപ്റ്റാൻ ദിവസങ്ങൾ</string>
+    <string name="report_column_analgesic_days">ലളിത വേദനസംഹാരി ദിവസങ്ങൾ</string>
+    <string name="report_column_acute_days">അറ്റാക്ക് മരുന്ന് ദിവസങ്ങൾ</string>
+    <string name="report_overuse_note">* മരുന്നിന്റെ അമിത ഉപയോഗത്തിനുള്ള ICHD-3 പരിധിയിലെത്തുന്നു: %3$s മാസത്തിലധികം, മാസത്തിൽ %1$s ട്രിപ്റ്റാൻ ദിവസങ്ങൾ അല്ലെങ്കിൽ %2$s ലളിത വേദനസംഹാരി ദിവസങ്ങൾ. ഇത് രോഗനിർണയമല്ല.</string>
+    <string name="report_average_duration">ശരാശരി ദൈർഘ്യം</string>
+    <string name="report_intakes_per_episode">ഒരു അറ്റാക്കിന് കഴിച്ച മരുന്നുകൾ</string>
+    <string name="report_no_health_data">Apple Health-ൽ ഈ കാലയളവിലെ ഡാറ്റയില്ല.</string>
+    <string name="report_cycle_title">ആർത്തവചക്രം</string>
+    <string name="report_cycle_window">ദിവസം %1$s മുതൽ %2$s വരെ</string>
+    <string name="report_cycle_other_days">മറ്റ് ദിവസങ്ങൾ</string>
+    <string name="report_cycle_share">ഈ ദിവസങ്ങളിൽ മൈഗ്രേൻ വന്ന ചക്രങ്ങൾ</string>
+    <string name="report_cycle_note">ദിവസം 1 ആർത്തവത്തിന്റെ ആദ്യ ദിവസമാണ്. ദിവസം 0 ഇല്ല. താരതമ്യം കാരണം കാണിക്കുന്നില്ല.</string>
+    <string name="report_cycle_too_few">താരതമ്യത്തിന് വേണ്ട, പൂർണ ഡാറ്റയുള്ള ആർത്തവങ്ങൾ: %1$s.</string>
+    <string name="report_cycle_day">ചക്രത്തിലെ ദിവസം: %1$s</string>
+    <string name="report_sleep_title">ഉറക്കം</string>
+    <string name="report_sleep_before_migraine">മൈഗ്രേൻ ദിവസങ്ങൾക്ക് മുൻപ്</string>
+    <string name="report_sleep_before_pain_free">വേദനരഹിത ദിവസങ്ങൾക്ക് മുൻപ്</string>
+    <string name="report_sleep_average">ശരാശരി ഉറക്കം</string>
+    <string name="report_sleep_awake">രാത്രി ഉണർന്നിരുന്ന ശരാശരി സമയം</string>
+    <string name="report_sleep_short">ഉറക്കം കുറഞ്ഞ രാത്രികൾ</string>
+    <string name="report_sleep_note">ഉറക്കം കുറഞ്ഞ രാത്രി രോഗിയുടെ ഉറക്കത്തിന്റെ മീഡിയനെക്കാൾ (%1$s) കുറഞ്ഞത് 1 മണിക്കൂർ കുറവാണ്. ഉണരുന്നതിന് മുൻപ് അറ്റാക്ക് തുടങ്ങിയാൽ ആ രാത്രി എണ്ണില്ല. താരതമ്യം കാരണം കാണിക്കുന്നില്ല.</string>
+    <string name="report_sleep_missing">ഡാറ്റയില്ലാത്ത രാത്രികൾ: %1$s</string>
+    <string name="report_sleep_too_few">താരതമ്യത്തിന് വേണ്ട ഓരോ തരം രാത്രികൾ: %1$s.</string>
+    <string name="report_sleep_before">ഉറക്കം %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ട്രാക്കിംഗ് %1$s-ന് തുടങ്ങി. ഈ കാലയളവിലെ മുമ്പുള്ള %2$s ദിവസത്തിന് രേഖയില്ല, അത് വേദനരഹിത ദിനമായി കണക്കാക്കുന്നില്ല.</item>
         <item quantity="other">ട്രാക്കിംഗ് %1$s-ന് തുടങ്ങി. ഈ കാലയളവിലെ മുമ്പുള്ള %2$s ദിവസങ്ങൾക്ക് രേഖയില്ല, അവ വേദനരഹിത ദിനങ്ങളായി കണക്കാക്കുന്നില്ല.</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">മരുന്ന്</string>
     <string name="report_header_dose">ഡോസ്</string>
     <string name="report_header_date">തീയതി</string>
+    <string name="report_header_sleep">ഉറക്കം (മിനിറ്റ്)</string>
+    <string name="report_header_awake">ഉണർവ് (മിനിറ്റ്)</string>
     <string name="report_header_peak_pain">വേദനയുടെ പരമാവധി തീവ്രത (1–10, 0 = വേദനരഹിതം)</string>
     <string name="report_header_day">ദിവസം</string>
     <string name="report_header_field">ഫീൽഡ്</string>

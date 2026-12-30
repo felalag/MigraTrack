@@ -212,7 +212,7 @@ private val CapsuleHeight = 40.dp
 
 /** A medication taken during the episode, green as in the Medications card. */
 @Composable
-fun MedicationCard(name: String, detail: String, onRemove: () -> Unit, modifier: Modifier = Modifier) {
+fun MedicationCard(name: String, detail: String, time: String, onPickTime: () -> Unit, onRemove: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(MtRadius.md)
     val removeLabel = stringResource(Res.string.medication_remove, name)
     Row(
@@ -231,6 +231,15 @@ fun MedicationCard(name: String, detail: String, onRemove: () -> Unit, modifier:
         Column(Modifier.weight(1f)) {
             MtText(name, MtTheme.type.bodyStrong.copy(fontWeight = FontWeight.Bold), color = MtColors.Green, maxLines = if (isLargeText) 4 else 2)
             MtText(detail, MtTheme.type.subhead.copy(fontWeight = FontWeight.Normal), color = MtColors.TextSecondary, maxLines = if (isLargeText) 4 else 2)
+            Row(
+                Modifier.heightIn(min = MtSpacing.minTouch).semantics(mergeDescendants = true) {}.pressable(pressedScale = 0.98f, onClick = onPickTime),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Symbols.Schedule, tint = MtColors.Purple, size = 16.dp)
+                Spacer(Modifier.width(MtSpacing.xs))
+                MtText(time, MtTheme.type.subhead, color = MtColors.TextPrimary, modifier = Modifier.weight(1f, fill = false), maxLines = if (isLargeText) 4 else 2)
+                Icon(Symbols.ChevronRight, tint = MtColors.TextSecondary.copy(alpha = 0.6f), size = 18.dp)
+            }
         }
         Box(
             Modifier.size(MtSpacing.minTouch).semantics { contentDescription = removeLabel }.pressable(onClick = onRemove),

@@ -4,6 +4,7 @@ import com.migratrack.domain.model.BaselineProfile
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.ExportPreferences
+import com.migratrack.domain.model.DrugClass
 import com.migratrack.domain.model.Medication
 import com.migratrack.domain.model.MedicationRole
 import com.migratrack.domain.model.Trigger
@@ -57,7 +58,7 @@ interface CatalogRepository {
 
     suspend fun addCustomTrigger(name: String): Trigger
 
-    suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole): Medication
+    suspend fun addCustomMedication(name: String, dose: String, role: MedicationRole, drugClass: DrugClass? = null): Medication
 }
 
 /** Deletes every record on this device. Delete All Data uses it because the app has no account server. */

@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Rõ rệt</string>
     <string name="pain_scale_high">%1$s Rất nặng</string>
     <string name="medication_remove">Bỏ %1$s</string>
+    <string name="medication_class_message">Đây là loại thuốc nào?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Thuốc giảm đau đơn thuần, như ibuprofen</string>
+    <string name="medication_class_other">Loại khác hoặc không chắc</string>
     <string name="duration_minutes">%1$s phút</string>
     <string name="duration_hours_minutes">%1$s giờ %2$s phút</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Hãy đeo Apple Watch khi ngủ hoặc theo dõi giấc ngủ trong ứng dụng Sức khỏe. Nếu bạn đã tắt quyền truy cập, hãy bật lại trong Cài đặt › Sức khỏe.</string>
     <string name="summary_sleep_caption">Giấc ngủ</string>
     <string name="summary_sleep_connect_title">Xem giấc ngủ đêm qua trong Tổng quan</string>
-    <string name="summary_sleep_connect_body">MigraTrack đọc giấc ngủ đêm qua từ Apple Health. Dữ liệu chỉ ở trên iPhone này.</string>
+    <string name="summary_sleep_connect_body">MigraTrack đọc giấc ngủ đêm qua từ Apple Health. Dữ liệu này chỉ rời khỏi iPhone của bạn trong báo cáo mà bạn chia sẻ.</string>
     <string name="summary_sleep_connect_button">Kết nối Apple Health</string>
     <string name="summary_last_episode">Cơn gần nhất</string>
     <string name="summary_last_episode_none">Chưa có</string>
@@ -196,6 +200,8 @@
     <string name="export_triggers_subtitle">Yếu tố đã ghi và tần suất</string>
     <string name="export_pain_charts">Biểu đồ cường độ đau</string>
     <string name="export_pain_charts_subtitle">Cường độ đau theo thời gian, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Chu kỳ kinh nguyệt</string>
+    <string name="export_health_subtitle">So sánh với các ngày migraine, từ ứng dụng Sức khỏe</string>
     <string name="export_pdf">Xuất báo cáo PDF</string>
     <string name="export_excel">Xuất Excel (.xlsx)</string>
     <string name="export_share">Chia sẻ</string>
@@ -429,6 +435,32 @@
     <string name="report_stat_migraine_days">Ngày migraine</string>
     <string name="report_stat_pain_free_days">Ngày không đau</string>
     <string name="report_stat_average_intensity">Cường độ trung bình /10</string>
+    <string name="report_monthly_title">Tóm tắt theo tháng</string>
+    <string name="report_column_month">Tháng</string>
+    <string name="report_column_triptan_days">Ngày dùng triptan</string>
+    <string name="report_column_analgesic_days">Ngày dùng giảm đau đơn thuần</string>
+    <string name="report_column_acute_days">Ngày dùng thuốc cắt cơn</string>
+    <string name="report_overuse_note">* Đạt ngưỡng lạm dụng thuốc của ICHD-3: %1$s ngày dùng triptan hoặc %2$s ngày dùng thuốc giảm đau đơn thuần mỗi tháng, trong hơn %3$s tháng. Đây không phải là chẩn đoán.</string>
+    <string name="report_average_duration">Thời lượng trung bình</string>
+    <string name="report_intakes_per_episode">Số lần dùng thuốc mỗi cơn</string>
+    <string name="report_no_health_data">Ứng dụng Sức khỏe không có dữ liệu cho khoảng này.</string>
+    <string name="report_cycle_title">Chu kỳ kinh nguyệt</string>
+    <string name="report_cycle_window">Ngày %1$s đến %2$s</string>
+    <string name="report_cycle_other_days">Các ngày khác</string>
+    <string name="report_cycle_share">Chu kỳ có migraine trong các ngày này</string>
+    <string name="report_cycle_note">Ngày 1 là ngày đầu của kỳ kinh. Không có ngày 0. So sánh này không cho thấy nguyên nhân.</string>
+    <string name="report_cycle_too_few">Số kỳ kinh có đủ dữ liệu cần cho so sánh: %1$s.</string>
+    <string name="report_cycle_day">Ngày chu kỳ: %1$s</string>
+    <string name="report_sleep_title">Giấc ngủ</string>
+    <string name="report_sleep_before_migraine">Trước ngày migraine</string>
+    <string name="report_sleep_before_pain_free">Trước ngày không đau</string>
+    <string name="report_sleep_average">Giấc ngủ trung bình</string>
+    <string name="report_sleep_awake">Thời gian thức trung bình</string>
+    <string name="report_sleep_short">Đêm ngủ ít</string>
+    <string name="report_sleep_note">Đêm ngủ ít là đêm ngủ ít hơn trung vị của người bệnh (%1$s) ít nhất 1 giờ. Không tính đêm mà cơn bắt đầu trước khi thức dậy. So sánh này không cho thấy nguyên nhân.</string>
+    <string name="report_sleep_missing">Số đêm không có dữ liệu: %1$s</string>
+    <string name="report_sleep_too_few">Số đêm mỗi loại cần cho so sánh: %1$s.</string>
+    <string name="report_sleep_before">Ngủ %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">Bắt đầu theo dõi từ %1$s. %2$s ngày trước đó trong khoảng này không có dữ liệu và không được tính là ngày không đau.</item>
     </plurals>
@@ -495,6 +527,8 @@
     <string name="report_header_medication">Thuốc</string>
     <string name="report_header_dose">Liều</string>
     <string name="report_header_date">Ngày</string>
+    <string name="report_header_sleep">Giấc ngủ (phút)</string>
+    <string name="report_header_awake">Thức (phút)</string>
     <string name="report_header_peak_pain">Cường độ đau cao nhất (1–10, 0 = không đau)</string>
     <string name="report_header_day">Loại ngày</string>
     <string name="report_header_field">Mục</string>

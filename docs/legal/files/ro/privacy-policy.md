@@ -2,7 +2,7 @@
 
 Această traducere este oferită pentru comoditate. Textul în limba engleză este cel obligatoriu din punct de vedere juridic.
 
-În vigoare din 16 octombrie 2026
+În vigoare din 30 decembrie 2026
 
 ## Rezumat
 
@@ -22,7 +22,9 @@ Aceste date rămân într-o bază de date din aplicație, pe iPhone-ul dvs. Răm
 
 Cu permisiunea dvs., aplicația citește somnul din aplicația Sănătate pentru a afișa somnul de azi-noapte. Aplicația nu scrie nimic în aplicația Sănătate.
 
-Datele despre somn nu părăsesc iPhone-ul. Puteți retrage oricând permisiunea în aplicația Sănătate.
+Dacă activați acest lucru în Export, aplicația adaugă în raport și somnul, și ciclul menstrual. Aceste date părăsesc iPhone-ul numai într-un raport pe care îl partajați.
+
+Puteți retrage oricând permisiunea în aplicația Sănătate.
 
 ## Apple Watch
 

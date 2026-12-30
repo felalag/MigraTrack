@@ -6,6 +6,7 @@ import com.migratrack.data.db.MigraTrackDatabase
 import com.migratrack.domain.model.BaselineProfile
 import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Diagnosis
+import com.migratrack.domain.model.DrugClass
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.ExportPreferences
@@ -103,7 +104,7 @@ class LocalStoreTest {
         assertNull(store.profiles.observeBaseline().first())
         store.profiles.saveBaseline(baseline)
         store.profiles.saveUser(UserProfile("Alex", LocalDate(2026, 1, 3)))
-        val preferences = ExportPreferences(includeSymptoms = false, range = ExportRange.Last30Days)
+        val preferences = ExportPreferences(includeSymptoms = false, includeCycle = true, includeSleep = true, range = ExportRange.Last30Days)
         store.profiles.saveExportPreferences(preferences)
 
         assertEquals(baseline, store.profiles.observeBaseline().first())
@@ -120,6 +121,14 @@ class LocalStoreTest {
         assertEquals(TriggerCatalog.defaults.size + 1, triggers.size)
         assertEquals("Flashing neon", triggers.last().name)
         assertTrue(store.catalog.medications().last().isCustom)
+        assertNull(store.catalog.medications().last().drugClass)
+    }
+
+    @Test
+    fun aCustomMedicationKeepsItsClass() = runTest {
+        store.catalog.addCustomMedication("Zolmitriptan", "", MedicationRole.Acute, DrugClass.Triptan)
+
+        assertEquals(DrugClass.Triptan, store.catalog.medications().last().drugClass)
     }
 
     @Test

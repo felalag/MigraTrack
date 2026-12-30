@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Terasa</string>
     <string name="pain_scale_high">%1$s Melumpuhkan</string>
     <string name="medication_remove">Hapus %1$s</string>
+    <string name="medication_class_message">Jenis obat apa ini?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Pereda nyeri sederhana, seperti ibuprofen</string>
+    <string name="medication_class_other">Lainnya atau tidak yakin</string>
     <string name="duration_minutes">%1$s mnt</string>
     <string name="duration_hours_minutes">%1$s j %2$s mnt</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Pakai Apple Watch saat tidur atau lacak tidur di app Kesehatan. Jika Anda mematikan akses, nyalakan di Pengaturan › Kesehatan.</string>
     <string name="summary_sleep_caption">Tidur</string>
     <string name="summary_sleep_connect_title">Lihat tidur semalam di Ringkasan</string>
-    <string name="summary_sleep_connect_body">MigraTrack membaca tidur semalam dari Apple Health. Data tetap ada di iPhone ini.</string>
+    <string name="summary_sleep_connect_body">MigraTrack membaca tidur semalam dari Apple Health. Data ini hanya meninggalkan iPhone Anda dalam laporan yang Anda bagikan.</string>
     <string name="summary_sleep_connect_button">Hubungkan Apple Health</string>
     <string name="summary_last_episode">Serangan terakhir</string>
     <string name="summary_last_episode_none">Belum ada</string>
@@ -196,6 +200,8 @@
     <string name="export_triggers_subtitle">Pencetus yang dicatat dan frekuensinya</string>
     <string name="export_pain_charts">Grafik intensitas nyeri</string>
     <string name="export_pain_charts_subtitle">Intensitas nyeri dari waktu ke waktu, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Siklus menstruasi</string>
+    <string name="export_health_subtitle">Perbandingan dengan hari migren, dari app Kesehatan</string>
     <string name="export_pdf">Ekspor laporan PDF</string>
     <string name="export_excel">Ekspor ke Excel (.xlsx)</string>
     <string name="export_share">Bagikan</string>
@@ -429,6 +435,32 @@
     <string name="report_stat_migraine_days">Hari migren</string>
     <string name="report_stat_pain_free_days">Hari bebas nyeri</string>
     <string name="report_stat_average_intensity">Intensitas rata-rata /10</string>
+    <string name="report_monthly_title">Ringkasan bulanan</string>
+    <string name="report_column_month">Bulan</string>
+    <string name="report_column_triptan_days">Hari dengan triptan</string>
+    <string name="report_column_analgesic_days">Hari dengan analgesik sederhana</string>
+    <string name="report_column_acute_days">Hari dengan obat serangan</string>
+    <string name="report_overuse_note">* Mencapai batas ICHD-3 untuk penggunaan obat berlebihan: %1$s hari dengan triptan atau %2$s hari dengan analgesik sederhana per bulan, selama lebih dari %3$s bulan. Ini bukan diagnosis.</string>
+    <string name="report_average_duration">Lama rata-rata</string>
+    <string name="report_intakes_per_episode">Penggunaan obat per serangan</string>
+    <string name="report_no_health_data">App Kesehatan tidak memiliki data untuk rentang ini.</string>
+    <string name="report_cycle_title">Siklus menstruasi</string>
+    <string name="report_cycle_window">Hari %1$s sampai %2$s</string>
+    <string name="report_cycle_other_days">Hari lainnya</string>
+    <string name="report_cycle_share">Siklus dengan migren pada hari-hari ini</string>
+    <string name="report_cycle_note">Hari 1 adalah hari pertama menstruasi. Tidak ada hari 0. Perbandingan ini tidak menunjukkan penyebab.</string>
+    <string name="report_cycle_too_few">Menstruasi dengan data lengkap yang diperlukan untuk perbandingan: %1$s.</string>
+    <string name="report_cycle_day">Hari siklus: %1$s</string>
+    <string name="report_sleep_title">Tidur</string>
+    <string name="report_sleep_before_migraine">Sebelum hari migren</string>
+    <string name="report_sleep_before_pain_free">Sebelum hari bebas nyeri</string>
+    <string name="report_sleep_average">Tidur rata-rata</string>
+    <string name="report_sleep_awake">Rata-rata waktu terjaga</string>
+    <string name="report_sleep_short">Malam pendek</string>
+    <string name="report_sleep_note">Malam pendek adalah tidur yang setidaknya 1 jam di bawah median pasien (%1$s). Malam tidak dihitung jika serangan mulai sebelum pasien bangun. Perbandingan ini tidak menunjukkan penyebab.</string>
+    <string name="report_sleep_missing">Malam tanpa data: %1$s</string>
+    <string name="report_sleep_too_few">Malam dari tiap jenis yang diperlukan untuk perbandingan: %1$s.</string>
+    <string name="report_sleep_before">Tidur %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">Pemantauan dimulai pada %1$s. %2$s hari sebelumnya dalam rentang ini tidak memiliki catatan dan tidak dihitung sebagai hari bebas nyeri.</item>
     </plurals>
@@ -495,6 +527,8 @@
     <string name="report_header_medication">Obat</string>
     <string name="report_header_dose">Dosis</string>
     <string name="report_header_date">Tanggal</string>
+    <string name="report_header_sleep">Tidur (mnt)</string>
+    <string name="report_header_awake">Terjaga (mnt)</string>
     <string name="report_header_peak_pain">Intensitas nyeri puncak (1–10, 0 = bebas nyeri)</string>
     <string name="report_header_day">Hari</string>
     <string name="report_header_field">Kolom</string>

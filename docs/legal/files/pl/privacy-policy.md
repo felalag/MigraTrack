@@ -2,7 +2,7 @@
 
 To tłumaczenie udostępniono dla wygody. Prawnie wiążący jest tekst angielski.
 
-Obowiązuje od 16 października 2026 r.
+Obowiązuje od 30 grudnia 2026 r.
 
 ## Podsumowanie
 
@@ -22,7 +22,9 @@ Dane pozostają w bazie danych aplikacji na iPhonie. Pozostają tam do czasu ich
 
 Za zgodą użytkownika aplikacja odczytuje sen z aplikacji Zdrowie, aby pokazać sen z ostatniej nocy. Aplikacja nic nie zapisuje w aplikacji Zdrowie.
 
-Dane o śnie nie opuszczają iPhone’a. Zgodę można w każdej chwili cofnąć w aplikacji Zdrowie.
+Po włączeniu tej opcji w Eksporcie aplikacja dodaje do raportu także sen i cykl menstruacyjny. Te dane opuszczają iPhone’a tylko w raporcie udostępnionym przez użytkownika.
+
+Zgodę można w każdej chwili cofnąć w aplikacji Zdrowie.
 
 ## Apple Watch
 

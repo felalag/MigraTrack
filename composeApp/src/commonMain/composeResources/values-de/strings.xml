@@ -54,6 +54,10 @@
     <string name="pain_scale_middle">%1$s Spürbar</string>
     <string name="pain_scale_high">%1$s Lähmend</string>
     <string name="medication_remove">%1$s entfernen</string>
+    <string name="medication_class_message">Was für ein Medikament ist es?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Einfaches Schmerzmittel, zum Beispiel Ibuprofen</string>
+    <string name="medication_class_other">Anderes oder nicht sicher</string>
     <string name="duration_minutes">%1$s Min.</string>
     <string name="duration_hours_minutes">%1$s Std. %2$s Min.</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Tragen Sie Ihre Apple Watch beim Schlafen oder erfassen Sie Ihren Schlaf in der Health-App. Wenn Sie den Zugriff deaktiviert haben, aktivieren Sie ihn unter „Einstellungen“ › „Health“.</string>
     <string name="summary_sleep_caption">Schlaf</string>
     <string name="summary_sleep_connect_title">Schlaf der letzten Nacht in der Übersicht</string>
-    <string name="summary_sleep_connect_body">MigraTrack liest den Schlaf der letzten Nacht aus Apple Health. Die Daten bleiben auf diesem iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack liest den Schlaf der letzten Nacht aus Apple Health. Diese Daten verlassen Ihr iPhone nur in einem Bericht, den Sie teilen.</string>
     <string name="summary_sleep_connect_button">Apple Health verbinden</string>
     <string name="summary_last_episode">Letzte Attacke</string>
     <string name="summary_last_episode_none">Noch keine</string>
@@ -208,6 +212,8 @@
     <string name="export_pain_charts">Diagramme der Schmerzintensität</string>
     <!-- &#x2060; (word joiner) keeps "1–10" on one line at large text sizes. -->
     <string name="export_pain_charts_subtitle">Verlauf der Schmerzintensität, 1&#x2060;–&#x2060;10</string>
+    <string name="export_cycle">Menstruationszyklus</string>
+    <string name="export_health_subtitle">Vergleich mit Migränetagen, aus Apple Health</string>
     <string name="export_pdf">PDF-Bericht exportieren</string>
     <string name="export_excel">Excel-Export (.xlsx)</string>
     <string name="export_share">Teilen</string>
@@ -451,6 +457,32 @@
     <string name="report_stat_migraine_days">Migränetage</string>
     <string name="report_stat_pain_free_days">Schmerzfrei</string>
     <string name="report_stat_average_intensity">Ø Intensität /10</string>
+    <string name="report_monthly_title">Monatsübersicht</string>
+    <string name="report_column_month">Monat</string>
+    <string name="report_column_triptan_days">Triptantage</string>
+    <string name="report_column_analgesic_days">Tage mit einfachem Analgetikum</string>
+    <string name="report_column_acute_days">Tage mit Akutmittel</string>
+    <string name="report_overuse_note">* Erreicht einen Grenzwert der ICHD-3 für Medikamentenübergebrauch: %1$s Triptantage oder %2$s Tage mit einfachem Analgetikum im Monat, länger als %3$s Monate. Dies ist keine Diagnose.</string>
+    <string name="report_average_duration">Durchschnittliche Dauer</string>
+    <string name="report_intakes_per_episode">Medikamenteneinnahmen pro Attacke</string>
+    <string name="report_no_health_data">Apple Health liefert keine Daten für diesen Zeitraum.</string>
+    <string name="report_cycle_title">Menstruationszyklus</string>
+    <string name="report_cycle_window">Tage %1$s bis %2$s</string>
+    <string name="report_cycle_other_days">Übrige Tage</string>
+    <string name="report_cycle_share">Zyklen mit Migräne an diesen Tagen</string>
+    <string name="report_cycle_note">Tag 1 ist der erste Tag der Menstruation. Einen Tag 0 gibt es nicht. Der Vergleich zeigt keine Ursache.</string>
+    <string name="report_cycle_too_few">Für den Vergleich nötige Menstruationen mit vollständigen Daten: %1$s.</string>
+    <string name="report_cycle_day">Zyklustag %1$s</string>
+    <string name="report_sleep_title">Schlaf</string>
+    <string name="report_sleep_before_migraine">Vor Migränetagen</string>
+    <string name="report_sleep_before_pain_free">Vor schmerzfreien Tagen</string>
+    <string name="report_sleep_average">Durchschnittlicher Schlaf</string>
+    <string name="report_sleep_awake">Durchschnittliche Wachzeit</string>
+    <string name="report_sleep_short">Kurze Nächte</string>
+    <string name="report_sleep_note">Eine kurze Nacht liegt mindestens 1 Stunde unter dem Schlafmedian der Patientin oder des Patienten (%1$s). Eine Nacht zählt nicht, wenn die Attacke vor dem Aufwachen beginnt. Der Vergleich zeigt keine Ursache.</string>
+    <string name="report_sleep_missing">Nächte ohne Daten: %1$s</string>
+    <string name="report_sleep_too_few">Für den Vergleich nötige Nächte jeder Art: %1$s.</string>
+    <string name="report_sleep_before">Schlaf %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Die Erfassung begann am %1$s. %2$s früherer Tag dieses Zeitraums hat keine Einträge und zählt nicht als schmerzfreier Tag.</item>
         <item quantity="other">Die Erfassung begann am %1$s. %2$s frühere Tage dieses Zeitraums haben keine Einträge und zählen nicht als schmerzfreie Tage.</item>
@@ -523,6 +555,8 @@
     <string name="report_header_medication">Medikament</string>
     <string name="report_header_dose">Dosis</string>
     <string name="report_header_date">Datum</string>
+    <string name="report_header_sleep">Schlaf (Min.)</string>
+    <string name="report_header_awake">Wach (Min.)</string>
     <string name="report_header_peak_pain">Höchste Schmerzintensität (1–10, 0 = schmerzfrei)</string>
     <string name="report_header_day">Tag</string>
     <string name="report_header_field">Feld</string>

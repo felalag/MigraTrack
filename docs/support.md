@@ -22,6 +22,11 @@ Open Settings › Delete All Data in the app. This permanently deletes all Migra
 MigraTrack reads sleep from Apple Health. In the Health app, tap your profile picture, then Apps › MigraTrack, and turn on Sleep.
 Your iPhone or Apple Watch must record sleep first.
 
+## The report has no sleep or menstrual cycle data
+
+Turn on Sleep or Menstrual Cycle in Export. Then open the Health app, tap your profile picture, then Apps › MigraTrack, and turn on Sleep or Menstruation.
+The comparison needs 5 nights before migraine days, 5 nights before pain-free days, or 3 periods with complete data.
+
 ## The watch does not show my episodes
 
 Open MigraTrack on the iPhone once. The iPhone then sends your recent episodes and your logging preset to the watch.

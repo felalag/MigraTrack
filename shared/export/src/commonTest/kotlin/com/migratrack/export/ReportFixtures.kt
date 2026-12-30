@@ -16,6 +16,7 @@ import com.migratrack.domain.model.TriggerCatalog
 import com.migratrack.domain.model.UserProfile
 import com.migratrack.export.report.ClinicalReport
 import com.migratrack.export.report.ClinicalReportBuilder
+import com.migratrack.export.report.HealthData
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -49,6 +50,7 @@ fun report(
     options: ExportPreferences = ExportPreferences(),
     name: String = "Аня Морозова",
     trackedSince: LocalDate = LocalDate(2026, 1, 3),
+    health: HealthData = HealthData(),
 ): ClinicalReport = ClinicalReportBuilder.build(
     episodes = episodes,
     baseline = BaselineProfile.Initial.copy(
@@ -63,4 +65,5 @@ fun report(
     today = TODAY,
     timeZone = TimeZone.UTC,
     names = EnglishCatalogNames,
+    health = health,
 )

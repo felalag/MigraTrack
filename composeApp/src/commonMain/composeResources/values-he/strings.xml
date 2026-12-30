@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s מורגש</string>
     <string name="pain_scale_high">%1$s משבית</string>
     <string name="medication_remove">הסרת %1$s</string>
+    <string name="medication_class_message">איזה סוג תרופה זו?</string>
+    <string name="medication_class_triptan">טריפטן</string>
+    <string name="medication_class_simple_analgesic">משכך כאבים פשוט, כמו איבופרופן</string>
+    <string name="medication_class_other">אחר או לא בטוח</string>
     <string name="duration_minutes">%1$s דק׳</string>
     <string name="duration_hours_minutes">%1$s שע׳ %2$s דק׳</string>
 
@@ -81,7 +85,7 @@
     <string name="summary_sleep_hint">אפשר לענוד Apple Watch בשינה או לתעד שינה ביישום ״בריאות״. אם הגישה כובתה, יש להפעיל אותה ב״הגדרות״ › ״בריאות״.</string>
     <string name="summary_sleep_caption">שינה</string>
     <string name="summary_sleep_connect_title">השינה של הלילה האחרון בסיכום</string>
-    <string name="summary_sleep_connect_body">MigraTrack קורא את השינה של הלילה האחרון מ־Apple Health. הנתונים נשארים ב־iPhone הזה.</string>
+    <string name="summary_sleep_connect_body">MigraTrack קורא את השינה של הלילה האחרון מ־Apple Health. הנתונים האלה יוצאים מה־iPhone רק בדוח שמשתפים ממנו.</string>
     <string name="summary_sleep_connect_button">חיבור ל־Apple Health</string>
     <string name="summary_last_episode">ההתקף האחרון</string>
     <string name="summary_last_episode_none">עדיין אין</string>
@@ -222,6 +226,8 @@
     <string name="export_triggers_subtitle">גורמים מעוררים שצוינו ותדירותם</string>
     <string name="export_pain_charts">תרשימי עוצמת כאב</string>
     <string name="export_pain_charts_subtitle">עוצמת הכאב לאורך זמן, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">מחזור הווסת</string>
+    <string name="export_health_subtitle">השוואה לימי מיגרנה, מהיישום ״בריאות״</string>
     <string name="export_pdf">ייצוא דוח PDF</string>
     <string name="export_excel">ייצוא כ־Excel (.xlsx)‎</string>
     <string name="export_share">שיתוף</string>
@@ -461,6 +467,32 @@
     <string name="report_stat_migraine_days">ימי מיגרנה</string>
     <string name="report_stat_pain_free_days">ימים ללא כאב</string>
     <string name="report_stat_average_intensity">עוצמה ממוצעת /10</string>
+    <string name="report_monthly_title">סיכום חודשי</string>
+    <string name="report_column_month">חודש</string>
+    <string name="report_column_triptan_days">ימי טריפטן</string>
+    <string name="report_column_analgesic_days">ימי משכך כאבים פשוט</string>
+    <string name="report_column_acute_days">ימי תרופה להתקף</string>
+    <string name="report_overuse_note">* מגיע לסף של ICHD-3 לשימוש יתר בתרופות: %1$s ימי טריפטן או %2$s ימי משכך כאבים פשוט בחודש, במשך יותר מ־%3$s חודשים. זו אינה אבחנה.</string>
+    <string name="report_average_duration">משך ממוצע</string>
+    <string name="report_intakes_per_episode">נטילות תרופה לכל התקף</string>
+    <string name="report_no_health_data">אין ביישום ״בריאות״ נתונים לטווח הזה.</string>
+    <string name="report_cycle_title">מחזור הווסת</string>
+    <string name="report_cycle_window">ימים %1$s עד %2$s</string>
+    <string name="report_cycle_other_days">ימים אחרים</string>
+    <string name="report_cycle_share">מחזורים עם מיגרנה בימים האלה</string>
+    <string name="report_cycle_note">יום 1 הוא היום הראשון של הווסת. אין יום 0. ההשוואה לא מצביעה על סיבה.</string>
+    <string name="report_cycle_too_few">מספר הווסתות עם נתונים מלאים הדרוש להשוואה: %1$s.</string>
+    <string name="report_cycle_day">יום במחזור: %1$s</string>
+    <string name="report_sleep_title">שינה</string>
+    <string name="report_sleep_before_migraine">לפני ימי מיגרנה</string>
+    <string name="report_sleep_before_pain_free">לפני ימים ללא כאב</string>
+    <string name="report_sleep_average">שינה ממוצעת</string>
+    <string name="report_sleep_awake">זמן ערות ממוצע</string>
+    <string name="report_sleep_short">לילות קצרים</string>
+    <string name="report_sleep_note">לילה קצר נמוך לפחות בשעה אחת מחציון השינה של המטופל/ת (%1$s). לילה לא נספר אם ההתקף מתחיל לפני היקיצה. ההשוואה לא מצביעה על סיבה.</string>
+    <string name="report_sleep_missing">לילות ללא נתונים: %1$s</string>
+    <string name="report_sleep_too_few">מספר הלילות מכל סוג הדרוש להשוואה: %1$s.</string>
+    <string name="report_sleep_before">שינה %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">המעקב התחיל ב־%1$s. ליום אחד מוקדם יותר בטווח הזה אין רשומות, והוא לא נספר כיום ללא כאב.</item>
         <item quantity="two">המעקב התחיל ב־%1$s. ליומיים מוקדמים יותר בטווח הזה אין רשומות, והם לא נספרים כימים ללא כאב.</item>
@@ -536,6 +568,8 @@
     <string name="report_header_medication">תרופה</string>
     <string name="report_header_dose">מינון</string>
     <string name="report_header_date">תאריך</string>
+    <string name="report_header_sleep">שינה (דק׳)</string>
+    <string name="report_header_awake">ערות (דק׳)</string>
     <string name="report_header_peak_pain">עוצמת כאב מרבית (1&#8288;–&#8288;10, 0 = ללא כאב)</string>
     <string name="report_header_day">יום</string>
     <string name="report_header_field">שדה</string>

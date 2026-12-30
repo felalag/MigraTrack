@@ -20,12 +20,19 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
+/** One dose in the form. A second dose of the same medication is a second entry. */
+data class DraftIntake(
+    val medication: Medication,
+    /** Null until the user enters a time; the dose then counts from the start of the episode. */
+    val takenAt: Instant? = null,
+)
+
 /** The editable state of the Log Episode and Edit Episode forms. */
 data class EpisodeDraft(
     val intensity: PainIntensity,
     val region: CranialRegion? = null,
     val symptoms: Set<Symptom> = emptySet(),
-    val medications: List<Medication> = emptyList(),
+    val medications: List<DraftIntake> = emptyList(),
     /** Possible triggers the user noted. The preset has none: it holds what is usual, and a trigger is a fact of one episode. */
     val triggers: List<Trigger> = emptyList(),
     /** Null means "now": a new episode starts at the moment the user saves it. */
@@ -41,7 +48,7 @@ data class EpisodeDraft(
 class EpisodeInProgress(val episode: Episode) : IllegalStateException("Episode ${episode.id.value} is in progress")
 
 /**
- * Saves a new episode. A start in the future becomes now; medications count as taken at the start.
+ * Saves a new episode. A start in the future becomes now; medications without a time count as taken at the start.
  * @throws EpisodeInProgress while another episode goes on.
  */
 class LogEpisode(
@@ -59,7 +66,7 @@ class LogEpisode(
             intensity = draft.intensity,
             region = draft.region,
             symptoms = draft.symptoms,
-            medications = draft.medications.map { MedicationIntake(it.id, it.name, it.dose, startedAt) },
+            medications = draft.medications.map { it.toIntake(startedAt, now) },
             triggers = draft.triggers.map { NotedTrigger(it.id, it.name) },
             source = source,
             endedAt = draft.endedAt?.let { endBetween(it, startedAt, now) },
@@ -68,6 +75,9 @@ class LogEpisode(
         return episode
     }
 }
+
+private fun DraftIntake.toIntake(startedAt: Instant, now: Instant) =
+    MedicationIntake(medication.id, medication.name, medication.dose, takenAt?.let { minOf(it, now) } ?: startedAt)
 
 /** An end before the start would make a negative duration, and an end after now has not happened yet. */
 private fun endBetween(end: Instant, start: Instant, now: Instant): Instant = maxOf(minOf(end, now), start)
@@ -99,7 +109,7 @@ class ReopenEpisode(
 
 /**
  * Saves the edited form over an episode. The id and the source stay, so the watch copy and the export follow the edit.
- * Kept medications move with the start time; added ones count as taken at the start.
+ * A medication with a time keeps it when the start moves; one without a time follows the start.
  */
 class UpdateEpisode(
     private val episodes: EpisodeRepository,
@@ -108,17 +118,12 @@ class UpdateEpisode(
     suspend operator fun invoke(original: Episode, draft: EpisodeDraft): Episode {
         val now = clock.now()
         val startedAt = minOf(draft.startedAt ?: original.startedAt, now)
-        val shift = startedAt - original.startedAt
-        val kept = original.medications.associateBy { it.medicationId }
         val updated = original.copy(
             startedAt = startedAt,
             intensity = draft.intensity,
             region = draft.region,
             symptoms = draft.symptoms,
-            medications = draft.medications.map { medication ->
-                kept[medication.id]?.let { it.copy(takenAt = minOf(it.takenAt + shift, now)) }
-                    ?: MedicationIntake(medication.id, medication.name, medication.dose, startedAt)
-            },
+            medications = draft.medications.map { it.toIntake(startedAt, now) },
             triggers = draft.triggers.map { NotedTrigger(it.id, it.name) },
             endedAt = draft.endedAt?.let { endBetween(it, startedAt, now) },
         )
@@ -140,13 +145,16 @@ fun Episode.toDraft(catalog: List<Medication>, triggerCatalog: List<Trigger>): E
         symptoms = symptoms,
         medications = medications.map { intake ->
             val known = byId[intake.medicationId]
-            Medication(
-                id = intake.medicationId,
-                name = intake.name,
-                dose = intake.dose,
-                role = known?.role ?: MedicationRole.Acute,
-                isCustom = known?.isCustom ?: false,
-                catalogDose = known?.catalogDose,
+            DraftIntake(
+                medication = Medication(
+                    id = intake.medicationId,
+                    name = intake.name,
+                    dose = intake.dose,
+                    role = known?.role ?: MedicationRole.Acute,
+                    isCustom = known?.isCustom ?: false,
+                    catalogDose = known?.catalogDose,
+                ),
+                takenAt = enteredTime(intake),
             )
         },
         triggers = triggers.map { noted ->
@@ -178,7 +186,7 @@ class GetLoggingPreset(
         val acute = catalog.medications().filter {
             it.role == MedicationRole.Acute && it.id in baseline.medicationIds
         }
-        return EpisodeDraft(intensity = baseline.typicalIntensity, medications = acute)
+        return EpisodeDraft(intensity = baseline.typicalIntensity, medications = acute.map(::DraftIntake))
     }
 }
 

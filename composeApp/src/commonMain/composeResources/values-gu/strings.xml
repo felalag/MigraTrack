@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s મધ્યમ</string>
     <string name="pain_scale_high">%1$s અસહ્ય</string>
     <string name="medication_remove">%1$s દૂર કરો</string>
+    <string name="medication_class_message">આ કયા પ્રકારની દવા છે?</string>
+    <string name="medication_class_triptan">ટ્રિપ્ટાન</string>
+    <string name="medication_class_simple_analgesic">સાદી પીડાનાશક દવા, જેમ કે આઇબુપ્રોફેન</string>
+    <string name="medication_class_other">અન્ય અથવા ખાતરી નથી</string>
     <string name="duration_minutes">%1$s મિનિટ</string>
     <string name="duration_hours_minutes">%1$s કલાક %2$s મિનિટ</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">સૂતી વખતે Apple Watch પહેરો અથવા આરોગ્ય ઍપમાં ઊંઘ ટ્રૅક કરો. જો તમે ઍક્સેસ બંધ કર્યો હોય, તો તેને સેટિંગ્સ › આરોગ્યમાં ચાલુ કરો.</string>
     <string name="summary_sleep_caption">ઊંઘ</string>
     <string name="summary_sleep_connect_title">સારાંશમાં ગઈ રાતની ઊંઘ જુઓ</string>
-    <string name="summary_sleep_connect_body">MigraTrack ગઈ રાતની ઊંઘ Apple Healthમાંથી વાંચે છે. ડેટા આ જ iPhone પર રહે છે.</string>
+    <string name="summary_sleep_connect_body">MigraTrack ગઈ રાતની ઊંઘ Apple Healthમાંથી વાંચે છે. આ ડેટા તમારા iPhoneની બહાર ફક્ત તમે શેર કરો તે રિપોર્ટમાં જ જાય છે.</string>
     <string name="summary_sleep_connect_button">Apple Health જોડો</string>
     <string name="summary_last_episode">છેલ્લો હુમલો</string>
     <string name="summary_last_episode_none">હજી નથી</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">લખેલાં ટ્રિગર અને તેમની સંખ્યા</string>
     <string name="export_pain_charts">પીડાની તીવ્રતાના ચાર્ટ</string>
     <string name="export_pain_charts_subtitle">સમય સાથે પીડાની તીવ્રતા, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">માસિક ચક્ર</string>
+    <string name="export_health_subtitle">માઇગ્રેનના દિવસો સાથે સરખામણી, Apple Healthમાંથી</string>
     <string name="export_pdf">PDF રિપોર્ટ એક્સપોર્ટ કરો</string>
     <string name="export_excel">Excel (.xlsx) એક્સપોર્ટ કરો</string>
     <string name="export_share">શેર કરો</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">માઇગ્રેનના દિવસ</string>
     <string name="report_stat_pain_free_days">પીડામુક્ત દિવસ</string>
     <string name="report_stat_average_intensity">સરેરાશ તીવ્રતા /10</string>
+    <string name="report_monthly_title">માસિક સારાંશ</string>
+    <string name="report_column_month">મહિનો</string>
+    <string name="report_column_triptan_days">ટ્રિપ્ટાનના દિવસ</string>
+    <string name="report_column_analgesic_days">સાદી પીડાનાશક દવાના દિવસ</string>
+    <string name="report_column_acute_days">હુમલાની દવાના દિવસ</string>
+    <string name="report_overuse_note">* દવાના વધુ પડતા ઉપયોગ માટેની ICHD-3ની મર્યાદાએ પહોંચે છે: મહિનામાં ટ્રિપ્ટાનના %1$s દિવસ અથવા સાદી પીડાનાશક દવાના %2$s દિવસ, %3$s મહિનાથી વધુ સમય સુધી. આ નિદાન નથી.</string>
+    <string name="report_average_duration">સરેરાશ સમયગાળો</string>
+    <string name="report_intakes_per_episode">દરેક હુમલામાં લીધેલી દવાઓ</string>
+    <string name="report_no_health_data">Apple Healthમાં આ સમયગાળાનો કોઈ ડેટા નથી.</string>
+    <string name="report_cycle_title">માસિક ચક્ર</string>
+    <string name="report_cycle_window">દિવસ %1$sથી %2$s</string>
+    <string name="report_cycle_other_days">અન્ય દિવસો</string>
+    <string name="report_cycle_share">આ દિવસોમાં માઇગ્રેનવાળાં ચક્ર</string>
+    <string name="report_cycle_note">દિવસ 1 માસિકનો પહેલો દિવસ છે. દિવસ 0 હોતો નથી. સરખામણીથી કારણ જાણી શકાતું નથી.</string>
+    <string name="report_cycle_too_few">સરખામણી માટે જરૂરી, પૂરા ડેટાવાળાં માસિક: %1$s.</string>
+    <string name="report_cycle_day">ચક્રનો દિવસ: %1$s</string>
+    <string name="report_sleep_title">ઊંઘ</string>
+    <string name="report_sleep_before_migraine">માઇગ્રેનના દિવસો પહેલાં</string>
+    <string name="report_sleep_before_pain_free">પીડામુક્ત દિવસો પહેલાં</string>
+    <string name="report_sleep_average">સરેરાશ ઊંઘ</string>
+    <string name="report_sleep_awake">રાત્રે જાગવાનો સરેરાશ સમય</string>
+    <string name="report_sleep_short">ટૂંકી રાતો</string>
+    <string name="report_sleep_note">ટૂંકી રાત દર્દીની ઊંઘના મધ્યક (%1$s) કરતાં ઓછામાં ઓછો 1 કલાક ઓછી હોય છે. જો હુમલો જાગતાં પહેલાં શરૂ થાય, તો રાત ગણાતી નથી. સરખામણીથી કારણ જાણી શકાતું નથી.</string>
+    <string name="report_sleep_missing">ડેટા વિનાની રાતો: %1$s</string>
+    <string name="report_sleep_too_few">સરખામણી માટે દરેક પ્રકારની જરૂરી રાતો: %1$s.</string>
+    <string name="report_sleep_before">ઊંઘ %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ટ્રૅકિંગ %1$sના રોજ શરૂ થયું. આ સમયગાળાના અગાઉના %2$s દિવસનો કોઈ રેકોર્ડ નથી, અને તેને પીડામુક્ત દિવસ ગણવામાં આવતો નથી.</item>
         <item quantity="other">ટ્રૅકિંગ %1$sના રોજ શરૂ થયું. આ સમયગાળાના અગાઉના %2$s દિવસોનો કોઈ રેકોર્ડ નથી, અને તેમને પીડામુક્ત દિવસ ગણવામાં આવતા નથી.</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">દવા</string>
     <string name="report_header_dose">ડોઝ</string>
     <string name="report_header_date">તારીખ</string>
+    <string name="report_header_sleep">ઊંઘ (મિનિટ)</string>
+    <string name="report_header_awake">જાગરણ (મિનિટ)</string>
     <string name="report_header_peak_pain">પીડાની મહત્તમ તીવ્રતા (1–10, 0 = પીડામુક્ત)</string>
     <string name="report_header_day">દિવસ</string>
     <string name="report_header_field">ક્ષેત્ર</string>

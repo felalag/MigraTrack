@@ -2,7 +2,7 @@
 
 Šis vertimas pateikiamas patogumo dėlei. Teisiškai privalomas yra tekstas anglų kalba.
 
-Galioja nuo 2026 m. spalio 16 d.
+Galioja nuo 2026 m. gruodžio 30 d.
 
 ## Santrauka
 
@@ -22,7 +22,9 @@ Programėlė saugo jūsų pradinį profilį, jūsų vardą, jei jį įvedate, ir
 
 Jums leidus, programėlė nuskaito jūsų miegą iš programos „Sveikata“, kad parodytų praėjusios nakties miegą. Programėlė nieko neįrašo į programą „Sveikata“.
 
-Miego duomenys nepalieka jūsų iPhone. Leidimą bet kada galite atšaukti programoje „Sveikata“.
+Jei tai įjungsite skiltyje „Eksportas“, programėlė į ataskaitą įtrauks ir jūsų miegą bei mėnesinių ciklą. Šie duomenys palieka jūsų iPhone tik ataskaitoje, kuria dalijatės.
+
+Leidimą bet kada galite atšaukti programoje „Sveikata“.
 
 ## Apple Watch
 

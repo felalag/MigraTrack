@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Tuntuva</string>
     <string name="pain_scale_high">%1$s Lamauttava</string>
     <string name="medication_remove">Poista %1$s</string>
+    <string name="medication_class_message">Millainen lääke se on?</string>
+    <string name="medication_class_triptan">Triptaani</string>
+    <string name="medication_class_simple_analgesic">Tavallinen kipulääke, kuten ibuprofeeni</string>
+    <string name="medication_class_other">Muu tai en tiedä</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -79,7 +83,7 @@
     <string name="summary_sleep_hint">Pidä Apple Watchia nukkuessasi tai seuraa unta Terveys-apissa. Jos poistit pääsyn käytöstä, salli se kohdassa Asetukset › Terveys.</string>
     <string name="summary_sleep_caption">Uni</string>
     <string name="summary_sleep_connect_title">Näe viime yön uni Yhteenvedossa</string>
-    <string name="summary_sleep_connect_body">MigraTrack lukee viime yön unen Terveys-apista. Tiedot pysyvät tässä iPhonessa.</string>
+    <string name="summary_sleep_connect_body">MigraTrack lukee viime yön unen Terveys-apista. Nämä tiedot poistuvat iPhonestasi vain raportissa, jonka jaat.</string>
     <string name="summary_sleep_connect_button">Yhdistä Terveys-appiin</string>
     <string name="summary_last_episode">Viimeisin kohtaus</string>
     <string name="summary_last_episode_none">Ei vielä</string>
@@ -209,6 +213,8 @@
     <string name="export_triggers_subtitle">Merkityt laukaisijat ja niiden yleisyys</string>
     <string name="export_pain_charts">Kivun voimakkuuden kaaviot</string>
     <string name="export_pain_charts_subtitle">Kivun voimakkuus ajan mittaan, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Kuukautiskierto</string>
+    <string name="export_health_subtitle">Vertailu migreenipäiviin, tiedot Terveys-apista</string>
     <string name="export_pdf">Vie PDF-raportti</string>
     <string name="export_excel">Vie Excel-muodossa (.xlsx)</string>
     <string name="export_share">Jaa</string>
@@ -453,6 +459,32 @@
     <!-- Equal to the watch caption, max 16 characters there: "the pain-free (days)". -->
     <string name="report_stat_pain_free_days">Kivuttomat</string>
     <string name="report_stat_average_intensity">Keskim. voimakkuus /10</string>
+    <string name="report_monthly_title">Kuukausiyhteenveto</string>
+    <string name="report_column_month">Kuukausi</string>
+    <string name="report_column_triptan_days">Triptaanipäivät</string>
+    <string name="report_column_analgesic_days">Tavallisen kipulääkkeen päivät</string>
+    <string name="report_column_acute_days">Päivät, joina kohtauslääke</string>
+    <string name="report_overuse_note">* Saavuttaa ICHD-3:n lääkkeiden liikakäytön rajan: %1$s triptaanipäivää tai %2$s tavallisen kipulääkkeen päivää kuukaudessa yli %3$s kuukauden ajan. Tämä ei ole diagnoosi.</string>
+    <string name="report_average_duration">Keskimääräinen kesto</string>
+    <string name="report_intakes_per_episode">Lääkkeiden ottoja kohtausta kohti</string>
+    <string name="report_no_health_data">Terveys-apissa ei ole tietoja tältä jaksolta.</string>
+    <string name="report_cycle_title">Kuukautiskierto</string>
+    <string name="report_cycle_window">Päivät %1$s – %2$s</string>
+    <string name="report_cycle_other_days">Muut päivät</string>
+    <string name="report_cycle_share">Kierrot, joissa migreeni näinä päivinä</string>
+    <string name="report_cycle_note">Päivä 1 on kuukautisten ensimmäinen päivä. Päivää 0 ei ole. Vertailu ei osoita syytä.</string>
+    <string name="report_cycle_too_few">Vertailuun tarvittavat kuukautiset, joista on täydet tiedot: %1$s.</string>
+    <string name="report_cycle_day">Kiertopäivä %1$s</string>
+    <string name="report_sleep_title">Uni</string>
+    <string name="report_sleep_before_migraine">Ennen migreenipäiviä</string>
+    <string name="report_sleep_before_pain_free">Ennen kivuttomia päiviä</string>
+    <string name="report_sleep_average">Keskimääräinen uni</string>
+    <string name="report_sleep_awake">Keskimääräinen valveillaolo</string>
+    <string name="report_sleep_short">Lyhyet yöt</string>
+    <string name="report_sleep_note">Lyhyt yö on vähintään 1 tunnin alle potilaan unen mediaanin (%1$s). Yötä ei lasketa, jos kohtaus alkaa ennen heräämistä. Vertailu ei osoita syytä.</string>
+    <string name="report_sleep_missing">Yöt ilman tietoja: %1$s</string>
+    <string name="report_sleep_too_few">Vertailuun tarvittavat yöt kumpaakin lajia: %1$s.</string>
+    <string name="report_sleep_before">Uni %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Seuranta alkoi %1$s. Jakson %2$s aiemmalta päivältä ei ole kirjauksia, eikä sitä lasketa kivuttomaksi päiväksi.</item>
         <item quantity="other">Seuranta alkoi %1$s. Jakson %2$s aiemmalta päivältä ei ole kirjauksia, eikä niitä lasketa kivuttomiksi päiviksi.</item>
@@ -525,6 +557,8 @@
     <string name="report_header_medication">Lääke</string>
     <string name="report_header_dose">Annos</string>
     <string name="report_header_date">Päivämäärä</string>
+    <string name="report_header_sleep">Uni (min)</string>
+    <string name="report_header_awake">Hereillä (min)</string>
     <string name="report_header_peak_pain">Suurin kivun voimakkuus (1–10, 0 = kivuton)</string>
     <string name="report_header_day">Päivä</string>
     <string name="report_header_field">Kenttä</string>

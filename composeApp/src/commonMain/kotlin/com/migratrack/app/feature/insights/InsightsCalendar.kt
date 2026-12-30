@@ -88,6 +88,7 @@ import com.migratrack.app.generated.resources.calendar_next_month
 import com.migratrack.app.generated.resources.calendar_out_of_ten
 import com.migratrack.app.generated.resources.calendar_peak_intensity
 import com.migratrack.app.generated.resources.calendar_previous_month
+import com.migratrack.app.generated.resources.common_date_at_time
 import com.migratrack.app.generated.resources.common_delete_episode
 import com.migratrack.app.generated.resources.common_log_migraine_episode
 import com.migratrack.app.generated.resources.common_none
@@ -463,7 +464,10 @@ private fun DayPreview(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val detail = day.episodes.singleOrNull()
-            ?.let { Dates.time(it.startedAt.toLocalDateTime(timeZone)) }
+            ?.let { episode ->
+                val start = episode.startedAt.toLocalDateTime(timeZone)
+                if (start.date == day.date) Dates.time(start) else stringResource(Res.string.common_date_at_time, Dates.monthDay(start.date), Dates.time(start))
+            }
             ?: pluralStringResource(Res.plurals.calendar_day_episode_count, day.episodes.size, Numbers.integer(day.episodes.size))
         MtText(stringResource(Res.string.calendar_day_header, Dates.weekdayMonthDay(day.date), detail).uppercaseInAppLanguage(), MtTheme.type.caption, color = MtColors.BrandLabel)
         PreviewTile(Symbols.Bolt, stringResource(Res.string.calendar_peak_intensity)) {

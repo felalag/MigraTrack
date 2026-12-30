@@ -1,0 +1,6 @@
+-- Version 5 adds the class of a custom medication and the export toggles of the Apple Health sections.
+ALTER TABLE custom_medication ADD COLUMN drug_class TEXT;
+
+ALTER TABLE export_preferences ADD COLUMN include_cycle INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE export_preferences ADD COLUMN include_sleep INTEGER NOT NULL DEFAULT 0;

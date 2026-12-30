@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s ਦਰਮਿਆਨਾ</string>
     <string name="pain_scale_high">%1$s ਅਸਹਿ</string>
     <string name="medication_remove">%1$s ਹਟਾਓ</string>
+    <string name="medication_class_message">ਇਹ ਕਿਸ ਕਿਸਮ ਦੀ ਦਵਾਈ ਹੈ?</string>
+    <string name="medication_class_triptan">ਟ੍ਰਿਪਟਾਨ</string>
+    <string name="medication_class_simple_analgesic">ਸਧਾਰਨ ਦਰਦ-ਨਿਵਾਰਕ, ਜਿਵੇਂ ਆਈਬੂਪ੍ਰੋਫ਼ੈਨ</string>
+    <string name="medication_class_other">ਹੋਰ ਜਾਂ ਪੱਕਾ ਨਹੀਂ</string>
     <string name="duration_minutes">%1$s ਮਿੰਟ</string>
     <string name="duration_hours_minutes">%1$s ਘੰਟੇ %2$s ਮਿੰਟ</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">ਸੌਣ ਵੇਲੇ Apple Watch ਪਹਿਨੋ ਜਾਂ ਸਿਹਤ ਐਪ ਵਿੱਚ ਨੀਂਦ ਟ੍ਰੈਕ ਕਰੋ। ਜੇ ਤੁਸੀਂ ਪਹੁੰਚ ਬੰਦ ਕੀਤੀ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › ਸਿਹਤ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</string>
     <string name="summary_sleep_caption">ਨੀਂਦ</string>
     <string name="summary_sleep_connect_title">ਸਾਰਾਂਸ਼ ਵਿੱਚ ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ ਦੇਖੋ</string>
-    <string name="summary_sleep_connect_body">MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ। ਡਾਟਾ ਇਸੇ iPhone 'ਤੇ ਰਹਿੰਦਾ ਹੈ।</string>
+    <string name="summary_sleep_connect_body">MigraTrack ਪਿਛਲੀ ਰਾਤ ਦੀ ਨੀਂਦ Apple Health ਤੋਂ ਪੜ੍ਹਦਾ ਹੈ। ਇਹ ਡਾਟਾ ਤੁਹਾਡੇ iPhone ਤੋਂ ਸਿਰਫ਼ ਉਸ ਰਿਪੋਰਟ ਵਿੱਚ ਬਾਹਰ ਜਾਂਦਾ ਹੈ ਜੋ ਤੁਸੀਂ ਸਾਂਝੀ ਕਰਦੇ ਹੋ।</string>
     <string name="summary_sleep_connect_button">Apple Health ਨਾਲ ਜੋੜੋ</string>
     <string name="summary_last_episode">ਪਿਛਲਾ ਦੌਰਾ</string>
     <string name="summary_last_episode_none">ਹਾਲੇ ਕੋਈ ਨਹੀਂ</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">ਲਿਖੇ ਟ੍ਰਿਗਰ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ</string>
     <string name="export_pain_charts">ਦਰਦ ਦੀ ਤੀਬਰਤਾ ਦੇ ਚਾਰਟ</string>
     <string name="export_pain_charts_subtitle">ਸਮੇਂ ਨਾਲ ਦਰਦ ਦੀ ਤੀਬਰਤਾ, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">ਮਾਹਵਾਰੀ ਚੱਕਰ</string>
+    <string name="export_health_subtitle">ਮਾਈਗ੍ਰੇਨ ਦੇ ਦਿਨਾਂ ਨਾਲ ਤੁਲਨਾ, Apple Health ਤੋਂ</string>
     <string name="export_pdf">PDF ਰਿਪੋਰਟ ਐਕਸਪੋਰਟ ਕਰੋ</string>
     <string name="export_excel">Excel (.xlsx) ਵਿੱਚ ਐਕਸਪੋਰਟ</string>
     <string name="export_share">ਸਾਂਝਾ ਕਰੋ</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">ਮਾਈਗ੍ਰੇਨ ਦੇ ਦਿਨ</string>
     <string name="report_stat_pain_free_days">ਦਰਦ-ਮੁਕਤ ਦਿਨ</string>
     <string name="report_stat_average_intensity">ਔਸਤ ਤੀਬਰਤਾ /10</string>
+    <string name="report_monthly_title">ਮਹੀਨਾਵਾਰ ਸਾਰਾਂਸ਼</string>
+    <string name="report_column_month">ਮਹੀਨਾ</string>
+    <string name="report_column_triptan_days">ਟ੍ਰਿਪਟਾਨ ਦੇ ਦਿਨ</string>
+    <string name="report_column_analgesic_days">ਸਧਾਰਨ ਦਰਦ-ਨਿਵਾਰਕ ਦੇ ਦਿਨ</string>
+    <string name="report_column_acute_days">ਦੌਰੇ ਦੀ ਦਵਾਈ ਦੇ ਦਿਨ</string>
+    <string name="report_overuse_note">* ਦਵਾਈ ਦੀ ਵੱਧ ਵਰਤੋਂ ਲਈ ICHD-3 ਦੀ ਹੱਦ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ: ਮਹੀਨੇ ਵਿੱਚ ਟ੍ਰਿਪਟਾਨ ਦੇ %1$s ਦਿਨ ਜਾਂ ਸਧਾਰਨ ਦਰਦ-ਨਿਵਾਰਕ ਦੇ %2$s ਦਿਨ, %3$s ਮਹੀਨਿਆਂ ਤੋਂ ਵੱਧ ਸਮੇਂ ਲਈ। ਇਹ ਰੋਗ ਦੀ ਪਛਾਣ ਨਹੀਂ ਹੈ।</string>
+    <string name="report_average_duration">ਔਸਤ ਮਿਆਦ</string>
+    <string name="report_intakes_per_episode">ਹਰ ਦੌਰੇ ਵਿੱਚ ਲਈਆਂ ਦਵਾਈਆਂ</string>
+    <string name="report_no_health_data">Apple Health ਵਿੱਚ ਇਸ ਮਿਆਦ ਦਾ ਕੋਈ ਡਾਟਾ ਨਹੀਂ ਹੈ।</string>
+    <string name="report_cycle_title">ਮਾਹਵਾਰੀ ਚੱਕਰ</string>
+    <string name="report_cycle_window">ਦਿਨ %1$s ਤੋਂ %2$s</string>
+    <string name="report_cycle_other_days">ਹੋਰ ਦਿਨ</string>
+    <string name="report_cycle_share">ਇਹਨਾਂ ਦਿਨਾਂ ਵਿੱਚ ਮਾਈਗ੍ਰੇਨ ਵਾਲੇ ਚੱਕਰ</string>
+    <string name="report_cycle_note">ਦਿਨ 1 ਮਾਹਵਾਰੀ ਦਾ ਪਹਿਲਾ ਦਿਨ ਹੈ। ਦਿਨ 0 ਨਹੀਂ ਹੁੰਦਾ। ਤੁਲਨਾ ਤੋਂ ਕਾਰਨ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ।</string>
+    <string name="report_cycle_too_few">ਤੁਲਨਾ ਲਈ ਲੋੜੀਂਦੀਆਂ, ਪੂਰੇ ਡਾਟੇ ਵਾਲੀਆਂ ਮਾਹਵਾਰੀਆਂ: %1$s।</string>
+    <string name="report_cycle_day">ਚੱਕਰ ਦਾ ਦਿਨ: %1$s</string>
+    <string name="report_sleep_title">ਨੀਂਦ</string>
+    <string name="report_sleep_before_migraine">ਮਾਈਗ੍ਰੇਨ ਦੇ ਦਿਨਾਂ ਤੋਂ ਪਹਿਲਾਂ</string>
+    <string name="report_sleep_before_pain_free">ਦਰਦ-ਮੁਕਤ ਦਿਨਾਂ ਤੋਂ ਪਹਿਲਾਂ</string>
+    <string name="report_sleep_average">ਔਸਤ ਨੀਂਦ</string>
+    <string name="report_sleep_awake">ਰਾਤ ਨੂੰ ਜਾਗਣ ਦਾ ਔਸਤ ਸਮਾਂ</string>
+    <string name="report_sleep_short">ਛੋਟੀਆਂ ਰਾਤਾਂ</string>
+    <string name="report_sleep_note">ਛੋਟੀ ਰਾਤ ਮਰੀਜ਼ ਦੀ ਨੀਂਦ ਦੀ ਮੱਧਿਕਾ (%1$s) ਤੋਂ ਘੱਟੋ-ਘੱਟ 1 ਘੰਟਾ ਘੱਟ ਹੁੰਦੀ ਹੈ। ਜੇ ਦੌਰਾ ਜਾਗਣ ਤੋਂ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਵੇ, ਤਾਂ ਰਾਤ ਨਹੀਂ ਗਿਣੀ ਜਾਂਦੀ। ਤੁਲਨਾ ਤੋਂ ਕਾਰਨ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ।</string>
+    <string name="report_sleep_missing">ਬਿਨਾਂ ਡਾਟੇ ਵਾਲੀਆਂ ਰਾਤਾਂ: %1$s</string>
+    <string name="report_sleep_too_few">ਤੁਲਨਾ ਲਈ ਹਰ ਕਿਸਮ ਦੀਆਂ ਲੋੜੀਂਦੀਆਂ ਰਾਤਾਂ: %1$s।</string>
+    <string name="report_sleep_before">ਨੀਂਦ %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ਟ੍ਰੈਕਿੰਗ %1$s ਨੂੰ ਸ਼ੁਰੂ ਹੋਈ। ਇਸ ਮਿਆਦ ਦੇ ਪਹਿਲਾਂ ਵਾਲੇ %2$s ਦਿਨ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ, ਅਤੇ ਉਸਨੂੰ ਦਰਦ-ਮੁਕਤ ਦਿਨ ਨਹੀਂ ਗਿਣਿਆ ਜਾਂਦਾ।</item>
         <item quantity="other">ਟ੍ਰੈਕਿੰਗ %1$s ਨੂੰ ਸ਼ੁਰੂ ਹੋਈ। ਇਸ ਮਿਆਦ ਦੇ ਪਹਿਲਾਂ ਵਾਲੇ %2$s ਦਿਨਾਂ ਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਦਰਦ-ਮੁਕਤ ਦਿਨ ਨਹੀਂ ਗਿਣਿਆ ਜਾਂਦਾ।</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">ਦਵਾਈ</string>
     <string name="report_header_dose">ਖੁਰਾਕ</string>
     <string name="report_header_date">ਤਾਰੀਖ</string>
+    <string name="report_header_sleep">ਨੀਂਦ (ਮਿੰਟ)</string>
+    <string name="report_header_awake">ਜਾਗਣਾ (ਮਿੰਟ)</string>
     <string name="report_header_peak_pain">ਦਰਦ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਤੀਬਰਤਾ (1–10, 0 = ਦਰਦ-ਮੁਕਤ)</string>
     <string name="report_header_day">ਦਿਨ</string>
     <string name="report_header_field">ਖੇਤਰ</string>
