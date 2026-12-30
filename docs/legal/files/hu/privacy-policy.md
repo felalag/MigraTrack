@@ -2,7 +2,7 @@
 
 Ez a fordítás csak tájékoztató jellegű. Jogilag az angol nyelvű szöveg az irányadó.
 
-Hatályos: 2026. október 16.
+Hatályos: 2026. december 30.
 
 ## Összefoglalás
 
@@ -22,7 +22,9 @@ Ezek az adatok az app adatbázisában maradnak az iPhone-on. Ott maradnak, amíg
 
 Az Ön engedélyével az app beolvassa az alvását az Egészség appból, hogy megmutassa a tegnap éjjeli alvást. Az app semmit sem ír az Egészség appba.
 
-Az alvásadatok nem hagyják el az iPhone-t. Az engedélyt bármikor visszavonhatja az Egészség appban.
+Ha bekapcsolja az Exportálás lapon, az app az alvását és a menstruációs ciklusát is hozzáadja a jelentéshez. Ezek az adatok csak olyan jelentésben hagyják el az iPhone-t, amelyet Ön megoszt.
+
+Az engedélyt bármikor visszavonhatja az Egészség appban.
 
 ## Apple Watch
 

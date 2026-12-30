@@ -2,7 +2,7 @@
 
 Dies ist eine Übersetzung zu Ihrer Information. Rechtlich verbindlich ist der englische Text.
 
-Gültig ab 16. Oktober 2026
+Gültig ab 30. Dezember 2026
 
 ## Zusammenfassung
 
@@ -22,7 +22,9 @@ Diese Daten bleiben in einer Datenbank in der App auf Ihrem iPhone. Sie bleiben 
 
 Mit Ihrer Erlaubnis liest die App Ihren Schlaf aus Apple Health, um den Schlaf der letzten Nacht zu zeigen. Die App schreibt nichts in Apple Health.
 
-Schlafdaten verlassen Ihr iPhone nicht. Sie können die Erlaubnis jederzeit in der Health-App entfernen.
+Wenn Sie es unter „Export“ einschalten, fügt die App dem Bericht auch Ihren Schlaf und Ihren Menstruationszyklus hinzu. Diese Daten verlassen Ihr iPhone nur in einem Bericht, den Sie teilen.
+
+Sie können die Erlaubnis jederzeit in der Health-App entfernen.
 
 ## Apple Watch
 

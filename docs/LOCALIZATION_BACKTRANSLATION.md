@@ -404,3 +404,21 @@ Languages: the ten languages of India. Scope: the keys of the checklist, section
 Scope: twelve `trigger_*_description` keys, `report_title`, and the description of the Log Migraine App Intent, in all 47 languages. The English source changed, so each translation is new, except `trigger_heat_humidity_description`, which already had plain words. Portuguese (Portugal) has its own text for five descriptions.
 
 Claude wrote the translations. The second pass of the checklist did not take place, and no native speaker read them.
+
+## Monthly Summary, menstrual cycle and sleep (December 30, 2026)
+
+Scope: the new `report_*`, `medication_class_*` and `export_*` keys, the two Health purpose strings, `summary_sleep_connect_body`, and the Apple Health section of the Privacy Policy in all languages. Claude wrote the translations and compared them with the English source. No native speaker has read them.
+
+### Fixed
+
+| Key | Back-translation before the fix | English source | Fix |
+|---|---|---|---|
+| `report_sleep_awake`, `report_header_awake` (ar) | "Average time of waking up" | Average time awake | "متوسط وقت اليقظة ليلًا", "اليقظة" |
+| `report_sleep_awake`, `report_header_awake` (el) | "Average awakening time" | Average time awake | "Μέσος χρόνος εγρήγορσης", "Εγρήγορση" |
+
+### Kept, with the reason
+
+| Key | Back-translation | English source | Reason |
+|---|---|---|---|
+| `medication_class_simple_analgesic`, `report_column_analgesic_days` (ja, ko, zh-Hans, zh-Hant) | "Analgesic with one active substance" | Simple pain reliever, simple analgesic | "Simple" has no clear medical sense in these languages. The ICHD-3 separates simple from combination analgesics, so the text names one active substance. |
+| `report_sleep_short` (kn, ml, te, th, vi, zh-Hans, zh-Hant) | "Nights with little sleep" | Short nights | A literal "short night" means a short period of darkness. |

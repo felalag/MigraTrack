@@ -2,7 +2,7 @@
 
 Esta tradução é apenas para sua conveniência. Somente o texto em inglês tem validade legal.
 
-Em vigor desde 16 de outubro de 2026
+Em vigor desde 30 de dezembro de 2026
 
 ## Resumo
 
@@ -22,7 +22,9 @@ Esses dados ficam em um banco de dados dentro do app no seu iPhone. Eles ficam l
 
 Com sua permissão, o app lê seu sono no app Saúde para mostrar o sono da última noite. O app não grava nada no Saúde.
 
-Os dados de sono não saem do seu iPhone. Você pode remover a permissão no app Saúde a qualquer momento.
+Se você ativar isso em Exportar, o app também adiciona ao relatório seu sono e seu ciclo menstrual. Esses dados só saem do seu iPhone em um relatório que você compartilha.
+
+Você pode remover a permissão no app Saúde a qualquer momento.
 
 ## Apple Watch
 

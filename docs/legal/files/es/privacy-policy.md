@@ -2,7 +2,7 @@
 
 Esta traducción es solo para su comodidad. El texto en inglés es el único con validez legal.
 
-Vigente desde el 16 de octubre de 2026
+Vigente desde el 30 de diciembre de 2026
 
 ## Resumen
 
@@ -22,7 +22,9 @@ Estos datos se quedan en una base de datos dentro de la app en su iPhone. Se que
 
 Con su permiso, la app lee su sueño de la app Salud para mostrar el sueño de anoche. La app no escribe nada en Salud.
 
-Los datos de sueño no salen de su iPhone. Puede quitar el permiso en la app Salud en cualquier momento.
+Si lo activa en Exportar, la app también añade al informe su sueño y su ciclo menstrual. Estos datos solo salen de su iPhone en un informe que usted comparte.
+
+Puede quitar el permiso en la app Salud en cualquier momento.
 
 ## Apple Watch
 

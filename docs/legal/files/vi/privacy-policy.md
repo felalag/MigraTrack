@@ -2,7 +2,7 @@
 
 Bản dịch này chỉ nhằm thuận tiện cho bạn. Văn bản tiếng Anh là văn bản có giá trị pháp lý.
 
-Có hiệu lực từ ngày 16 tháng 10 năm 2026
+Có hiệu lực từ ngày 30 tháng 12 năm 2026
 
 ## Tóm tắt
 
@@ -22,7 +22,9 @@ Dữ liệu này nằm trong một cơ sở dữ liệu bên trong ứng dụng 
 
 Khi bạn cho phép, ứng dụng đọc giấc ngủ của bạn từ Apple Health để hiển thị giấc ngủ đêm qua. Ứng dụng không ghi gì vào Apple Health.
 
-Dữ liệu giấc ngủ không rời khỏi iPhone của bạn. Bạn có thể thu hồi quyền này trong ứng dụng Sức khỏe bất cứ lúc nào.
+Nếu bạn bật trong mục Xuất, ứng dụng cũng thêm giấc ngủ và chu kỳ kinh nguyệt của bạn vào báo cáo. Dữ liệu này chỉ rời khỏi iPhone của bạn trong báo cáo mà bạn chia sẻ.
+
+Bạn có thể thu hồi quyền này trong ứng dụng Sức khỏe bất cứ lúc nào.
 
 ## Apple Watch
 

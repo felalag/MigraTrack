@@ -4,7 +4,7 @@ permalink: /privacy/
 
 # Privacy Policy
 
-Effective October 16, 2026
+Effective December 30, 2026
 
 ## Summary
 
@@ -24,7 +24,9 @@ This data stays in a database inside the app on your iPhone. It stays there unti
 
 With your permission, the app reads your sleep from Apple Health to show last night's sleep. The app writes nothing to Apple Health.
 
-Sleep data does not leave your iPhone. You can remove the permission in the Health app at any time.
+If you turn it on in Export, the app also adds your sleep and your menstrual cycle to the report. This data leaves your iPhone only in a report that you share.
+
+You can remove the permission in the Health app at any time.
 
 ## Apple Watch
 

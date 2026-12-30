@@ -2,7 +2,7 @@
 
 Questa traduzione è fornita per comodità. Fa fede solo il testo in inglese.
 
-In vigore dal 16 ottobre 2026
+In vigore dal 30 dicembre 2026
 
 ## Sintesi
 
@@ -22,7 +22,9 @@ Questi dati restano in un database all’interno dell’app sul suo iPhone. Rest
 
 Con il suo permesso, l’app legge il suo sonno dall’app Salute per mostrare il sonno di stanotte. L’app non scrive nulla in Salute.
 
-I dati del sonno non lasciano il suo iPhone. Può revocare il permesso nell’app Salute in qualsiasi momento.
+Se lo attiva in Esporta, l’app aggiunge al report anche il suo sonno e il suo ciclo mestruale. Questi dati lasciano il suo iPhone solo in un report che lei condivide.
+
+Può revocare il permesso nell’app Salute in qualsiasi momento.
 
 ## Apple Watch
 

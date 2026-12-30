@@ -2,7 +2,7 @@
 
 Cette traduction est fournie pour votre commodité. Seul le texte anglais fait foi.
 
-En vigueur depuis le 16 octobre 2026
+En vigueur depuis le 30 décembre 2026
 
 ## Résumé
 
@@ -22,7 +22,9 @@ Ces données restent dans une base de données de l’app sur votre iPhone. Elle
 
 Avec votre autorisation, l’app lit votre sommeil dans l’app Santé pour afficher le sommeil de la nuit dernière. L’app n’écrit rien dans l’app Santé.
 
-Les données de sommeil ne quittent pas votre iPhone. Vous pouvez retirer l’autorisation dans l’app Santé à tout moment.
+Si vous l’activez dans Exporter, l’app ajoute aussi votre sommeil et votre cycle menstruel au rapport. Ces données ne quittent votre iPhone que dans un rapport que vous partagez.
+
+Vous pouvez retirer l’autorisation dans l’app Santé à tout moment.
 
 ## Apple Watch
 

@@ -2,7 +2,7 @@
 
 Tämä käännös on tiedoksi. Oikeudellisesti sitova on englanninkielinen teksti.
 
-Voimassa 16.10.2026 alkaen
+Voimassa 30.12.2026 alkaen
 
 ## Yhteenveto
 
@@ -22,7 +22,9 @@ Nämä tiedot pysyvät apin tietokannassa iPhonessasi. Ne pysyvät siellä, kunn
 
 Luvallasi appi lukee unesi Terveys-apista näyttääkseen viime yön unen. Appi ei kirjoita mitään Terveys-appiin.
 
-Unitiedot eivät poistu iPhonestasi. Voit poistaa luvan Terveys-apissa milloin tahansa.
+Jos otat tämän käyttöön Vienti-välilehdellä, appi lisää raporttiin myös unesi ja kuukautiskiertosi. Nämä tiedot poistuvat iPhonestasi vain raportissa, jonka jaat.
+
+Voit poistaa luvan Terveys-apissa milloin tahansa.
 
 ## Apple Watch
 

@@ -2,7 +2,7 @@
 
 Ovaj prijevod služi radi lakšeg razumijevanja. Pravno je obvezujući tekst na engleskom jeziku.
 
-Na snazi od 16. listopada 2026.
+Na snazi od 30. prosinca 2026.
 
 ## Sažetak
 
@@ -22,7 +22,9 @@ Ti podaci ostaju u bazi podataka unutar aplikacije na vašem iPhoneu. Ostaju ond
 
 Uz vaše dopuštenje aplikacija čita vaš san iz aplikacije Zdravlje kako bi prikazala san prošle noći. Aplikacija ništa ne zapisuje u aplikaciju Zdravlje.
 
-Podaci o snu ne napuštaju vaš iPhone. Dopuštenje možete ukloniti u aplikaciji Zdravlje u bilo kojem trenutku.
+Ako to uključite u Izvozu, aplikacija u izvješće dodaje i vaš san i menstrualni ciklus. Ti podaci napuštaju vaš iPhone samo u izvješću koje podijelite.
+
+Dopuštenje možete ukloniti u aplikaciji Zdravlje u bilo kojem trenutku.
 
 ## Apple Watch
 

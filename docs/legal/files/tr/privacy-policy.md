@@ -2,7 +2,7 @@
 
 Bu çeviri kolaylık sağlamak amacıyla sunulmuştur. Hukuken bağlayıcı olan İngilizce metindir.
 
-Yürürlük tarihi: 16 Ekim 2026
+Yürürlük tarihi: 30 Aralık 2026
 
 ## Özet
 
@@ -22,7 +22,9 @@ Bu veriler iPhone’unuzda, uygulamanın içindeki bir veritabanında kalır. Uy
 
 İzninizle uygulama, dün geceki uykunuzu göstermek için uykunuzu Sağlık uygulamasından okur. Uygulama Sağlık uygulamasına hiçbir şey yazmaz.
 
-Uyku verileri iPhone’unuzdan çıkmaz. İzni istediğiniz zaman Sağlık uygulamasından kaldırabilirsiniz.
+Bunu Dışa aktar bölümünde açarsanız uygulama rapora uykunuzu ve âdet döngünüzü de ekler. Bu veriler iPhone’unuzdan yalnızca paylaştığınız bir raporla çıkar.
+
+İzni istediğiniz zaman Sağlık uygulamasından kaldırabilirsiniz.
 
 ## Apple Watch
 

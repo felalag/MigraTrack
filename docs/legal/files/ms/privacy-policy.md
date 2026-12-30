@@ -2,7 +2,7 @@
 
 Terjemahan ini disediakan untuk kemudahan anda. Teks bahasa Inggeris ialah teks yang mengikat dari segi undang-undang.
 
-Berkuat kuasa pada 16 Oktober 2026
+Berkuat kuasa pada 30 Disember 2026
 
 ## Ringkasan
 
@@ -22,7 +22,9 @@ Data ini kekal dalam pangkalan data di dalam app dalam iPhone anda. Data kekal d
 
 Dengan kebenaran anda, app membaca data tidur anda daripada Apple Health untuk menunjukkan tidur malam tadi. App tidak menulis apa-apa ke dalam Apple Health.
 
-Data tidur tidak meninggalkan iPhone anda. Anda boleh menarik balik kebenaran ini dalam app Kesihatan pada bila-bila masa.
+Jika anda menghidupkannya dalam Eksport, app turut menambah tidur dan kitaran haid anda pada laporan. Data ini hanya meninggalkan iPhone anda dalam laporan yang anda kongsi.
+
+Anda boleh menarik balik kebenaran ini dalam app Kesihatan pada bila-bila masa.
 
 ## Apple Watch
 

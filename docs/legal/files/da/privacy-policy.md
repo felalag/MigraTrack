@@ -2,7 +2,7 @@
 
 Denne oversættelse er til din orientering. Den engelske tekst er juridisk bindende.
 
-Gældende fra 16. oktober 2026
+Gældende fra 30. december 2026
 
 ## Resumé
 
@@ -22,7 +22,9 @@ Disse data bliver i en database i appen på din iPhone. De bliver der, indtil du
 
 Med din tilladelse læser appen din søvn fra appen Sundhed for at vise nattens søvn. Appen skriver intet til appen Sundhed.
 
-Søvndata forlader ikke din iPhone. Du kan når som helst fjerne tilladelsen i appen Sundhed.
+Hvis du slår det til i Eksport, føjer appen også din søvn og din menstruationscyklus til rapporten. Disse data forlader kun din iPhone i en rapport, som du deler.
+
+Du kan når som helst fjerne tilladelsen i appen Sundhed.
 
 ## Apple Watch
 

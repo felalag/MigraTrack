@@ -2,7 +2,7 @@
 
 Den här översättningen är för din information. Den engelska texten är juridiskt bindande.
 
-Gäller från 16 oktober 2026
+Gäller från 30 december 2026
 
 ## Sammanfattning
 
@@ -22,7 +22,9 @@ Dessa data stannar i en databas i appen på din iPhone. De stannar där tills du
 
 Med ditt tillstånd läser appen din sömn från appen Hälsa för att visa nattens sömn. Appen skriver ingenting till appen Hälsa.
 
-Sömndata lämnar inte din iPhone. Du kan när som helst ta bort tillståndet i appen Hälsa.
+Om du slår på det i Exportera lägger appen även till din sömn och din menscykel i rapporten. Dessa data lämnar din iPhone endast i en rapport som du delar.
+
+Du kan när som helst ta bort tillståndet i appen Hälsa.
 
 ## Apple Watch
 
