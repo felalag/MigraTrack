@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s ମଧ୍ୟମ</string>
     <string name="pain_scale_high">%1$s ଅସହ୍ୟ</string>
     <string name="medication_remove">%1$s ହଟାନ୍ତୁ</string>
+    <string name="medication_class_message">ଏହା କେଉଁ ପ୍ରକାରର ଔଷଧ?</string>
+    <string name="medication_class_triptan">ଟ୍ରିପ୍ଟାନ୍</string>
+    <string name="medication_class_simple_analgesic">ସାଧାରଣ ପୀଡ଼ାନାଶକ, ଯେପରି ଆଇବୁପ୍ରୋଫେନ୍</string>
+    <string name="medication_class_other">ଅନ୍ୟ କିମ୍ବା ନିଶ୍ଚିତ ନୁହେଁ</string>
     <string name="duration_minutes">%1$s ମିନିଟ୍</string>
     <string name="duration_hours_minutes">%1$s ଘଣ୍ଟା %2$s ମିନିଟ୍</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">ଶୋଇବା ସମୟରେ Apple Watch ପିନ୍ଧନ୍ତୁ କିମ୍ବା ସ୍ବାସ୍ଥ୍ଯ ଆପରେ ନିଦ ଟ୍ରାକ୍ କରନ୍ତୁ। ଯଦି ଆପଣ ଆକ୍ସେସ୍ ବନ୍ଦ କରିଛନ୍ତି, ତେବେ ସେଟିଂସ୍ › ସ୍ବାସ୍ଥ୍ଯରେ ତାହା ଚାଲୁ କରନ୍ତୁ।</string>
     <string name="summary_sleep_caption">ନିଦ</string>
     <string name="summary_sleep_connect_title">ସାରାଂଶରେ ଗତ ରାତିର ନିଦ ଦେଖନ୍ତୁ</string>
-    <string name="summary_sleep_connect_body">MigraTrack ଗତ ରାତିର ନିଦ Apple Healthରୁ ପଢ଼େ। ଡାଟା ଏହି iPhoneରେ ହିଁ ରହେ।</string>
+    <string name="summary_sleep_connect_body">MigraTrack ଗତ ରାତିର ନିଦ Apple Healthରୁ ପଢ଼େ। ଏହି ଡାଟା ଆପଣଙ୍କ iPhoneରୁ କେବଳ ଆପଣ ସେୟାର କରୁଥିବା ରିପୋର୍ଟରେ ବାହାରକୁ ଯାଏ।</string>
     <string name="summary_sleep_connect_button">Apple Health ଯୋଡ଼ନ୍ତୁ</string>
     <string name="summary_last_episode">ଶେଷ ଆଟାକ୍</string>
     <string name="summary_last_episode_none">ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">ଲେଖାଯାଇଥିବା ଟ୍ରିଗର ଓ ସେଗୁଡ଼ିକର ସଂଖ୍ୟା</string>
     <string name="export_pain_charts">ପୀଡ଼ାର ତୀବ୍ରତାର ଚାର୍ଟ</string>
     <string name="export_pain_charts_subtitle">ସମୟ ସହ ପୀଡ଼ାର ତୀବ୍ରତା, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">ଋତୁଚକ୍ର</string>
+    <string name="export_health_subtitle">ମାଇଗ୍ରେନ ଦିନ ସହ ତୁଳନା, Apple Healthରୁ</string>
     <string name="export_pdf">PDF ରିପୋର୍ଟ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</string>
     <string name="export_excel">Excel (.xlsx) ଏକ୍ସପୋର୍ଟ</string>
     <string name="export_share">ସେୟାର୍ କରନ୍ତୁ</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">ମାଇଗ୍ରେନ ଦିନ</string>
     <string name="report_stat_pain_free_days">ପୀଡ଼ାମୁକ୍ତ ଦିନ</string>
     <string name="report_stat_average_intensity">ହାରାହାରି ତୀବ୍ରତା /10</string>
+    <string name="report_monthly_title">ମାସିକ ସାରାଂଶ</string>
+    <string name="report_column_month">ମାସ</string>
+    <string name="report_column_triptan_days">ଟ୍ରିପ୍ଟାନ୍ ଦିନ</string>
+    <string name="report_column_analgesic_days">ସାଧାରଣ ପୀଡ଼ାନାଶକ ଦିନ</string>
+    <string name="report_column_acute_days">ଆଟାକ୍ ଔଷଧ ଦିନ</string>
+    <string name="report_overuse_note">* ଔଷଧର ଅତ୍ୟଧିକ ବ୍ୟବହାର ପାଇଁ ICHD-3ର ସୀମାରେ ପହଞ୍ଚେ: ମାସକୁ %1$s ଦିନ ଟ୍ରିପ୍ଟାନ୍ କିମ୍ବା %2$s ଦିନ ସାଧାରଣ ପୀଡ଼ାନାଶକ, %3$s ମାସରୁ ଅଧିକ ସମୟ ଧରି। ଏହା ରୋଗ ନିର୍ଣ୍ଣୟ ନୁହେଁ।</string>
+    <string name="report_average_duration">ହାରାହାରି ଅବଧି</string>
+    <string name="report_intakes_per_episode">ପ୍ରତି ଆଟାକ୍‌ରେ ନିଆଯାଇଥିବା ଔଷଧ</string>
+    <string name="report_no_health_data">Apple Healthରେ ଏହି ଅବଧିର କୌଣସି ଡାଟା ନାହିଁ।</string>
+    <string name="report_cycle_title">ଋତୁଚକ୍ର</string>
+    <string name="report_cycle_window">ଦିନ %1$s ରୁ %2$s</string>
+    <string name="report_cycle_other_days">ଅନ୍ୟ ଦିନ</string>
+    <string name="report_cycle_share">ଏହି ଦିନମାନଙ୍କରେ ମାଇଗ୍ରେନ ଥିବା ଚକ୍ର</string>
+    <string name="report_cycle_note">ଦିନ 1 ହେଉଛି ଋତୁସ୍ରାବର ପ୍ରଥମ ଦିନ। ଦିନ 0 ନାହିଁ। ତୁଳନା କୌଣସି କାରଣ ଦେଖାଏ ନାହିଁ।</string>
+    <string name="report_cycle_too_few">ତୁଳନା ପାଇଁ ଆବଶ୍ୟକ, ସମ୍ପୂର୍ଣ୍ଣ ଡାଟା ଥିବା ଋତୁସ୍ରାବ: %1$s।</string>
+    <string name="report_cycle_day">ଚକ୍ରର ଦିନ: %1$s</string>
+    <string name="report_sleep_title">ନିଦ</string>
+    <string name="report_sleep_before_migraine">ମାଇଗ୍ରେନ ଦିନ ପୂର୍ବରୁ</string>
+    <string name="report_sleep_before_pain_free">ପୀଡ଼ାମୁକ୍ତ ଦିନ ପୂର୍ବରୁ</string>
+    <string name="report_sleep_average">ହାରାହାରି ନିଦ</string>
+    <string name="report_sleep_awake">ରାତିରେ ଚେଇଁ ରହିବାର ହାରାହାରି ସମୟ</string>
+    <string name="report_sleep_short">ଛୋଟ ରାତି</string>
+    <string name="report_sleep_note">ଛୋଟ ରାତି ରୋଗୀଙ୍କ ନିଦର ମଧ୍ୟମା (%1$s) ଠାରୁ ଅତି କମରେ 1 ଘଣ୍ଟା କମ୍। ଯଦି ଆଟାକ୍ ଉଠିବା ପୂର୍ବରୁ ଆରମ୍ଭ ହୁଏ, ତେବେ ରାତି ଗଣାଯାଏ ନାହିଁ। ତୁଳନା କୌଣସି କାରଣ ଦେଖାଏ ନାହିଁ।</string>
+    <string name="report_sleep_missing">ଡାଟା ନଥିବା ରାତି: %1$s</string>
+    <string name="report_sleep_too_few">ତୁଳନା ପାଇଁ ପ୍ରତ୍ୟେକ ପ୍ରକାରର ଆବଶ୍ୟକ ରାତି: %1$s।</string>
+    <string name="report_sleep_before">ନିଦ %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ଟ୍ରାକିଂ %1$sରେ ଆରମ୍ଭ ହେଲା। ଏହି ଅବଧିର ପୂର୍ବ %2$s ଦିନର କୌଣସି ରେକର୍ଡ ନାହିଁ, ଏବଂ ତାହାକୁ ପୀଡ଼ାମୁକ୍ତ ଦିନ ଭାବେ ଗଣାଯାଏ ନାହିଁ।</item>
         <item quantity="other">ଟ୍ରାକିଂ %1$sରେ ଆରମ୍ଭ ହେଲା। ଏହି ଅବଧିର ପୂର୍ବ %2$s ଦିନର କୌଣସି ରେକର୍ଡ ନାହିଁ, ଏବଂ ସେଗୁଡ଼ିକୁ ପୀଡ଼ାମୁକ୍ତ ଦିନ ଭାବେ ଗଣାଯାଏ ନାହିଁ।</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">ଔଷଧ</string>
     <string name="report_header_dose">ଡୋଜ୍</string>
     <string name="report_header_date">ତାରିଖ</string>
+    <string name="report_header_sleep">ନିଦ (ମିନିଟ୍)</string>
+    <string name="report_header_awake">ଜାଗରଣ (ମିନିଟ୍)</string>
     <string name="report_header_peak_pain">ପୀଡ଼ାର ସର୍ବାଧିକ ତୀବ୍ରତା (1–10, 0 = ପୀଡ଼ାମୁକ୍ତ)</string>
     <string name="report_header_day">ଦିନ</string>
     <string name="report_header_field">କ୍ଷେତ୍ର</string>

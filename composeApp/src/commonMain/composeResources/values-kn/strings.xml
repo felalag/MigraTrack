@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s ಮಧ್ಯಮ</string>
     <string name="pain_scale_high">%1$s ಅಸಹನೀಯ</string>
     <string name="medication_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="medication_class_message">ಇದು ಯಾವ ರೀತಿಯ ಔಷಧ?</string>
+    <string name="medication_class_triptan">ಟ್ರಿಪ್ಟಾನ್</string>
+    <string name="medication_class_simple_analgesic">ಸರಳ ನೋವು ನಿವಾರಕ, ಉದಾ. ಐಬುಪ್ರೊಫೆನ್</string>
+    <string name="medication_class_other">ಇತರ ಅಥವಾ ಖಚಿತವಿಲ್ಲ</string>
     <string name="duration_minutes">%1$s ನಿಮಿಷ</string>
     <string name="duration_hours_minutes">%1$s ಗಂ %2$s ನಿಮಿಷ</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">ಮಲಗುವಾಗ Apple Watch ಧರಿಸಿ ಅಥವಾ ಆರೋಗ್ಯ ಆ್ಯಪ್‌ನಲ್ಲಿ ನಿದ್ರೆ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ. ನೀವು ಆ್ಯಕ್ಸೆಸ್ ಆಫ್ ಮಾಡಿದ್ದರೆ, ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್ಸ್ › ಆರೋಗ್ಯದಲ್ಲಿ ಆನ್ ಮಾಡಿ.</string>
     <string name="summary_sleep_caption">ನಿದ್ರೆ</string>
     <string name="summary_sleep_connect_title">ಸಾರಾಂಶದಲ್ಲಿ ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆ ನೋಡಿ</string>
-    <string name="summary_sleep_connect_body">MigraTrack ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು Apple Healthನಿಂದ ಓದುತ್ತದೆ. ಡೇಟಾ ಇದೇ iPhoneನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="summary_sleep_connect_body">MigraTrack ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ರೆಯನ್ನು Apple Healthನಿಂದ ಓದುತ್ತದೆ. ನೀವು ಹಂಚಿಕೊಳ್ಳುವ ವರದಿಯಲ್ಲಿ ಮಾತ್ರ ಈ ಡೇಟಾ ನಿಮ್ಮ iPhoneನಿಂದ ಹೊರಗೆ ಹೋಗುತ್ತದೆ.</string>
     <string name="summary_sleep_connect_button">Apple Health ಸಂಪರ್ಕಿಸಿ</string>
     <string name="summary_last_episode">ಕೊನೆಯ ಅಟ್ಯಾಕ್</string>
     <string name="summary_last_episode_none">ಇನ್ನೂ ಇಲ್ಲ</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">ಬರೆದ ಟ್ರಿಗರ್‌ಗಳು ಮತ್ತು ಅವುಗಳ ಸಂಖ್ಯೆ</string>
     <string name="export_pain_charts">ನೋವಿನ ತೀವ್ರತೆಯ ಚಾರ್ಟ್‌ಗಳು</string>
     <string name="export_pain_charts_subtitle">ಕಾಲಾನುಕ್ರಮದಲ್ಲಿ ನೋವಿನ ತೀವ್ರತೆ, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">ಋತುಚಕ್ರ</string>
+    <string name="export_health_subtitle">ಮೈಗ್ರೇನ್ ದಿನಗಳೊಂದಿಗೆ ಹೋಲಿಕೆ, Apple Healthನಿಂದ</string>
     <string name="export_pdf">PDF ವರದಿ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ</string>
     <string name="export_excel">Excel (.xlsx) ಎಕ್ಸ್‌ಪೋರ್ಟ್</string>
     <string name="export_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">ಮೈಗ್ರೇನ್ ದಿನಗಳು</string>
     <string name="report_stat_pain_free_days">ನೋವಿಲ್ಲದ ದಿನಗಳು</string>
     <string name="report_stat_average_intensity">ಸರಾಸರಿ ತೀವ್ರತೆ /10</string>
+    <string name="report_monthly_title">ಮಾಸಿಕ ಸಾರಾಂಶ</string>
+    <string name="report_column_month">ತಿಂಗಳು</string>
+    <string name="report_column_triptan_days">ಟ್ರಿಪ್ಟಾನ್ ದಿನಗಳು</string>
+    <string name="report_column_analgesic_days">ಸರಳ ನೋವು ನಿವಾರಕ ದಿನಗಳು</string>
+    <string name="report_column_acute_days">ಅಟ್ಯಾಕ್ ಔಷಧದ ದಿನಗಳು</string>
+    <string name="report_overuse_note">* ಔಷಧದ ಅತಿಯಾದ ಬಳಕೆಗೆ ICHD-3 ಮಿತಿಯನ್ನು ತಲುಪುತ್ತದೆ: %3$s ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚು ಕಾಲ, ತಿಂಗಳಿಗೆ %1$s ಟ್ರಿಪ್ಟಾನ್ ದಿನಗಳು ಅಥವಾ %2$s ಸರಳ ನೋವು ನಿವಾರಕ ದಿನಗಳು. ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ.</string>
+    <string name="report_average_duration">ಸರಾಸರಿ ಅವಧಿ</string>
+    <string name="report_intakes_per_episode">ಪ್ರತಿ ಅಟ್ಯಾಕ್‌ಗೆ ತೆಗೆದುಕೊಂಡ ಔಷಧಗಳು</string>
+    <string name="report_no_health_data">Apple Healthನಲ್ಲಿ ಈ ಅವಧಿಯ ಡೇಟಾ ಇಲ್ಲ.</string>
+    <string name="report_cycle_title">ಋತುಚಕ್ರ</string>
+    <string name="report_cycle_window">ದಿನ %1$s ರಿಂದ %2$s</string>
+    <string name="report_cycle_other_days">ಇತರ ದಿನಗಳು</string>
+    <string name="report_cycle_share">ಈ ದಿನಗಳಲ್ಲಿ ಮೈಗ್ರೇನ್ ಬಂದ ಚಕ್ರಗಳು</string>
+    <string name="report_cycle_note">ದಿನ 1 ಮುಟ್ಟಿನ ಮೊದಲ ದಿನ. ದಿನ 0 ಇಲ್ಲ. ಹೋಲಿಕೆ ಕಾರಣವನ್ನು ತೋರಿಸುವುದಿಲ್ಲ.</string>
+    <string name="report_cycle_too_few">ಹೋಲಿಕೆಗೆ ಬೇಕಾದ, ಪೂರ್ಣ ಡೇಟಾ ಇರುವ ಮುಟ್ಟುಗಳು: %1$s.</string>
+    <string name="report_cycle_day">ಚಕ್ರದ ದಿನ: %1$s</string>
+    <string name="report_sleep_title">ನಿದ್ರೆ</string>
+    <string name="report_sleep_before_migraine">ಮೈಗ್ರೇನ್ ದಿನಗಳ ಮೊದಲು</string>
+    <string name="report_sleep_before_pain_free">ನೋವಿಲ್ಲದ ದಿನಗಳ ಮೊದಲು</string>
+    <string name="report_sleep_average">ಸರಾಸರಿ ನಿದ್ರೆ</string>
+    <string name="report_sleep_awake">ರಾತ್ರಿ ಎಚ್ಚರವಿದ್ದ ಸರಾಸರಿ ಸಮಯ</string>
+    <string name="report_sleep_short">ಕಡಿಮೆ ನಿದ್ರೆಯ ರಾತ್ರಿಗಳು</string>
+    <string name="report_sleep_note">ಕಡಿಮೆ ನಿದ್ರೆಯ ರಾತ್ರಿ ಎಂದರೆ ರೋಗಿಯ ನಿದ್ರೆಯ ಮಧ್ಯಾಂಕಕ್ಕಿಂತ (%1$s) ಕನಿಷ್ಠ 1 ಗಂಟೆ ಕಡಿಮೆ. ಎಚ್ಚರವಾಗುವ ಮೊದಲೇ ಅಟ್ಯಾಕ್ ಶುರುವಾದರೆ ಆ ರಾತ್ರಿ ಎಣಿಕೆಗೆ ಬರುವುದಿಲ್ಲ. ಹೋಲಿಕೆ ಕಾರಣವನ್ನು ತೋರಿಸುವುದಿಲ್ಲ.</string>
+    <string name="report_sleep_missing">ಡೇಟಾ ಇಲ್ಲದ ರಾತ್ರಿಗಳು: %1$s</string>
+    <string name="report_sleep_too_few">ಹೋಲಿಕೆಗೆ ಬೇಕಾದ ಪ್ರತಿ ರೀತಿಯ ರಾತ್ರಿಗಳು: %1$s.</string>
+    <string name="report_sleep_before">ನಿದ್ರೆ %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ಟ್ರ್ಯಾಕಿಂಗ್ %1$s ರಂದು ಆರಂಭವಾಯಿತು. ಈ ಅವಧಿಯ ಹಿಂದಿನ %2$s ದಿನಕ್ಕೆ ದಾಖಲೆ ಇಲ್ಲ, ಮತ್ತು ಅದನ್ನು ನೋವಿಲ್ಲದ ದಿನವೆಂದು ಎಣಿಸುವುದಿಲ್ಲ.</item>
         <item quantity="other">ಟ್ರ್ಯಾಕಿಂಗ್ %1$s ರಂದು ಆರಂಭವಾಯಿತು. ಈ ಅವಧಿಯ ಹಿಂದಿನ %2$s ದಿನಗಳಿಗೆ ದಾಖಲೆ ಇಲ್ಲ, ಮತ್ತು ಅವುಗಳನ್ನು ನೋವಿಲ್ಲದ ದಿನಗಳೆಂದು ಎಣಿಸುವುದಿಲ್ಲ.</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">ಔಷಧ</string>
     <string name="report_header_dose">ಡೋಸ್</string>
     <string name="report_header_date">ದಿನಾಂಕ</string>
+    <string name="report_header_sleep">ನಿದ್ರೆ (ನಿಮಿಷ)</string>
+    <string name="report_header_awake">ಎಚ್ಚರ (ನಿಮಿಷ)</string>
     <string name="report_header_peak_pain">ನೋವಿನ ಗರಿಷ್ಠ ತೀವ್ರತೆ (1–10, 0 = ನೋವಿಲ್ಲ)</string>
     <string name="report_header_day">ದಿನ</string>
     <string name="report_header_field">ಕ್ಷೇತ್ರ</string>

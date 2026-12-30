@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s Belirgin</string>
     <string name="pain_scale_high">%1$s Sakatlayıcı</string>
     <string name="medication_remove">Kaldır: %1$s</string>
+    <string name="medication_class_message">Bu ne tür bir ilaç?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Basit ağrı kesici, örneğin ibuprofen</string>
+    <string name="medication_class_other">Diğer veya emin değilim</string>
     <string name="duration_minutes">%1$s dk</string>
     <string name="duration_hours_minutes">%1$s sa %2$s dk</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">Uyurken Apple Watch takın veya uykunuzu Sağlık uygulamasında takip edin. Erişimi kapattıysanız Ayarlar › Sağlık bölümünden açın.</string>
     <string name="summary_sleep_caption">Uyku</string>
     <string name="summary_sleep_connect_title">Dün geceki uykuyu Özet’te görün</string>
-    <string name="summary_sleep_connect_body">MigraTrack dün geceki uykunuzu Sağlık uygulamasından okur. Veriler bu iPhone’da kalır.</string>
+    <string name="summary_sleep_connect_body">MigraTrack dün geceki uykunuzu Sağlık uygulamasından okur. Bu veriler iPhone’unuzdan yalnızca paylaştığınız bir raporla çıkar.</string>
     <string name="summary_sleep_connect_button">Sağlık’a bağlan</string>
     <string name="summary_last_episode">Son atak</string>
     <string name="summary_last_episode_none">Henüz yok</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">İşaretlenen tetikleyiciler ve sıklıkları</string>
     <string name="export_pain_charts">Ağrı şiddeti grafikleri</string>
     <string name="export_pain_charts_subtitle">Zaman içinde ağrı şiddeti, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Âdet döngüsü</string>
+    <string name="export_health_subtitle">Migren günleriyle karşılaştırma, Sağlık uygulamasından</string>
     <string name="export_pdf">PDF raporu dışa aktar</string>
     <string name="export_excel">Excel’e aktar (.xlsx)</string>
     <string name="export_share">Paylaş</string>
@@ -455,6 +461,32 @@
     <string name="report_stat_migraine_days">Migren günleri</string>
     <string name="report_stat_pain_free_days">Ağrısız günler</string>
     <string name="report_stat_average_intensity">Ortalama şiddet /10</string>
+    <string name="report_monthly_title">Aylık özet</string>
+    <string name="report_column_month">Ay</string>
+    <string name="report_column_triptan_days">Triptan günleri</string>
+    <string name="report_column_analgesic_days">Basit analjezik günleri</string>
+    <string name="report_column_acute_days">Atak ilacı günleri</string>
+    <string name="report_overuse_note">* İlaç aşırı kullanımı için ICHD-3 sınırına ulaşır: %3$s aydan uzun süre, ayda %1$s triptan günü veya %2$s basit analjezik günü. Bu bir tanı değildir.</string>
+    <string name="report_average_duration">Ortalama süre</string>
+    <string name="report_intakes_per_episode">Atak başına ilaç alımı</string>
+    <string name="report_no_health_data">Sağlık uygulamasında bu dönem için veri yok.</string>
+    <string name="report_cycle_title">Âdet döngüsü</string>
+    <string name="report_cycle_window">Günler: %1$s ile %2$s arası</string>
+    <string name="report_cycle_other_days">Diğer günler</string>
+    <string name="report_cycle_share">Bu günlerde migren olan döngüler</string>
+    <string name="report_cycle_note">1. gün, âdetin ilk günüdür. 0. gün yoktur. Karşılaştırma bir neden göstermez.</string>
+    <string name="report_cycle_too_few">Karşılaştırma için gereken, verisi tam âdet sayısı: %1$s.</string>
+    <string name="report_cycle_day">Döngü günü: %1$s</string>
+    <string name="report_sleep_title">Uyku</string>
+    <string name="report_sleep_before_migraine">Migren günlerinden önce</string>
+    <string name="report_sleep_before_pain_free">Ağrısız günlerden önce</string>
+    <string name="report_sleep_average">Ortalama uyku</string>
+    <string name="report_sleep_awake">Ortalama uyanık süre</string>
+    <string name="report_sleep_short">Kısa geceler</string>
+    <string name="report_sleep_note">Kısa gece, hastanın medyan uykusundan (%1$s) en az 1 saat kısadır. Atak uyanmadan önce başlarsa gece sayılmaz. Karşılaştırma bir neden göstermez.</string>
+    <string name="report_sleep_missing">Verisi olmayan geceler: %1$s</string>
+    <string name="report_sleep_too_few">Karşılaştırma için her türden gereken gece sayısı: %1$s.</string>
+    <string name="report_sleep_before">Uyku %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Takip %1$s tarihinde başladı. Bu dönemin önceki %2$s gününe ait kayıt yok ve bu gün ağrısız gün sayılmaz.</item>
         <item quantity="other">Takip %1$s tarihinde başladı. Bu dönemin önceki %2$s gününe ait kayıt yok ve bu günler ağrısız gün sayılmaz.</item>
@@ -527,6 +559,8 @@
     <string name="report_header_medication">İlaç</string>
     <string name="report_header_dose">Doz</string>
     <string name="report_header_date">Tarih</string>
+    <string name="report_header_sleep">Uyku (dk)</string>
+    <string name="report_header_awake">Uyanık (dk)</string>
     <string name="report_header_peak_pain">En yüksek ağrı şiddeti (1–10, 0 = ağrısız)</string>
     <string name="report_header_day">Gün</string>
     <string name="report_header_field">Alan</string>

@@ -44,7 +44,7 @@ class AppGraph(
     val quickLog = QuickLogEpisode(profiles, loggingPreset, logEpisode)
     val completeOnboarding = CompleteOnboarding(profiles, clock, timeZone)
     val loadSampleData = LoadSampleData(episodes, profiles, clock, timeZone)
-    val exportReport = ExportReport(episodes, profiles, catalog, clock, timeZone, services.pdfRenderer, ::loadCatalogNames, { loadReportStrings(rightToLeft = appReadsRightToLeft()) }, Dates, Numbers)
+    val exportReport = ExportReport(episodes, profiles, catalog, clock, timeZone, services.pdfRenderer, services.sleep, services.menstruation, ::loadCatalogNames, { loadReportStrings(rightToLeft = appReadsRightToLeft()) }, Dates, Numbers)
     val phoneSync = PhoneSync(episodes, profiles, catalog, loggingPreset, services.store.documents, services.store.eraser, clock)
 
     fun today(): LocalDate = clock.todayIn(timeZone())

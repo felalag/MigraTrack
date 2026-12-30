@@ -22,7 +22,9 @@ CREATE TABLE export_preferences (
     include_symptoms INTEGER NOT NULL,
     include_pain_charts INTEGER NOT NULL,
     range TEXT NOT NULL,
-    include_triggers INTEGER NOT NULL DEFAULT 1
+    include_triggers INTEGER NOT NULL DEFAULT 1,
+    include_cycle INTEGER NOT NULL DEFAULT 0,
+    include_sleep INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE custom_trigger (
@@ -36,7 +38,8 @@ CREATE TABLE custom_medication (
     name TEXT NOT NULL,
     dose TEXT NOT NULL,
     role TEXT NOT NULL,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    drug_class TEXT
 );
 
 selectBaseline:
@@ -56,8 +59,8 @@ selectExportPreferences:
 SELECT * FROM export_preferences WHERE id = 1;
 
 upsertExportPreferences:
-INSERT OR REPLACE INTO export_preferences(id, include_medications, include_symptoms, include_pain_charts, range, include_triggers)
-VALUES (1, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO export_preferences(id, include_medications, include_symptoms, include_pain_charts, range, include_triggers, include_cycle, include_sleep)
+VALUES (1, ?, ?, ?, ?, ?, ?, ?);
 
 selectCustomTriggers:
 SELECT * FROM custom_trigger ORDER BY created_at;
@@ -69,7 +72,7 @@ selectCustomMedications:
 SELECT * FROM custom_medication ORDER BY created_at;
 
 insertCustomMedication:
-INSERT INTO custom_medication(id, name, dose, role, created_at) VALUES (?, ?, ?, ?, ?);
+INSERT INTO custom_medication(id, name, dose, role, created_at, drug_class) VALUES (?, ?, ?, ?, ?, ?);
 
 deleteBaseline:
 DELETE FROM baseline_profile;

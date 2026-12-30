@@ -1,6 +1,7 @@
 package com.migratrack.app.platform
 
 import com.migratrack.data.LocalStore
+import com.migratrack.domain.platform.MenstruationDataSource
 import com.migratrack.domain.platform.SleepDataSource
 import com.migratrack.export.ExportFile
 import com.migratrack.export.pdf.PdfRenderer
@@ -15,6 +16,7 @@ class PlatformServices(
     val dialogs: SystemDialogs,
     val files: FileSharing,
     val sleep: SleepDataSource,
+    val menstruation: MenstruationDataSource,
     val pdfRenderer: PdfRenderer,
     val appInfo: AppInfo,
 )

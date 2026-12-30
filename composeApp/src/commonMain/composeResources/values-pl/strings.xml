@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Odczuwalny</string>
     <string name="pain_scale_high">%1$s Nieznośny</string>
     <string name="medication_remove">Usuń: %1$s</string>
+    <string name="medication_class_message">Jaki to rodzaj leku?</string>
+    <string name="medication_class_triptan">Tryptan</string>
+    <string name="medication_class_simple_analgesic">Prosty lek przeciwbólowy, na przykład ibuprofen</string>
+    <string name="medication_class_other">Inny lub nie wiem</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s godz. %2$s min</string>
 
@@ -83,7 +87,7 @@
     <string name="summary_sleep_hint">Sen można rejestrować, nosząc Apple Watch w nocy, lub w aplikacji Zdrowie. Jeśli dostęp został wyłączony, można go włączyć w Ustawienia › Zdrowie.</string>
     <string name="summary_sleep_caption">Sen</string>
     <string name="summary_sleep_connect_title">Sen z ostatniej nocy w Przeglądzie</string>
-    <string name="summary_sleep_connect_body">MigraTrack odczytuje sen z ostatniej nocy z aplikacji Zdrowie. Dane pozostają na tym iPhonie.</string>
+    <string name="summary_sleep_connect_body">MigraTrack odczytuje sen z ostatniej nocy z aplikacji Zdrowie. Te dane opuszczają iPhone’a tylko w raporcie udostępnionym przez użytkownika.</string>
     <string name="summary_sleep_connect_button">Połącz z aplikacją Zdrowie</string>
     <string name="summary_last_episode">Ostatni napad</string>
     <string name="summary_last_episode_none">Jeszcze brak</string>
@@ -236,6 +240,8 @@
     <string name="export_triggers_subtitle">Zaznaczone czynniki i ich częstość</string>
     <string name="export_pain_charts">Wykresy natężenia bólu</string>
     <string name="export_pain_charts_subtitle">Przebieg natężenia bólu, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Cykl menstruacyjny</string>
+    <string name="export_health_subtitle">Porównanie z dniami z migreną, dane z aplikacji Zdrowie</string>
     <string name="export_pdf">Eksportuj raport PDF</string>
     <string name="export_excel">Eksportuj do Excela (.xlsx)</string>
     <string name="export_share">Udostępnij</string>
@@ -495,6 +501,32 @@
     <string name="report_stat_migraine_days">Dni z migreną</string>
     <string name="report_stat_pain_free_days">Dni bez bólu</string>
     <string name="report_stat_average_intensity">Średnie natężenie /10</string>
+    <string name="report_monthly_title">Podsumowanie miesięczne</string>
+    <string name="report_column_month">Miesiąc</string>
+    <string name="report_column_triptan_days">Dni z tryptanem</string>
+    <string name="report_column_analgesic_days">Dni z prostym analgetykiem</string>
+    <string name="report_column_acute_days">Dni z lekiem doraźnym</string>
+    <string name="report_overuse_note">* Osiąga próg ICHD-3 dla nadużywania leków: %1$s dni z tryptanem lub %2$s dni z prostym analgetykiem w miesiącu, dłużej niż %3$s miesiące. To nie jest diagnoza.</string>
+    <string name="report_average_duration">Średni czas trwania</string>
+    <string name="report_intakes_per_episode">Przyjęcia leków na napad</string>
+    <string name="report_no_health_data">Aplikacja Zdrowie nie ma danych z tego okresu.</string>
+    <string name="report_cycle_title">Cykl menstruacyjny</string>
+    <string name="report_cycle_window">Dni od %1$s do %2$s</string>
+    <string name="report_cycle_other_days">Pozostałe dni</string>
+    <string name="report_cycle_share">Cykle z migreną w tych dniach</string>
+    <string name="report_cycle_note">Dzień 1 to pierwszy dzień miesiączki. Nie ma dnia 0. Porównanie nie wskazuje przyczyny.</string>
+    <string name="report_cycle_too_few">Liczba miesiączek z pełnymi danymi potrzebna do porównania: %1$s.</string>
+    <string name="report_cycle_day">Dzień cyklu: %1$s</string>
+    <string name="report_sleep_title">Sen</string>
+    <string name="report_sleep_before_migraine">Przed dniami z migreną</string>
+    <string name="report_sleep_before_pain_free">Przed dniami bez bólu</string>
+    <string name="report_sleep_average">Średni sen</string>
+    <string name="report_sleep_awake">Średni czas czuwania</string>
+    <string name="report_sleep_short">Krótkie noce</string>
+    <string name="report_sleep_note">Krótka noc to sen o co najmniej 1 godzinę krótszy od mediany pacjenta (%1$s). Noc się nie liczy, gdy napad zaczyna się przed przebudzeniem. Porównanie nie wskazuje przyczyny.</string>
+    <string name="report_sleep_missing">Noce bez danych: %1$s</string>
+    <string name="report_sleep_too_few">Liczba nocy każdego rodzaju potrzebna do porównania: %1$s.</string>
+    <string name="report_sleep_before">Sen %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Obserwacja rozpoczęła się %1$s. %2$s wcześniejszy dzień tego zakresu nie ma zapisów i nie liczy się jako dzień bez bólu.</item>
         <item quantity="few">Obserwacja rozpoczęła się %1$s. %2$s wcześniejsze dni tego zakresu nie mają zapisów i nie liczą się jako dni bez bólu.</item>
@@ -578,6 +610,8 @@
     <string name="report_header_medication">Lek</string>
     <string name="report_header_dose">Dawka</string>
     <string name="report_header_date">Data</string>
+    <string name="report_header_sleep">Sen (min)</string>
+    <string name="report_header_awake">Czuwanie (min)</string>
     <string name="report_header_peak_pain">Maks. natężenie bólu (1–10, 0 = bez bólu)</string>
     <string name="report_header_day">Dzień</string>
     <string name="report_header_field">Pole</string>

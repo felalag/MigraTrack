@@ -41,6 +41,7 @@ import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.LogSource
 import com.migratrack.domain.model.PainIntensity
+import com.migratrack.domain.platform.NoMenstruationDataSource
 import com.migratrack.domain.platform.NoSleepDataSource
 import com.migratrack.export.ExportFile
 import com.migratrack.export.pdf.PdfRenderer
@@ -64,6 +65,7 @@ class EpisodeFormLayoutTest {
             dialogs = NoDialogs,
             files = NoFiles,
             sleep = NoSleepDataSource,
+            menstruation = NoMenstruationDataSource,
             pdfRenderer = PdfRenderer { _, _, _ -> ByteArray(0) },
             appInfo = AppInfo(version = "1.0", build = "1", isDebug = true),
         ),

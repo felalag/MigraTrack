@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s मध्यम</string>
     <string name="pain_scale_high">%1$s असहनीय</string>
     <string name="medication_remove">%1$s हटाएँ</string>
+    <string name="medication_class_message">यह किस तरह की दवा है?</string>
+    <string name="medication_class_triptan">ट्रिप्टान</string>
+    <string name="medication_class_simple_analgesic">साधारण दर्द-निवारक, जैसे आइबुप्रोफ़ेन</string>
+    <string name="medication_class_other">अन्य या पक्का नहीं</string>
     <string name="duration_minutes">%1$s मिनट</string>
     <string name="duration_hours_minutes">%1$s घंटे %2$s मिनट</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">सोते समय Apple Watch पहनें या सेहत ऐप में नींद ट्रैक करें। अगर आपने ऐक्सेस बंद किया है, तो उसे सेटिंग › सेहत में चालू करें।</string>
     <string name="summary_sleep_caption">नींद</string>
     <string name="summary_sleep_connect_title">सारांश में पिछली रात की नींद देखें</string>
-    <string name="summary_sleep_connect_body">MigraTrack पिछली रात की नींद Apple Health से पढ़ता है। डेटा इसी iPhone पर रहता है।</string>
+    <string name="summary_sleep_connect_body">MigraTrack पिछली रात की नींद Apple Health से पढ़ता है। यह डेटा आपके iPhone से सिर्फ़ उस रिपोर्ट में बाहर जाता है जिसे आप शेयर करते हैं।</string>
     <string name="summary_sleep_connect_button">Apple Health से जोड़ें</string>
     <string name="summary_last_episode">पिछला दौरा</string>
     <string name="summary_last_episode_none">अभी कोई नहीं</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">लिखे गए ट्रिगर और उनकी संख्या</string>
     <string name="export_pain_charts">दर्द की तीव्रता के चार्ट</string>
     <string name="export_pain_charts_subtitle">समय के साथ दर्द की तीव्रता, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">मासिक चक्र</string>
+    <string name="export_health_subtitle">माइग्रेन के दिनों से तुलना, Apple Health से</string>
     <string name="export_pdf">PDF रिपोर्ट एक्सपोर्ट करें</string>
     <string name="export_excel">Excel (.xlsx) में एक्सपोर्ट</string>
     <string name="export_share">शेयर करें</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">माइग्रेन के दिन</string>
     <string name="report_stat_pain_free_days">दर्द-मुक्त दिन</string>
     <string name="report_stat_average_intensity">औसत तीव्रता /10</string>
+    <string name="report_monthly_title">मासिक सारांश</string>
+    <string name="report_column_month">महीना</string>
+    <string name="report_column_triptan_days">ट्रिप्टान के दिन</string>
+    <string name="report_column_analgesic_days">साधारण दर्द-निवारक के दिन</string>
+    <string name="report_column_acute_days">दौरे की दवा के दिन</string>
+    <string name="report_overuse_note">* दवा के ज़्यादा इस्तेमाल के लिए ICHD-3 की सीमा तक पहुँचता है: महीने में ट्रिप्टान के %1$s दिन या साधारण दर्द-निवारक के %2$s दिन, %3$s महीने से ज़्यादा समय तक। यह निदान नहीं है।</string>
+    <string name="report_average_duration">औसत अवधि</string>
+    <string name="report_intakes_per_episode">हर दौरे में ली गई दवाएँ</string>
+    <string name="report_no_health_data">Apple Health में इस अवधि का कोई डेटा नहीं है।</string>
+    <string name="report_cycle_title">मासिक चक्र</string>
+    <string name="report_cycle_window">दिन %1$s से %2$s</string>
+    <string name="report_cycle_other_days">बाकी दिन</string>
+    <string name="report_cycle_share">इन दिनों में माइग्रेन वाले चक्र</string>
+    <string name="report_cycle_note">दिन 1 माहवारी का पहला दिन है। दिन 0 नहीं होता। तुलना से कारण पता नहीं चलता।</string>
+    <string name="report_cycle_too_few">तुलना के लिए पूरे डेटा वाली ज़रूरी माहवारियाँ: %1$s।</string>
+    <string name="report_cycle_day">चक्र का दिन: %1$s</string>
+    <string name="report_sleep_title">नींद</string>
+    <string name="report_sleep_before_migraine">माइग्रेन के दिनों से पहले</string>
+    <string name="report_sleep_before_pain_free">दर्द-मुक्त दिनों से पहले</string>
+    <string name="report_sleep_average">औसत नींद</string>
+    <string name="report_sleep_awake">रात में जागने का औसत समय</string>
+    <string name="report_sleep_short">छोटी रातें</string>
+    <string name="report_sleep_note">छोटी रात मरीज़ की नींद की माध्यिका (%1$s) से कम से कम 1 घंटा कम होती है। अगर दौरा जागने से पहले शुरू हो, तो रात नहीं गिनी जाती। तुलना से कारण पता नहीं चलता।</string>
+    <string name="report_sleep_missing">बिना डेटा की रातें: %1$s</string>
+    <string name="report_sleep_too_few">तुलना के लिए हर तरह की ज़रूरी रातें: %1$s।</string>
+    <string name="report_sleep_before">नींद %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ट्रैकिंग %1$s को शुरू हुई। इस अवधि के पहले वाले %2$s दिन का कोई रिकॉर्ड नहीं है, और उसे दर्द-मुक्त दिन नहीं गिना जाता।</item>
         <item quantity="other">ट्रैकिंग %1$s को शुरू हुई। इस अवधि के पहले वाले %2$s दिनों का कोई रिकॉर्ड नहीं है, और उन्हें दर्द-मुक्त दिन नहीं गिना जाता।</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">दवा</string>
     <string name="report_header_dose">खुराक</string>
     <string name="report_header_date">तारीख</string>
+    <string name="report_header_sleep">नींद (मिनट)</string>
+    <string name="report_header_awake">जागना (मिनट)</string>
     <string name="report_header_peak_pain">दर्द की अधिकतम तीव्रता (1–10, 0 = दर्द-मुक्त)</string>
     <string name="report_header_day">दिन</string>
     <string name="report_header_field">फ़ील्ड</string>

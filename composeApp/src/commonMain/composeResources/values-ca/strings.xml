@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Notable</string>
     <string name="pain_scale_high">%1$s Invalidant</string>
     <string name="medication_remove">Treu %1$s</string>
+    <string name="medication_class_message">Quin tipus de medicament és?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Analgèsic simple, com l’ibuprofèn</string>
+    <string name="medication_class_other">Un altre o no ho sé</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">Porteu l’Apple Watch mentre dormiu o registreu la son a l’app Salut. Si heu desactivat l’accés, activeu-lo a Configuració › Salut.</string>
     <string name="summary_sleep_caption">Son</string>
     <string name="summary_sleep_connect_title">Vegeu la son d’aquesta nit al resum</string>
-    <string name="summary_sleep_connect_body">MigraTrack llegeix la son d’aquesta nit de l’app Salut. Les dades es queden en aquest iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack llegeix la son d’aquesta nit de l’app Salut. Aquestes dades només surten del vostre iPhone en un informe que compartiu.</string>
     <string name="summary_sleep_connect_button">Connecta amb Salut</string>
     <string name="summary_last_episode">Última crisi</string>
     <string name="summary_last_episode_none">Encara cap</string>
@@ -222,6 +226,8 @@
     <string name="export_pain_charts">Gràfics d’intensitat del dolor</string>
     <!-- &#x2060; (word joiner) keeps "1–10" on one line at large text sizes. -->
     <string name="export_pain_charts_subtitle">Evolució de la intensitat del dolor, 1&#x2060;–&#x2060;10</string>
+    <string name="export_cycle">Cicle menstrual</string>
+    <string name="export_health_subtitle">Comparació amb els dies amb migranya, de l’app Salut</string>
     <string name="export_pdf">Exporta l’informe PDF</string>
     <string name="export_excel">Exporta a Excel (.xlsx)</string>
     <string name="export_share">Comparteix</string>
@@ -472,6 +478,32 @@
     <string name="report_stat_migraine_days">Dies amb migranya</string>
     <string name="report_stat_pain_free_days">Dies sense dolor</string>
     <string name="report_stat_average_intensity">Intensitat mitjana /10</string>
+    <string name="report_monthly_title">Resum mensual</string>
+    <string name="report_column_month">Mes</string>
+    <string name="report_column_triptan_days">Dies amb triptan</string>
+    <string name="report_column_analgesic_days">Dies amb analgèsic simple</string>
+    <string name="report_column_acute_days">Dies amb medicació aguda</string>
+    <string name="report_overuse_note">* Arriba a un límit de la ICHD-3 per a l’ús excessiu de medicació: %1$s dies amb triptan o %2$s dies amb analgèsic simple al mes, durant més de %3$s mesos. Això no és un diagnòstic.</string>
+    <string name="report_average_duration">Durada mitjana</string>
+    <string name="report_intakes_per_episode">Preses de medicaments per crisi</string>
+    <string name="report_no_health_data">L’app Salut no té dades d’aquest període.</string>
+    <string name="report_cycle_title">Cicle menstrual</string>
+    <string name="report_cycle_window">Dies %1$s a %2$s</string>
+    <string name="report_cycle_other_days">Altres dies</string>
+    <string name="report_cycle_share">Cicles amb migranya en aquests dies</string>
+    <string name="report_cycle_note">El dia 1 és el primer dia de la menstruació. No hi ha dia 0. La comparació no indica una causa.</string>
+    <string name="report_cycle_too_few">Menstruacions amb dades completes que necessita la comparació: %1$s.</string>
+    <string name="report_cycle_day">Dia del cicle: %1$s</string>
+    <string name="report_sleep_title">Son</string>
+    <string name="report_sleep_before_migraine">Abans de dies amb migranya</string>
+    <string name="report_sleep_before_pain_free">Abans de dies sense dolor</string>
+    <string name="report_sleep_average">Son mitjana</string>
+    <string name="report_sleep_awake">Temps mitjà despert</string>
+    <string name="report_sleep_short">Nits curtes</string>
+    <string name="report_sleep_note">Una nit curta queda almenys 1 hora per sota de la mediana de son del pacient (%1$s). Una nit no compta quan la crisi comença abans de despertar-se. La comparació no indica una causa.</string>
+    <string name="report_sleep_missing">Nits sense dades: %1$s</string>
+    <string name="report_sleep_too_few">Nits de cada tipus que necessita la comparació: %1$s.</string>
+    <string name="report_sleep_before">Son %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">El seguiment va començar el %1$s. %2$s dia anterior d’aquest període no té registres i no compta com a dia sense dolor.</item>
         <item quantity="many">El seguiment va començar el %1$s. %2$s dies anteriors d’aquest període no tenen registres i no compten com a dies sense dolor.</item>
@@ -549,6 +581,8 @@
     <string name="report_header_medication">Medicament</string>
     <string name="report_header_dose">Dosi</string>
     <string name="report_header_date">Data</string>
+    <string name="report_header_sleep">Son (min)</string>
+    <string name="report_header_awake">Despert (min)</string>
     <string name="report_header_peak_pain">Intensitat màxima del dolor (1–10, 0 = sense dolor)</string>
     <string name="report_header_day">Dia</string>
     <string name="report_header_field">Camp</string>

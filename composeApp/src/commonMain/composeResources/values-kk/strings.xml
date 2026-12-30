@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Сезілетін</string>
     <string name="pain_scale_high">%1$s Қажытатын</string>
     <string name="medication_remove">Жою: %1$s</string>
+    <string name="medication_class_message">Бұл дәрінің түрі қандай?</string>
+    <string name="medication_class_triptan">Триптан</string>
+    <string name="medication_class_simple_analgesic">Қарапайым ауырсыну басатын дәрі, мысалы ибупрофен</string>
+    <string name="medication_class_other">Басқа немесе білмеймін</string>
     <string name="duration_minutes">%1$s мин</string>
     <string name="duration_hours_minutes">%1$s сағ %2$s мин</string>
 
@@ -79,7 +83,7 @@
     <string name="summary_sleep_hint">Түнде Apple Watch тағыңыз немесе ұйқыны «Денсаулық» қолданбасында бақылаңыз. Егер рұқсатты өшірген болсаңыз, оны «Параметрлер» › «Денсаулық» бөлімінде қосыңыз.</string>
     <string name="summary_sleep_caption">Ұйқы</string>
     <string name="summary_sleep_connect_title">Кешегі түнгі ұйқыны шолуда көріңіз</string>
-    <string name="summary_sleep_connect_body">MigraTrack кешегі түнгі ұйқыны «Денсаулық» қолданбасынан оқиды. Деректер осы iPhone-да қалады.</string>
+    <string name="summary_sleep_connect_body">MigraTrack кешегі түнгі ұйқыны «Денсаулық» қолданбасынан оқиды. Бұл деректер iPhone-нан тек сіз бөліскен есеп ішінде шығады.</string>
     <string name="summary_sleep_connect_button">«Денсаулықты» қосу</string>
     <string name="summary_last_episode">Соңғы ұстама</string>
     <string name="summary_last_episode_none">Әзірге жоқ</string>
@@ -209,6 +213,8 @@
     <string name="export_triggers_subtitle">Белгіленген триггерлер және олардың жиілігі</string>
     <string name="export_pain_charts">Ауырсыну графиктері</string>
     <string name="export_pain_charts_subtitle">Күндер бойынша ауырсыну қарқындылығы, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Етеккір циклі</string>
+    <string name="export_health_subtitle">Мигрень күндерімен салыстыру, «Денсаулық» деректері бойынша</string>
     <string name="export_pdf">PDF есебін экспорттау</string>
     <string name="export_excel">Excel-ге экспорттау (.xlsx)</string>
     <string name="export_share">Бөлісу</string>
@@ -448,6 +454,32 @@
     <string name="report_stat_migraine_days">Мигрень күні</string>
     <string name="report_stat_pain_free_days">Ауырсынусыз</string>
     <string name="report_stat_average_intensity">Орт. қарқындылық /10</string>
+    <string name="report_monthly_title">Айлар бойынша жиынтық</string>
+    <string name="report_column_month">Ай</string>
+    <string name="report_column_triptan_days">Триптан ішкен күндер</string>
+    <string name="report_column_analgesic_days">Қарапайым анальгетик күндері</string>
+    <string name="report_column_acute_days">Ұстамаға қарсы дәрі күндері</string>
+    <string name="report_overuse_note">* ICHD-3 бойынша дәріні шамадан тыс қолдану шегіне жетеді: %3$s айдан артық уақыт бойы айына %1$s күн триптан немесе %2$s күн қарапайым анальгетик. Бұл диагноз емес.</string>
+    <string name="report_average_duration">Орташа ұзақтығы</string>
+    <string name="report_intakes_per_episode">Бір ұстамаға дәрі қабылдау</string>
+    <string name="report_no_health_data">«Денсаулық» қолданбасында бұл кезеңнің деректері жоқ.</string>
+    <string name="report_cycle_title">Етеккір циклі</string>
+    <string name="report_cycle_window">Күндер: %1$s – %2$s</string>
+    <string name="report_cycle_other_days">Басқа күндер</string>
+    <string name="report_cycle_share">Осы күндері мигрень болған циклдер</string>
+    <string name="report_cycle_note">1-күн — етеккірдің бірінші күні. 0-күн жоқ. Салыстыру себепті көрсетпейді.</string>
+    <string name="report_cycle_too_few">Салыстыруға қажет, деректері толық етеккір саны: %1$s.</string>
+    <string name="report_cycle_day">Цикл күні: %1$s</string>
+    <string name="report_sleep_title">Ұйқы</string>
+    <string name="report_sleep_before_migraine">Мигрень күндерінің алдында</string>
+    <string name="report_sleep_before_pain_free">Ауырсынусыз күндердің алдында</string>
+    <string name="report_sleep_average">Орташа ұйқы</string>
+    <string name="report_sleep_awake">Түнгі ояу уақыт, орташа</string>
+    <string name="report_sleep_short">Қысқа түндер</string>
+    <string name="report_sleep_note">Қысқа түн — пациенттің ұйқы медианасынан (%1$s) кемінде 1 сағат аз ұйқы. Ұстама оянғанға дейін басталса, түн есептелмейді. Салыстыру себепті көрсетпейді.</string>
+    <string name="report_sleep_missing">Деректері жоқ түндер: %1$s</string>
+    <string name="report_sleep_too_few">Салыстыруға қажет әр түрдегі түндер саны: %1$s.</string>
+    <string name="report_sleep_before">Ұйқы %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Бақылау басталған күн: %1$s. Осы кезеңнің одан бұрынғы күндерінде (%2$s) жазба жоқ, олар ауырсынусыз күн болып саналмайды.</item>
         <item quantity="other">Бақылау басталған күн: %1$s. Осы кезеңнің одан бұрынғы күндерінде (%2$s) жазба жоқ, олар ауырсынусыз күн болып саналмайды.</item>
@@ -519,6 +551,8 @@
     <string name="report_header_medication">Дәрі</string>
     <string name="report_header_dose">Доза</string>
     <string name="report_header_date">Күні</string>
+    <string name="report_header_sleep">Ұйқы, мин</string>
+    <string name="report_header_awake">Ояу, мин</string>
     <string name="report_header_peak_pain">Ауырсынудың ең жоғары қарқындылығы (1–10, 0 = ауырсынусыз)</string>
     <string name="report_header_day">Күн</string>
     <string name="report_header_field">Өріс</string>

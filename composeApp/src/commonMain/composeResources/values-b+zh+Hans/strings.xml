@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s 明显</string>
     <string name="pain_scale_high">%1$s 无法活动</string>
     <string name="medication_remove">移除%1$s</string>
+    <string name="medication_class_message">这是哪类药物？</string>
+    <string name="medication_class_triptan">曲普坦类</string>
+    <string name="medication_class_simple_analgesic">单一成分止痛药，如布洛芬</string>
+    <string name="medication_class_other">其他或不确定</string>
     <string name="duration_minutes">%1$s 分钟</string>
     <string name="duration_hours_minutes">%1$s 小时 %2$s 分钟</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">请戴着 Apple Watch 睡觉，或在“健康”App 中记录睡眠。如果您关闭了访问权限，请在“设置”›“健康”中开启。</string>
     <string name="summary_sleep_caption">睡眠</string>
     <string name="summary_sleep_connect_title">在概览中查看昨晚的睡眠</string>
-    <string name="summary_sleep_connect_body">MigraTrack 从 Apple 健康读取昨晚的睡眠数据。数据仅保存在这台 iPhone 上。</string>
+    <string name="summary_sleep_connect_body">MigraTrack 从 Apple 健康读取昨晚的睡眠数据。这些数据仅在您共享的报告中离开您的 iPhone。</string>
     <string name="summary_sleep_connect_button">连接 Apple 健康</string>
     <string name="summary_last_episode">上次发作</string>
     <string name="summary_last_episode_none">暂无</string>
@@ -197,6 +201,8 @@
     <string name="export_triggers_subtitle">记下的诱因及其频率</string>
     <string name="export_pain_charts">疼痛强度图表</string>
     <string name="export_pain_charts_subtitle">疼痛强度时间线，1&#8288;–&#8288;10</string>
+    <string name="export_cycle">月经周期</string>
+    <string name="export_health_subtitle">与偏头痛日对比，数据来自“健康”</string>
     <string name="export_pdf">导出 PDF 报告</string>
     <string name="export_excel">导出为 Excel (.xlsx)</string>
     <string name="export_share">共享</string>
@@ -430,6 +436,32 @@
     <string name="report_stat_migraine_days">偏头痛日</string>
     <string name="report_stat_pain_free_days">无痛日</string>
     <string name="report_stat_average_intensity">平均强度 /10</string>
+    <string name="report_monthly_title">每月摘要</string>
+    <string name="report_column_month">月份</string>
+    <string name="report_column_triptan_days">使用曲普坦的天数</string>
+    <string name="report_column_analgesic_days">使用单一成分止痛药的天数</string>
+    <string name="report_column_acute_days">使用急性期药物的天数</string>
+    <string name="report_overuse_note">* 达到 ICHD-3 药物过度使用的界限：每月使用曲普坦 %1$s 天或单一成分止痛药 %2$s 天，持续超过 %3$s 个月。这不是诊断。</string>
+    <string name="report_average_duration">平均时长</string>
+    <string name="report_intakes_per_episode">每次发作的用药次数</string>
+    <string name="report_no_health_data">“健康”中没有此范围的数据。</string>
+    <string name="report_cycle_title">月经周期</string>
+    <string name="report_cycle_window">第 %1$s 天至第 %2$s 天</string>
+    <string name="report_cycle_other_days">其他日子</string>
+    <string name="report_cycle_share">在这些日子出现偏头痛的周期</string>
+    <string name="report_cycle_note">第 1 天是月经的第一天。没有第 0 天。此对比不说明病因。</string>
+    <string name="report_cycle_too_few">对比所需的数据完整的月经次数：%1$s</string>
+    <string name="report_cycle_day">周期日：%1$s</string>
+    <string name="report_sleep_title">睡眠</string>
+    <string name="report_sleep_before_migraine">偏头痛日之前</string>
+    <string name="report_sleep_before_pain_free">无痛日之前</string>
+    <string name="report_sleep_average">平均睡眠</string>
+    <string name="report_sleep_awake">平均清醒时间</string>
+    <string name="report_sleep_short">睡眠不足的夜晚</string>
+    <string name="report_sleep_note">睡眠不足的夜晚是指比患者睡眠中位数（%1$s）至少少 1 小时。如果发作在醒来之前开始，则不计入该夜。此对比不说明病因。</string>
+    <string name="report_sleep_missing">没有数据的夜晚：%1$s</string>
+    <string name="report_sleep_too_few">对比所需的每类夜晚数：%1$s</string>
+    <string name="report_sleep_before">睡眠 %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">从 %1$s 开始记录。此范围内更早的 %2$s 天没有记录，不计为无痛日。</item>
     </plurals>
@@ -496,6 +528,8 @@
     <string name="report_header_medication">药物</string>
     <string name="report_header_dose">剂量</string>
     <string name="report_header_date">日期</string>
+    <string name="report_header_sleep">睡眠（分钟）</string>
+    <string name="report_header_awake">清醒（分钟）</string>
     <string name="report_header_peak_pain">最高疼痛强度（1–10，0 = 无痛）</string>
     <string name="report_header_day">日期类型</string>
     <string name="report_header_field">项目</string>

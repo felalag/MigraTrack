@@ -53,6 +53,84 @@ interface ReportStrings {
 
     // PDF: sections
 
+    /** "Monthly Summary" */
+    val monthlyTitle: String
+
+    /** "Month" */
+    val columnMonth: String
+
+    /** "Triptan days" */
+    val columnTriptanDays: String
+
+    /** "Simple analgesic days" */
+    val columnAnalgesicDays: String
+
+    /** "Acute medication days" */
+    val columnAcuteDays: String
+
+    /** "* Reaches a limit of the ICHD-3 for medication overuse: 10 triptan days or 15 simple analgesic days in a month, …" */
+    fun overuseNote(triptanDays: Int, analgesicDays: Int, months: Int): String
+
+    /** "Average duration" */
+    val averageDuration: String
+
+    /** "Medication intakes per episode" */
+    val intakesPerEpisode: String
+
+    /** "Apple Health gives no data for this range." */
+    val noHealthData: String
+
+    /** "Menstrual Cycle" */
+    val cycleTitle: String
+
+    /** "Days −2 to 3" */
+    fun cycleWindow(from: String, to: String): String
+
+    /** "Other days" */
+    val cycleOtherDays: String
+
+    /** "Cycles with a migraine on these days" */
+    val cycleShare: String
+
+    /** "Day 1 is the first day of menstruation. There is no day 0. The comparison does not show a cause." */
+    val cycleNote: String
+
+    /** "Periods with complete data that the comparison needs: 3." */
+    fun cycleTooFew(cycles: Int): String
+
+    /** "Cycle day 3", under the date of an episode */
+    fun cycleDay(day: String): String
+
+    /** "Sleep", also the name of the XLSX sheet */
+    val sleepTitle: String
+
+    /** "Before migraine days" */
+    val sleepBeforeMigraine: String
+
+    /** "Before pain-free days" */
+    val sleepBeforePainFree: String
+
+    /** "Average sleep" */
+    val sleepAverage: String
+
+    /** "Average time awake" */
+    val sleepAwake: String
+
+    /** "Short nights" */
+    val sleepShort: String
+
+    /** "A short night is at least 1 hour below the median sleep of the patient (7 h 10 min). …" */
+    fun sleepNote(median: String): String
+
+    /** "Nights with no data: 4" */
+    fun sleepMissing(nights: Int): String
+
+    /** "Nights of each kind that the comparison needs: 5." */
+    fun sleepTooFew(nights: Int): String
+
+    /** "Sleep 6 h 20 min", under the date of an episode */
+    fun sleepBefore(duration: String): String
+
     /** "Baseline Profile" */
     val baselineTitle: String
 
@@ -216,6 +294,12 @@ interface ReportStrings {
 
     /** "Date" */
     val headerDate: String
+
+    /** "Sleep (min)" */
+    val headerSleep: String
+
+    /** "Awake (min)" */
+    val headerAwake: String
 
     /** "Peak Pain Intensity (1–10, 0 = pain-free)" */
     val headerPeakPain: String

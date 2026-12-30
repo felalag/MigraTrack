@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s 뚜렷함</string>
     <string name="pain_scale_high">%1$s 일상 불가</string>
     <string name="medication_remove">%1$s 제거</string>
+    <string name="medication_class_message">어떤 종류의 약입니까?</string>
+    <string name="medication_class_triptan">트립탄계</string>
+    <string name="medication_class_simple_analgesic">이부프로펜 같은 단일 성분 진통제</string>
+    <string name="medication_class_other">기타 또는 잘 모름</string>
     <string name="duration_minutes">%1$s분</string>
     <string name="duration_hours_minutes">%1$s시간 %2$s분</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">Apple Watch를 착용하고 잠자리에 들거나 건강 앱에서 수면을 기록하십시오. 접근을 끈 경우 설정 › 건강에서 켜십시오.</string>
     <string name="summary_sleep_caption">수면</string>
     <string name="summary_sleep_connect_title">요약에서 어젯밤 수면 보기</string>
-    <string name="summary_sleep_connect_body">MigraTrack은 Apple 건강에서 어젯밤 수면을 읽습니다. 데이터는 이 iPhone에만 저장됩니다.</string>
+    <string name="summary_sleep_connect_body">MigraTrack은 Apple 건강에서 어젯밤 수면을 읽습니다. 이 데이터는 사용자가 공유하는 보고서에 포함될 때만 iPhone 밖으로 나갑니다.</string>
     <string name="summary_sleep_connect_button">Apple 건강 연결</string>
     <string name="summary_last_episode">마지막 발작</string>
     <string name="summary_last_episode_none">아직 없음</string>
@@ -197,6 +201,8 @@
     <string name="export_triggers_subtitle">기록한 유발 요인과 빈도</string>
     <string name="export_pain_charts">통증 강도 차트</string>
     <string name="export_pain_charts_subtitle">통증 강도 추이, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">월경 주기</string>
+    <string name="export_health_subtitle">편두통일과 비교, 건강 앱 데이터</string>
     <string name="export_pdf">PDF 보고서 내보내기</string>
     <string name="export_excel">Excel(.xlsx)로 내보내기</string>
     <string name="export_share">공유</string>
@@ -430,6 +436,32 @@
     <string name="report_stat_migraine_days">편두통일</string>
     <string name="report_stat_pain_free_days">통증 없는 날</string>
     <string name="report_stat_average_intensity">평균 강도 /10</string>
+    <string name="report_monthly_title">월별 요약</string>
+    <string name="report_column_month">월</string>
+    <string name="report_column_triptan_days">트립탄 복용일</string>
+    <string name="report_column_analgesic_days">단일 성분 진통제 복용일</string>
+    <string name="report_column_acute_days">급성기 약 복용일</string>
+    <string name="report_overuse_note">* 약물 과용에 대한 ICHD-3 기준에 도달함: 한 달에 트립탄 %1$s일 또는 단일 성분 진통제 %2$s일, %3$s개월 초과. 이는 진단이 아닙니다.</string>
+    <string name="report_average_duration">평균 지속 시간</string>
+    <string name="report_intakes_per_episode">발작당 복용 횟수</string>
+    <string name="report_no_health_data">건강 앱에 이 기간의 데이터가 없습니다.</string>
+    <string name="report_cycle_title">월경 주기</string>
+    <string name="report_cycle_window">%1$s일~%2$s일</string>
+    <string name="report_cycle_other_days">다른 날</string>
+    <string name="report_cycle_share">이 날에 편두통이 있었던 주기</string>
+    <string name="report_cycle_note">1일은 월경 첫날입니다. 0일은 없습니다. 이 비교는 원인을 나타내지 않습니다.</string>
+    <string name="report_cycle_too_few">비교에 필요한, 데이터가 완전한 월경 횟수: %1$s</string>
+    <string name="report_cycle_day">주기 일차: %1$s</string>
+    <string name="report_sleep_title">수면</string>
+    <string name="report_sleep_before_migraine">편두통일 전</string>
+    <string name="report_sleep_before_pain_free">통증 없는 날 전</string>
+    <string name="report_sleep_average">평균 수면</string>
+    <string name="report_sleep_awake">평균 깨어 있던 시간</string>
+    <string name="report_sleep_short">짧은 밤</string>
+    <string name="report_sleep_note">짧은 밤은 환자의 수면 중앙값(%1$s)보다 1시간 이상 짧은 밤입니다. 깨기 전에 발작이 시작된 밤은 세지 않습니다. 이 비교는 원인을 나타내지 않습니다.</string>
+    <string name="report_sleep_missing">데이터가 없는 밤: %1$s</string>
+    <string name="report_sleep_too_few">비교에 필요한 종류별 밤의 수: %1$s</string>
+    <string name="report_sleep_before">수면 %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">기록 시작일은 %1$s입니다. 이 기간에서 그 이전의 %2$s일은 기록이 없으며 통증 없는 날로 세지 않습니다.</item>
     </plurals>
@@ -496,6 +528,8 @@
     <string name="report_header_medication">약</string>
     <string name="report_header_dose">용량</string>
     <string name="report_header_date">날짜</string>
+    <string name="report_header_sleep">수면(분)</string>
+    <string name="report_header_awake">깨어 있음(분)</string>
     <string name="report_header_peak_pain">최고 통증 강도(1–10, 0 = 통증 없음)</string>
     <string name="report_header_day">날 유형</string>
     <string name="report_header_field">항목</string>

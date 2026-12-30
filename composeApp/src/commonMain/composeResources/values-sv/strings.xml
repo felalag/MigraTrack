@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Märkbar</string>
     <string name="pain_scale_high">%1$s Förlamande</string>
     <string name="medication_remove">Ta bort %1$s</string>
+    <string name="medication_class_message">Vilken sorts läkemedel är det?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Enkelt smärtstillande, till exempel ibuprofen</string>
+    <string name="medication_class_other">Annat eller vet inte</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">Använd Apple Watch när du sover eller registrera sömn i appen Hälsa. Om du har stängt av åtkomsten kan du slå på den i Inställningar › Hälsa.</string>
     <string name="summary_sleep_caption">Sömn</string>
     <string name="summary_sleep_connect_title">Se nattens sömn i Översikt</string>
-    <string name="summary_sleep_connect_body">MigraTrack läser nattens sömn från appen Hälsa. Datan stannar på den här iPhonen.</string>
+    <string name="summary_sleep_connect_body">MigraTrack läser nattens sömn från appen Hälsa. Dessa data lämnar din iPhone endast i en rapport som du delar.</string>
     <string name="summary_sleep_connect_button">Anslut till Hälsa</string>
     <string name="summary_last_episode">Senaste anfall</string>
     <string name="summary_last_episode_none">Inga än</string>
@@ -208,6 +212,8 @@
     <string name="export_triggers_subtitle">Noterade triggrar och hur ofta de förekommer</string>
     <string name="export_pain_charts">Diagram över smärtintensitet</string>
     <string name="export_pain_charts_subtitle">Smärtintensitet över tid, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Menscykel</string>
+    <string name="export_health_subtitle">Jämförelse med migrändagar, från Hälsa</string>
     <string name="export_pdf">Exportera PDF-rapport</string>
     <string name="export_excel">Exportera som Excel (.xlsx)</string>
     <string name="export_share">Dela</string>
@@ -452,6 +458,32 @@
     <string name="report_stat_migraine_days">Migrändagar</string>
     <string name="report_stat_pain_free_days">Smärtfria dagar</string>
     <string name="report_stat_average_intensity">Snittintensitet /10</string>
+    <string name="report_monthly_title">Månadsöversikt</string>
+    <string name="report_column_month">Månad</string>
+    <string name="report_column_triptan_days">Dagar med triptan</string>
+    <string name="report_column_analgesic_days">Dagar med enkelt analgetikum</string>
+    <string name="report_column_acute_days">Dagar med anfallsmedicin</string>
+    <string name="report_overuse_note">* Når en gräns i ICHD-3 för läkemedelsöveranvändning: %1$s dagar med triptan eller %2$s dagar med enkelt analgetikum per månad, i mer än %3$s månader. Detta är inte en diagnos.</string>
+    <string name="report_average_duration">Genomsnittlig längd</string>
+    <string name="report_intakes_per_episode">Läkemedelsintag per anfall</string>
+    <string name="report_no_health_data">Appen Hälsa har inga data för perioden.</string>
+    <string name="report_cycle_title">Menscykel</string>
+    <string name="report_cycle_window">Dag %1$s till %2$s</string>
+    <string name="report_cycle_other_days">Övriga dagar</string>
+    <string name="report_cycle_share">Cykler med migrän dessa dagar</string>
+    <string name="report_cycle_note">Dag 1 är mensens första dag. Det finns ingen dag 0. Jämförelsen visar inte en orsak.</string>
+    <string name="report_cycle_too_few">Menstruationer med fullständiga data som jämförelsen behöver: %1$s.</string>
+    <string name="report_cycle_day">Cykeldag %1$s</string>
+    <string name="report_sleep_title">Sömn</string>
+    <string name="report_sleep_before_migraine">Före migrändagar</string>
+    <string name="report_sleep_before_pain_free">Före smärtfria dagar</string>
+    <string name="report_sleep_average">Genomsnittlig sömn</string>
+    <string name="report_sleep_awake">Genomsnittlig vaken tid</string>
+    <string name="report_sleep_short">Korta nätter</string>
+    <string name="report_sleep_note">En kort natt är minst 1 timme under patientens mediansömn (%1$s). En natt räknas inte när anfallet börjar innan patienten vaknar. Jämförelsen visar inte en orsak.</string>
+    <string name="report_sleep_missing">Nätter utan data: %1$s</string>
+    <string name="report_sleep_too_few">Nätter av varje slag som jämförelsen behöver: %1$s.</string>
+    <string name="report_sleep_before">Sömn %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Registreringen startade %1$s. %2$s tidigare dag i perioden saknar registreringar och räknas inte som en smärtfri dag.</item>
         <item quantity="other">Registreringen startade %1$s. %2$s tidigare dagar i perioden saknar registreringar och räknas inte som smärtfria dagar.</item>
@@ -524,6 +556,8 @@
     <string name="report_header_medication">Läkemedel</string>
     <string name="report_header_dose">Dos</string>
     <string name="report_header_date">Datum</string>
+    <string name="report_header_sleep">Sömn (min)</string>
+    <string name="report_header_awake">Vaken (min)</string>
     <string name="report_header_peak_pain">Högsta smärtintensitet (1–10, 0 = smärtfri)</string>
     <string name="report_header_day">Dag</string>
     <string name="report_header_field">Fält</string>

@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s మధ్యస్థం</string>
     <string name="pain_scale_high">%1$s భరించలేనిది</string>
     <string name="medication_remove">%1$s తీసివేయి</string>
+    <string name="medication_class_message">ఇది ఏ రకమైన మందు?</string>
+    <string name="medication_class_triptan">ట్రిప్టాన్</string>
+    <string name="medication_class_simple_analgesic">సాధారణ నొప్పి నివారిణి, ఉదా. ఐబుప్రొఫెన్</string>
+    <string name="medication_class_other">ఇతరం లేదా ఖచ్చితంగా తెలియదు</string>
     <string name="duration_minutes">%1$s నిమిషాలు</string>
     <string name="duration_hours_minutes">%1$s గం %2$s నిమి</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">నిద్రపోయేటప్పుడు Apple Watch ధరించండి లేదా ఆరోగ్యం యాప్‌లో నిద్రను ట్రాక్ చేయండి. మీరు యాక్సెస్ ఆఫ్ చేసి ఉంటే, సెట్టింగ్స్ › ఆరోగ్యంలో దాన్ని ఆన్ చేయండి.</string>
     <string name="summary_sleep_caption">నిద్ర</string>
     <string name="summary_sleep_connect_title">సారాంశంలో నిన్న రాత్రి నిద్రను చూడండి</string>
-    <string name="summary_sleep_connect_body">MigraTrack నిన్న రాత్రి నిద్రను Apple Health నుండి చదువుతుంది. డేటా ఈ iPhoneలోనే ఉంటుంది.</string>
+    <string name="summary_sleep_connect_body">MigraTrack నిన్న రాత్రి నిద్రను Apple Health నుండి చదువుతుంది. ఈ డేటా మీరు షేర్ చేసే రిపోర్ట్‌లో మాత్రమే మీ iPhone బయటకు వెళ్తుంది.</string>
     <string name="summary_sleep_connect_button">Apple Health కనెక్ట్ చేయండి</string>
     <string name="summary_last_episode">చివరి ఎటాక్</string>
     <string name="summary_last_episode_none">ఇంకా లేదు</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">రాసిన ట్రిగ్గర్‌లు, వాటి సంఖ్య</string>
     <string name="export_pain_charts">నొప్పి తీవ్రత చార్ట్‌లు</string>
     <string name="export_pain_charts_subtitle">కాలక్రమంలో నొప్పి తీవ్రత, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">నెలసరి చక్రం</string>
+    <string name="export_health_subtitle">మైగ్రేన్ రోజులతో పోలిక, Apple Health నుండి</string>
     <string name="export_pdf">PDF రిపోర్ట్ ఎగుమతి చేయండి</string>
     <string name="export_excel">Excel (.xlsx)గా ఎగుమతి</string>
     <string name="export_share">షేర్</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">మైగ్రేన్ రోజులు</string>
     <string name="report_stat_pain_free_days">నొప్పిలేని రోజు</string>
     <string name="report_stat_average_intensity">సగటు తీవ్రత /10</string>
+    <string name="report_monthly_title">నెలవారీ సారాంశం</string>
+    <string name="report_column_month">నెల</string>
+    <string name="report_column_triptan_days">ట్రిప్టాన్ రోజులు</string>
+    <string name="report_column_analgesic_days">సాధారణ నొప్పి నివారిణి రోజులు</string>
+    <string name="report_column_acute_days">ఎటాక్ మందు రోజులు</string>
+    <string name="report_overuse_note">* మందుల అధిక వాడకానికి ICHD-3 పరిమితిని చేరుతుంది: %3$s నెలలకు పైగా, నెలకు %1$s ట్రిప్టాన్ రోజులు లేదా %2$s సాధారణ నొప్పి నివారిణి రోజులు. ఇది రోగ నిర్ధారణ కాదు.</string>
+    <string name="report_average_duration">సగటు వ్యవధి</string>
+    <string name="report_intakes_per_episode">ఒక్కో ఎటాక్‌కు తీసుకున్న మందులు</string>
+    <string name="report_no_health_data">Apple Healthలో ఈ వ్యవధికి డేటా లేదు.</string>
+    <string name="report_cycle_title">నెలసరి చక్రం</string>
+    <string name="report_cycle_window">రోజులు %1$s నుండి %2$s వరకు</string>
+    <string name="report_cycle_other_days">ఇతర రోజులు</string>
+    <string name="report_cycle_share">ఈ రోజుల్లో మైగ్రేన్ వచ్చిన చక్రాలు</string>
+    <string name="report_cycle_note">రోజు 1 అంటే నెలసరి మొదటి రోజు. రోజు 0 లేదు. పోలిక కారణాన్ని చూపదు.</string>
+    <string name="report_cycle_too_few">పోలికకు అవసరమైన, పూర్తి డేటా ఉన్న నెలసరులు: %1$s.</string>
+    <string name="report_cycle_day">చక్రం రోజు: %1$s</string>
+    <string name="report_sleep_title">నిద్ర</string>
+    <string name="report_sleep_before_migraine">మైగ్రేన్ రోజులకు ముందు</string>
+    <string name="report_sleep_before_pain_free">నొప్పిలేని రోజులకు ముందు</string>
+    <string name="report_sleep_average">సగటు నిద్ర</string>
+    <string name="report_sleep_awake">రాత్రి మెలకువగా ఉన్న సగటు సమయం</string>
+    <string name="report_sleep_short">తక్కువ నిద్ర రాత్రులు</string>
+    <string name="report_sleep_note">తక్కువ నిద్ర రాత్రి అంటే రోగి నిద్ర మధ్యస్థం (%1$s) కంటే కనీసం 1 గంట తక్కువ. మేల్కొనే ముందే ఎటాక్ మొదలైతే ఆ రాత్రి లెక్కలోకి రాదు. పోలిక కారణాన్ని చూపదు.</string>
+    <string name="report_sleep_missing">డేటా లేని రాత్రులు: %1$s</string>
+    <string name="report_sleep_too_few">పోలికకు అవసరమైన ఒక్కో రకం రాత్రులు: %1$s.</string>
+    <string name="report_sleep_before">నిద్ర %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">ట్రాకింగ్ %1$sన మొదలైంది. ఈ వ్యవధిలో అంతకు ముందు ఉన్న %2$s రోజుకు రికార్డు లేదు, దాన్ని నొప్పిలేని రోజుగా లెక్కించరు.</item>
         <item quantity="other">ట్రాకింగ్ %1$sన మొదలైంది. ఈ వ్యవధిలో అంతకు ముందు ఉన్న %2$s రోజులకు రికార్డు లేదు, వాటిని నొప్పిలేని రోజులుగా లెక్కించరు.</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">మందు</string>
     <string name="report_header_dose">డోస్</string>
     <string name="report_header_date">తేదీ</string>
+    <string name="report_header_sleep">నిద్ర (నిమిషాలు)</string>
+    <string name="report_header_awake">మెలకువ (నిమిషాలు)</string>
     <string name="report_header_peak_pain">గరిష్ఠ నొప్పి తీవ్రత (1–10, 0 = నొప్పి లేదు)</string>
     <string name="report_header_day">రోజు</string>
     <string name="report_header_field">ఫీల్డ్</string>

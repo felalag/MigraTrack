@@ -1,38 +1,31 @@
 package com.migratrack.app.platform
 
+import com.migratrack.domain.model.SleepPhase
 import com.migratrack.domain.model.SleepSummary
 import com.migratrack.domain.platform.NightEnd
+import com.migratrack.domain.platform.NightStart
 import com.migratrack.domain.platform.SleepAccess
 import com.migratrack.domain.platform.SleepDataSource
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
-import platform.Foundation.NSDate
-import platform.Foundation.NSPredicate
-import platform.Foundation.NSSortDescriptor
-import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.timeIntervalSince1970
 import platform.HealthKit.HKAuthorizationRequestStatusShouldRequest
 import platform.HealthKit.HKAuthorizationRequestStatusUnnecessary
 import platform.HealthKit.HKCategorySample
 import platform.HealthKit.HKCategoryTypeIdentifierSleepAnalysis
 import platform.HealthKit.HKHealthStore
-import platform.HealthKit.HKObjectQueryNoLimit
 import platform.HealthKit.HKObjectType
 import platform.HealthKit.HKQuery
 import platform.HealthKit.HKQueryOptionNone
-import platform.HealthKit.HKSampleQuery
-import platform.HealthKit.HKSampleSortIdentifierStartDate
 import platform.HealthKit.predicateForSamplesWithStartDate
 import kotlin.coroutines.resume
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
 
 /** Reads the sleep stages of a night from HealthKit. MigraTrack only reads; it never writes to Health. */
 class HealthKitSleepDataSource : SleepDataSource {
@@ -64,10 +57,9 @@ class HealthKitSleepDataSource : SleepDataSource {
     override suspend fun night(date: LocalDate): SleepSummary? {
         if (!HKHealthStore.isHealthDataAvailable()) return null
         val zone = TimeZone.currentSystemDefault()
-        // From 18:00 the day before, which covers late sleepers and naps after dawn.
-        val from = date.minus(DatePeriod(days = 1)).atTime(LocalTime(18, 0)).toInstant(zone)
+        val from = date.minus(DatePeriod(days = 1)).atTime(NightStart).toInstant(zone)
         val until = date.atTime(NightEnd).toInstant(zone)
-        val samples = querySamples(HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone))
+        val samples = store.samples(sleepType, HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone))
         if (samples.isEmpty()) return null
 
         // iPhone, Apple Watch and third-party apps record the same night; summing them would double count it.
@@ -79,22 +71,20 @@ class HealthKitSleepDataSource : SleepDataSource {
             ?.takeIf { it.asleep > Duration.ZERO }
     }
 
-    override suspend fun hasAnySleep(): Boolean =
-        HKHealthStore.isHealthDataAvailable() && querySamples(predicate = null, limit = 1u).isNotEmpty()
-
-    private suspend fun querySamples(predicate: NSPredicate?, limit: ULong = HKObjectQueryNoLimit): List<HKCategorySample> =
-        suspendCancellableCoroutine { continuation ->
-            val query = HKSampleQuery(
-                sampleType = sleepType,
-                predicate = predicate,
-                limit = limit,
-                sortDescriptors = listOf(NSSortDescriptor(HKSampleSortIdentifierStartDate, ascending = true)),
-            ) { _, results, _ ->
-                continuation.resume(results.orEmpty().filterIsInstance<HKCategorySample>())
-            }
-            continuation.invokeOnCancellation { store.stopQuery(query) }
-            store.executeQuery(query)
+    override suspend fun phases(range: ClosedRange<LocalDate>): List<SleepPhase> {
+        if (!HKHealthStore.isHealthDataAvailable()) return emptyList()
+        val zone = TimeZone.currentSystemDefault()
+        val from = range.start.minus(DatePeriod(days = 1)).atTime(NightStart).toInstant(zone)
+        val until = range.endInclusive.atTime(NightEnd).toInstant(zone)
+        return store.samples(sleepType, HKQuery.predicateForSamplesWithStartDate(from.toNSDate(), until.toNSDate(), HKQueryOptionNone)).mapNotNull { sample ->
+            // HKCategoryValueSleepAnalysis: 0 in bed, 2 awake, the others are asleep.
+            if (sample.value == 0L) return@mapNotNull null
+            SleepPhase(sample.sourceRevision.source.bundleIdentifier, sample.startDate.toInstant(), sample.endDate.toInstant(), isAsleep = sample.value != 2L)
         }
+    }
+
+    override suspend fun hasAnySleep(): Boolean =
+        HKHealthStore.isHealthDataAvailable() && store.samples(sleepType, predicate = null, limit = 1u).isNotEmpty()
 
     private fun summarize(samples: List<HKCategorySample>): SleepSummary {
         var deep = Duration.ZERO
@@ -112,5 +102,3 @@ class HealthKitSleepDataSource : SleepDataSource {
         return SleepSummary(deep = deep, core = core, rem = rem)
     }
 }
-
-private fun Instant.toNSDate(): NSDate = NSDate.dateWithTimeIntervalSince1970(toEpochMilliseconds() / 1000.0)

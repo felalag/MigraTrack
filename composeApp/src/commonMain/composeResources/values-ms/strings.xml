@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Ketara</string>
     <string name="pain_scale_high">%1$s Melumpuhkan</string>
     <string name="medication_remove">Alih keluar %1$s</string>
+    <string name="medication_class_message">Apakah jenis ubat ini?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Ubat tahan sakit ringkas, seperti ibuprofen</string>
+    <string name="medication_class_other">Lain-lain atau tidak pasti</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s j %2$s min</string>
 
@@ -77,7 +81,7 @@
     <string name="summary_sleep_hint">Pakai Apple Watch semasa tidur atau jejak tidur dalam app Kesihatan. Jika anda telah mematikan akses, hidupkannya dalam Seting › Kesihatan.</string>
     <string name="summary_sleep_caption">Tidur</string>
     <string name="summary_sleep_connect_title">Lihat tidur malam tadi dalam Ringkasan</string>
-    <string name="summary_sleep_connect_body">MigraTrack membaca tidur malam tadi daripada Apple Health. Data kekal dalam iPhone ini.</string>
+    <string name="summary_sleep_connect_body">MigraTrack membaca tidur malam tadi daripada Apple Health. Data ini hanya meninggalkan iPhone anda dalam laporan yang anda kongsi.</string>
     <string name="summary_sleep_connect_button">Sambungkan Apple Health</string>
     <string name="summary_last_episode">Serangan terakhir</string>
     <string name="summary_last_episode_none">Belum ada</string>
@@ -196,6 +200,8 @@
     <string name="export_triggers_subtitle">Pencetus yang dicatat dan kekerapannya</string>
     <string name="export_pain_charts">Carta keamatan sakit</string>
     <string name="export_pain_charts_subtitle">Keamatan sakit mengikut masa, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Kitaran haid</string>
+    <string name="export_health_subtitle">Perbandingan dengan hari migrain, daripada app Kesihatan</string>
     <string name="export_pdf">Eksport laporan PDF</string>
     <string name="export_excel">Eksport ke Excel (.xlsx)</string>
     <string name="export_share">Kongsi</string>
@@ -429,6 +435,32 @@
     <string name="report_stat_migraine_days">Hari migrain</string>
     <string name="report_stat_pain_free_days">Hari tanpa sakit</string>
     <string name="report_stat_average_intensity">Keamatan purata /10</string>
+    <string name="report_monthly_title">Ringkasan bulanan</string>
+    <string name="report_column_month">Bulan</string>
+    <string name="report_column_triptan_days">Hari dengan triptan</string>
+    <string name="report_column_analgesic_days">Hari dengan analgesik ringkas</string>
+    <string name="report_column_acute_days">Hari dengan ubat serangan</string>
+    <string name="report_overuse_note">* Mencapai had ICHD-3 untuk penggunaan ubat berlebihan: %1$s hari dengan triptan atau %2$s hari dengan analgesik ringkas sebulan, selama lebih daripada %3$s bulan. Ini bukan diagnosis.</string>
+    <string name="report_average_duration">Tempoh purata</string>
+    <string name="report_intakes_per_episode">Pengambilan ubat setiap serangan</string>
+    <string name="report_no_health_data">App Kesihatan tiada data untuk julat ini.</string>
+    <string name="report_cycle_title">Kitaran haid</string>
+    <string name="report_cycle_window">Hari %1$s hingga %2$s</string>
+    <string name="report_cycle_other_days">Hari lain</string>
+    <string name="report_cycle_share">Kitaran dengan migrain pada hari-hari ini</string>
+    <string name="report_cycle_note">Hari 1 ialah hari pertama haid. Tiada hari 0. Perbandingan ini tidak menunjukkan punca.</string>
+    <string name="report_cycle_too_few">Haid dengan data lengkap yang diperlukan untuk perbandingan: %1$s.</string>
+    <string name="report_cycle_day">Hari kitaran: %1$s</string>
+    <string name="report_sleep_title">Tidur</string>
+    <string name="report_sleep_before_migraine">Sebelum hari migrain</string>
+    <string name="report_sleep_before_pain_free">Sebelum hari tanpa sakit</string>
+    <string name="report_sleep_average">Tidur purata</string>
+    <string name="report_sleep_awake">Purata masa berjaga</string>
+    <string name="report_sleep_short">Malam pendek</string>
+    <string name="report_sleep_note">Malam pendek ialah tidur sekurang-kurangnya 1 jam di bawah median pesakit (%1$s). Malam tidak dikira jika serangan bermula sebelum pesakit bangun. Perbandingan ini tidak menunjukkan punca.</string>
+    <string name="report_sleep_missing">Malam tanpa data: %1$s</string>
+    <string name="report_sleep_too_few">Malam bagi setiap jenis yang diperlukan untuk perbandingan: %1$s.</string>
+    <string name="report_sleep_before">Tidur %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">Pemantauan bermula pada %1$s. %2$s hari lebih awal dalam julat ini tiada rekod dan tidak dikira sebagai hari tanpa sakit.</item>
     </plurals>
@@ -495,6 +527,8 @@
     <string name="report_header_medication">Ubat</string>
     <string name="report_header_dose">Dos</string>
     <string name="report_header_date">Tarikh</string>
+    <string name="report_header_sleep">Tidur (min)</string>
+    <string name="report_header_awake">Berjaga (min)</string>
     <string name="report_header_peak_pain">Keamatan sakit puncak (1–10, 0 = tanpa sakit)</string>
     <string name="report_header_day">Hari</string>
     <string name="report_header_field">Medan</string>

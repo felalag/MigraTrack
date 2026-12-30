@@ -1,10 +1,12 @@
 package com.migratrack.export.xlsx
 
 import com.migratrack.export.report.ClinicalReport
+import com.migratrack.export.report.ReportSleep
 import com.migratrack.export.report.ReportStrings
+import kotlin.math.roundToInt
 
 /**
- * Lays the report out as sheets: Episodes, then Medications and Profile when they apply.
+ * Lays the report out as sheets: Episodes, the monthly summary, then the other sheets when they apply.
  * Dates stay ISO 8601 (`LocalDate.toString()`) in every language, so a spreadsheet can sort and parse them.
  */
 object ReportWorkbook {
@@ -13,8 +15,10 @@ object ReportWorkbook {
 
     internal fun sheets(report: ClinicalReport, strings: ReportStrings): List<Sheet> = buildList {
         add(episodesSheet(report, strings))
+        if (report.months.isNotEmpty()) add(monthlySheet(report, strings))
         if (report.options.includeMedications) add(medicationsSheet(report, strings))
         if (report.options.includePainCharts) add(dailySheet(report, strings))
+        report.sleep?.takeIf { it.nights.isNotEmpty() }?.let { add(sleepSheet(it, strings)) }
         report.baseline?.let { add(profileSheet(report, strings)) }
     }
 
@@ -44,6 +48,46 @@ object ReportWorkbook {
             }
         }
         return Sheet(strings.sheetEpisodes, columns, rows)
+    }
+
+    private fun monthlySheet(report: ClinicalReport, strings: ReportStrings): Sheet {
+        val withMedication = report.options.includeMedications
+        val columns = buildList {
+            add(Column(strings.columnMonth, 12.0))
+            add(Column(strings.headerDate, 26.0))
+            add(Column(strings.statMigraineDays, 16.0))
+            add(Column(strings.statAverageIntensity, 20.0))
+            if (withMedication) {
+                add(Column(strings.columnTriptanDays, 16.0))
+                add(Column(strings.columnAnalgesicDays, 22.0))
+                add(Column(strings.columnAcuteDays, 22.0))
+            }
+        }
+        val rows = report.months.map { month ->
+            buildList {
+                add(Cell.Text(month.month.toString()))
+                add(Cell.Text(strings.isoRange(month.first.toString(), month.last.toString())))
+                add(Cell.Number(month.migraineDays.toDouble()))
+                add(month.averageIntensity?.let { Cell.Number((it * 10).roundToInt() / 10.0) } ?: Cell.Empty)
+                if (withMedication) {
+                    add(Cell.Number(month.triptanDays.toDouble()))
+                    add(Cell.Number(month.simpleAnalgesicDays.toDouble()))
+                    add(Cell.Number(month.acuteMedicationDays.toDouble()))
+                }
+            }
+        }
+        return Sheet(strings.monthlyTitle, columns, rows)
+    }
+
+    private fun sleepSheet(sleep: ReportSleep, strings: ReportStrings): Sheet {
+        val rows = sleep.nights.map { (date, night) ->
+            listOf(
+                Cell.Text(date.toString()),
+                Cell.Number(night.asleep.inWholeMinutes.toDouble()),
+                night.awake?.let { Cell.Number(it.inWholeMinutes.toDouble()) } ?: Cell.Empty,
+            )
+        }
+        return Sheet(strings.sleepTitle, listOf(Column(strings.headerDate, 14.0), Column(strings.headerSleep, 14.0), Column(strings.headerAwake, 14.0)), rows)
     }
 
     private fun medicationsSheet(report: ClinicalReport, strings: ReportStrings): Sheet {

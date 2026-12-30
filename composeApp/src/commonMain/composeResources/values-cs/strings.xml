@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Znatelná</string>
     <string name="pain_scale_high">%1$s Ochromující</string>
     <string name="medication_remove">Odebrat %1$s</string>
+    <string name="medication_class_message">O jaký druh léku jde?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Jednoduchý lék proti bolesti, například ibuprofen</string>
+    <string name="medication_class_other">Jiný nebo nevím</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -83,7 +87,7 @@
     <string name="summary_sleep_hint">Noste Apple Watch při spánku nebo zaznamenávejte spánek v aplikaci Zdraví. Pokud jste přístup vypnuli, zapněte ho v Nastavení › Zdraví.</string>
     <string name="summary_sleep_caption">Spánek</string>
     <string name="summary_sleep_connect_title">Spánek z minulé noci v Přehledu</string>
-    <string name="summary_sleep_connect_body">MigraTrack čte spánek z minulé noci z aplikace Zdraví. Data zůstávají v tomto iPhonu.</string>
+    <string name="summary_sleep_connect_body">MigraTrack čte spánek z minulé noci z aplikace Zdraví. Tato data opustí váš iPhone jen ve zprávě, kterou sdílíte.</string>
     <string name="summary_sleep_connect_button">Připojit aplikaci Zdraví</string>
     <string name="summary_last_episode">Poslední záchvat</string>
     <string name="summary_last_episode_none">Zatím žádný</string>
@@ -236,6 +240,8 @@
     <string name="export_triggers_subtitle">Zaznamenané spouštěče a jejich četnost</string>
     <string name="export_pain_charts">Grafy intenzity bolesti</string>
     <string name="export_pain_charts_subtitle">Průběh intenzity bolesti, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Menstruační cyklus</string>
+    <string name="export_health_subtitle">Srovnání se dny s migrénou, z aplikace Zdraví</string>
     <string name="export_pdf">Exportovat zprávu PDF</string>
     <string name="export_excel">Exportovat do Excelu (.xlsx)</string>
     <string name="export_share">Sdílet</string>
@@ -497,6 +503,32 @@
     <string name="report_stat_migraine_days">Dny s migrénou</string>
     <string name="report_stat_pain_free_days">Dny bez bolesti</string>
     <string name="report_stat_average_intensity">Průměrná intenzita /10</string>
+    <string name="report_monthly_title">Měsíční přehled</string>
+    <string name="report_column_month">Měsíc</string>
+    <string name="report_column_triptan_days">Dny s triptanem</string>
+    <string name="report_column_analgesic_days">Dny s jednoduchým analgetikem</string>
+    <string name="report_column_acute_days">Dny s akutním lékem</string>
+    <string name="report_overuse_note">* Dosahuje hranice ICHD-3 pro nadužívání léků: %1$s dnů s triptanem nebo %2$s dnů s jednoduchým analgetikem za měsíc po dobu delší než %3$s měsíce. Nejde o diagnózu.</string>
+    <string name="report_average_duration">Průměrná délka</string>
+    <string name="report_intakes_per_episode">Užití léků na záchvat</string>
+    <string name="report_no_health_data">Aplikace Zdraví nemá pro toto období žádná data.</string>
+    <string name="report_cycle_title">Menstruační cyklus</string>
+    <string name="report_cycle_window">Dny %1$s až %2$s</string>
+    <string name="report_cycle_other_days">Ostatní dny</string>
+    <string name="report_cycle_share">Cykly s migrénou v těchto dnech</string>
+    <string name="report_cycle_note">Den 1 je první den menstruace. Den 0 neexistuje. Srovnání neukazuje příčinu.</string>
+    <string name="report_cycle_too_few">Počet menstruací s úplnými daty nutný pro srovnání: %1$s.</string>
+    <string name="report_cycle_day">Den cyklu: %1$s</string>
+    <string name="report_sleep_title">Spánek</string>
+    <string name="report_sleep_before_migraine">Před dny s migrénou</string>
+    <string name="report_sleep_before_pain_free">Před dny bez bolesti</string>
+    <string name="report_sleep_average">Průměrný spánek</string>
+    <string name="report_sleep_awake">Průměrná doba bdění</string>
+    <string name="report_sleep_short">Krátké noci</string>
+    <string name="report_sleep_note">Krátká noc je alespoň o 1 hodinu pod mediánem spánku pacienta (%1$s). Noc se nepočítá, když záchvat začne před probuzením. Srovnání neukazuje příčinu.</string>
+    <string name="report_sleep_missing">Noci bez dat: %1$s</string>
+    <string name="report_sleep_too_few">Počet nocí každého druhu nutný pro srovnání: %1$s.</string>
+    <string name="report_sleep_before">Spánek %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Sledování začalo %1$s. %2$s dřívější den tohoto období nemá záznamy a nepočítá se jako den bez bolesti.</item>
         <item quantity="few">Sledování začalo %1$s. %2$s dřívější dny tohoto období nemají záznamy a nepočítají se jako dny bez bolesti.</item>
@@ -580,6 +612,8 @@
     <string name="report_header_medication">Lék</string>
     <string name="report_header_dose">Dávka</string>
     <string name="report_header_date">Datum</string>
+    <string name="report_header_sleep">Spánek (min)</string>
+    <string name="report_header_awake">Bdění (min)</string>
     <string name="report_header_peak_pain">Maximální intenzita bolesti (1–10, 0 = bez bolesti)</string>
     <string name="report_header_day">Den</string>
     <string name="report_header_field">Pole</string>

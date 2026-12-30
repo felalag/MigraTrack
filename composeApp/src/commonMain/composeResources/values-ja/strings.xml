@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s はっきり</string>
     <string name="pain_scale_high">%1$s 動けない</string>
     <string name="medication_remove">%1$sを削除</string>
+    <string name="medication_class_message">どの種類の薬ですか？</string>
+    <string name="medication_class_triptan">トリプタン系</string>
+    <string name="medication_class_simple_analgesic">単一成分の鎮痛薬（イブプロフェンなど）</string>
+    <string name="medication_class_other">その他、またはわからない</string>
     <string name="duration_minutes">%1$s分</string>
     <string name="duration_hours_minutes">%1$s時間%2$s分</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">Apple Watchを着けて寝るか、ヘルスケアAppで睡眠を記録してください。アクセスをオフにした場合は、「設定」›「ヘルスケア」でオンにしてください。</string>
     <string name="summary_sleep_caption">睡眠</string>
     <string name="summary_sleep_connect_title">昨夜の睡眠を概要に表示</string>
-    <string name="summary_sleep_connect_body">MigraTrackはAppleのヘルスケアから昨夜の睡眠を読み取ります。データはこのiPhoneの中だけに保存されます。</string>
+    <string name="summary_sleep_connect_body">MigraTrackはAppleのヘルスケアから昨夜の睡眠を読み取ります。このデータがiPhoneの外に出るのは、ご自身が共有するレポートに含まれる場合だけです。</string>
     <string name="summary_sleep_connect_button">ヘルスケアに接続</string>
     <string name="summary_last_episode">前回の発作</string>
     <string name="summary_last_episode_none">まだありません</string>
@@ -197,6 +201,8 @@
     <string name="export_triggers_subtitle">記録した誘因と頻度</string>
     <string name="export_pain_charts">痛みの強さのグラフ</string>
     <string name="export_pain_charts_subtitle">痛みの強さの推移、1&#8288;–&#8288;10</string>
+    <string name="export_cycle">月経周期</string>
+    <string name="export_health_subtitle">片頭痛日との比較（ヘルスケアのデータ）</string>
     <string name="export_pdf">PDFレポートを書き出す</string>
     <string name="export_excel">Excel（.xlsx）で書き出す</string>
     <string name="export_share">共有</string>
@@ -430,6 +436,32 @@
     <string name="report_stat_migraine_days">片頭痛日</string>
     <string name="report_stat_pain_free_days">痛みのない日</string>
     <string name="report_stat_average_intensity">平均の強さ /10</string>
+    <string name="report_monthly_title">月ごとのまとめ</string>
+    <string name="report_column_month">月</string>
+    <string name="report_column_triptan_days">トリプタンの日数</string>
+    <string name="report_column_analgesic_days">単一成分鎮痛薬の日数</string>
+    <string name="report_column_acute_days">急性期治療薬の日数</string>
+    <string name="report_overuse_note">* ICHD-3の薬剤使用過多の基準に達しています：月にトリプタン%1$s日または単一成分鎮痛薬%2$s日、%3$sか月を超える期間。これは診断ではありません。</string>
+    <string name="report_average_duration">平均の長さ</string>
+    <string name="report_intakes_per_episode">発作1回あたりの服薬回数</string>
+    <string name="report_no_health_data">ヘルスケアにこの期間のデータがありません。</string>
+    <string name="report_cycle_title">月経周期</string>
+    <string name="report_cycle_window">%1$s日目〜%2$s日目</string>
+    <string name="report_cycle_other_days">その他の日</string>
+    <string name="report_cycle_share">これらの日に片頭痛があった周期</string>
+    <string name="report_cycle_note">1日目は月経の最初の日です。0日目はありません。この比較は原因を示すものではありません。</string>
+    <string name="report_cycle_too_few">比較に必要な、データがそろった月経の回数：%1$s</string>
+    <string name="report_cycle_day">周期の日：%1$s</string>
+    <string name="report_sleep_title">睡眠</string>
+    <string name="report_sleep_before_migraine">片頭痛日の前</string>
+    <string name="report_sleep_before_pain_free">痛みのない日の前</string>
+    <string name="report_sleep_average">平均睡眠時間</string>
+    <string name="report_sleep_awake">平均覚醒時間</string>
+    <string name="report_sleep_short">睡眠の短い夜</string>
+    <string name="report_sleep_note">睡眠の短い夜とは、患者の睡眠時間の中央値（%1$s）より1時間以上短い夜です。起床前に発作が始まった夜は数えません。この比較は原因を示すものではありません。</string>
+    <string name="report_sleep_missing">データのない夜：%1$s</string>
+    <string name="report_sleep_too_few">比較に必要な各種類の夜の数：%1$s</string>
+    <string name="report_sleep_before">睡眠 %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">記録の開始日は%1$sです。この期間のそれより前の%2$s日は記録がなく、痛みのない日として数えません。</item>
     </plurals>
@@ -496,6 +528,8 @@
     <string name="report_header_medication">薬</string>
     <string name="report_header_dose">用量</string>
     <string name="report_header_date">日付</string>
+    <string name="report_header_sleep">睡眠（分）</string>
+    <string name="report_header_awake">覚醒（分）</string>
     <string name="report_header_peak_pain">最大の痛みの強さ（1–10、0 = 痛みなし）</string>
     <string name="report_header_day">日の種類</string>
     <string name="report_header_field">項目</string>

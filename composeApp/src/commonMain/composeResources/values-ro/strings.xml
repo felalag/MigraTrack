@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Resimțită</string>
     <string name="pain_scale_high">%1$s Invalidantă</string>
     <string name="medication_remove">Elimină %1$s</string>
+    <string name="medication_class_message">Ce tip de medicament este?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Analgezic simplu, de exemplu ibuprofen</string>
+    <string name="medication_class_other">Altul sau nu știu</string>
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
 
@@ -81,7 +85,7 @@
     <string name="summary_sleep_hint">Purtați Apple Watch în timpul somnului sau înregistrați somnul în aplicația Sănătate. Dacă ați dezactivat accesul, activați-l în Configurări › Sănătate.</string>
     <string name="summary_sleep_caption">Somn</string>
     <string name="summary_sleep_connect_title">Somnul de azi-noapte în Rezumat</string>
-    <string name="summary_sleep_connect_body">MigraTrack citește somnul de azi-noapte din aplicația Sănătate. Datele rămân pe acest iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack citește somnul de azi-noapte din aplicația Sănătate. Aceste date părăsesc iPhone-ul numai într-un raport pe care îl partajați.</string>
     <string name="summary_sleep_connect_button">Conectează aplicația Sănătate</string>
     <string name="summary_last_episode">Ultimul atac</string>
     <string name="summary_last_episode_none">Niciunul încă</string>
@@ -223,6 +227,8 @@
     <string name="export_triggers_subtitle">Factori declanșatori notați și frecvența lor</string>
     <string name="export_pain_charts">Grafice ale intensității durerii</string>
     <string name="export_pain_charts_subtitle">Evoluția intensității durerii, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Ciclu menstrual</string>
+    <string name="export_health_subtitle">Comparație cu zilele cu migrenă, din Sănătate</string>
     <string name="export_pdf">Exportă raportul PDF</string>
     <string name="export_excel">Exportă în Excel (.xlsx)</string>
     <string name="export_share">Partajează</string>
@@ -474,6 +480,32 @@
     <string name="report_stat_migraine_days">Zile cu migrenă</string>
     <string name="report_stat_pain_free_days">Zile fără durere</string>
     <string name="report_stat_average_intensity">Intensitate medie /10</string>
+    <string name="report_monthly_title">Rezumat lunar</string>
+    <string name="report_column_month">Lună</string>
+    <string name="report_column_triptan_days">Zile cu triptan</string>
+    <string name="report_column_analgesic_days">Zile cu analgezic simplu</string>
+    <string name="report_column_acute_days">Zile cu medicație acută</string>
+    <string name="report_overuse_note">* Atinge o limită ICHD-3 pentru abuzul de medicamente: %1$s zile cu triptan sau %2$s zile cu analgezic simplu pe lună, timp de peste %3$s luni. Acesta nu este un diagnostic.</string>
+    <string name="report_average_duration">Durată medie</string>
+    <string name="report_intakes_per_episode">Medicamente luate per atac</string>
+    <string name="report_no_health_data">Aplicația Sănătate nu are date pentru această perioadă.</string>
+    <string name="report_cycle_title">Ciclu menstrual</string>
+    <string name="report_cycle_window">Zilele %1$s până la %2$s</string>
+    <string name="report_cycle_other_days">Alte zile</string>
+    <string name="report_cycle_share">Cicluri cu migrenă în aceste zile</string>
+    <string name="report_cycle_note">Ziua 1 este prima zi a menstruației. Nu există ziua 0. Comparația nu arată o cauză.</string>
+    <string name="report_cycle_too_few">Menstruații cu date complete necesare pentru comparație: %1$s.</string>
+    <string name="report_cycle_day">Ziua ciclului: %1$s</string>
+    <string name="report_sleep_title">Somn</string>
+    <string name="report_sleep_before_migraine">Înainte de zile cu migrenă</string>
+    <string name="report_sleep_before_pain_free">Înainte de zile fără durere</string>
+    <string name="report_sleep_average">Somn mediu</string>
+    <string name="report_sleep_awake">Timp mediu de veghe</string>
+    <string name="report_sleep_short">Nopți scurte</string>
+    <string name="report_sleep_note">O noapte scurtă este cu cel puțin 1 oră sub mediana somnului pacientului (%1$s). O noapte nu se numără când atacul începe înainte de trezire. Comparația nu arată o cauză.</string>
+    <string name="report_sleep_missing">Nopți fără date: %1$s</string>
+    <string name="report_sleep_too_few">Nopți de fiecare tip necesare pentru comparație: %1$s.</string>
+    <string name="report_sleep_before">Somn %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Monitorizarea a început pe %1$s. %2$s zi anterioară din această perioadă nu are înregistrări și nu se numără ca zi fără durere.</item>
         <item quantity="few">Monitorizarea a început pe %1$s. %2$s zile anterioare din această perioadă nu au înregistrări și nu se numără ca zile fără durere.</item>
@@ -551,6 +583,8 @@
     <string name="report_header_medication">Medicament</string>
     <string name="report_header_dose">Doză</string>
     <string name="report_header_date">Data</string>
+    <string name="report_header_sleep">Somn (min)</string>
+    <string name="report_header_awake">Veghe (min)</string>
     <string name="report_header_peak_pain">Intensitatea maximă a durerii (1–10, 0 = fără durere)</string>
     <string name="report_header_day">Zi</string>
     <string name="report_header_field">Câmp</string>

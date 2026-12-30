@@ -214,7 +214,7 @@ class EpisodeFormViewModel(private val graph: AppGraph, private val target: Epis
                 confirmTitle = getString(Res.string.common_add),
             )?.trim()
             if (name.isNullOrEmpty()) return@launch
-            graph.catalog.addCustomMedication(name, dose = "", role = MedicationRole.Acute)
+            graph.catalog.addCustomMedication(name, dose = "", role = MedicationRole.Acute, drugClass = dialogs.chooseDrugClass(name))
         }
         val now = graph.clock.now()
         edit {

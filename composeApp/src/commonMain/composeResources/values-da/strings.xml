@@ -55,6 +55,10 @@
     <string name="pain_scale_middle">%1$s Mærkbar</string>
     <string name="pain_scale_high">%1$s Lammende</string>
     <string name="medication_remove">Fjern %1$s</string>
+    <string name="medication_class_message">Hvilken slags medicin er det?</string>
+    <string name="medication_class_triptan">Triptan</string>
+    <string name="medication_class_simple_analgesic">Simpelt smertestillende, f.eks. ibuprofen</string>
+    <string name="medication_class_other">Andet eller ved ikke</string>
     <string name="duration_minutes">%1$s min.</string>
     <string name="duration_hours_minutes">%1$s t. %2$s min.</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">Brug Apple Watch, når du sover, eller registrer søvn i appen Sundhed. Hvis du har slået adgangen fra, kan du slå den til i Indstillinger › Sundhed.</string>
     <string name="summary_sleep_caption">Søvn</string>
     <string name="summary_sleep_connect_title">Se nattens søvn i Oversigt</string>
-    <string name="summary_sleep_connect_body">MigraTrack læser nattens søvn fra appen Sundhed. Dataene bliver på denne iPhone.</string>
+    <string name="summary_sleep_connect_body">MigraTrack læser nattens søvn fra appen Sundhed. Disse data forlader kun din iPhone i en rapport, som du deler.</string>
     <string name="summary_sleep_connect_button">Forbind til Sundhed</string>
     <string name="summary_last_episode">Seneste anfald</string>
     <string name="summary_last_episode_none">Ingen endnu</string>
@@ -208,6 +212,8 @@
     <string name="export_triggers_subtitle">Noterede udløsere og deres hyppighed</string>
     <string name="export_pain_charts">Smerteintensitetsgrafer</string>
     <string name="export_pain_charts_subtitle">Smerteintensitet over tid, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Menstruationscyklus</string>
+    <string name="export_health_subtitle">Sammenligning med migrænedage, fra Sundhed</string>
     <string name="export_pdf">Eksportér PDF-rapport</string>
     <string name="export_excel">Eksportér som Excel (.xlsx)</string>
     <string name="export_share">Del</string>
@@ -451,6 +457,32 @@
     <string name="report_stat_migraine_days">Migrænedage</string>
     <string name="report_stat_pain_free_days">Smertefri dage</string>
     <string name="report_stat_average_intensity">Gns. intensitet /10</string>
+    <string name="report_monthly_title">Månedsoversigt</string>
+    <string name="report_column_month">Måned</string>
+    <string name="report_column_triptan_days">Dage med triptan</string>
+    <string name="report_column_analgesic_days">Dage med simpelt analgetikum</string>
+    <string name="report_column_acute_days">Dage med anfaldsmedicin</string>
+    <string name="report_overuse_note">* Når en grænse i ICHD-3 for medicinoverforbrug: %1$s dage med triptan eller %2$s dage med simpelt analgetikum om måneden i mere end %3$s måneder. Dette er ikke en diagnose.</string>
+    <string name="report_average_duration">Gennemsnitlig varighed</string>
+    <string name="report_intakes_per_episode">Medicinindtag pr. anfald</string>
+    <string name="report_no_health_data">Appen Sundhed har ingen data for perioden.</string>
+    <string name="report_cycle_title">Menstruationscyklus</string>
+    <string name="report_cycle_window">Dag %1$s til %2$s</string>
+    <string name="report_cycle_other_days">Andre dage</string>
+    <string name="report_cycle_share">Cyklusser med migræne på disse dage</string>
+    <string name="report_cycle_note">Dag 1 er menstruationens første dag. Der er ingen dag 0. Sammenligningen viser ikke en årsag.</string>
+    <string name="report_cycle_too_few">Menstruationer med fuldstændige data, som sammenligningen kræver: %1$s.</string>
+    <string name="report_cycle_day">Cyklusdag %1$s</string>
+    <string name="report_sleep_title">Søvn</string>
+    <string name="report_sleep_before_migraine">Før migrænedage</string>
+    <string name="report_sleep_before_pain_free">Før smertefri dage</string>
+    <string name="report_sleep_average">Gennemsnitlig søvn</string>
+    <string name="report_sleep_awake">Gennemsnitlig vågen tid</string>
+    <string name="report_sleep_short">Korte nætter</string>
+    <string name="report_sleep_note">En kort nat er mindst 1 time under patientens mediansøvn (%1$s). En nat tæller ikke med, når anfaldet begynder, før patienten vågner. Sammenligningen viser ikke en årsag.</string>
+    <string name="report_sleep_missing">Nætter uden data: %1$s</string>
+    <string name="report_sleep_too_few">Nætter af hver slags, som sammenligningen kræver: %1$s.</string>
+    <string name="report_sleep_before">Søvn %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">Registreringen startede %1$s. %2$s tidligere dag i perioden har ingen registreringer og tæller ikke som en smertefri dag.</item>
         <item quantity="other">Registreringen startede %1$s. %2$s tidligere dage i perioden har ingen registreringer og tæller ikke som smertefri dage.</item>
@@ -523,6 +555,8 @@
     <string name="report_header_medication">Medicin</string>
     <string name="report_header_dose">Dosis</string>
     <string name="report_header_date">Dato</string>
+    <string name="report_header_sleep">Søvn (min.)</string>
+    <string name="report_header_awake">Vågen (min.)</string>
     <string name="report_header_peak_pain">Højeste smerteintensitet (1–10, 0 = smertefri)</string>
     <string name="report_header_day">Dag</string>
     <string name="report_header_field">Felt</string>

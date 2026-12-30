@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s मध्यम</string>
     <string name="pain_scale_high">%1$s असह्य</string>
     <string name="medication_remove">%1$s काढा</string>
+    <string name="medication_class_message">हे कोणत्या प्रकारचे औषध आहे?</string>
+    <string name="medication_class_triptan">ट्रिप्टान</string>
+    <string name="medication_class_simple_analgesic">साधे वेदनाशामक, उदा. आयबुप्रोफेन</string>
+    <string name="medication_class_other">इतर किंवा खात्री नाही</string>
     <string name="duration_minutes">%1$s मिनिटे</string>
     <string name="duration_hours_minutes">%1$s तास %2$s मिनिटे</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">झोपताना Apple Watch घाला किंवा आरोग्य ॲपमध्ये झोपेची नोंद ठेवा. तुम्ही ॲक्सेस बंद केला असल्यास, तो सेटिंग › आरोग्य मध्ये सुरू करा.</string>
     <string name="summary_sleep_caption">झोप</string>
     <string name="summary_sleep_connect_title">सारांशात काल रात्रीची झोप पाहा</string>
-    <string name="summary_sleep_connect_body">MigraTrack काल रात्रीची झोप Apple Health मधून वाचते. डेटा याच iPhone वर राहतो.</string>
+    <string name="summary_sleep_connect_body">MigraTrack काल रात्रीची झोप Apple Health मधून वाचते. हा डेटा तुमच्या iPhone बाहेर फक्त तुम्ही शेअर केलेल्या रिपोर्टमध्ये जातो.</string>
     <string name="summary_sleep_connect_button">Apple Health जोडा</string>
     <string name="summary_last_episode">शेवटचा झटका</string>
     <string name="summary_last_episode_none">अजून नाही</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">लिहिलेले ट्रिगर आणि त्यांची संख्या</string>
     <string name="export_pain_charts">वेदनेच्या तीव्रतेचे चार्ट</string>
     <string name="export_pain_charts_subtitle">वेळेनुसार वेदनेची तीव्रता, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">मासिक पाळी चक्र</string>
+    <string name="export_health_subtitle">मायग्रेनच्या दिवसांशी तुलना, Apple Health मधून</string>
     <string name="export_pdf">PDF रिपोर्ट एक्सपोर्ट करा</string>
     <string name="export_excel">Excel (.xlsx) एक्सपोर्ट करा</string>
     <string name="export_share">शेअर करा</string>
@@ -450,6 +456,32 @@
     <string name="report_stat_migraine_days">मायग्रेनचे दिवस</string>
     <string name="report_stat_pain_free_days">वेदनामुक्त दिवस</string>
     <string name="report_stat_average_intensity">सरासरी तीव्रता /10</string>
+    <string name="report_monthly_title">मासिक सारांश</string>
+    <string name="report_column_month">महिना</string>
+    <string name="report_column_triptan_days">ट्रिप्टानचे दिवस</string>
+    <string name="report_column_analgesic_days">साध्या वेदनाशामकाचे दिवस</string>
+    <string name="report_column_acute_days">झटक्यावरील औषधाचे दिवस</string>
+    <string name="report_overuse_note">* औषधांच्या अतिवापरासाठी ICHD-3 ची मर्यादा गाठते: महिन्यात ट्रिप्टानचे %1$s दिवस किंवा साध्या वेदनाशामकाचे %2$s दिवस, %3$s महिन्यांहून अधिक काळ. हे निदान नाही.</string>
+    <string name="report_average_duration">सरासरी कालावधी</string>
+    <string name="report_intakes_per_episode">प्रत्येक झटक्यात घेतलेली औषधे</string>
+    <string name="report_no_health_data">Apple Health मध्ये या कालावधीचा डेटा नाही.</string>
+    <string name="report_cycle_title">मासिक पाळी चक्र</string>
+    <string name="report_cycle_window">दिवस %1$s ते %2$s</string>
+    <string name="report_cycle_other_days">इतर दिवस</string>
+    <string name="report_cycle_share">या दिवसांत मायग्रेन असलेली चक्रे</string>
+    <string name="report_cycle_note">दिवस 1 हा मासिक पाळीचा पहिला दिवस आहे. दिवस 0 नसतो. तुलनेवरून कारण कळत नाही.</string>
+    <string name="report_cycle_too_few">तुलनेसाठी आवश्यक, पूर्ण डेटा असलेल्या मासिक पाळ्या: %1$s.</string>
+    <string name="report_cycle_day">चक्राचा दिवस: %1$s</string>
+    <string name="report_sleep_title">झोप</string>
+    <string name="report_sleep_before_migraine">मायग्रेनच्या दिवसांपूर्वी</string>
+    <string name="report_sleep_before_pain_free">वेदनामुक्त दिवसांपूर्वी</string>
+    <string name="report_sleep_average">सरासरी झोप</string>
+    <string name="report_sleep_awake">रात्री जागे राहण्याचा सरासरी वेळ</string>
+    <string name="report_sleep_short">लहान रात्री</string>
+    <string name="report_sleep_note">लहान रात्र रुग्णाच्या झोपेच्या मध्यकापेक्षा (%1$s) किमान 1 तास कमी असते. झटका जाग येण्यापूर्वी सुरू झाल्यास रात्र मोजली जात नाही. तुलनेवरून कारण कळत नाही.</string>
+    <string name="report_sleep_missing">डेटा नसलेल्या रात्री: %1$s</string>
+    <string name="report_sleep_too_few">तुलनेसाठी प्रत्येक प्रकारच्या आवश्यक रात्री: %1$s.</string>
+    <string name="report_sleep_before">झोप %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">नोंद %1$s रोजी सुरू झाली. या कालावधीतील आधीच्या %2$s दिवसाची नोंद नाही, आणि तो वेदनामुक्त दिवस म्हणून मोजला जात नाही.</item>
         <item quantity="other">नोंद %1$s रोजी सुरू झाली. या कालावधीतील आधीच्या %2$s दिवसांची नोंद नाही, आणि ते वेदनामुक्त दिवस म्हणून मोजले जात नाहीत.</item>
@@ -521,6 +553,8 @@
     <string name="report_header_medication">औषध</string>
     <string name="report_header_dose">डोस</string>
     <string name="report_header_date">तारीख</string>
+    <string name="report_header_sleep">झोप (मिनिटे)</string>
+    <string name="report_header_awake">जागेपण (मिनिटे)</string>
     <string name="report_header_peak_pain">वेदनेची कमाल तीव्रता (1–10, 0 = वेदनामुक्त)</string>
     <string name="report_header_day">दिवस</string>
     <string name="report_header_field">फील्ड</string>

@@ -30,11 +30,13 @@ import com.migratrack.app.di.AppGraph
 import com.migratrack.app.di.LocalAppGraph
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_possible_triggers
+import com.migratrack.app.generated.resources.export_cycle
 import com.migratrack.app.generated.resources.export_episodes_recorded
 import com.migratrack.app.generated.resources.export_episodes_unit
 import com.migratrack.app.generated.resources.export_excel
 import com.migratrack.app.generated.resources.export_failed_message
 import com.migratrack.app.generated.resources.export_failed_title
+import com.migratrack.app.generated.resources.export_health_subtitle
 import com.migratrack.app.generated.resources.export_include
 import com.migratrack.app.generated.resources.export_medications
 import com.migratrack.app.generated.resources.export_medications_subtitle
@@ -50,6 +52,7 @@ import com.migratrack.app.generated.resources.export_share_text
 import com.migratrack.app.generated.resources.export_symptoms
 import com.migratrack.app.generated.resources.export_symptoms_subtitle
 import com.migratrack.app.generated.resources.export_triggers_subtitle
+import com.migratrack.app.generated.resources.summary_sleep_caption
 import com.migratrack.app.generated.resources.tab_export
 import com.migratrack.app.platform.SheetAction
 import com.migratrack.app.ui.Dates
@@ -124,6 +127,15 @@ class ExportViewModel(private val graph: AppGraph) : ViewModel() {
     fun update(change: (ExportPreferences) -> ExportPreferences) = viewModelScope.launch {
         val current = state.value?.preferences ?: return@launch
         graph.profiles.saveExportPreferences(change(current))
+    }
+
+    /** Apple Health shows its permission sheet only the first time. */
+    fun includeCycle(on: Boolean) = viewModelScope.launch {
+        if (!on || graph.services.menstruation.requestAccess()) update { it.copy(includeCycle = on) }
+    }
+
+    fun includeSleep(on: Boolean) = viewModelScope.launch {
+        if (!on || graph.services.sleep.requestAccess()) update { it.copy(includeSleep = on) }
     }
 
     fun chooseRange() = viewModelScope.launch {
@@ -230,6 +242,24 @@ fun ExportScreen(onOpenSettings: () -> Unit) {
                         iconTint = MtColors.Pink,
                         iconBackground = MtColors.Control,
                         trailing = RowTrailing.Toggle(preferences.includePainCharts) { on -> viewModel.update { it.copy(includePainCharts = on) } },
+                    )
+                    ListDivider(inset = false)
+                    ListRow(
+                        title = stringResource(Res.string.export_cycle),
+                        subtitle = stringResource(Res.string.export_health_subtitle),
+                        icon = Symbols.CalendarMonth,
+                        iconTint = MtColors.Purple,
+                        iconBackground = MtColors.Control,
+                        trailing = RowTrailing.Toggle(preferences.includeCycle) { on -> viewModel.includeCycle(on) },
+                    )
+                    ListDivider(inset = false)
+                    ListRow(
+                        title = stringResource(Res.string.summary_sleep_caption),
+                        subtitle = stringResource(Res.string.export_health_subtitle),
+                        icon = Symbols.Bedtime,
+                        iconTint = MtColors.Green,
+                        iconBackground = MtColors.Control,
+                        trailing = RowTrailing.Toggle(preferences.includeSleep) { on -> viewModel.includeSleep(on) },
                     )
                 }
             },

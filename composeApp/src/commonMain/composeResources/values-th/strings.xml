@@ -57,6 +57,10 @@
     <string name="pain_scale_middle">%1$s รู้สึกชัด</string>
     <string name="pain_scale_high">%1$s รุนแรงมาก</string>
     <string name="medication_remove">เอา %1$s ออก</string>
+    <string name="medication_class_message">ยานี้เป็นยาประเภทใด</string>
+    <string name="medication_class_triptan">ยากลุ่มทริปแทน ออกฤทธิ์ที่ตัวรับเซโรโทนิน</string>
+    <string name="medication_class_simple_analgesic">ยาแก้ปวดทั่วไป เช่น ไอบูโพรเฟน</string>
+    <string name="medication_class_other">อื่นๆ หรือไม่แน่ใจ</string>
     <string name="duration_minutes">%1$s นาที</string>
     <string name="duration_hours_minutes">%1$s ชม. %2$s นาที</string>
 
@@ -78,7 +82,7 @@
     <string name="summary_sleep_hint">สวม Apple Watch ขณะนอน หรือติดตามการนอนในแอปสุขภาพ หากคุณปิดการเข้าถึงไว้ ให้เปิดในการ&#8288;ตั้ง&#8288;ค่า › สุขภาพ</string>
     <string name="summary_sleep_caption">การนอน</string>
     <string name="summary_sleep_connect_title">ดูการนอนเมื่อคืนในหน้าสรุป</string>
-    <string name="summary_sleep_connect_body">MigraTrack อ่านข้อมูลการนอนเมื่อคืนจาก Apple Health ข้อมูลจะอยู่ใน iPhone เครื่องนี้เท่านั้น</string>
+    <string name="summary_sleep_connect_body">MigraTrack อ่านข้อมูลการนอนเมื่อคืนจาก Apple Health ข้อมูลนี้ออกจาก iPhone ของคุณเฉพาะในรายงานที่คุณแชร์เท่านั้น</string>
     <string name="summary_sleep_connect_button">เชื่อมต่อ Apple Health</string>
     <string name="summary_last_episode">อาการปวดครั้งล่าสุด</string>
     <string name="summary_last_episode_none">ยังไม่มี</string>
@@ -197,6 +201,8 @@
     <string name="export_triggers_subtitle">สิ่ง&#8288;กระตุ้นที่บันทึกไว้และความถี่</string>
     <string name="export_pain_charts">กราฟความรุนแรงของอาการปวด</string>
     <string name="export_pain_charts_subtitle">ความรุนแรงของอาการปวดตามเวลา 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">รอบเดือน</string>
+    <string name="export_health_subtitle">เปรียบเทียบกับวันที่มีไมเกรน จากแอปสุขภาพ</string>
     <string name="export_pdf">ส่งออกรายงาน PDF</string>
     <string name="export_excel">ส่งออกเป็น Excel (.xlsx)</string>
     <string name="export_share">แชร์</string>
@@ -430,6 +436,32 @@
     <string name="report_stat_migraine_days">วันที่มีไมเกรน</string>
     <string name="report_stat_pain_free_days">วันที่ไม่ปวด</string>
     <string name="report_stat_average_intensity">ความรุนแรงเฉลี่ย /10</string>
+    <string name="report_monthly_title">สรุปรายเดือน</string>
+    <string name="report_column_month">เดือน</string>
+    <string name="report_column_triptan_days">วันที่ใช้ทริปแทน</string>
+    <string name="report_column_analgesic_days">วันที่ใช้ยาแก้ปวดทั่วไป</string>
+    <string name="report_column_acute_days">วันที่ใช้ยาบรรเทาอาการ</string>
+    <string name="report_overuse_note">* ถึงเกณฑ์การใช้ยาเกินของ ICHD-3 คือใช้ทริปแทน %1$s วัน หรือยาแก้ปวดทั่วไป %2$s วันต่อเดือน นานกว่า %3$s เดือน นี่ไม่ใช่การวินิจฉัย</string>
+    <string name="report_average_duration">ระยะเวลาเฉลี่ย</string>
+    <string name="report_intakes_per_episode">การใช้ยาต่ออาการปวดหนึ่งครั้ง</string>
+    <string name="report_no_health_data">แอปสุขภาพไม่มีข้อมูลในช่วงเวลานี้</string>
+    <string name="report_cycle_title">รอบเดือน</string>
+    <string name="report_cycle_window">วันที่ %1$s ถึง %2$s</string>
+    <string name="report_cycle_other_days">วันอื่นๆ</string>
+    <string name="report_cycle_share">รอบเดือนที่มีไมเกรนในวันเหล่านี้</string>
+    <string name="report_cycle_note">วันที่ 1 คือวันแรกของประจำเดือน ไม่มีวันที่ 0 การเปรียบเทียบนี้ไม่ได้แสดงสาเหตุ</string>
+    <string name="report_cycle_too_few">จำนวนประจำเดือนที่มีข้อมูลครบซึ่งต้องใช้ในการเปรียบเทียบ: %1$s</string>
+    <string name="report_cycle_day">วันที่ของรอบเดือน: %1$s</string>
+    <string name="report_sleep_title">การนอน</string>
+    <string name="report_sleep_before_migraine">ก่อนวันที่มีไมเกรน</string>
+    <string name="report_sleep_before_pain_free">ก่อนวันที่ไม่ปวด</string>
+    <string name="report_sleep_average">การนอนเฉลี่ย</string>
+    <string name="report_sleep_awake">เวลาตื่นกลางคืนเฉลี่ย</string>
+    <string name="report_sleep_short">คืนที่นอนน้อย</string>
+    <string name="report_sleep_note">คืนที่นอนน้อยคือนอนน้อยกว่าค่ามัธยฐานของผู้ป่วย (%1$s) อย่างน้อย 1 ชั่วโมง ไม่นับคืนที่อาการปวดเริ่มก่อนตื่นนอน การเปรียบเทียบนี้ไม่ได้แสดงสาเหตุ</string>
+    <string name="report_sleep_missing">คืนที่ไม่มีข้อมูล: %1$s</string>
+    <string name="report_sleep_too_few">จำนวนคืนแต่ละแบบที่ต้องใช้ในการเปรียบเทียบ: %1$s</string>
+    <string name="report_sleep_before">การนอน %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="other">เริ่มติดตามเมื่อ %1$s ช่วงเวลานี้มี %2$s วันก่อนหน้านั้นที่ไม่มีบันทึก และไม่นับเป็นวันที่ไม่ปวด</item>
     </plurals>
@@ -496,6 +528,8 @@
     <string name="report_header_medication">ยา</string>
     <string name="report_header_dose">ขนาดยา</string>
     <string name="report_header_date">วันที่</string>
+    <string name="report_header_sleep">การนอน (นาที)</string>
+    <string name="report_header_awake">เวลาตื่น (นาที)</string>
     <string name="report_header_peak_pain">ความรุนแรงสูงสุดของอาการปวด (1–10, 0 = ไม่ปวด)</string>
     <string name="report_header_day">ประเภทวัน</string>
     <string name="report_header_field">รายการ</string>

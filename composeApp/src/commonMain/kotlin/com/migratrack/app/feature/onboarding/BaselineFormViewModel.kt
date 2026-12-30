@@ -3,6 +3,7 @@ package com.migratrack.app.feature.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.migratrack.app.di.AppGraph
+import com.migratrack.app.feature.episode.chooseDrugClass
 import com.migratrack.app.generated.resources.Res
 import com.migratrack.app.generated.resources.common_add
 import com.migratrack.app.generated.resources.common_add_medication
@@ -112,7 +113,7 @@ class BaselineFormViewModel(private val graph: AppGraph, private val editing: Bo
             ),
         ) ?: return@launch
         val role = if (roleIndex == 0) MedicationRole.Acute else MedicationRole.Preventive
-        val medication = graph.catalog.addCustomMedication(name, dose = "", role = role)
+        val medication = graph.catalog.addCustomMedication(name, dose = "", role = role, drugClass = if (role == MedicationRole.Acute) dialogs.chooseDrugClass(name) else null)
         draft.update { it.copy(medicationIds = it.medicationIds + medication.id) }
     }
 

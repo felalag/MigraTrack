@@ -56,6 +56,10 @@
     <string name="pain_scale_middle">%1$s Érezhető</string>
     <string name="pain_scale_high">%1$s Bénító</string>
     <string name="medication_remove">%1$s eltávolítása</string>
+    <string name="medication_class_message">Milyen fajta gyógyszer ez?</string>
+    <string name="medication_class_triptan">Triptán</string>
+    <string name="medication_class_simple_analgesic">Egyszerű fájdalomcsillapító, például ibuprofén</string>
+    <string name="medication_class_other">Más, vagy nem tudom</string>
     <string name="duration_minutes">%1$s perc</string>
     <string name="duration_hours_minutes">%1$s ó %2$s perc</string>
 
@@ -80,7 +84,7 @@
     <string name="summary_sleep_hint">Viselje alvás közben az Apple Watchot, vagy kövesse az alvását az Egészség appban. Ha kikapcsolta a hozzáférést, engedélyezze a Beállítások › Egészség menüben.</string>
     <string name="summary_sleep_caption">Alvás</string>
     <string name="summary_sleep_connect_title">A tegnap éjjeli alvás az Összegzésben</string>
-    <string name="summary_sleep_connect_body">A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást. Az adatok ezen az iPhone-on maradnak.</string>
+    <string name="summary_sleep_connect_body">A MigraTrack az Egészség appból olvassa be a tegnap éjjeli alvást. Ezek az adatok csak olyan jelentésben hagyják el az iPhone-t, amelyet Ön megoszt.</string>
     <string name="summary_sleep_connect_button">Egészség app csatlakoztatása</string>
     <string name="summary_last_episode">Utolsó roham</string>
     <string name="summary_last_episode_none">Még nincs</string>
@@ -210,6 +214,8 @@
     <string name="export_triggers_subtitle">Megjelölt kiváltó tényezők és gyakoriságuk</string>
     <string name="export_pain_charts">Fájdalomerősség-diagramok</string>
     <string name="export_pain_charts_subtitle">Fájdalomerősség alakulása, 1&#8288;–&#8288;10</string>
+    <string name="export_cycle">Menstruációs ciklus</string>
+    <string name="export_health_subtitle">Összevetés a migrénes napokkal, az Egészség appból</string>
     <string name="export_pdf">PDF-jelentés exportálása</string>
     <string name="export_excel">Exportálás Excelbe (.xlsx)</string>
     <string name="export_share">Megosztás</string>
@@ -454,6 +460,32 @@
     <!-- Equal to the watch caption, max 16 characters there: "Pain-free". -->
     <string name="report_stat_pain_free_days">Fájdalommentes</string>
     <string name="report_stat_average_intensity">Átlagos erősség /10</string>
+    <string name="report_monthly_title">Havi összesítés</string>
+    <string name="report_column_month">Hónap</string>
+    <string name="report_column_triptan_days">Triptános napok</string>
+    <string name="report_column_analgesic_days">Napok egyszerű analgetikummal</string>
+    <string name="report_column_acute_days">Napok roham elleni szerrel</string>
+    <string name="report_overuse_note">* Eléri az ICHD-3 gyógyszer-túlhasználati határát: havi %1$s triptános nap vagy %2$s egyszerű fájdalomcsillapítós nap, több mint %3$s hónapon át. Ez nem diagnózis.</string>
+    <string name="report_average_duration">Átlagos időtartam</string>
+    <string name="report_intakes_per_episode">Gyógyszerbevétel rohamonként</string>
+    <string name="report_no_health_data">Az Egészség appban nincs adat erre az időszakra.</string>
+    <string name="report_cycle_title">Menstruációs ciklus</string>
+    <string name="report_cycle_window">Napok: %1$s – %2$s</string>
+    <string name="report_cycle_other_days">Többi nap</string>
+    <string name="report_cycle_share">Ciklusok migrénnel ezeken a napokon</string>
+    <string name="report_cycle_note">Az 1. nap a menstruáció első napja. Nincs 0. nap. Az összevetés nem mutat okot.</string>
+    <string name="report_cycle_too_few">Az összevetéshez szükséges, teljes adatú menstruációk száma: %1$s.</string>
+    <string name="report_cycle_day">Ciklusnap: %1$s</string>
+    <string name="report_sleep_title">Alvás</string>
+    <string name="report_sleep_before_migraine">Migrénes napok előtt</string>
+    <string name="report_sleep_before_pain_free">Fájdalommentes napok előtt</string>
+    <string name="report_sleep_average">Átlagos alvás</string>
+    <string name="report_sleep_awake">Átlagos ébrenlét</string>
+    <string name="report_sleep_short">Rövid éjszakák</string>
+    <string name="report_sleep_note">Rövid éjszaka: az alvás legalább 1 órával a beteg mediánja (%1$s) alatt van. Az éjszaka nem számít, ha a roham az ébredés előtt kezdődik. Az összevetés nem mutat okot.</string>
+    <string name="report_sleep_missing">Adat nélküli éjszakák: %1$s</string>
+    <string name="report_sleep_too_few">Az összevetéshez szükséges éjszakák száma fajtánként: %1$s.</string>
+    <string name="report_sleep_before">Alvás %1$s</string>
     <plurals name="report_untracked_note">
         <item quantity="one">A követés kezdete: %1$s. Az időszak %2$s korábbi napjáról nincs adat, és ez nem számít fájdalommentes napnak.</item>
         <item quantity="other">A követés kezdete: %1$s. Az időszak %2$s korábbi napjáról nincs adat, és ezek nem számítanak fájdalommentes napnak.</item>
@@ -526,6 +558,8 @@
     <string name="report_header_medication">Gyógyszer</string>
     <string name="report_header_dose">Adag</string>
     <string name="report_header_date">Dátum</string>
+    <string name="report_header_sleep">Alvás (perc)</string>
+    <string name="report_header_awake">Ébrenlét (perc)</string>
     <string name="report_header_peak_pain">Legnagyobb fájdalomerősség (1–10, 0 = fájdalommentes)</string>
     <string name="report_header_day">Nap</string>
     <string name="report_header_field">Mező</string>
