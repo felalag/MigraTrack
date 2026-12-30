@@ -93,7 +93,7 @@ object ClinicalReportBuilder {
             .filter { it.startedAt.toLocalDateTime(timeZone).date in from..today }
             .sortedBy { it.startedAt }
         val trackedSince = user.trackedSince(today)
-        val days = MigraineDays(inRange, timeZone, trackedSince)
+        val days = MigraineDays(episodes, timeZone, trackedSince)
         val migraineDays = days.migraineDaysIn(from..today)
         val trackedDays = days.trackedDaysIn(from..today)
 

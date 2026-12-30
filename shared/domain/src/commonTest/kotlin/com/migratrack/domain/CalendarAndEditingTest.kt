@@ -1,6 +1,7 @@
 package com.migratrack.domain
 
 import com.migratrack.domain.analytics.CalendarBuilder
+import com.migratrack.domain.analytics.MigraineDays
 import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.LogSource
 import com.migratrack.domain.model.MedicationCatalog
@@ -77,6 +78,32 @@ class CalendarAndEditingTest {
         assertEquals(PainIntensity(8), eighteenth.peak)
         // A leading day keeps its data.
         assertTrue(calendar.days.first { it.date == LocalDate(2026, 9, 29) }.isMigraineDay)
+    }
+
+    @Test
+    fun anEpisodeCountsOnEachDayFromItsStartToItsEnd() {
+        val first = LocalDate(2026, 10, 5)
+        val long = episodeOn(first, intensity = 7, hour = 20).copy(endedAt = at(LocalDate(2026, 10, 7), 10, 0))
+        val calendar = CalendarBuilder.month(listOf(long), YearMonth(2026, 10), today, UTC, LONG_AGO, MONDAY)
+
+        val marked = calendar.days.filter { it.isMigraineDay }
+        assertEquals(listOf(5, 6, 7), marked.map { it.date.day })
+        assertTrue(marked.all { it.attacks == 1 && it.peak == PainIntensity(7) })
+        assertEquals(listOf(long), CalendarBuilder.day(listOf(long), LocalDate(2026, 10, 6), UTC).episodes)
+
+        val days = MigraineDays(listOf(long), UTC, LONG_AGO)
+        assertEquals(3, days.migraineDaysIn(first..LocalDate(2026, 10, 31)))
+        assertEquals(1, days.attacksIn(first..LocalDate(2026, 10, 31)))
+    }
+
+    @Test
+    fun anEpisodeWithoutAnEndOrWithAnEndAtMidnightCountsOnOneDay() {
+        val date = LocalDate(2026, 10, 5)
+        val open = episodeOn(date, hour = 20)
+
+        assertEquals(date..date, open.days(UTC))
+        assertEquals(date..date, open.copy(endedAt = open.startedAt).days(UTC))
+        assertEquals(date..date, open.copy(endedAt = at(LocalDate(2026, 10, 6), 0, 0)).days(UTC))
     }
 
     @Test

@@ -10,13 +10,13 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.YearMonth
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
-import kotlinx.datetime.toLocalDateTime
 
 /** One cell of the Insights calendar. */
 data class CalendarDay(
     val date: LocalDate,
     /** False for the days of the previous month that fill the first week. */
     val inMonth: Boolean,
+    /** Episodes that cover the day, also those that started before it. */
     val attacks: Int,
     val peak: PainIntensity?,
     val isToday: Boolean,
@@ -36,7 +36,7 @@ data class MonthCalendar(
     val weekdays: List<DayOfWeek>,
 )
 
-/** The episodes of one day, oldest first, for the preview under the calendar. */
+/** The episodes that cover one day, oldest first, for the preview under the calendar. */
 data class DayEpisodes(val date: LocalDate, val episodes: List<Episode>) {
     val peak: PainIntensity? get() = episodes.maxByOrNull { it.intensity.value }?.intensity
 
@@ -62,7 +62,7 @@ object CalendarBuilder {
             CalendarDay(
                 date = date,
                 inMonth = date >= first,
-                attacks = days.attacksIn(date..date),
+                attacks = days.episodesOn(date).size,
                 peak = days.peak(date),
                 isToday = date == today,
                 isFuture = date > today,
@@ -74,5 +74,5 @@ object CalendarBuilder {
     }
 
     fun day(episodes: List<Episode>, date: LocalDate, timeZone: TimeZone): DayEpisodes =
-        DayEpisodes(date, episodes.filter { it.startedAt.toLocalDateTime(timeZone).date == date }.sortedBy { it.startedAt })
+        DayEpisodes(date, episodes.filter { date in it.days(timeZone) }.sortedBy { it.startedAt })
 }

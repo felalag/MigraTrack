@@ -37,6 +37,16 @@ class ReportTest {
     }
 
     @Test
+    fun anEpisodeThatStartedBeforeTheRangeStillMarksItsDaysInTheRange() {
+        val before = episode(24, month = 9)
+        val report = report(listOf(before.copy(endedAt = before.startedAt + 48.hours)), ExportPreferences(range = ExportRange.Last30Days))
+
+        assertEquals(LocalDate(2026, 9, 25), report.from)
+        assertEquals(0, report.stats.episodes)
+        assertEquals(2, report.stats.migraineDays)
+    }
+
+    @Test
     fun freshInstallReportHasOnePainFreeDayNotNinety() {
         val report = report(emptyList(), trackedSince = TODAY)
 

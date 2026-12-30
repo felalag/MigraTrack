@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.migratrack.app.di.AppGraph
 import com.migratrack.app.feature.episode.confirmDelete
 import com.migratrack.app.generated.resources.Res
+import com.migratrack.app.generated.resources.common_date_at_time
 import com.migratrack.app.generated.resources.common_delete_episode
 import com.migratrack.app.generated.resources.common_edit_episode
 import com.migratrack.app.generated.resources.insights_choose_episode_message
@@ -139,7 +140,8 @@ class InsightsViewModel(private val graph: AppGraph) : ViewModel() {
                 Numbers.integer(day.episodes.size),
             ),
             actions = day.episodes.map {
-                val time = Dates.time(it.startedAt.toLocalDateTime(zone))
+                val start = it.startedAt.toLocalDateTime(zone)
+                val time = if (start.date == day.date) Dates.time(start) else getString(Res.string.common_date_at_time, Dates.monthDay(start.date), Dates.time(start))
                 SheetAction(getString(Res.string.insights_episode_option, time, Numbers.integer(it.intensity.value)), destructive)
             },
         ) ?: return null

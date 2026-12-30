@@ -1,7 +1,11 @@
 package com.migratrack.domain.model
 
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.jvm.JvmInline
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Instant
 
 @JvmInline
@@ -33,6 +37,12 @@ data class Episode(
      */
     fun ended(now: Instant): Episode =
         if (endedAt != null || now - startedAt >= ONGOING_WINDOW) this else copy(endedAt = maxOf(now, startedAt))
+
+    /** Each day from the start to the end. An end at midnight does not reach the next day. Without an end, only the first day. */
+    fun days(timeZone: TimeZone): ClosedRange<LocalDate> {
+        val last = endedAt?.minus(1.nanoseconds)?.takeIf { it > startedAt } ?: startedAt
+        return startedAt.toLocalDateTime(timeZone).date..last.toLocalDateTime(timeZone).date
+    }
 
     /** When the user took [intake], or null when they entered no time: such an intake is stored at the start. */
     fun enteredTime(intake: MedicationIntake): Instant? = intake.takenAt.takeIf { it != startedAt }
