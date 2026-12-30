@@ -8,6 +8,7 @@ import com.migratrack.domain.model.TriggerCatalog
 import com.migratrack.domain.model.MedicationIntake
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
+import com.migratrack.domain.usecase.DraftIntake
 import com.migratrack.domain.usecase.EpisodeDraft
 import com.migratrack.domain.usecase.LogEpisode
 import com.migratrack.domain.usecase.UpdateEpisode
@@ -23,6 +24,7 @@ import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -123,7 +125,7 @@ class CalendarAndEditingTest {
         val log = LogEpisode(episodes, FixedClock(now)) { "id-${episodes.state.value.size}" }
         val lastWeek = now - (7 * 24).hours
 
-        val past = log(EpisodeDraft(PainIntensity(6), medications = listOf(ibuprofen), startedAt = lastWeek))
+        val past = log(EpisodeDraft(PainIntensity(6), medications = listOf(DraftIntake(ibuprofen)), startedAt = lastWeek))
         val future = log(EpisodeDraft(PainIntensity(6), startedAt = now + 2.hours))
 
         assertEquals(lastWeek, past.startedAt)
@@ -132,7 +134,7 @@ class CalendarAndEditingTest {
     }
 
     @Test
-    fun updateKeepsIdentityAndMovesKeptMedicationsWithTheStart() = runTest {
+    fun updateKeepsIdentityAndTheEnteredMedicationTimeWhenTheStartMoves() = runTest {
         val episodes = InMemoryEpisodes()
         val day = LocalDate(2026, 10, 18)
         val original = episodeOn(day, intensity = 5, hour = 8).copy(
@@ -144,7 +146,7 @@ class CalendarAndEditingTest {
             intensity = PainIntensity(8),
             region = CranialRegion.RightTemple,
             symptoms = setOf(Symptom.Nausea),
-            medications = original.toDraft(MedicationCatalog.defaults, TriggerCatalog.defaults).medications + sumatriptan,
+            medications = original.toDraft(MedicationCatalog.defaults, TriggerCatalog.defaults).medications + DraftIntake(sumatriptan),
             startedAt = at(day, 6, 0),
         )
 
@@ -155,7 +157,7 @@ class CalendarAndEditingTest {
         assertEquals(at(day, 6, 0), updated.startedAt)
         assertEquals(PainIntensity(8), updated.intensity)
         assertEquals(CranialRegion.RightTemple, updated.region)
-        assertEquals(listOf(at(day, 6, 40), at(day, 6, 0)), updated.medications.map { it.takenAt })
+        assertEquals(listOf(at(day, 8, 40), at(day, 6, 0)), updated.medications.map { it.takenAt })
         assertEquals(listOf(updated), episodes.state.value)
     }
 
@@ -170,9 +172,51 @@ class CalendarAndEditingTest {
         val draft = episode.toDraft(MedicationCatalog.defaults, TriggerCatalog.defaults)
 
         assertEquals(episode.startedAt, draft.startedAt)
-        assertEquals(listOf("Ibuprofen 200mg", "Eletriptan 40mg"), draft.medications.map { it.displayName })
-        assertEquals(listOf(ibuprofen.catalogDose, null), draft.medications.map { it.catalogDose })
-        assertFalse(draft.medications.first().isCustom)
+        assertEquals(listOf("Ibuprofen 200mg", "Eletriptan 40mg"), draft.medications.map { it.medication.displayName })
+        assertEquals(listOf(ibuprofen.catalogDose, null), draft.medications.map { it.medication.catalogDose })
+        assertFalse(draft.medications.first().medication.isCustom)
+    }
+
+    @Test
+    fun aMedicationWithoutATimeFollowsTheStart() = runTest {
+        val episodes = InMemoryEpisodes()
+        val day = LocalDate(2026, 10, 18)
+        val original = LogEpisode(episodes, FixedClock(now))(
+            EpisodeDraft(PainIntensity(6), medications = listOf(DraftIntake(ibuprofen)), startedAt = at(day, 8, 0)),
+        )
+        val draft = original.toDraft(MedicationCatalog.defaults, TriggerCatalog.defaults)
+        assertNull(draft.medications.single().takenAt)
+
+        val updated = UpdateEpisode(episodes, FixedClock(now))(original, draft.copy(startedAt = at(day, 6, 0)))
+
+        assertEquals(at(day, 6, 0), updated.medications.single().takenAt)
+        assertNull(updated.enteredTime(updated.medications.single()))
+    }
+
+    @Test
+    fun aSecondDoseOfTheSameMedicationKeepsItsOwnTime() = runTest {
+        val episodes = InMemoryEpisodes()
+        val day = LocalDate(2026, 10, 18)
+        val first = DraftIntake(ibuprofen, takenAt = at(day, 8, 30))
+        val second = DraftIntake(ibuprofen, takenAt = at(day, 14, 0))
+
+        val logged = LogEpisode(episodes, FixedClock(now))(
+            EpisodeDraft(PainIntensity(6), medications = listOf(first, second), startedAt = at(day, 8, 0)),
+        )
+        val draft = logged.toDraft(MedicationCatalog.defaults, TriggerCatalog.defaults)
+        val updated = UpdateEpisode(episodes, FixedClock(now))(logged, draft)
+
+        assertEquals(listOf(first.takenAt, second.takenAt), logged.medications.map { it.takenAt })
+        assertEquals(logged, updated)
+    }
+
+    @Test
+    fun aMedicationTimeInTheFutureBecomesNow() = runTest {
+        val logged = LogEpisode(InMemoryEpisodes(), FixedClock(now))(
+            EpisodeDraft(PainIntensity(6), medications = listOf(DraftIntake(ibuprofen, takenAt = now + 1.hours)), startedAt = now - 2.hours),
+        )
+
+        assertEquals(now, logged.medications.single().takenAt)
     }
 
     private fun at(date: LocalDate, hour: Int, minute: Int) =

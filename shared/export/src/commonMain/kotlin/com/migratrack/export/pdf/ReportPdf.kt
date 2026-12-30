@@ -6,6 +6,7 @@ import com.migratrack.export.pdf.TextStyle.Align
 import com.migratrack.export.pdf.TextStyle.Weight
 import com.migratrack.export.report.ClinicalReport
 import com.migratrack.export.report.ReportEpisode
+import com.migratrack.export.report.ReportIntake
 import com.migratrack.export.report.ReportStrings
 import kotlin.math.roundToInt
 
@@ -318,7 +319,7 @@ private class PageCursor(
         val flexible = buildList {
             if (report.options.includeSymptoms) add(Triple(ColumnId.Symptoms, strings.columnSymptoms) { e: ReportEpisode -> e.symptoms.joinToString(strings.listSeparator).ifBlank { "–" } })
             if (report.options.includeMedications) add(Triple(ColumnId.Medications, strings.columnMedications) { e: ReportEpisode ->
-                e.medications.joinToString(strings.listSeparator) { "${it.name} ${it.dose}".trim() }.ifBlank { "–" }
+                e.medications.joinToString("\n") { intakeText(it, e) }.ifBlank { "–" }
             })
             if (report.options.includeTriggers) add(Triple(ColumnId.Triggers, strings.columnTriggers) { e: ReportEpisode -> e.triggers.joinToString(strings.listSeparator).ifBlank { "–" } })
         }
@@ -327,6 +328,13 @@ private class PageCursor(
             fixed.last().let { last -> fixed.dropLast(1) + TableColumn(last.id, last.title, last.width + remaining, last.value) }
         } else fixed
         return fixedColumns + flexible.map { (id, title, value) -> TableColumn(id, title, remaining / flexible.size, value) }
+    }
+
+    private fun intakeText(intake: ReportIntake, episode: ReportEpisode): String {
+        val name = "${intake.name} ${intake.dose}".trim()
+        val takenAt = intake.takenAt ?: return name
+        val time = dates.time(takenAt)
+        return if (takenAt.date == episode.startedAt.date) "$name\n$time" else "$name\n${dates.monthDay(takenAt.date)} $time"
     }
 
     private fun tableHeader(columns: List<TableColumn>) {

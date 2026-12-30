@@ -72,8 +72,8 @@ data class ReportEpisode(
     val triggers: List<String>,
 )
 
-/** Has no intake time: the app sets it to the start of the attack, so a time in the report misleads the doctor. */
-data class ReportIntake(val name: String, val dose: String)
+/** [takenAt] is null when the user entered no time: the start of the attack in its place misleads the doctor. */
+data class ReportIntake(val name: String, val dose: String, val takenAt: LocalDateTime? = null)
 
 object ClinicalReportBuilder {
 
@@ -135,7 +135,9 @@ object ClinicalReportBuilder {
                     intensity = episode.intensity.value,
                     region = episode.region?.let(names::region),
                     symptoms = episode.symptoms.sortedBy { it.ordinal }.map(names::symptom),
-                    medications = episode.medications.map { names.intake(it.medicationId, it.name, it.dose) },
+                    medications = episode.medications.map {
+                        names.intake(it.medicationId, it.name, it.dose).copy(takenAt = episode.enteredTime(it)?.toLocalDateTime(timeZone))
+                    },
                     triggers = episode.triggers.map { names.trigger(it.triggerId, it.name) },
                 )
             },

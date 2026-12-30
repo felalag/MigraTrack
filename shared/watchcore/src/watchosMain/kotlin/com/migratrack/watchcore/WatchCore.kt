@@ -7,7 +7,6 @@ import com.migratrack.domain.model.CranialRegion
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
 import com.migratrack.domain.model.LogSource
-import com.migratrack.domain.model.MedicationIntake
 import com.migratrack.domain.model.Symptom
 import com.migratrack.domain.usecase.LogEpisode
 import com.migratrack.sync.WatchSync
@@ -132,14 +131,9 @@ object WatchCore {
         )
     }
 
-    /** A medication the user took counts as taken at the start of the episode, as on the iPhone. */
     @Throws(Exception::class)
     suspend fun setMedication(id: String, medicationId: String, isTaken: Boolean) = edit(id) { episode ->
-        val others = episode.medications.filter { it.medicationId != medicationId }
-        val medication = sync.preset().medications.firstOrNull { it.id == medicationId }
-        val intake = episode.medications.firstOrNull { it.medicationId == medicationId }
-            ?: medication?.let { MedicationIntake(it.id, it.name, it.dose, episode.startedAt) }
-        episode.copy(medications = if (isTaken && intake != null) others + intake else others)
+        sync.withMedication(episode, medicationId, isTaken)
     }
 
     /** Null clears the region. */

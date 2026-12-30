@@ -180,8 +180,14 @@ private fun ColumnScope.DetailFields(
     }
 
     FormSection(stringResource(Res.string.episode_acute_therapy), Symbols.Pill, MtColors.Green, canClear = draft.medications.isNotEmpty(), onClear = viewModel::clearMedications) {
-        draft.medications.forEach { medication ->
-            MedicationCard(medication.nameText.resolve(), medication.classText.resolve(), onRemove = { viewModel.removeMedication(medication) })
+        draft.medications.forEachIndexed { index, (medication, takenAt) ->
+            MedicationCard(
+                name = medication.nameText.resolve(),
+                detail = medication.classText.resolve(),
+                time = takenAt?.let { Dates.dayAndTime(it.toLocalDateTime(timeZone), today) } ?: stringResource(Res.string.episode_start),
+                onPickTime = { viewModel.pickTakenAt(index) },
+                onRemove = { viewModel.removeMedication(index) },
+            )
         }
         AddRow(stringResource(Res.string.episode_add_medication_row), MtColors.Green, onClick = viewModel::addMedication)
     }

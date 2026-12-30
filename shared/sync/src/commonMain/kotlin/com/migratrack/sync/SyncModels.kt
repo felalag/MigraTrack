@@ -10,6 +10,7 @@ import com.migratrack.domain.model.MedicationRole
 import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.model.Symptom
+import com.migratrack.domain.usecase.DraftIntake
 import com.migratrack.domain.usecase.EpisodeDraft
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -110,10 +111,10 @@ internal fun Episode.watchEdits() = listOf(
 
 internal fun EpisodeDraft.toSync() = SyncPreset(
     intensity = intensity.value,
-    medications = medications.map { SyncMedication(it.id, it.name, it.dose) },
+    medications = medications.map { (medication) -> SyncMedication(medication.id, medication.name, medication.dose) },
 )
 
 internal fun SyncPreset.toDraft() = EpisodeDraft(
     intensity = PainIntensity(intensity.coerceIn(PainIntensity.RANGE)),
-    medications = medications.map { Medication(it.id, it.name, it.dose, MedicationRole.Acute) },
+    medications = medications.map { DraftIntake(Medication(it.id, it.name, it.dose, MedicationRole.Acute)) },
 )

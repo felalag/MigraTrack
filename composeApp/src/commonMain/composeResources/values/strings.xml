@@ -173,7 +173,7 @@
     <string name="episode_acute_therapy">Medications</string>
     <!-- Row under the medications of the episode form. -->
     <string name="episode_add_medication_row">Add Medication / Hydration Electrolytes</string>
-    <!-- Row title and date picker title: when the episode started. -->
+    <!-- Row title and date picker title: when the episode started. Also the time of a medication when the user entered none. -->
     <string name="episode_start">Episode Start</string>
     <!-- Value of the Episode Start row when the episode starts at the moment of saving. -->
     <string name="episode_start_now">Now</string>

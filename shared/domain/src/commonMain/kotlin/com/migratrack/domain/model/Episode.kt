@@ -34,6 +34,9 @@ data class Episode(
     fun ended(now: Instant): Episode =
         if (endedAt != null || now - startedAt >= ONGOING_WINDOW) this else copy(endedAt = maxOf(now, startedAt))
 
+    /** When the user took [intake], or null when they entered no time: such an intake is stored at the start. */
+    fun enteredTime(intake: MedicationIntake): Instant? = intake.takenAt.takeIf { it != startedAt }
+
     companion object {
         val ONGOING_WINDOW = 24.hours
     }

@@ -154,10 +154,28 @@ class ReportTest {
     }
 
     @Test
-    fun reportShowsNoMedicationTimeBecauseTheUserNeverEntersOne() {
+    fun reportShowsTheMedicationTimeThatTheUserEntered() {
         val logged = episode(20)
-        val later = logged.copy(medications = logged.medications.map { it.copy(takenAt = it.takenAt + 2.hours) })
-        val report = report(listOf(later))
+        val first = logged.medications.single()
+        val doses = listOf(first.copy(takenAt = first.takenAt + 2.hours), first.copy(takenAt = first.takenAt + 20.hours))
+        val report = report(listOf(logged.copy(medications = doses)))
+
+        val canvas = RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
+        val times = report.episodes.single().medications.map { requireNotNull(it.takenAt) }
+        assertTrue(
+            "Ibuprofen 400mg\n${EnglishDateFormats.time(times[0])}\nIbuprofen 400mg\nOct 21 ${EnglishDateFormats.time(times[1])}" in canvas.texts,
+            canvas.texts.toString(),
+        )
+        assertTrue("2 intakes" in canvas.texts)
+
+        val medications = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Medications" }
+        assertEquals("Date & Time", medications.columns[3].title)
+        assertEquals(times.map(Cell::DateTime), medications.rows.map { it[3] })
+    }
+
+    @Test
+    fun reportShowsNoTimeForAMedicationWithoutOne() {
+        val report = report(listOf(episode(20)))
 
         val canvas = RecordingRenderer().also { ReportPdf.render(report, it, EnglishReportStrings, EnglishDateFormats, EnglishNumberFormats) }
         assertTrue("Ibuprofen 400mg" in canvas.texts)
@@ -165,6 +183,7 @@ class ReportTest {
 
         val medications = ReportWorkbook.sheets(report, EnglishReportStrings).single { it.name == "Medications" }
         assertEquals("Episode Started", medications.columns.first().title)
+        assertEquals(Cell.Empty, medications.rows.single()[3])
         assertEquals(Cell.DateTime(LocalDateTime(2026, 10, 20, 9, 30)), medications.rows.single().first())
     }
 

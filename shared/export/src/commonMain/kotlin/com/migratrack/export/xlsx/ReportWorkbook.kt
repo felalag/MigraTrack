@@ -53,6 +53,7 @@ object ReportWorkbook {
                     Cell.DateTime(episode.startedAt),
                     Cell.Text(intake.name),
                     Cell.Text(intake.dose),
+                    intake.takenAt?.let(Cell::DateTime) ?: Cell.Empty,
                     Cell.Number(episode.intensity.toDouble()),
                 )
             }
@@ -61,6 +62,7 @@ object ReportWorkbook {
             Column(strings.headerEpisodeStarted, 18.0),
             Column(strings.headerMedication, 28.0),
             Column(strings.headerDose, 12.0),
+            Column(strings.columnDateTime, 18.0),
             Column(strings.headerPainIntensity, 20.0),
         )
         return Sheet(strings.sheetMedications, columns, rows)

@@ -2,6 +2,7 @@ package com.migratrack.sync
 
 import com.migratrack.domain.model.Episode
 import com.migratrack.domain.model.EpisodeId
+import com.migratrack.domain.model.MedicationIntake
 import com.migratrack.domain.model.NotedTrigger
 import com.migratrack.domain.model.PainIntensity
 import com.migratrack.domain.repository.DocumentStore
@@ -63,8 +64,21 @@ class WatchSync(
      * the episode has. A row keeps its place when the user turns it off, so the next tap does not hit another row.
      */
     suspend fun medicationChoices(episode: Episode): List<Pair<String, String>> =
-        (preset().medications.map { it.id to it.displayName } + episode.medications.map { it.medicationId to it.displayName })
+        (preset().medications.map { (medication) -> medication.id to medication.displayName } + episode.medications.map { it.medicationId to it.displayName })
             .distinctBy { it.first }
+
+    /**
+     * [episode] after the user turns a medication on or off. The watch shows no time, so a new intake has none.
+     * A medication that is already on keeps all its doses.
+     */
+    suspend fun withMedication(episode: Episode, medicationId: String, isTaken: Boolean): Episode {
+        val taken = episode.medications.any { it.medicationId == medicationId }
+        if (!isTaken) return episode.copy(medications = episode.medications.filter { it.medicationId != medicationId })
+        val medication = preset().medications.firstOrNull { it.medication.id == medicationId }?.medication
+        if (taken || medication == null) return episode
+        val intake = MedicationIntake(medication.id, medication.name, medication.dose, episode.startedAt)
+        return episode.copy(medications = episode.medications + intake)
+    }
 
     /**
      * Mirrors the phone. An episode in the context, or its id in the received list, confirms that the phone
